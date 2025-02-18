@@ -18,7 +18,7 @@ Since your project is still in progress, it’s fine if your findings are incomp
 
 # What this project is about
 
-_(~300 words; guideline, not a hard limit--expand if necessary)_
+_(~300 words; guideline, not a hard limit--adjust as necessary)_
 
 Provide a clear, self-contained explanation of your project. While you can reuse parts of your project proposal (e.g., goal, task, data, methods, etc.), ensure the content is understandable by a broader audience.
 
@@ -36,7 +36,7 @@ Note that depending on your project type, you might want to modify the order of 
 
 ## Approach
 
-_(~300 words, with subsections as needed; guideline, not a hard limit--expand if necessary)_
+_(~300 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)_
 
 This section details your approach to the problem.
 
@@ -46,7 +46,7 @@ This section details your approach to the problem.
 
 ## Experiments
 
-_(~300–800 words, with subsections as needed; guideline, not a hard limit--expand if necessary)_
+_(~300–800 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)_
 
 Your experiments should cover the following:
 
