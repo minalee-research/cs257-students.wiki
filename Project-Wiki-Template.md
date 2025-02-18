@@ -1,3 +1,5 @@
+**PLEASE DO NOT MODIFY THIS PAGE!**
+
 `#tag1`, `#tag2`, ... _(Add relevant tags to categorize your project.)_
 
 Name 1, Name 2, Name 3 _(List all members in the project.)_
@@ -34,7 +36,7 @@ Note that depending on your project type, you might want to modify the order of 
 
 ## Approach
 
-_(~300–500 words, with subsections as needed; guideline, not a hard limit--expand if necessary)_
+_(~300 words, with subsections as needed; guideline, not a hard limit--expand if necessary)_
 
 This section details your approach to the problem.
 
@@ -44,7 +46,7 @@ This section details your approach to the problem.
 
 ## Experiments
 
-_(~300–600 words, with subsections as needed; guideline, not a hard limit--expand if necessary)_
+_(~300–800 words, with subsections as needed; guideline, not a hard limit--expand if necessary)_
 
 Your experiments should cover the following:
 
