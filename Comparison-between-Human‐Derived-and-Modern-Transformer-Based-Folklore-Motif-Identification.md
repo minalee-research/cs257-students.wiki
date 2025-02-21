@@ -10,6 +10,9 @@ Describe your goals (What are you trying to achieve?)
 Highlight key findings (What have you discovered so far?)
 
 # What this project is about
+
+This project aims to evaluate the effectiveness of modern, transformer based topic models.
+
 Provide a clear, self-contained explanation of your project. While you can reuse parts of your project proposal (e.g., goal, task, data, methods, etc.), ensure the content is understandable by a broader audience.
 
 Explain the motivation for your project.
