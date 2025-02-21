@@ -1,6 +1,8 @@
-Riyush Thakur, Jerry Liu
+_Riyush Thakur and Jerry Liu_ 
+
 
 # Abstract
+ 
 
 (~3–5 sentences, max 150 words)
 
