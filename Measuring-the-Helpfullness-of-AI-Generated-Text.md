@@ -1,6 +1,6 @@
-`#tag1`, `#tag2`, ... _(Add relevant tags to categorize your project.)_
+`#helpfulness`, `#ai-generated-text`
 
-Name 1, Name 2, Name 3 _(List all members in the project.)_
+Esther Goldberg, Yuzhou Wang, Sophia North
 
 # Abstract
 
