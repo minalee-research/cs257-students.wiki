@@ -14,6 +14,9 @@ The goal of this project is to further the knowledge of emotional classification
 
 # Approach
 
+We are using basic PyTorch implementations of our models in Google Colab, since we want the models to mainly differ in their type and be relatively controlled beyond that. Though this may change, we are planning on using the following parameters in our models (adjusting for the type of model accordingly, as in some numbers will be doubled in the bi-directional LSTM): batch size = 128, word and hidden embedding dimensions = 256, model layers = 2, dropout rate = 0.5, gradient clipping value = 0.25, and backpropagation through time = 50. Each model will be trained on a "training" split from the datasets. For our BERT model, we will use Hugging Face’s BERT-Emotions-Classifier, which includes the Twitter dataset labels in its pre-trained classification. Since the models learn different emotions, we will also further simplify the labels into positive and negative: the Reddit dataset is already divided as such, and we will subset the Twitter dataset’s sadness, fear, and anger as negative, and joy and love as positive. Therefore, we can use statistical analyses to successfully predict the classification of Tweets and Reddit comments as positive or negative in the across-dataset predictions, providing us with scores on the cross-applicability of each of the five models.  The creator of the datasets used pre-trained tokenizers to analyze emotional classification. As a result, we have access to the performance of these pre-trained models on this dataset. We can compare these results to the results of our models as a baseline, using them to further analyze the successes and shortcomings of our four RNNs. Our model-evaluation metrics will be cross-entropy loss (H(p,q) = -Σp(x) log q(x), F1-score, and McNemar's test, along with confusability-matrices to analyze emotion overlap. 
+
+
 # Experiments
 
 # Remaining Tasks
