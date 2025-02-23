@@ -15,15 +15,25 @@ Need to mention key findings!!!!
 
 # What this project is about
 
-_(~300 words; guideline, not a hard limit--adjust as necessary)_
+In this project, we aim to measure the “helpfulness” of AI-generated text in collaborative writing scenarios, focusing on both fiction and nonfiction writing. As AI language models like GPT-3 and GPT-4 become increasingly integrated into writing tools, it is crucial to evaluate how helpful their suggestions are to human writers. However, assessing helpfulness is challenging because it is a subjective and multifaceted concept that varies depending on the context. For example, in nonfiction writing, factual accuracy is critical, while in creative writing, coherence, creativity, and stylistic fit are more important.
 
-Provide a clear, self-contained explanation of your project. While you can reuse parts of your project proposal (e.g., goal, task, data, methods, etc.), ensure the content is understandable by a broader audience.
 
-* Explain the motivation for your project.
-* Clearly define the task and scope.
-* Outline the data and methodology at a high level.
+Our goal is to develop automatic, scalable metrics for evaluating helpfulness that align with human judgements. Current methods rely heavily on human annotations, which are time-consuming and difficult to scale. By designing metrics that capture key linguistic features of helpfulness, we aim to reduce that reliance on human evaluators and make AI writing assistants more practical for real-world applications. Automating the evaluation of helpfulness will help to improve the accuracy and consistency of AI-generated suggestions.
 
-Ideally, anyone in this class—or even those with limited exposure to NLP, outside of this class—would be able to understand your work.
+
+The task involves measuring the helpfulness of AI-generated suggestions in both fiction and nonfiction writing. We will assess key aspects of helpfulness, such as:
+* Factuality: Ensuring the suggestion is factually accurate
+* Coherence: Measuring how well the suggestion fits within the broader context
+* Creativity: Evaluating the originality of the suggestion
+* Stylistic fit: Assessing whether the suggestion aligns with the tone and style of the existing text
+We will develop a composite helpfulness score that combines these factors to provide a standardized metric for evaluating AI-generated text.
+
+
+Our main source of data will be the CoAuthor dataset. This is a dataset of interactions between 63 writers and GPT-3, containing both creative and argumentative writing tasks. We will segment the interleaved human and AI-generated text to compare AI suggestions with final human revisions.
+
+
+Our methodology involves extracting linguistic features (e.g., lexical cohesion, grammaticality) and using embedding-based metrics in order to score the four key aspects of helpfulness. We will train a regressions model to predict helpfulness scores based on these features and evaluate the model using metrics like mean squared error and Spearman’s rank correlation to compare predicted scores with human judgements. 
+
 
 # Progress made so far
 
