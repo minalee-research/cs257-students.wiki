@@ -4,15 +4,14 @@ Esther Goldberg, Yuzhou Wang, Sophia North
 
 # Abstract
 
-_(~3–5 sentences, max 150 words)_
+Our project aims to explore whether it is possible to develop automatic metrics for helpfulness in ai-generated writing contexts. Existing methods rely heavily on human annotations, which are subjective, resource-intensive, and difficult to scale. We aim to design metrics that capture linguistic features of helpfulness.
 
-Your abstract should:
 
-* Motivate the problem (Why is this problem important?)
-* Describe your goals (What are you trying to achieve?)
-* Highlight key findings (What have you discovered so far?)
+For creative writing, AI models can assist with generating characters, world-building, brainstorming, and providing stylistic suggestions. In this context, helpfulness may involve coherence, creativity, and stylistic fit. We aim to use models built around these characteristics to develop metrics that capture helpfulness in creative writing. Our goal is to create a standardized metric or score that can measure helpfulness without relying solely on human evaluations.
 
-Since your project is still in progress, it’s fine if your findings are incomplete. However, try to frame your work in a concise, high-level, and convincing way.
+
+Need to mention key findings!!!!
+
 
 # What this project is about
 
