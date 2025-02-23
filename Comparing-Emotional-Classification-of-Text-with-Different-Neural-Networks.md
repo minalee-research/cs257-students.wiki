@@ -25,6 +25,14 @@ The first dataset we plan to use is the Twitter Emotion Classification dataset f
 
 **Evaluation Method:**
 
+At a basic level, we can use the percentage of correctly classified Tweets per model. Furthermore, we can also examine the percentage of correctly classified Tweets per emotion. Our main metric of loss will be Cross-Entropy Loss, which is the industry standard for calculating the success of a classification model. We will calculate Cross-Entropy Loss with the equation H(p,q) = -Σp(x) log q(x) where p(x) is our true probability distribution and q(x) is the model’s predicted probability distribution. By comparing the Cross-Entropy Loss of each model, we will be able to tell which of our four models most effectively classified the emotions portrayed in the Tweets. In addition, we will also calculate the F1-Score for each of our models in each of the types of analysis, providing a measure of successful classification in both within-dataset analysis and across-dataset analysis. We will finally use McNemar’s test, which allows us to find the comparative significance value of each model, using it to determine whether the performance differences between the models are significant. 
 
+**Experimental Details:**
+
+TBD
+
+**Results:**
+
+TBD
 
 # Remaining Tasks
