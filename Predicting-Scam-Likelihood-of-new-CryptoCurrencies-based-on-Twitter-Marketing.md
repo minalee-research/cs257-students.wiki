@@ -14,6 +14,8 @@ Your abstract should:
 
 Since your project is still in progress, it’s fine if your findings are incomplete. However, try to frame your work in a concise, high-level, and convincing way.
 
+The cryptocurrency sphere is a rapidly developing sub-sector of finance. The quantity of individual traders who invest in cryptocurrencies world-wide have skyrocketed, leveraging crypto's more democratized and decentralized characteristics to break into finance. However, the crypto currency sphere has increasingly seen bad actors enter the space, introducing rug-pulls, scams, and pump-and-dump coins. When millions of dollars of equity can be gained and lost by these bad actors, we strove to find a way to differentiate these scam coins from legitimate cryptocurrencies by looking purely at their marketing. Twitter has risen as the nexus of cryptocurrency discourse, where new coins and events are marketed, debated, and shared. We have built a NLP model that uses the pre-trained embeddings from BERTweet and a transformer-based architecture to classify different crypto-tweets as coming from a scam or a legitimate coin. At present, we've achieved a 97% test accuracy and up to 99% f1-score on zero-shot data. We've tested with using two means of 
+
 # What this project is about
 
 _(~300 words; guideline, not a hard limit--adjust as necessary)_
