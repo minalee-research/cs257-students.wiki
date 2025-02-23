@@ -19,4 +19,12 @@ We are using basic PyTorch implementations of our models in Google Colab, since 
 
 # Experiments
 
+**Data:**
+
+The first dataset we plan to use is the Twitter Emotion Classification dataset from Kaggle by Andrey Shtrauss (https://kaggle.com/code/shtrausslearning/twitter-emotion-classification). This dataset contains many Tweets, each classified by the big five emotional labels listed above. The training dataset contains 16,000 tweets. The validation and testing dataset each contain 2,000 tweets. The total number of tweets in the dataset is therefore 20,000. Each dataset is stored as a csv containing the Tweets (strings) in the first column and the classification labels (integers) in the second column. The dataset is positively reviewed for its clarity and presentation with no overt problems. Additionally, the vocabulary size is 30,522. Second, we plan to use the Go Emotions: Google Emotions dataset from Kaggle by Shivam Bansal (https://www.kaggle.com/datasets/shivamb/go-emotions-google-emotions-dataset/data). This dataset contains Reddit comments classified by a scheme containing 28 total emotion labels. The training dataset contains 43,410  Reddit comments, the testing set contains 5,427, and the validation set contains 5,426. So the entire dataset consists of 58,009 items. Each dataset is downloadable from [Github](https://github.com/google-research/google-research/tree/master/goemotions) as .tsv files, where each row corresponds to a single rater’s annotation of a comment, including the text, unique-id, and metadata about each text entry. Each dataset was designed with emotion classification in mind. 
+
+**Evaluation Method:**
+
+
+
 # Remaining Tasks
