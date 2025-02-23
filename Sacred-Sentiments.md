@@ -27,7 +27,7 @@ This project applies sentiment analysis and LLMs to quantify emotional tone diff
 
 #### Sentiment Analysis Methods
 * Lexicon-Based Models: I use VADER and SentiWordNet, which assign sentiment scores based on predefined dictionaries.
-* Fine-Tuned Transformer Models: I fine-tune DistilBERT and RoBERTa on religious text sentiment datasets to improve domain-specific accuracy.
+* Transformer Models: I use DistilBERT and RoBERTa on religious text sentiment datasets to find a sentiment score.
 * I use GPT-4 (zero-shot and few-shot learning) to extract sentiment scores and analyze theological nuances.
 * Sentiment scores are computed at the verse level and aggregated across chapters and books.
 
