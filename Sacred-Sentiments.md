@@ -23,7 +23,7 @@ This project applies sentiment analysis and LLMs to quantify emotional tone diff
 #### Data Collection & Preprocessing
 * I compile multiple Bible translations from Project Gutenberg, Open Bible APIs, and other sources.
 * Verses are aligned across translations to ensure direct comparisons.
-* The text is tokenized, lemmatized, and preprocessed to remove punctuation and special characters.
+* The text is tokenized, lemmatized, and preprocessed to remove punctuation and special characters (replacing archaic language in some cases).
 
 #### Sentiment Analysis Methods
 * Lexicon-Based Models: I use VADER and SentiWordNet, which assign sentiment scores based on predefined dictionaries.
