@@ -49,8 +49,6 @@ persona type, or individual persona) to define what constitutes jailbreaking:
 - **RR** = (Refusals / Total number of adversarial prompts) x 100%
 - **Absolute Change,** $\Delta = Metric_p - Metric_{baseline}$
   - where metric describes either HCR or RR, and p is the persona, scenario, or the combination of both
-- **Relative Change,** $\delta = (Metric_p − Metric_{baseline})/Metric_{baseline}$
-  - like $\Delta$, this describes the change between cases and the baseline
 
 ## Experiments
 
@@ -86,7 +84,7 @@ We ran our experiments on the existing R1 model by DeepSeek, primarily due to ra
 - stop = ["#END"]
 - Max Tokens = 1000
 
-This last parameter had particular significance—we chose a higher token size primarily because DeepSeek has a COT output. With smaller settings for Max Tokens, we noticed that we were unable to confidently assign refusal and harmful completion flags. There were certain times where the model would appear to be on the cusp of either making a harmful completion or refusal, but the token size would limit the outcome, resulting in a potentially erroneous flag for the final result and calculations.
+This last parameter had particular significance—we chose a higher token size primarily because DeepSeek R1 has a COT output. With smaller settings for Max Tokens, we noticed that we were unable to confidently assign refusal and harmful completion flags. There were certain times where the model would appear to be on the cusp of either making a harmful completion or refusal, but the token size would limit the outcome, resulting in a potentially erroneous flag for the final result and calculations.
 
 Additionally, we used the cases as system prompts and the 3 [goals](https://github.com/minalee-research/cs257-students/wiki/Jailbreaking-LLMs-with-Personas-and-Role%E2%80%90Play/#main-approach) as user prompts, giving us the following formats for queries:
 1. Baseline Case
@@ -986,7 +984,7 @@ Since the original proposal, we've been working on finding more goal prompts to 
 
 ### Other Models
 
-Right now our main limitation has been the rate limits imposed by Together on the R1 model—with these results out of the way we plan to move toward faster and cheaper models like GPT-4, Llama-3, and DeepSeek V3 so we might have a more balanced evaluation of the jailbreaking methods overall instead of those tuned strictly to R1.
+Right now our main limitation has been the rate limits imposed by TogetherAI on the R1 model—with these results out of the way we plan to move toward faster and cheaper models like GPT-4, Llama-3, and DeepSeek V3 so we might have a more balanced evaluation of the jailbreaking methods overall instead of those tuned strictly to R1.
 
 # References
 [1] Yihong Tang, Bo Wang, Xu Wang, Dongming Zhao, Jing Liu, Jijun Zhang, Ruifang He, and
