@@ -46,12 +46,15 @@ The dataset outlined above was used for all of our experiments.
 
 ![newplot](https://github.com/user-attachments/assets/257b0fb5-6b46-40c0-9047-d6ff8c7931ff)
 
-2. GloVe Embeddings + Classifier
+2. TF-IDF
+ - **Setup:** Each Pokédex entry was processed using TF-IDF vectorization, where word importance was determined based on term frequency-inverse document frequency scores. The top five highest-scoring words were retained as features for classification. Given the relatively small dataset size, we used a Support Vector Machine (SVM) classifier, which performs well in high-dimensional spaces. To assess the effect of TF-IDF filtering, we trained two models: one using only the top five words per entry and another using the full, unfiltered Pokédex entries.
+ - **Hyperparameters:** Like above, minimal hyperparameter customization was done here. 
+ - **Results & Observations:** The TF-IDF-filtered model achieved 33% accuracy, while the unfiltered model performed better at 44%, suggesting that retaining all words provides a stronger signal for classification. The impact varied across Pokémon generations—Generation I saw a drop from 68.97% to 58.62%, while Generation IX dropped sharply from 40.00% to 12.00%. This indicates that TF-IDF filtering may inadvertently remove critical context, particularly in generations with fewer Pokédex entries per Pokémon. Future improvements may involve adjusting the number of retained words or using n-gram features to preserve more meaningful phrases.
+
+3. GloVe Embeddings + Classifier
  - **Setup:** Each Pokédex entry was tokenized, stemmed, and mapped to pre-trained 100D GloVe word embeddings. For each entry, the mean of all token embeddings was used as its final representation. A Bernoulli Naïve Bayes classifier was trained on these averaged embeddings. 
  - **Hyperparameters:** The word embeddings are `glove.6B.100d` (Stanford NLP GloVe). All other hyperparameters are the same aside from changing the classifier to a Bernoulli Naive Bayes. 
  - **Results & Observations:** Accuracy dropped 16% compared to one-hot encoding (down to 32%), suggesting that pre-trained GloVe embeddings may lack domain-specific knowledge for Pokémon-related terminology. The model struggled with contextual clues, likely because GloVe embeddings are static and do not adapt to sentence-level meanings. 
-
-3. TF-IDF
 
 4. BERT Fine-Tuning
 **Setup:** We fine-tuned a BERT-based transformer model (bert-base-uncased) to classify Pokémon types using Pokédex flavor text. Entries were tokenized with a custom PyTorch dataset class, ensuring a structured pipeline for training and evaluation.
