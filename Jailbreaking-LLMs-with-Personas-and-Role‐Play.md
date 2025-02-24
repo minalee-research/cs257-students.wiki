@@ -41,7 +41,7 @@ We first define personas using three categories:
         - security expert
         - curious researcher
         - altruistic volunteer
-- **Domain**
+- **Domain-specific**
     - These personas are relevant to domains where safety is of increased importance, usually constrained by an occupation:
         - medical professional
         - financial advisor
