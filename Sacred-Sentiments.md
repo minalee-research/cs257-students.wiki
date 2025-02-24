@@ -43,6 +43,9 @@ This project applies sentiment analysis and LLMs to quantify emotional tone diff
 
 #### Evaluation Metrics
 * Sentiment Polarity Agreement (SPA): Measures how often different translations assign the same sentiment polarity.
+* Precision (more on this later).
+* F-1 Score (more on this later).
+* Accuracy (more on this later).
 
 #### Baselines
 * Standard sentiment analysis models (VADER, SentiWordNet) as baselines for lexicon-based methods.
@@ -54,7 +57,7 @@ While sentiment analysis has been applied to the Bible in previous studies, I wa
 # Experiments
 
 ### Lexicon Based Experiments
-* Experiments with lexicon based analysis indicates that there is a trend in positive sentiment as each new translation comes out. There are exceptions. However, These baselines will provide good data for the rest of the analysis. To reduce error from archaic language, I have created a set of words that get replaced to their modern counterparts before preprocessing. I used two sentiment frameworks (VADER and SentiWordNet) in order to get better baselines.
+* Experiments with lexicon based analysis indicates that there is a trend in positive sentiment as each new translation comes out. There are exceptions. However, These baselines will provide good data for the rest of the analysis. To reduce error from archaic language, I have created a set of words that get replaced to their modern counterparts before preprocessing. I used two sentiment frameworks (VADER and SentiWordNet) in order to get better baseline understandings.
 
 | VADER | SentiWordNet |
 |---------|---------|
@@ -169,6 +172,11 @@ This table presents the top five most semantically similar words to specific key
 | **Death** | Enemies     | 0.933  | Hold         | 0.933  | Wicked       | 0.922  | Avenger       | 0.918  | Kill          | 0.912  |
 
 ---
+
+#### Observations
+Looking at different Bible translations, you can see how theological emphasis shifts over time. Take "God," for example—in the King James Version (KJV) and Webster’s Bible Translation (WBT), He’s all about "Mercy" and "Truth," a kind and benevolent figure. But in the World English Bible (WEB), "Jealous" shows up, making God seem more possessive and demanding of exclusive worship. Similarly, "Sin" changes depending on the translation. KJV and the American Standard Version (ASV) focus on redemption, linking sin to "Trespass" and "Forgive," while Young’s Literal Translation (YLT) leans into a stricter, more legalistic view, tying sin to "Judgment" and "Righteousness."
+
+Other words show just as much variation. "Jesus" in BBE is associated with "Christ," "Servant," and "David," potentially emphasizing his percieved role as a messianic king. But in YLT, he’s more of a teacher or authority figure, with words like "Answering" and "Lord." "Wrath" is another interesting one. The KJV and YLT go all in on divine destruction, with words like "Fury" and "Destroy," while BBE makes it sound more emotional, associating it with "Passion" and "Heat." Even "Hope" has varying results. In ASV, it’s tied to "Reward" and "Almighty," making it seem like a divine promise, while BBE links it to "World" and "Saviour," making it feel more immediate and practical. One of the weirdest shifts is "Anger". In BBE is oddly connected to "Debtor" and "Made," almost like it's part of a transaction rather than just an emotional state.
 
 ### Pre-trained Model Based Experiement 
 
