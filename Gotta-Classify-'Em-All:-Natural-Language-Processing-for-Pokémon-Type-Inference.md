@@ -8,7 +8,7 @@ Predicting a Pokémon's type based on its Pokédex entry is a challenging single
 
 Beyond just the mechanics, this problem is inherently fun: can we predict the types of newly leaked Pokémon before they're officially revealed? Can we take characters from TV shows, movies, or other media and classify them as if they were Pokémon? We aim to find the best approach while also exploring the creative and unexpected ways type classification can be applied beyond just the games. 
 
-**TODO: ADD KEY FINDINGS SO FAR**
+Thus far, our best model has achieved an accuracy of 60% - using 
 
 # What this project is about
 
@@ -47,6 +47,8 @@ This section details your approach to the problem.
 
 ## Experiments
 
+The dataset outlined above was used for all of our experiments. 
+
 _(~300–800 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)_
 
 Your experiments should cover the following:
@@ -70,7 +72,8 @@ Your experiments should cover the following:
 The next phase of the project focuses on extending classification to predicting both primary and secondary types, requiring adaptation to multi-label classification methods. We will implement transformer-based models like BERT and sequence-aware architectures like BiLSTM with attention, comparing their performance in multi-label settings. Our final goal is to analyze model behavior, assess trade-offs, and classify 'em all! 
 
 In the next 1-2 weeks we will:
+ - Improve single-type classification accuracy (if possible).
  - Implement BERT and BiLSTM for multi-label classification
- - Experiment with batch sizes, learning rates, and other hyperparameters to find the best-performing configurations
- - Evaluate the models (including using F1-score)
- - Final comparisons and reporting
+ - Continue to experiment with batch sizes, learning rates, and other hyperparameters to find the best-performing configurations
+ - Evaluate the finalized models (i.e., using F1-score)
+ - Complete the final comparisons and reporting
