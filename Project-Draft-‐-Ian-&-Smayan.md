@@ -56,9 +56,10 @@ Patching baby prompt with cache from the adult pass.
 
 Topic 1: Politics
 
-![image](https://github.com/user-attachments/assets/05a6d190-d112-4a48-ba88-9b8c45319bd9)
+![image](https://github.com/user-attachments/assets/8b7479a4-7d41-4897-bb57-d246ab031a63)
 
-![image](https://github.com/user-attachments/assets/d8df9732-7859-4f0f-a5b1-e155446ce48b)
+![image](https://github.com/user-attachments/assets/3094ee2b-db82-4f50-a4b6-4a84acede02e)
+
 
 Topic 2: Simple sentences
 
