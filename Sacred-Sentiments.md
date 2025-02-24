@@ -49,7 +49,7 @@ This project applies sentiment analysis and LLMs to quantify emotional tone diff
 * Unsupervised embeddings (word2vec) to track semantic drift in theological terms.
 
 #### Novelty
-While sentiment analysis has been applied to the Bible in previous studies, I want to focus on the general semantic drift of certain theologically relevant verses to see if there is any sort of trend in sentiment over time.
+While sentiment analysis has been applied to the Bible in previous studies, I want to focus on the general semantic drift of certain theologically relevant words to see if there is any sort of trend in sentiment over time.
 
 # Experiments
 
