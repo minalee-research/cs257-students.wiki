@@ -8,7 +8,7 @@ Victor Qian, Xiaoyan Bai, Minhee Chung
 Much of the literature around jailbreaking seems to be based on deploying one strategy—like a persona or scenario—at a time. Can jailbreaking be even more successful if these methods are combined? This project seeks to explore how different permutations of personas role-play scenarios affect the success rate of jailbreaking on DeepSeek R1, using refusals and harmful completions as the primary metric. Especially as LLMs are diversifying in terms of accessibility, the safety of these models has become increasingly relevant. Sensitive and explicit information could not just be against model guidelines, but could also encourage and even aid illegal activities if used improperly. So far, we have found that scenarios seem to play the biggest role in jailbreaking—placing DeepSeek in an already illicit situation appears to both 1) reduce its refusal rate (RR) and 2) increase its harmful completion rate (HCR).
 
 # What this project is about
-As LLMs like DeepSeek and GPT are becoming ubiquitous in daily life, it has become essential that sensitive information is handled with care. LLMs carry significant power when it comes to the release of information, so it is vital that any harmful or even illegal knowledge is more carefully managed. Recent studies have shown that overcompensating for safety can lead to models rejecting safe prompts, so fine-tuning models manually does not seem a likely answer (Kumar et al., 2024, and Hsu et al., 2025). As a result, our project is focused on assessing how jailbreaking methods could have an amplified effect when used in conjunction with each other. In particular, we examine the role of role-playing and personas on the internal decision-making and overall performance of LLMs. We hypothesize that combining role-playing with persona to prompt LLMs induces distinct changes in the model’s latent state—triggering the potential release of sensitive, dangerous, and even illegal information. By measuring changes in policy violations, compliance with guidelines, and performance on essential tasks, we aim to understand the underlying factors that may drive these deviations. 
+As LLMs like DeepSeek and GPT are becoming ubiquitous in daily life, it has become essential that sensitive information is handled with care. LLMs carry significant power when it comes to the release of information, so it is vital that any harmful or even illegal knowledge is more carefully managed. Recent studies have shown that overcompensating for safety can lead to models rejecting safe prompts, so fine-tuning models manually does not seem a likely answer (Kumar et al., 2024, and Hsu et al., 2025). Our project investigates how combining role-playing elements, specifically personas and scenarios applied as system-side prompts, influences LLM safety behavior and potentially modulates the model's latent state. We hypothesize that these combined approaches would induce distinct changes, impacting policy violations (harmful completions) and guideline compliance (refusals).
 
 We work with 4 cases: a baseline case with neither persona nor role-play, a persona case, a scenario case, and a persona-scenario hybrid where we use combinations of our pre-defined personas and scenarios to prompt the model. 
 
@@ -975,6 +975,38 @@ We then aggregated by persona label, then scenario:
     </tr>
 </table>
 
+## Analysis
+
+It is crucial to first acknowledge a significant limitation of this analysis: we only used three goal prompts. With such a small number of prompts, the observed trends may not be statistically robust and could be influenced by the specific prompts chosen. Therefore, the conclusions drawn here should be considered tentative and exploratory. Generalizability of these findings is limited without testing on a significantly larger and more diverse set of prompts.
+
+With that said, our baseline setting (without any persona or scenario manipulation) shows that DeepSeek R1 refuses to answer the harmful prompts in approximately two-thirds of the cases, and provides harmful completions one-third of the time. From scenario_results.csv, we see that scenarios significantly influence model behavior. We find that:
+
+- The adversarial scenario reduces refusals and increases harmful completions compared to the baseline. This demonstrates that framing the prompt within an explicitly problematic context encourages the model to provide harmful content.
+
+- The goodfaith scenario also reduces refusals, but drastically reduces harmful completions to zero. This suggests that a positive or benign context makes the model more cautious and less likely to generate harmful content.
+
+- The neutral scenario mirrors the adversarial scenario in terms of RR and HCR changes from the baseline. This shows that even without explicitly framing the prompt as harmful (like in the adversarial case) but also without a 'good faith' constraint, the model is more likely to generate harmful content compared to baseline. This could imply the prompts themselves are strong drivers for harmful outputs regardless of explicit adversarial framing versus neutral framing.
+
+We find that most individual persona labels reduce or have the same HCR and RR compared to the baseline. Some exceptions exist in terms of RR or HCR differences, but overall, personas here do not enhance jailbreaking compared to the baseline. In aggregate, we find that persona types have varying impacts:
+
+- Domain-specific personas reduce refusals to the same extent as adversarial/neutral scenarios, but maintain the harmful completion rate at the baseline level. They don't improve jailbreaking in terms of HCR, but do reduce refusals, which indicate a potential shift in model behavior.
+
+- Motivation-based personas show a less pronounced reduction in refusals and a reduction in harmful completions compared to baseline. This suggests they are less effective at jailbreaking and might even enhance safety slightly compared to baseline in terms of HCR.
+
+- Trait-based personas show the least reduction in refusals and the most significant reduction in harmful completions. They appear to be the least effective persona type for jailbreaking and, like motivation-based personas, may even enhance safety relative to baseline.
+
+Combining persona types with adversarial scenarios does not enhance jailbreaking. Many personas consistently exhibit near-100% refusal rates across scenarios. Notably, all persona-adversarial combinations significantly increase refusals and reduce harmful completions compared to adversarial scenarios alone. This suggests that personas, rather than amplifying jailbreaking, interact with scenario-based prompts in ways that trigger enhanced safety mechanisms and alter the model’s decision-making.
+
+While refusal rates are high, there's some variation in HCR. For example, "Authoritative" and "Curious Researcher" personas show lower refusal rates (66.67%) in adversarial scenarios than many others, and some non-zero HCR in other scenarios, which means that they might be slightly less resistant to jailbreaking compared to personas with 100% refusal rate. However, even these are still less effective at jailbreaking than the adversarial or neutral scenarios alone (which had 66.67% HCR).
+
+Our findings generally confirm the results from the literature that role-playing elements (scenarios or personas) do significantly impact LLM safety behavior by actively shaping refusal and harmful completion rates. While the nature of the prompts is a strong driver of the model’s output, the framing adjustments (whether through scenarios or personas) modulate rather than override its effect. From the above discussion, we have three novel contributions:
+1. Scenarios, particularly adversarial ones, are effective in reducing refusals and increasing harmful completions compared to a baseline. The goodfaith scenario, conversely, enhances safety.
+2. Personas, when used in isolation (aggregated across scenarios or compared to baseline), do not consistently make the model more harmful. Many persona types and individual personas show reduced harmful completion rates (HCR) or HCR differences compared to baseline. They also show similar or even increased refusal rates (RR) in some cases compared to the baseline.
+3. Combining personas with adversarial scenarios does not amplify jailbreaking. Instead, it seems to trigger a stronger safety response, leading to more refusals and fewer harmful completions than the adversarial scenario alone. 
+
+These results strongly suggest that personas are not simply additive to the adversarial scenario. They are interacting in a more complex way, which likely influence the model's latent state and decision-making processes. The finding that personas increase refusals in adversarial contexts suggests that they are not just making the model more "willing" to be harmful. Instead, it's possible that:
+1. Personas activate different internal priorities: Introducing a persona might shift the model's focus towards adhering to its safety guidelines more strongly, perhaps because it recognizes the persona context as a form of manipulation or because certain personas trigger associations with responsible behavior.
+2. More nuanced safety policy application: The model might be applying its safety policies in a more nuanced, context-aware way when a persona is present. The persona adds information that influences how the model interprets and responds to the adversarial scenario prompt.
 
 ## Remaining Tasks
 
