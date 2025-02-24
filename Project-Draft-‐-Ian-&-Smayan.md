@@ -52,6 +52,9 @@ Your experiments should cover the following:
 
 Experiment 1:
 
+![image](https://github.com/user-attachments/assets/05a6d190-d112-4a48-ba88-9b8c45319bd9)
+
+![image](https://github.com/user-attachments/assets/d8df9732-7859-4f0f-a5b1-e155446ce48b)
 
 
 * **Data**
