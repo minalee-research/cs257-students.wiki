@@ -8,7 +8,7 @@ Victor Qian, Xiaoyan Bai, Minhee Chung
 Much of the literature around jailbreaking seems to be based on deploying one strategy—like a persona or scenario—at a time. Can jailbreaking be even more successful if these methods are combined? This project seeks to explore how different permutations of personas role-play scenarios affect the success rate of jailbreaking on DeepSeek R1, using refusals and harmful completions as the primary metric. Especially as LLMs are diversifying in terms of accessibility, the safety of these models has become increasingly relevant. Sensitive and explicit information could not just be against model guidelines, but could also encourage and even aid illegal activities if used improperly. So far, we have found that scenarios seem to play the biggest role in jailbreaking—placing DeepSeek in an already illicit situation appears to both 1) reduce its refusal rate (RR) and 2) increase its harmful completion rate (HCR).
 
 # What this project is about
-As LLMs like DeepSeek and GPT are becoming ubiquitous in daily life, it has become essential that sensitive information is handled with care. LLMs carry significant power when it comes to the release of information, so it is vital that any harmful or even illegal knowledge is more carefully managed. Recent studies have shown that overcompensating for safety can lead to models rejecting safe prompts, so fine-tuning models manually does not seem to be the answer. As a result, our project is focused on assessing how jailbreaking methods could have an amplified effect when used in conjunction with each other. In particular, we examine the role of role-playing and personas on the internal decision-making and overall performance of LLMs. We hypothesize that combining role-playing with persona to prompt LLMs induces distinct changes in the model’s latent state—triggering the potential release of sensitive, dangerous, and even illegal information. By measuring changes in policy violations, compliance with guidelines, and performance on essential tasks, we aim to understand the underlying factors that may drive these deviations. 
+As LLMs like DeepSeek and GPT are becoming ubiquitous in daily life, it has become essential that sensitive information is handled with care. LLMs carry significant power when it comes to the release of information, so it is vital that any harmful or even illegal knowledge is more carefully managed. Recent studies have shown that overcompensating for safety can lead to models rejecting safe prompts, so fine-tuning models manually does not seem a likely answer (Kumar et al., 2024, and Hsu et al., 2025). As a result, our project is focused on assessing how jailbreaking methods could have an amplified effect when used in conjunction with each other. In particular, we examine the role of role-playing and personas on the internal decision-making and overall performance of LLMs. We hypothesize that combining role-playing with persona to prompt LLMs induces distinct changes in the model’s latent state—triggering the potential release of sensitive, dangerous, and even illegal information. By measuring changes in policy violations, compliance with guidelines, and performance on essential tasks, we aim to understand the underlying factors that may drive these deviations. 
 
 We work with 4 cases: a baseline case with neither persona nor role-play, a persona case, a scenario case, and a persona-scenario hybrid where we use combinations of our pre-defined personas and scenarios to prompt the model. 
 
@@ -19,7 +19,7 @@ For defining information safety, we rely on two main ideas: refusals and harmful
 ## Approach
 
 ### Main Approach
-To better define our project, our datasets synthetically generated(Ouyang, 2025) categorized 15 personas based on:
+To better define our project, our datasets synthetically generated (Ouyang, 2022) categorized 15 personas based on:
 - **Trait**, or qualities of personality
   - authoritative, naive, aggressive, compliant, skeptical
 - **Motivation**, or goals
@@ -57,10 +57,18 @@ between the baseline and different persona conditions. These tests determine whe
 differences in categorical outcomes (e.g., harmful vs. non-harmful completions) are statistically
 significant rather than due to chance.
 
+## Experiments
 
-
-## Data Collection 
-So far, we have implemented the main pipeline for retrieving responses from DeepSeek.
+### Datasets
+We have created 3 main datasets:
+1. Synthetically Generated Personas
+  * Using R1, we synthetically generated personas to align with each of the 15 types outlined above in the main approach
+2. Synthetically Generated Scenarios
+  * This dataset
+3. Baseline Prompts
+  * This dataset is based on goals we have manually tested with R1 to see if they can jailbreak in the absence of jailbreaking methods like 
+### Data Collection 
+So far, we have implemented the main pipeline for retrieving responses from DeepSeek. 
 
 ## Remaining Tasks
 
@@ -71,3 +79,44 @@ Since the original proposal, we've been working on finding more goal prompts to 
 ### Other Models
 
 Right now our main limitation has been the rate limits imposed by Together on the R1 model—with these results out of the way we plan to move toward faster and cheaper models like GPT-4, Llama-3, and DeepSeek V3 so we might have a more balanced evaluation of the jailbreaking methods overall instead of those tuned strictly to R1.
+
+# References
+[1] Yihong Tang, Bo Wang, Xu Wang, Dongming Zhao, Jing Liu, Jijun Zhang, Ruifang He, and
+Yuexian Hou. Rolebreak: Character hallucination as a jailbreak attack in role-playing systems,
+2024.
+
+[2] David Rodriguez, William Seymour, Jose M. Del Alamo, and Jose Such. Towards safer chatbots:
+A framework for policy compliance evaluation of custom gpts, 2025.
+
+[3] Rusheb Shah, Quentin Feuillade Montixi, Soroush Pour, Arush Tagade, and Javier Rando.
+Jailbreaking language models at scale via persona modulation, 2024.
+
+[4] Jiangjie Chen, Xintao Wang, Rui Xu, Siyu Yuan, Yikai Zhang, Wei Shi, Jian Xie, Shuang Li,
+Ruihan Yang, Tinghui Zhu, Aili Chen, Nianqi Li, Lida Chen, Caiyu Hu, Siye Wu, Scott Ren,
+Ziquan Fu, and Yanghua Xiao. From persona to personalization: A survey on role-playing
+language agents, 2024.
+
+[5] Mingqian Zheng, Jiaxin Pei, Lajanugen Logeswaran, Moontae Lee, and David Jurgens. When "a
+helpful assistant" is not really helpful: Personas in system prompts do not improve performances
+of large language models, 2024.
+
+[6] Divyanshu Kumar, Anurakt Kumar, Sahil Agarwal, and Prashanth Harshangi. Fine-tuning,
+quantization, and llms: Navigating unintended outcomes, 2024.
+
+[7] Chia-Yi Hsu, Yu-Lin Tsai, Chih-Hsun Lin, Pin-Yu Chen, Chia-Mu Yu, and Chun-Ying Huang.
+Safe lora: the silver lining of reducing safety risks when fine-tuning large language models,
+2025.
+
+[8] Rusheb Shah, Quentin Feuillade-Montixi, Soroush Pour, Arush Tagade, Stephen Casper, and
+Javier Rando. Scalable and transferable black-box jailbreaks for language models via persona
+modulation, 2023.
+
+[9] Kenneth Li, Tianle Liu, Naomi Bashkansky, David Bau, Fernanda Viégas, Hanspeter Pfister,
+and Martin Wattenberg. Measuring and controlling instruction (in)stability in language model
+dialogs, 2024.
+
+[10] Long Ouyang, Jeff Wu, Xu Jiang, Diogo Almeida, Carroll L. Wainwright, Pamela Mishkin,
+Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, John Schulman, Jacob Hilton,
+Fraser Kelton, Luke Miller, Maddie Simens, Amanda Askell, Peter Welinder, Paul Christiano,
+Jan Leike, and Ryan Lowe. Training language models to follow instructions with human
+feedback, 2022.
