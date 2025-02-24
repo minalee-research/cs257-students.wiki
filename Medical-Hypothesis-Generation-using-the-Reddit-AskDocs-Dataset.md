@@ -18,13 +18,7 @@ By evaluating AI’s effectiveness in this context, we aim to understand whether
 
 # Progress made so far
 
-A significant portion of our project was dedicated to data collection and preprocessing, which proved to be more time-consuming than anticipated. The r/AskDocs dataset was originally in an unusable JSON format, requiring extensive parsing and restructuring before we could use it for analysis. Given these challenges, we also explored an alternative Hugging Face dataset designed specifically for fine-tuning medical advice models. While this dataset provided a potential backup, we ultimately succeeded in properly formatting the r/AskDocs dataset, allowing us to move forward with our original approach.
-
-With the data in a usable state, we implemented and fine-tuned our prompt engineering process. We designed two AI-generated response formats—one listing possible diagnoses with recommended tests and another mimicking a physician’s Reddit reply. To evaluate these responses, we tested four similarity metrics that compares AI-generated answers to actual physician comments, helping us assess alignment with expert medical advice. The four metrics we have tested include cosine similarity, Jaccard similarity, BLEU score, and ROUGE score.
-
-Currently, we have successfully run our model on 100 r/AskDocs posts, and the system is producing meaningful outputs. A preliminary chart displaying the four similarity metrics is displayed below.
-
-![WhatsApp Image 2025-02-24 at 12 11 13_9ad26468](https://github.com/user-attachments/assets/ceaa8d22-8b99-481d-a9ae-d8a36b90942b)
+Since our original proposal, we have made substantial progress in data collection, preprocessing, prompt engineering, and evaluation metric development. Below, we outline our approach and experiments conducted so far.
 
 ## Approach
 (~300 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)
