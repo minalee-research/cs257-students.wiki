@@ -22,14 +22,19 @@ Since our original proposal, we have made significant progress in data collectio
 
 ## Approach
 
-For our project, we designed two AI-generated response formats. The first, a diagnosis-based prompt, asks the model to list possible medical conditions based on symptoms and suggest diagnostic tests. The second, a Reddit-style physician reply, generates responses that mimic how a verified physician would reply to a post on the platform. These responses were generated using TogetherAI’s API, leveraging the Llama-3.3-70B-Instruct-Turbo model.
+For our project, we designed two AI-generated response formats. The first, a diagnosis-based prompt, asks the model to list possible medical conditions based on symptoms and suggest diagnostic tests. The second, a Reddit-style physician reply, generates responses that mimic how a verified physician would reply to a post on the platform. These responses were generated using TogetherAI’s API, using the `Llama-3.3-70B-Instruct-Turbo` model.
+
+### Preprocessing
+
+A major challenge we encountered was preparing a usable dataset. The r/AskDocs dataset was originally in a deeply nested and inconsistent JSON format, making it difficult to extract structured data. To address this, we considered using an alternative Hugging Face dataset designed for fine-tuning medical advice models. This dataset was curated for AI training but lacked real-world, conversational medical discussions. Ultimately, we committed to parsing and structuring the r/AskDocs dataset, as it provided authentic user inquiries and physician responses, making it a better fit for our study. However, this process required extensive data cleaning, formatting, and standardization, significantly extending our timeline.
+
+### Response Scraping
 
 To assess AI-generated responses, we established a baseline comparison against real physician comments. Specifically, we only analyzed posts where a verified physician responded, selecting the top physician comment as our baseline. This allows us to measure how well our AI-generated responses align with expert medical advice.
 
 Our project is novel in its application of AI-driven medical response generation within a real-world social media context. While prior research has examined NLP models for processing structured medical texts, our work extends this by exploring AI’s effectiveness in informal, user-generated discussions. Unlike traditional medical chatbots, which rely on controlled inputs, our model must adapt to diverse phrasing, incomplete symptom descriptions, and varying levels of medical literacy among Reddit users. This makes our study particularly valuable in assessing whether AI can serve as a scalable and accessible tool for preliminary health guidance in online forums.
 
 ## Experiments
-
 
 ### Data Description
 
@@ -54,11 +59,40 @@ The experiment involved computing the aforementioned similarity scores between t
 ### Results
 
 The results were visualized using boxplots to represent the distribution of similarity scores across different metrics and response comparisons. Initial findings suggest varying levels of similarity:
+
+#### Similarity Scoring
+![image](https://github.com/user-attachments/assets/c273a6b8-bf72-4ca8-a764-4f2c0a1b0b47)
+*Figure 1: Boxplots with different similarity scores across all three response types*
+
 - **Cosine and Jaccard similarities** showed moderate to high similarity within generated responses but lower when compared to actual responses, indicating a difference in the use of vocabulary and expressions.
 - **BLEU scores** were significantly low, possibly due to strict exact n-gram matching, which may not be entirely suitable for this kind of semantic similarity task.
 - **ROUGE-L scores** were generally moderate, suggesting that the longest common subsequences were fairly preserved in generated responses compared to actual responses.
 
 These preliminary results highlight areas for potential improvement, particularly in enhancing the semantic understanding of automated systems to more closely align with human expert responses. Future work will involve refining the response generation models and exploring additional metrics or model configurations to improve the relevance and accuracy of generated responses.
+
+#### Response Length
+
+![image](https://github.com/user-attachments/assets/71bbccd3-e313-4c34-8776-aec7b08728e3)
+
+*Figure 2: Comparison of word count as a histogram*
+
+
+![image](https://github.com/user-attachments/assets/dda306b3-4105-49d8-8177-edd78f9bf679)
+
+*Figure 3: Comparison of word count as a boxplot*
+
+In Figures 2 and 3 which compare response length, we analyze the word and character counts for three types of responses—LLM-generated responses from Prompt 1 (diagnostic recommendations), Prompt 2 (Reddit-style physician comments), and actual physician comments. By visualizing these distributions through histograms and boxplots, we assess whether the LLM produces longer, shorter, or comparable responses to real physician comments, providing insights into verbosity and completeness. From the graphs, we can see that on average, the true comments on Reddit were much shorter than the LLM-generated ones. As expected, LLM responses from the Reddit-style prompt were shorter than those from the diagnostic recommendation prompt, aligning with the goal of mimicking real Reddit comments more closely.
+
+#### Confidence Score
+![image](https://github.com/user-attachments/assets/14652660-e846-4d57-b65e-3101dffb5a95)
+
+*Figure 4: Confidence Score as a histogram*
+
+![image](https://github.com/user-attachments/assets/44641616-3390-4e2e-8aba-a357a218bd61)
+
+*Figure 5: Confidence Score as a boxplot*
+
+In Figures 4 and 5, we evaluate how the LLM expresses certainty vs. uncertainty in its medical responses. Using a predefined set of certainty words (e.g., "definitely," "certainly") and uncertainty words (e.g., "might," "could,"), we compute a confidence score for each response type. A positive score indicates more confident phrasing, while a negative score suggests a tendency toward hedging language. By comparing confidence distributions across physician and LLM responses, we determine whether the LLM exhibits excessive caution, overconfidence, or an appropriate balance. The results help assess how closely the LLM aligns with human medical communication patterns. Comparing confidence distributions across LLM-generated and physician responses, we observe that all three response types have average confidence scores close to zero or slightly negative, indicating a neutral or mildly cautious tone. However, physician comments exhibit a much wider spread in confidence scores, reflecting greater variation in how doctors communicate certainty or uncertainty depending on the medical context.
 
 ## Remaining Tasks
 
