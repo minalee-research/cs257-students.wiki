@@ -2,6 +2,8 @@
 
 Victor Qian, Xiaoyan Bai, Minhee Chung
 
+All code is at [this github repo](https://github.com/VictorQian03/Jailbreaking-LLMs-with-Personas/tree/main)
+
 ---
 
 # Abstract
