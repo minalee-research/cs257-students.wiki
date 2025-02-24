@@ -2,7 +2,7 @@
 
 `#Mechanistic Interpretability`, `#LLMs`
 
-Name 1, Name 2, Name 3 _(List all members in the project.)_
+Smayan Khanna, Ian Zhang
 
 # Abstract
 
