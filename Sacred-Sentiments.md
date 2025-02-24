@@ -186,7 +186,11 @@ We consistently see a positive sentiment trend across the Old Testament, Old Tes
 
 | | |
 |---------|---------|
-| ![image](https://github.com/user-attachments/assets/ae8ab355-a0cb-45d0-a49b-d8c34efd5163) | ![image](https://github.com/user-attachments/assets/06aa0094-d202-4611-a22a-18634dc1afc8) |
+| ![image](https://github.com/user-attachments/assets/693ae15b-4342-4c77-8d30-64d7f0010e76) | ![image](https://github.com/user-attachments/assets/62b0c3c4-5d0e-41f6-bb47-d29924cfbc32) |
+![image](https://github.com/user-attachments/assets/88a6ef17-6103-4c4b-96a4-07f0bcaf5bd8) | ![image](https://github.com/user-attachments/assets/f9a5f5e8-6f4a-4a26-8810-22aaaeedd88a) |
+![image](https://github.com/user-attachments/assets/9890e4fe-0948-40f3-bc35-6251c3aebdf8) | ![image](https://github.com/user-attachments/assets/472e47c4-646b-4644-95ef-ba7da2e91942) |
+
+
 
 
 ### Predictive Model Experiment
