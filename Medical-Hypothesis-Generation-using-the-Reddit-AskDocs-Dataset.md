@@ -21,13 +21,12 @@ By evaluating AI’s effectiveness in this context, we aim to understand whether
 Since our original proposal, we have made substantial progress in data collection, preprocessing, prompt engineering, and evaluation metric development. Below, we outline our approach and experiments conducted so far.
 
 ## Approach
-(~300 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)
 
-This section details your approach to the problem.
+For our project, we designed two AI-generated response formats. The first, a diagnosis-based prompt, asks the model to list possible medical conditions based on symptoms and suggest diagnostic tests. The second, a Reddit-style physician reply, generates responses that mimic how a verified physician would reply to a post on the platform. These responses were generated using TogetherAI’s API, leveraging the Llama-3.3-70B-Instruct-Turbo model.
 
-Main approach: Clearly describe the techniques and models you are using. Include key equations, figures, or diagrams if helpful (though time-consuming figures can be deferred to the final report).
-Baselines: Describe the baselines you are using for comparison. If it is a standard/common/well-established approach, you may reference existing work instead of providing extensive details.
-Novelty: If any part of your approach is original, explicitly highlight what is new and how it differs from prior work. Provide proper citations for models or techniques that are not yours.
+To assess AI-generated responses, we established a baseline comparison against real physician comments. Specifically, we only analyzed posts where a verified physician responded, selecting the top physician comment as our baseline. This allows us to measure how well our AI-generated responses align with expert medical advice.
+
+Our project is novel in its application of AI-driven medical response generation within a real-world social media context. While prior research has examined NLP models for processing structured medical texts, our work extends this by exploring AI’s effectiveness in informal, user-generated discussions. Unlike traditional medical chatbots, which rely on controlled inputs, our model must adapt to diverse phrasing, incomplete symptom descriptions, and varying levels of medical literacy among Reddit users. This makes our study particularly valuable in assessing whether AI can serve as a scalable and accessible tool for preliminary health guidance in online forums.
 
 ## Experiments
 (~300–800 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)
