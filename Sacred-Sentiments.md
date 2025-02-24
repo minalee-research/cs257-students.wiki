@@ -19,7 +19,10 @@ Early results suggest that modern translations tend to soften negative sentiment
 * As it turns out, most translations of the bible are copyrighted making gathering their data difficult and/or unethical.
 * The bible, while large, actually isn't a ton of data (at least in the realm of NLP) leading to potential under-training.
 
-TODO 
+#### Experiment Progress
+* Data procurement: I gathered a great dataset from kaggle with 6 different translation of the Bible that are all covered under free use.
+* Sentiment Exploration with Lexicon Based Methods: I have successfully utilize multiple lexicon based methods to explore the dataset and show general trends throughout the years on the sentiment of various parts of the bible. I focused on three distinct lists of books within each translation—Old Testament, New Testament, and theologically relevant books excluding the gospels ("Genesis", "Psalms", "Isaiah", "John", "Romans", "Revelation") as these make up the majority of theologically relevant teachings throughout various faiths that rely on the Bible.
+* Sentiment Analysis with Pre-Trained Models:
 
 # Approach
 This project applies sentiment analysis and LLMs to quantify emotional tone differences across Bible translations. I use lexicon-based models, fine-tuned transformer models, and foundation LLMs to analyze sentiment polarity (positive, negative, neutral) and emotional intensity. The approach consists of the following steps:
@@ -190,12 +193,15 @@ We consistently see a positive sentiment trend across the Old Testament, Old Tes
 ![image](https://github.com/user-attachments/assets/88a6ef17-6103-4c4b-96a4-07f0bcaf5bd8) | ![image](https://github.com/user-attachments/assets/f9a5f5e8-6f4a-4a26-8810-22aaaeedd88a) |
 ![image](https://github.com/user-attachments/assets/9890e4fe-0948-40f3-bc35-6251c3aebdf8) | ![image](https://github.com/user-attachments/assets/472e47c4-646b-4644-95ef-ba7da2e91942) |
 
-
-
+### Zero-shot and Few-Shot analysis
+TODO
 
 ### Predictive Model Experiment
+I wanted to see if it was possible to predict which translation a particular verse was from by using a trained neural network. Due to the similarity in semantics between versions. However, I think this is still worth pursuing.
 
-TODO
+I chose to use tensorflow's keras for creating a model to classify Bible verses by translation due to it's ease of use and performance on CPUs (I didn't want to pay for Google Colab compute credits). It provides built-in tools for text tokenization, word embeddings, and deep learning architectures, making it well-suited for text classification.
+
+
 
 # Remaining tasks
 * Zero-shot and few-shot prompting with LLMs (e.g., GPT-4, Claude) to compare against fine-tuned sentiment models.
