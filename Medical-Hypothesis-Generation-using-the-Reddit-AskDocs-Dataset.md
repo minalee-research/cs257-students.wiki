@@ -26,7 +26,7 @@ Currently, we have successfully run our model on 100 r/AskDocs posts, and the sy
 
 ![WhatsApp Image 2025-02-24 at 12 11 13_9ad26468](https://github.com/user-attachments/assets/ceaa8d22-8b99-481d-a9ae-d8a36b90942b)
 
-# Approach
+## Approach
 (~300 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)
 
 This section details your approach to the problem.
@@ -35,7 +35,7 @@ Main approach: Clearly describe the techniques and models you are using. Include
 Baselines: Describe the baselines you are using for comparison. If it is a standard/common/well-established approach, you may reference existing work instead of providing extensive details.
 Novelty: If any part of your approach is original, explicitly highlight what is new and how it differs from prior work. Provide proper citations for models or techniques that are not yours.
 
-# Experiments
+## Experiments
 (~300–800 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)
 
 Your experiments should cover the following:
@@ -54,7 +54,7 @@ Report quantitative or qualitative results collected so far.
 Use tables or plots to compare different results and baselines.
 If your results are preliminary, discuss what you expect to improve or refine.
 
-# Remaining Tasks
+## Remaining Tasks
 
 In the next one to two weeks, our primary focus will be scaling up our analysis to a larger dataset. While we have tested our model on 100 r/AskDocs posts, we plan to expand this to 1,000 posts to ensure more robust and reliable evaluation. This will require additional computational resources and further optimization of our data pipeline to handle a larger volume efficiently.
 
