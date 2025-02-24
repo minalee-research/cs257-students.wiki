@@ -264,10 +264,10 @@ Example: Each translation has around 6,220 examples, meaning we have a balanced 
 
 
 #### Takeaways
-- **t_bbe (Bible in Basic English) has the best performance** with an **F1-score of 0.95**, meaning it is highly accurate in classification.
-- **t_ylt (Young’s Literal Translation) and t_web (World English Bible) also perform well**, with F1-scores of **0.82 and 0.79**.
-- **t_kjv (King James Version) and t_asv (American Standard Version) perform the worst**, with **low precision, recall, and F1-scores (~0.45-0.46)**. This suggests the model struggles to distinguish these translations.
-- **Overall Accuracy is 66%**, meaning the model classifies about **two-thirds of verses correctly**.
+- t_bbe (Bible in Basic English) has the best performance with an F1-score of 0.95, meaning it is highly accurate in classification.
+- t_ylt (Young’s Literal Translation) and t_web (World English Bible) also perform well, with F1-scores of 0.82 and 0.79.
+- t_kjv (King James Version) and t_asv (American Standard Version) perform the worst, with low precision, recall, and F1-scores (~0.45-0.46). This suggests the model struggles to distinguish these translations.
+- Overall Accuracy is 66%, meaning the model classifies about two-thirds of verses correctly. Again, underwhelming, but not totally surprising. This failure to correctly distinguish Bible verses from certain translations could be seen as evidence that they are good at keeping with the original meaning of the text and resisting semantic drift.
 
 # Remaining tasks
 * Zero-shot and few-shot prompting with LLMs (e.g., GPT-4, Claude) to compare against fine-tuned sentiment models.
