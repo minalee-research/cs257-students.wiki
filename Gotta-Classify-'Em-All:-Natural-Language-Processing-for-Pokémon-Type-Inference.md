@@ -44,6 +44,8 @@ The dataset outlined above was used for all of our experiments.
  - **Hyperparameters:** Minimal customization was done in terms of hyperparameters. We used NLTK’s `word_tokenize` and `SnowballStemmer` for stopwords and stemming respectively. And we used `RandomOverSampler` from `imblearn` to help with balancing the class distributions. 
  - **Results & Observations:** With an accuracy of 48%, this model performed significantly better than random guessing. It still struggled with some more context-dependent type cues. A t-SNE visualization of one-hot encoded representations showed some clustering of similar types, but separability was weak. This model is concerned more about token presence as opposed to semantic relationships—but that’s not necessarily a bad thing in this specific exercise!
 
+![newplot](https://github.com/user-attachments/assets/257b0fb5-6b46-40c0-9047-d6ff8c7931ff)
+
 2. GloVe Embeddings + Classifier
  - **Setup:** Each Pokédex entry was tokenized, stemmed, and mapped to pre-trained 100D GloVe word embeddings. For each entry, the mean of all token embeddings was used as its final representation. A Bernoulli Naïve Bayes classifier was trained on these averaged embeddings. 
  - **Hyperparameters:** The word embeddings are `glove.6B.100d` (Stanford NLP GloVe). All other hyperparameters are the same aside from changing the classifier to a Bernoulli Naive Bayes. 
