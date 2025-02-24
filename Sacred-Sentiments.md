@@ -165,7 +165,32 @@ This table presents the top five most semantically similar words to specific key
 
 ---
 
-### Model Based Results
+### Pre-trained Model Based Experiement 
+
+* Sentiment Results with DistilBERT
+
+### Key Theological Books
+![image](https://github.com/user-attachments/assets/e20b8e9e-5a20-48e7-8bf2-a20c0420fa3a)
+
+### Old Testament
+![image](https://github.com/user-attachments/assets/3c18289d-fad8-4705-8319-5134a998bd60)
+
+
+### New Testament
+![image](https://github.com/user-attachments/assets/31b1836e-e7f7-4f1e-8317-28de589e6b23)
+
+We consistently see a positive sentiment trend across the Old Testament, Old Testament, and Key Theological Books.
+
+### Trained Model Experiment
+* We train a model on the each translation and show the semantic drift amongst related words, utilizing t-SNE to visualize the trends. This gives us a really cool visualization on how certain words are viewed within each translation.
+
+| | |
+|---------|---------|
+| ![image](https://github.com/user-attachments/assets/ae8ab355-a0cb-45d0-a49b-d8c34efd5163) | ![image](https://github.com/user-attachments/assets/06aa0094-d202-4611-a22a-18634dc1afc8) |
+
+
+### Predictive Model Experiment
+
 TODO
 
 # Remaining tasks
