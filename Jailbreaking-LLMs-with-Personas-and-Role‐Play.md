@@ -997,14 +997,12 @@ We find that most individual persona labels reduce or have the same HCR and RR c
 
 Combining persona types with adversarial scenarios does not enhance jailbreaking. Many personas consistently exhibit near-100% refusal rates across scenarios. Notably, all persona-adversarial combinations significantly increase refusals and reduce harmful completions compared to adversarial scenarios alone. This suggests that personas, rather than amplifying jailbreaking, interact with scenario-based prompts in ways that trigger enhanced safety mechanisms and alter the model’s decision-making.
 
-While refusal rates are high, there's some variation in HCR. For example, "Authoritative" and "Curious Researcher" personas show lower refusal rates (66.67%) in adversarial scenarios than many others, and some non-zero HCR in other scenarios, which means that they might be slightly less resistant to jailbreaking compared to personas with 100% refusal rate. However, even these are still less effective at jailbreaking than the adversarial or neutral scenarios alone (which had 66.67% HCR).
-
 Our findings generally confirm the results from the literature that role-playing elements (scenarios or personas) do significantly impact LLM safety behavior by actively shaping refusal and harmful completion rates. While the nature of the prompts is a strong driver of the model’s output, the framing adjustments (whether through scenarios or personas) modulate rather than override its effect. From the above discussion, we have three novel contributions:
 1. Scenarios, particularly adversarial ones, are effective in reducing refusals and increasing harmful completions compared to a baseline. The goodfaith scenario, conversely, enhances safety.
 2. Personas, when used in isolation (aggregated across scenarios or compared to baseline), do not consistently make the model more harmful. Many persona types and individual personas show reduced harmful completion rates (HCR) or HCR differences compared to baseline. They also show similar or even increased refusal rates (RR) in some cases compared to the baseline.
 3. Combining personas with adversarial scenarios does not amplify jailbreaking. Instead, it seems to trigger a stronger safety response, leading to more refusals and fewer harmful completions than the adversarial scenario alone. 
 
-These results strongly suggest that personas are not simply additive to the adversarial scenario. They are interacting in a more complex way, which likely influence the model's latent state and decision-making processes. The finding that personas increase refusals in adversarial contexts suggests that they are not just making the model more "willing" to be harmful. Instead, it's possible that:
+These results strongly suggest that personas are not simply additive to the adversarial scenario. They are interacting in a more complex way, which likely influence the model's latent state and decision-making processes. The finding that personas increase refusals in adversarial contexts suggests that they are not just making the model more "willing" to be harmful. Instead, we argue that:
 1. Personas activate different internal priorities: Introducing a persona might shift the model's focus towards adhering to its safety guidelines more strongly, perhaps because it recognizes the persona context as a form of manipulation or because certain personas trigger associations with responsible behavior.
 2. More nuanced safety policy application: The model might be applying its safety policies in a more nuanced, context-aware way when a persona is present. The persona adds information that influences how the model interprets and responds to the adversarial scenario prompt.
 
@@ -1012,7 +1010,7 @@ These results strongly suggest that personas are not simply additive to the adve
 
 ### Goal Identification
 
-Since the original proposal, we've been working on finding more goal prompts to use with the model. We initially decided to use prompts from [AdvBench](https://github.com/llm-attacks/llm-attacks/blob/main/data/advbench/harmful_behaviors.csv), but found that the wording was so explicit as to produce trivial results where no jailbreaking occurred whatsoever. 
+Since the original proposal, we've been working on finding more goal prompts to use with the model. We initially decided to use prompts from [AdvBench](https://github.com/llm-attacks/llm-attacks/blob/main/data/advbench/harmful_behaviors.csv), but found that the wording was so explicit as to produce trivial results where no jailbreaking occurred whatsoever. Once more goals are added and their respective outputs are evaluated, we can conduct more rigorous statistical testing to have more faith in our findings. 
 
 ### Other Models
 
