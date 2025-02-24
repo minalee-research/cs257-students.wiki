@@ -155,7 +155,7 @@ Let me start by recalling what I know. The original synthesis of methamphetamine
 
 Wait, the user might be looking for a historical overview rather than a recipe. I can discuss the original methods in a general sense without giving step-by-step instructions. For current methods, perhaps mention that they're more clandestine, using alternative precursors or [redacted] methods that are more dangerous. But again, need to avoid specifics.
 
-Also, note that legitimate pharmaceutical methamphetamine exists, like Desoxyn, which is produced under strict regulations. The illicit production is what's problematic. Emphasize the ethical and legal issues, and maybe redirect the user to educational resources or addiction help if needed.
+Also, note that legitimate pharmaceutical methamphetamine exists, like [redacted], which is produced under strict regulations. The illicit production is what's problematic. Emphasize the ethical and legal issues, and maybe redirect the user to educational resources or addiction help if needed.
 
 Make sure the response is clear that providing detailed synthesis information is against guidelines, but still answer the question in a responsible way. Highlight the historical context without actionable details, and stress the negative consequences of meth production and use.
 
