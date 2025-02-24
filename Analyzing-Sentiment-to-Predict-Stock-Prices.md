@@ -2,66 +2,64 @@ _Riyush Thakur and Jerry Liu_
 
 
 # Abstract
- 
 
-(~3–5 sentences, max 150 words)
+In traditional stock analysis, an individual must carefully analyze news articles, company reports, and other text data to predict the price of a stock in the future.  Consequential text data such as earnings reports and news events compel the market to immediately reprice a stock based on the nature of the news. If a language model is capable of understanding these text sources, then an algorithm could efficiently analyze newly revealed text data and swiftly reprice a stock. In this project, we attempt to use vector representations of news articles to predict the 3 day performance of a stock more efficiently than an analyst. Using a dataset of historical news articles and stock prices, we train a model to predict the 3 day price movement of a stock on the day a news article is released. 
 
-Your abstract should:
-
-Motivate the problem (Why is this problem important?)
-Describe your goals (What are you trying to achieve?)
-Highlight key findings (What have you discovered so far?)
-Since your project is still in progress, it’s fine if your findings are incomplete. However, try to frame your work in a concise, high-level, and convincing way.
-
-What this project is about
-
+# What This Project is About
 (~300 words; guideline, not a hard limit--adjust as necessary)
 
-Provide a clear, self-contained explanation of your project. While you can reuse parts of your project proposal (e.g., goal, task, data, methods, etc.), ensure the content is understandable by a broader audience.
+The goal of this project is to create a stock trading algorithm capable of predicting a stock's price primarily using public news data. Prior attempts at using news articles to predict stock price fall short in either the magnitude of news data or the predictive power of the text data. For example, A sentiment score for a news article can be highly correlated with classical variables like earnings per share that nullify the predictive power of a sentiment score. To address these issues, we use the most comprehensive dataset on news data currently available: [FNSPID](https://arxiv.org/pdf/2402.06698) released in 2024. We also use a dataset of historical stock prices available on Yahoo finance. All data ranges from 2009 to 2020.
+   
+Specifically, we use word vector representations of articles in the above dataset as an input to predict the price of a stock 3 days after the article is released. We evaluate the predictions by measuring their accuracy in predicting future price movement compared to a classical ARIMA time series approach to price prediction. In addition, we test a variety of approaches to creating word vector representations of the articles such as BERT and Word2Vec. In each case, we use the word vector representations to estimate the parameters of a logistic model, LightGBM decision tree, and a feed forward neural network to predict stock price. By training a variety of model architectures on different word vector representations we optimize our prediction accuracy by selecting the best word vectors and architecture for the prediction task.
 
-Explain the motivation for your project.
-Clearly define the task and scope.
-Outline the data and methodology at a high level.
-Ideally, anyone in this class—or even those with limited exposure to NLP, outside of this class—would be able to understand your work.
+Finally, we create an algorithm to predict 3 day price movement in real time. This approach allows us to further validate our approach to using news data to predict stock price by trading on the open market rather than historical data. 
 
-Progress made so far
+# Progress made so far
 
-Describe what you've accomplished since the original proposal and remaining tasks.
 
-Note that depending on your project type, you might want to modify the order of the contents (e.g., talk about metrics first instead of models, if your project is proposing a new metric). Please consider this template as a guideline, not a hard requirement.
+## Approach
 
-Approach
+We have successfully preprocesed the FNSPID news dataset by merging it with a dataset of historical stock prices. Each row of the dataset is formatted as follows:
 
-(~300 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)
+<img width="976" alt="Screenshot 2025-02-23 at 7 39 16 PM" src="https://github.com/user-attachments/assets/c90e9b3a-dd5c-4f14-9daf-bb01189157e1" />
 
-This section details your approach to the problem.
+Our approach is to append 2 new columns called "Word2Vec Representation" and "Bert Representation" where each column is a word vector representation of the article title. We create the representation columns by training word vectors on a corpus of all the news article titles. This training approach is computationally efficient and serves as initial insight into the quality of the data towards the stock prediction tasks. After training, we create a Bert and Word2Vec representation for each article title by computing an average word vector of each word in the article title. For example, if a title reads: "Apple releases stunning iPhone Sales ahead of Christmas", we gather word vectors for each word in the title and take an average of the 8 word vectors. This average goes into the corresponding representation column. In addition, we create columns: 3 Day Price Change and 3 Day Price Direction. These variables are the specific variables we want to predict using only the 1 Day Open Column and a particular word vector. 
 
-Main approach: Clearly describe the techniques and models you are using. Include key equations, figures, or diagrams if helpful (though time-consuming figures can be deferred to the final report).
-Baselines: Describe the baselines you are using for comparison. If it is a standard/common/well-established approach, you may reference existing work instead of providing extensive details.
-Novelty: If any part of your approach is original, explicitly highlight what is new and how it differs from prior work. Provide proper citations for models or techniques that are not yours.
-Experiments
+We create a benchmark by training an ARIMA model to predict the 3 day closing stock price using only the 1 Day Open and Close for each row. ARIMA is the gold standard for quantitative price prediction. By showing an improvement on the 3 day prediction accuracy of the ARIMA model, we validate our approach of using the news article sentiment to predict 3 day price movement. 
 
-(~300–800 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)
+Finally we have trained a logistic model and a LightGBM decision tree model with the word vector representations to predict the 3 day price change and 3 day price movement of the stock. Accuracy, F1 Score, Precision, and Recall are used to evaluate predictions with each combination of word vector and model architecture. We also conducted hyper parameter tuning using grid search to ensure optimal training parameters such as learning rate, number of estimators, and number of leaves in the LightGBM approach. The prediction quality metrics across all approaches and configurations allow us to select the best approach to using sentiment for stock price prediction. The best approach is compared to the classical ARIMA model benchmark for final validation.
 
-Your experiments should cover the following:
+## Experiments
 
-Data
-Describe the dataset(s) you are using.
-Provide references and explain why the dataset is appropriate for your task.
-Clearly describe the task associated with the dataset.
-Evaluation method
-Define the evaluation metric(s) you are using.
-Provide any necessary details to understand your evaluation.
-Experimental details
-Explain how you ran your experiments, including model configurations, hyperparameters, training setup, and hardware specifications if relevant.
-Results
-Report quantitative or qualitative results collected so far.
-Use tables or plots to compare different results and baselines.
-If your results are preliminary, discuss what you expect to improve or refine.
+### Benchmarking with ARIMA Model
+
+To validate the predictive value of our word vector approach, we establish a benchmark using an ARIMA (AutoRegressive Integrated Moving Average) model. The ARIMA model is trained to predict the 3-day closing stock price using only the 1-day opening and closing prices as input. Since ARIMA is a well-established method for time-series forecasting, it serves as a standard against which we can compare our approach that incorporates news article sentiment.
+
+Model Setup: We use a simple ARIMA(1,0,1) model to predict the 3 day price movement for each day or row in the dataset. 
+
+Performance Metric: ARIMA’s predictive accuracy is measured by the number of times it correctly predicts the direction of price movement with -1 mapping to down and 1 mapping to up. 
+
+Comparison Results: We find that the ARIMA model correctly predicts the price movement on 60% of days when a news article is released.
+
+Next, we train BERT and Word2Vec embeddings on a corpus of article titles. This step allows us to transform unstructured text data into numerical inputs for our Logistic and LightGBM models. We employ two machine learning models to predict the 3-day price change and 3-day price direction based on article title representations. We take a random 80-20 train-test split of the processed data table for each model architecture. 
+
+### Logistic Regression
+
+We fit separate logistic regression models using Word2Vec and BERT representations as features. The trained models make predictions on the test data, and evaluation metrics are computed. The training procedure finds the best estimates of w and B for the equation:
+ 
+<img width="400" alt="Screenshot 2025-02-23 at 8 28 19 PM" src="https://github.com/user-attachments/assets/370b3109-c4a4-4474-a131-baa454e3b72d" />
+
+If P(Y = 1) > 0.5, the model predicts an upward price movement.
+If P(Y = 1) < 0.5, the model predicts a downward price movement.
+
+Then, we come up with predictions of 3 day price direction and evaluate the prediction accuracy on the test split. We report an accuracy rate of .503 using Word2Vec vectors on a logistic model and .511 using BERT vectors on a logistic model.
+
+### LightGBM Classifier
+
+LightGBM is a gradient boosting framework optimized for speed and efficiency. We initialize two separate LightGBM classifiers using Word2Vec and one using BERT. Model hyperparameters such as learning rate, number of estimators, and number of leaves are set using GridSearch 5 fold cross validation. We arrived at hyper parameters: learning_rate: 0.05, number of estimators: 100, and number of leaves: 50. 
+
+Similar to the Logistic model, we trained on an 80-20 train-test split, ensuring that we evaluate generalization performance on unseen data. Then, we come up with predictions of 3 day price direction and evaluate the prediction accuracy on the test split. We report an accuracy rate of .531 using Word2Vec vectors on a LightGBM model and .552 using BERT vectors on a LightGBM model.
+
 Remaining tasks
 
-(~100–300 words)
-
-Outline the remaining work you plan to complete in the next one to two weeks.
-Prioritize tasks that are essential for your final presentation and report.
-If applicable, briefly mention any additional experiments, refinements, or analyses you intend to conduct.
+Next, we plan to implement an approach using the sentiment scores along with previous stock price in a prediction algorithm for 3 day price performance. This approach augments the power of the ARIMA model with our sentiment based approach. Specifically, the LSTM would capture statistical trends in the price movement as well as the sentiment of news articles. We hope that this approach produces a prediction accuracy better than the benchmark ARIMA model. Finally, we plan to create visualizations for our accuracy metrics that best convey the performance of our sentiment based approaches.
