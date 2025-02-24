@@ -24,7 +24,7 @@ With the data in a usable state, we implemented and fine-tuned our prompt engine
 
 Currently, we have successfully run our model on 100 r/AskDocs posts, and the system is producing meaningful outputs. A preliminary chart displaying the four similarity metrics is displayed below.
 
-![WhatsApp Image 2025-02-24 at 12 08 18_16456888](https://github.com/user-attachments/assets/48cb303f-ac40-4224-908c-f3ee39e57edc)
+![WhatsApp Image 2025-02-24 at 12 11 13_9ad26468](https://github.com/user-attachments/assets/ceaa8d22-8b99-481d-a9ae-d8a36b90942b)
 
 # Approach
 (~300 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)
