@@ -1,6 +1,4 @@
-# Jailbreaking LLMs with Personas and Role-Play
-
-Metric Track | Authors: 
+Authors: 
 [Victor Qian](https://github.com/VictorQian03), [Xiaoyan Bai](https://elena-baixy.github.io/), [Minhee Chung](https://github.com/mchung25) <br>
 
 ---
