@@ -5,9 +5,7 @@ Jennifer Spinoglio
 # Abstract
 Your abstract should:
 
-Motivate the problem (Why is this problem important?)
-Describe your goals (What are you trying to achieve?)
-Highlight key findings (What have you discovered so far?)
+Motif identification provides opportunities to compare topic identification approaches and results between human cognition and machine models on important pieces of literary text.  In the 20th century, folklore scholars created an index of folklore motifs and categorized a number of tales based on key motifs.  The goal of this project is to determine the extent to which several models (tf-idf, L-LDA, BERTopic) are able to recreate the motif identification and classification of this prior human work.  Initial findings indicate that BERTopic, a transformer based model, performs better than the others.  However, there is still room for improvement.
 
 # What this project is about
 
