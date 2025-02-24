@@ -1,5 +1,3 @@
-**PLEASE DO NOT MODIFY THIS PAGE!**
-
 # Investigating Lexical and Syntactic Complexity in Language Models via Activation Patching 
 
 `#Mechanistic Interpretability`, `#LLMs`
