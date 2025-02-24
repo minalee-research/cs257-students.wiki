@@ -15,6 +15,128 @@ To do this, I’ll use both lexicon based sentiment models (like VADER and Senti
 Early results suggest that modern translations tend to soften negative sentiment in certain passages, reflecting broader linguistic and cultural shifts. By blending quantitative and qualitative analysis, this project sheds light on how language in religious texts evolves and highlights the challenges of applying NLP to texts with deep cultural and theological weight.
 
 # Progress made so far
+#### Unexpected Challenges
+* As it turns out, most translations of the bible are copyrighted making gathering their data difficult and/or unethical.
+
+#### Lexicon Based Results
+* Experiments with lexicon based analysis indicates that there is a trend in positive sentiment as each new translation comes out. There are exceptions. However, These baselines will provide good data for the rest of the analysis. To reduce error from archaic language, I have created a set of words that get replaced to their modern counterparts before preprocessing. I used two sentiment frameworks (VADER and SentiWordNet) in order to get better baselines.
+
+![image](https://github.com/user-attachments/assets/e395b25c-95e0-4167-91da-8536b2b29c26)
+![image](https://github.com/user-attachments/assets/593c115e-743c-4cc0-bf7f-8aa262e7ff31)
+![image](https://github.com/user-attachments/assets/c2990633-f90d-4dc9-9d06-d412796fd509)
+![image](https://github.com/user-attachments/assets/517c8f5a-72f0-457d-a786-f6a80e3fa0e9)
+![image](https://github.com/user-attachments/assets/16942c61-3cf1-4047-a07d-3a30f6c15692)
+![image](https://github.com/user-attachments/assets/d2302a5d-4665-4382-b7f4-d5309e9c3797)
+
+Using our favorite library (Word2Vec) I also trained a Word2Vec model on all the translation to get their closest words in the vector space.
+
+#### Semantic Similarity of Biblical Keywords Across Translations
+
+This table presents the top five most semantically similar words to specific keywords in different Bible translations. Each translation is labeled, followed by a table containing the related words and their similarity scores.
+
+---
+
+## **King James Version (KJV)**
+
+| Keyword | Similar Word 1 | Score | Similar Word 2 | Score | Similar Word 3 | Score | Similar Word 4 | Score | Similar Word 5 | Score |
+|---------|--------------|------|--------------|------|--------------|------|--------------|------|--------------|------|
+| **God** | Mercy | 0.947 | Liveth | 0.923 | Glory | 0.923 | Bless | 0.918 | Truth | 0.918 |
+| **Sin** | Trespass | 0.915 | Atonement | 0.905 | Peace | 0.893 | Accept | 0.892 | Sacrifice | 0.886 |
+| **Mercy** | Grace | 0.965 | Salvation | 0.964 | Bless | 0.962 | Righteousness | 0.957 | Truth | 0.956 |
+| **Grace** | Truth | 0.982 | Sinned | 0.982 | Faith | 0.981 | Liveth | 0.973 | Witness | 0.972 |
+| **Salvation** | Blessing | 0.980 | Prayer | 0.975 | Bless | 0.975 | Grace | 0.972 | Truth | 0.969 |
+| **Jesus** | Balak | 0.929 | Samuel | 0.928 | Prophet | 0.928 | Cried | 0.919 | Rabshakeh | 0.915 |
+| **Wrath** | Fury | 0.958 | Shine | 0.953 | Lighten | 0.952 | Dread | 0.951 | Destroy | 0.948 |
+| **Hope** | Seeing | 0.990 | Honour | 0.988 | Pleasure | 0.987 | Pardon | 0.987 | Forget | 0.985 |
+| **Anger** | Kindled | 0.953 | Wrath | 0.946 | Power | 0.942 | Hands | 0.941 | Provoke | 0.941 |
+| **Heaven** | Heavens | 0.895 | Earth | 0.879 | Footstool | 0.810 | Anger | 0.806 | Face | 0.804 |
+| **Death** | Cause | 0.933 | Hold | 0.924 | Trust | 0.915 | Wicked | 0.913 | Lest | 0.912 |
+
+---
+
+## **American Standard Version (ASV)**
+
+| Keyword | Similar Word 1 | Score | Similar Word 2 | Score | Similar Word 3 | Score | Similar Word 4 | Score | Similar Word 5 | Score |
+|---------|--------------|------|--------------|------|--------------|------|--------------|------|--------------|------|
+| **God** | Glory | 0.945 | Lovingkindness | 0.936 | Salvation | 0.932 | Bless | 0.930 | Righteousness | 0.922 |
+| **Sin** | Iniquity | 0.951 | Forgive | 0.948 | Wisdom | 0.946 | Righteous | 0.945 | Righteousness | 0.943 |
+| **Mercy** | Salvation | 0.974 | Glad | 0.972 | Gracious | 0.970 | Favor | 0.968 | Truth | 0.967 |
+| **Grace** | Loved | 0.991 | Dealt | 0.986 | Oath | 0.985 | Hardened | 0.985 | Faithful | 0.985 |
+| **Salvation** | Mercy | 0.974 | Swear | 0.973 | Giveth | 0.972 | Righteousness | 0.969 | Establish | 0.969 |
+| **Jesus** | Answered | 0.952 | Balak | 0.936 | Told | 0.934 | Asked | 0.927 | Prophet | 0.926 |
+| **Wrath** | Anger | 0.954 | Darkness | 0.934 | Fierceness | 0.932 | Destroy | 0.928 | Dread | 0.926 |
+| **Hope** | Reward | 0.994 | Seeing | 0.992 | Almighty | 0.991 | Delight | 0.990 | Perfect | 0.989 |
+| **Anger** | Provoke | 0.972 | Kindled | 0.970 | Wrath | 0.954 | Power | 0.949 | Fierceness | 0.942 |
+| **Heaven** | Heavens | 0.898 | Earth | 0.883 | Face | 0.858 | Created | 0.826 | Power | 0.824 |
+| **Death** | Shame | 0.972 | Hold | 0.938 | Turn | 0.922 | Surely | 0.909 | Wicked | 0.907 |
+
+## **Bible in Basic English (BBE)**
+
+| Keyword   | Similar Word 1 | Score  | Similar Word 2 | Score  | Similar Word 3 | Score  | Similar Word 4 | Score  | Similar Word 5 | Score |
+|-----------|--------------|--------|--------------|--------|--------------|--------|--------------|--------|--------------|--------|
+| **God**   | Grace       | 0.922  | Saviour     | 0.901  | Salvation    | 0.895  | Asaphgt      | 0.887  | Everything   | 0.887  |
+| **Sin**   | Sins        | 0.937  | Wrongdoing  | 0.934  | Forgiveness  | 0.920  | Evildoing    | 0.879  | Pleasure     | 0.858  |
+| **Mercy** | Salvation   | 0.971  | Hope        | 0.952  | Grace        | 0.943  | Righteousness | 0.942 | Faith        | 0.937  |
+| **Grace** | Saviour     | 0.964  | Salvation   | 0.947  | Mercy        | 0.943  | Hope         | 0.940  | Davidgt      | 0.934  |
+| **Salvation** | Mercy   | 0.971  | Hope        | 0.959  | Grace        | 0.947  | Saviour      | 0.945  | Today        | 0.937  |
+| **Jesus** | Christ      | 0.915  | Samuel      | 0.886  | Servant      | 0.885  | Isaiah       | 0.876  | David        | 0.865  |
+| **Wrath** | Passion     | 0.882  | Haters      | 0.854  | Moving       | 0.854  | Heat         | 0.845  | Moved        | 0.842  |
+| **Hope**  | World       | 0.972  | Salvation   | 0.959  | Saviour      | 0.959  | Righteousness | 0.956 | Mercy        | 0.952  |
+| **Anger** | Debtor      | 0.471  | Made        | 0.464  | Sin          | 0.462  | Breathingspace | 0.461 | Chaldaea     | 0.453  |
+| **Heaven** | Heavens    | 0.924  | Earth       | 0.859  | Glory        | 0.854  | Lifted       | 0.836  | Light        | 0.835  |
+| **Death** | Sword      | 0.875  | Cross       | 0.768  | Dead         | 0.745  | End          | 0.724  | Body         | 0.717  |
+
+## **Young's Literal Translation (YLT)**
+
+| Keyword   | Similar Word 1 | Score  | Similar Word 2 | Score  | Similar Word 3 | Score  | Similar Word 4 | Score  | Similar Word 5 | Score |
+|-----------|--------------|--------|--------------|--------|--------------|--------|--------------|--------|--------------|--------|
+| **God**   | Kindness    | 0.951  | Age         | 0.943  | Salvation    | 0.940  | Blessed      | 0.935  | Truth        | 0.931  |
+| **Sin**   | Judgment    | 0.975  | Righteousness | 0.961 | Walk        | 0.954  | Judge        | 0.952  | Iniquity     | 0.947  |
+| **Mercy** | Laying      | 0.990  | Restrained  | 0.988  | Planting    | 0.988  | Setting      | 0.987  | Delivereth   | 0.986  |
+| **Grace** | Ear         | 0.965  | Fear        | 0.958  | Righteousness | 0.957 | Understanding | 0.956 | Truth        | 0.954  |
+| **Salvation** | Truth   | 0.969  | Confess     | 0.968  | Thank       | 0.965  | Honour       | 0.964  | Harden       | 0.964  |
+| **Jesus** | Answering   | 0.959  | Answered    | 0.950  | Therefore   | 0.949  | Answer       | 0.943  | Lord         | 0.936  |
+| **Wrath** | Fury        | 0.984  | Fierceness  | 0.975  | Burned      | 0.972  | Provoking    | 0.971  | Arm          | 0.969  |
+| **Hope**  | Habitually  | 0.994  | Manifested  | 0.991  | Profit      | 0.991  | Happy        | 0.991  | Always       | 0.990  |
+| **Anger** | Fury        | 0.961  | Wrath       | 0.950  | Fierceness  | 0.930  | Adversaries  | 0.928  | Retained     | 0.915  |
+| **Heaven** | Boweth     | 0.938  | Noise       | 0.933  | Dagon       | 0.918  | Refreshed    | 0.916  | Trance       | 0.915  |
+| **Death** | Shame      | 0.835  | Require     | 0.804  | Ranges      | 0.800  | Certainly | 0.790  | Riddle       | 0.783  |
+
+## **Webster's Bible Translation (WBT)**
+
+| Keyword   | Similar Word 1 | Score  | Similar Word 2 | Score  | Similar Word 3 | Score  | Similar Word 4 | Score  | Similar Word 5 | Score  |
+|-----------|--------------|--------|--------------|--------|--------------|--------|--------------|--------|--------------|--------|
+| **God**   | Mercy       | 0.974  | Liveth      | 0.945  | Bless        | 0.940  | Truth        | 0.936  | Salvation    | 0.934  |
+| **Sin**   | Iniquity    | 0.977  | Forgive     | 0.961  | Righteous    | 0.955  | Ways         | 0.951  | Whatever     | 0.951  |
+| **Mercy** | God        | 0.974  | Liveth      | 0.974  | Truth        | 0.971  | Bless        | 0.966  | Grace        | 0.963  |
+| **Grace** | Faith      | 0.989  | Shown       | 0.987  | Sinned       | 0.987  | Promised     | 0.984  | Honor        | 0.983  |
+| **Salvation** | Prayer  | 0.983  | Swear       | 0.982  | Help         | 0.980  | Curse        | 0.976  | Judgment     | 0.976  |
+| **Jesus** | Strictly   | 0.938  | Prophet     | 0.930  | Isaiah       | 0.929  | Furthermore  | 0.928  | Spoken       | 0.928  |
+| **Wrath** | Destroy    | 0.975  | Shine       | 0.971  | Lift         | 0.970  | Strong       | 0.969  | Fury         | 0.968  |
+| **Hope**  | Wickedly   | 0.991  | Seeing      | 0.991  | Lovingkindness | 0.990 | Delight      | 0.990  | Preserve     | 0.989  |
+| **Anger** | Provoke    | 0.982  | Execute     | 0.967  | Established  | 0.963  | Kindled      | 0.961  | Forsaken     | 0.959  |
+| **Heaven** | Heavens   | 0.908  | Earth       | 0.901  | Face         | 0.890  | Bush         | 0.845  | Power        | 0.805  |
+| **Death** | Hold       | 0.937  | Enemies     | 0.928  | Trust        | 0.918  | Wicked       | 0.918  | Wrath        | 0.917  |
+
+## **World English Bible (WEB)**
+
+| Keyword   | Similar Word 1 | Score  | Similar Word 2 | Score  | Similar Word 3 | Score  | Similar Word 4 | Score  | Similar Word 5 | Score  |
+|-----------|--------------|--------|--------------|--------|--------------|--------|--------------|--------|--------------|--------|
+| **God**   | GT          | 0.949  | Praise       | 0.948  | Jealous      | 0.947  | Kindness      | 0.943  | Righteousness | 0.943  |
+| **Sin**   | Accept      | 0.958  | Peace        | 0.935  | Forgiven     | 0.926  | Sacrifice     | 0.920  | Trespass      | 0.920  |
+| **Mercy** | Grace       | 0.995  | Established  | 0.992  | Faith        | 0.992  | Oath          | 0.992  | Gracious      | 0.991  |
+| **Grace** | Mercy       | 0.995  | Faith        | 0.992  | Oath         | 0.991  | Promised      | 0.990  | True          | 0.989  |
+| **Salvation** | Justice | 0.989  | Bless        | 0.989  | Delight      | 0.985  | Forsake       | 0.985  | Declare       | 0.984  |
+| **Jesus** | Balak       | 0.971  | Isaiah       | 0.958  | Prophet      | 0.957  | Balaam        | 0.954  | Answered      | 0.953  |
+| **Wrath** | Kindled     | 0.960  | Light        | 0.958  | Fierce       | 0.958  | Darkness      | 0.956  | Anger         | 0.952  |
+| **Hope**  | Keeps       | 0.995  | Witness      | 0.994  | Merciful     | 0.994  | Diligently    | 0.993  | Triumph       | 0.993  |
+| **Anger** | Kindled     | 0.991  | Provoke      | 0.979  | Provoked     | 0.955  | Worship       | 0.953  | Wrath         | 0.952  |
+| **Heaven** | Prayer     | 0.939  | Confession   | 0.939  | Loving       | 0.935  | Glory        | 0.933  | GT            | 0.933  |
+| **Death** | Enemies     | 0.933  | Hold         | 0.933  | Wicked       | 0.922  | Avenger       | 0.918  | Kill          | 0.912  |
+
+---
+
+
 TODO
 
 # Approach
@@ -36,7 +158,7 @@ This project applies sentiment analysis and LLMs to quantify emotional tone diff
 * Sentiment Distribution Shift (SDS): Uses KL divergence to quantify sentiment drift between translations.
 
 #### Baselines
-* Standard sentiment analysis models (VADER, TextBlob) as baselines for lexicon-based methods.
+* Standard sentiment analysis models (VADER, SentiWordNet) as baselines for lexicon-based methods.
 * Unsupervised embeddings (word2vec, GloVe) to track semantic drift in theological terms.
 * Zero-shot and few-shot prompting with LLMs (e.g., GPT-4, Claude) to compare against fine-tuned sentiment models.
 
@@ -47,4 +169,4 @@ While sentiment analysis has been applied to the Bible in previous studies, I wa
 TODO
 
 # Remaining tasks
-TODO
+* Zero-shot and few-shot prompting with LLMs (e.g., GPT-4, Claude) to compare against fine-tuned sentiment models.
