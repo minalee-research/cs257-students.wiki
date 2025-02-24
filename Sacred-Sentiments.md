@@ -31,17 +31,16 @@ This project applies sentiment analysis and LLMs to quantify emotional tone diff
 
 #### Sentiment Analysis Methods
 * Lexicon-Based Models: I use VADER and SentiWordNet, which assign sentiment scores based on predefined dictionaries.
-* Transformer Models: I use DistilBERT and RoBERTa on religious text sentiment datasets to find a sentiment score.
-* I use GPT-4 (zero-shot and few-shot learning) to extract sentiment scores and analyze theological nuances.
+* Transformer Models: I use DistilBERT on religious text sentiment datasets to find a sentiment score.
+* Pretrained Models: I use GPT-4 (zero-shot and few-shot learning) to extract sentiment scores and analyze theological nuances.
 * Sentiment scores are computed at the verse level and aggregated across chapters and books.
 
 #### Evaluation Metrics
 * Sentiment Polarity Agreement (SPA): Measures how often different translations assign the same sentiment polarity.
-* Sentiment Distribution Shift (SDS): Uses KL divergence to quantify sentiment drift between translations.
 
 #### Baselines
 * Standard sentiment analysis models (VADER, SentiWordNet) as baselines for lexicon-based methods.
-* Unsupervised embeddings (word2vec, GloVe) to track semantic drift in theological terms.
+* Unsupervised embeddings (word2vec) to track semantic drift in theological terms.
 * Zero-shot and few-shot prompting with LLMs (e.g., GPT-4, Claude) to compare against fine-tuned sentiment models.
 
 #### Novelty
@@ -49,7 +48,7 @@ While sentiment analysis has been applied to the Bible in previous studies, I wa
 
 # Experiments
 
-#### Lexicon Based Experiments
+### Lexicon Based Experiments
 * Experiments with lexicon based analysis indicates that there is a trend in positive sentiment as each new translation comes out. There are exceptions. However, These baselines will provide good data for the rest of the analysis. To reduce error from archaic language, I have created a set of words that get replaced to their modern counterparts before preprocessing. I used two sentiment frameworks (VADER and SentiWordNet) in order to get better baselines.
 
 | VADER | SentiWordNet |
@@ -166,7 +165,8 @@ This table presents the top five most semantically similar words to specific key
 
 ---
 
-#### Model Based Results
+### Model Based Results
+TODO
 
 # Remaining tasks
 * Zero-shot and few-shot prompting with LLMs (e.g., GPT-4, Claude) to compare against fine-tuned sentiment models.
