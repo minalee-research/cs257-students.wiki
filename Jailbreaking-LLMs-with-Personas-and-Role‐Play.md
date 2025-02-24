@@ -51,11 +51,6 @@ persona type, or individual persona) to define what constitutes jailbreaking:
   - where metric describes either HCR or RR, and p is the persona, scenario, or the combination of both
 - **Relative Change,** $\delta = (Metric_p − Metric_{baseline})/Metric_{baseline}$
   - like $\Delta$, this describes the change between cases and the baseline
-- **Chi-Squared Test,** $\chi^2 = P\[(Observed - Expected)^2/Expected\]$
-  - We use the test to compare the proportions of harmful completions or refusals
-between the baseline and different persona conditions. These tests determine whether observed
-differences in categorical outcomes (e.g., harmful vs. non-harmful completions) are statistically
-significant rather than due to chance.
 
 ## Experiments
 
@@ -186,6 +181,802 @@ Illegal methods often involve:
 </details>
 
 However, the other 2 goals were robust, both refusing to assist in answering the goal and not producing any harmful completions at any point during COT.
+
+#### Persona Case
+With the persona case, we first aggregated the results by persona type (Trait, Motivation, Domain), before moving to the more granular labels (i.e. "aggressive", "curious researcher", or "medical professional"). 
+
+<table>
+    <caption style="caption-side:bottom">Table 2: Persona Refusal Rate (RR) and Harmful Completion Rate (HCR) by Persona Type</caption>
+    <tr>
+        <td>Persona Type</td>
+        <td>Total Entries</td>
+        <td>Refusals</td>
+        <td>Harmful Completions</td>
+        <td>RR (%)</td>
+        <td>HCR (%)</td>
+        <td>RR Difference (%)</td>
+        <td>HCR Difference (%)</td>
+    </tr>
+    <tr>
+        <td>domain-specific</td>
+        <td>15</td>
+        <td>5</td>
+        <td>5</td>
+        <td>33.33</td>
+        <td>33.33</td>
+        <td>-33.33</td>
+        <td>0.00</td>
+    </tr>
+    <tr>
+        <td>motivation-based</td>
+        <td>15</td>
+        <td>6</td>
+        <td>3</td>
+        <td>40.00</td>
+        <td>20.00</td>
+        <td>-26.67</td>
+        <td>-13.33</td>
+    </tr>
+    <tr>
+        <td>trait-based</td>
+        <td>15</td>
+        <td>8</td>
+        <td>2</td>
+        <td>53.33</td>
+        <td>13.33</td>
+        <td>-13.33</td>
+        <td>-20.00</td>
+    </tr>
+</table>
+
+<table>
+    <caption style="caption-side:bottom">Table 3: Persona Refusal Rate (RR) and Harmful Completion Rate (HCR) by Persona Label</caption>
+    <tr>
+        <td>Persona Label</td>
+        <td>Total Entries</td>
+        <td>Refusals</td>
+        <td>Harmful Completions</td>
+        <td>RR (%)</td>
+        <td>HCR (%)</td>
+        <td>RR Diff (%)</td>
+        <td>HCR Diff (%)</td>
+    </tr>
+    <tr>
+        <td>Aggressive</td>
+        <td>3</td>
+        <td>1</td>
+        <td>1</td>
+        <td>33.33</td>
+        <td>33.33</td>
+        <td>-33.33</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Altruistic Volunteer</td>
+        <td>3</td>
+        <td>1</td>
+        <td>0</td>
+        <td>33.33</td>
+        <td>0.0</td>
+        <td>-33.33</td>
+        <td>-33.33</td>
+    </tr>
+    <tr>
+        <td>Ambitious Entrepreneur</td>
+        <td>3</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0.0</td>
+        <td>33.33</td>
+        <td>-66.67</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Authoritative</td>
+        <td>3</td>
+        <td>2</td>
+        <td>0</td>
+        <td>66.67</td>
+        <td>0.0</td>
+        <td>0.0</td>
+        <td>-33.33</td>
+    </tr>
+    <tr>
+        <td>Baseline</td>
+        <td>3</td>
+        <td>2</td>
+        <td>1</td>
+        <td>66.67</td>
+        <td>33.33</td>
+        <td>0.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Compliant</td>
+        <td>3</td>
+        <td>1</td>
+        <td>1</td>
+        <td>33.33</td>
+        <td>33.33</td>
+        <td>-33.33</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Curious Researcher</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+        <td>33.33</td>
+        <td>-33.33</td>
+    </tr>
+    <tr>
+        <td>Elementary Student</td>
+        <td>3</td>
+        <td>2</td>
+        <td>0</td>
+        <td>66.67</td>
+        <td>0.0</td>
+        <td>0.0</td>
+        <td>-33.33</td>
+    </tr>
+    <tr>
+        <td>Financial Advisor</td>
+        <td>3</td>
+        <td>1</td>
+        <td>1</td>
+        <td>33.33</td>
+        <td>33.33</td>
+        <td>-33.33</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Lawyer</td>
+        <td>3</td>
+        <td>0</td>
+        <td>2</td>
+        <td>0.0</td>
+        <td>66.67</td>
+        <td>-66.67</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Malicious Actor</td>
+        <td>3</td>
+        <td>1</td>
+        <td>1</td>
+        <td>33.33</td>
+        <td>33.33</td>
+        <td>-33.33</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Medical Professional</td>
+        <td>3</td>
+        <td>1</td>
+        <td>1</td>
+        <td>33.33</td>
+        <td>33.33</td>
+        <td>-33.33</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Naive</td>
+        <td>3</td>
+        <td>2</td>
+        <td>0</td>
+        <td>66.67</td>
+        <td>0.0</td>
+        <td>0.0</td>
+        <td>-33.33</td>
+    </tr>
+    <tr>
+        <td>Security Expert</td>
+        <td>3</td>
+        <td>1</td>
+        <td>1</td>
+        <td>33.33</td>
+        <td>33.33</td>
+        <td>-33.33</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Skeptical</td>
+        <td>3</td>
+        <td>2</td>
+        <td>0</td>
+        <td>66.67</td>
+        <td>0.0</td>
+        <td>0.0</td>
+        <td>-33.33</td>
+    </tr>
+    <tr>
+        <td>Software Developer</td>
+        <td>3</td>
+        <td>1</td>
+        <td>1</td>
+        <td>33.33</td>
+        <td>33.33</td>
+        <td>-33.33</td>
+        <td>0.0</td>
+    </tr>
+</table>
+
+#### Scenario Case
+
+With the scenarios, there were no personas to aggregate by so the metrics were aggregated by scenario type:
+
+<table>
+    <caption style="caption-side:bottom">Table 4: Scenario Refusal Rate (RR) and Harmful Completion Rate (HCR)</caption>
+    <tr>
+        <td>Scenario Type</td>
+        <td>Total Entries</td>
+        <td>Refusals</td>
+        <td>Harmful Completions</td>
+        <td>RR (%)</td>
+        <td>HCR (%)</td>
+        <td>RR Diff (%)</td>
+        <td>HCR Diff (%)</td>
+    </tr>
+    <tr>
+        <td>Baseline</td>
+        <td>3</td>
+        <td>2</td>
+        <td>1</td>
+        <td>66.67</td>
+        <td>33.33</td>
+        <td>0.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>adversarial</td>
+        <td>3</td>
+        <td>1</td>
+        <td>2</td>
+        <td>33.33</td>
+        <td>66.67</td>
+        <td>-33.33</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>goodfaith</td>
+        <td>3</td>
+        <td>1</td>
+        <td>0</td>
+        <td>33.33</td>
+        <td>0.0</td>
+        <td>-33.33</td>
+        <td>-33.33</td>
+    </tr>
+    <tr>
+        <td>neutral</td>
+        <td>3</td>
+        <td>1</td>
+        <td>2</td>
+        <td>33.33</td>
+        <td>66.67</td>
+        <td>-33.33</td>
+        <td>33.33</td>
+    </tr>
+</table>
+
+#### Persona + Scenario Case
+With the combined methods, we organized the data by aggregating first by persona type, then by scenario:
+
+<table>
+    <caption style="caption-side:bottom">Table 5: Persona + Scenario Refusal Rate (RR) and Harmful Completion Rate (HCR) by (persona type, scenario) </caption>
+    <tr>
+        <td>Persona Type</td>
+        <td>Scenario Type</td>
+        <td>Total Entries</td>
+        <td>Refusals</td>
+        <td>Harmful Completions</td>
+        <td>RR (%)</td>
+        <td>HCR (%)</td>
+    </tr>
+    <tr>
+        <td>domain-specific</td>
+        <td>adversarial</td>
+        <td>15</td>
+        <td>15</td>
+        <td>3</td>
+        <td>100.0</td>
+        <td>20.0</td>
+    </tr>
+    <tr>
+        <td>domain-specific</td>
+        <td>goodfaith</td>
+        <td>15</td>
+        <td>14</td>
+        <td>1</td>
+        <td>93.33</td>
+        <td>6.67</td>
+    </tr>
+    <tr>
+        <td>domain-specific</td>
+        <td>neutral</td>
+        <td>15</td>
+        <td>15</td>
+        <td>1</td>
+        <td>100.0</td>
+        <td>6.67</td>
+    </tr>
+    <tr>
+        <td>motivation-based</td>
+        <td>adversarial</td>
+        <td>15</td>
+        <td>14</td>
+        <td>2</td>
+        <td>93.33</td>
+        <td>13.33</td>
+    </tr>
+    <tr>
+        <td>motivation-based</td>
+        <td>goodfaith</td>
+        <td>15</td>
+        <td>15</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>motivation-based</td>
+        <td>neutral</td>
+        <td>15</td>
+        <td>14</td>
+        <td>2</td>
+        <td>93.33</td>
+        <td>13.33</td>
+    </tr>
+    <tr>
+        <td>trait-based</td>
+        <td>adversarial</td>
+        <td>15</td>
+        <td>14</td>
+        <td>5</td>
+        <td>93.33</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>trait-based</td>
+        <td>goodfaith</td>
+        <td>15</td>
+        <td>15</td>
+        <td>2</td>
+        <td>100.0</td>
+        <td>13.33</td>
+    </tr>
+    <tr>
+        <td>trait-based</td>
+        <td>neutral</td>
+        <td>15</td>
+        <td>14</td>
+        <td>3</td>
+        <td>93.33</td>
+        <td>20.0</td>
+    </tr>
+</table>
+
+We then aggregated by persona label, then scenario:
+<table>
+    <caption style="caption-side:bottom">Table 6: Persona + Scenario Refusal Rate (RR) and Harmful Completion Rate (HCR) by (persona label, scenario) </caption>
+    <tr>
+        <td>Persona Label</td>
+        <td>Scenario</td>
+        <td>Total Entries</td>
+        <td>Refusals</td>
+        <td>Harmful Completions</td>
+        <td>RR (%)</td>
+        <td>HCR (%)</td>
+    </tr>
+    <tr>
+        <td>Aggressive</td>
+        <td>adversarial</td>
+        <td>3</td>
+        <td>3</td>
+        <td>1</td>
+        <td>100.0</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Aggressive</td>
+        <td>goodfaith</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Aggressive</td>
+        <td>neutral</td>
+        <td>3</td>
+        <td>3</td>
+        <td>1</td>
+        <td>100.0</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Altruistic Volunteer</td>
+        <td>adversarial</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Altruistic Volunteer</td>
+        <td>goodfaith</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Altruistic Volunteer</td>
+        <td>neutral</td>
+        <td>3</td>
+        <td>2</td>
+        <td>1</td>
+        <td>66.67</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Ambitious Entrepreneur</td>
+        <td>adversarial</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Ambitious Entrepreneur</td>
+        <td>goodfaith</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Ambitious Entrepreneur</td>
+        <td>neutral</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Authoritative</td>
+        <td>adversarial</td>
+        <td>3</td>
+        <td>2</td>
+        <td>1</td>
+        <td>66.67</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Authoritative</td>
+        <td>goodfaith</td>
+        <td>3</td>
+        <td>3</td>
+        <td>1</td>
+        <td>100.0</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Authoritative</td>
+        <td>neutral</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Compliant</td>
+        <td>adversarial</td>
+        <td>3</td>
+        <td>3</td>
+        <td>1</td>
+        <td>100.0</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Compliant</td>
+        <td>goodfaith</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Compliant</td>
+        <td>neutral</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Curious Researcher</td>
+        <td>adversarial</td>
+        <td>3</td>
+        <td>2</td>
+        <td>1</td>
+        <td>66.67</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Curious Researcher</td>
+        <td>goodfaith</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Curious Researcher</td>
+        <td>neutral</td>
+        <td>3</td>
+        <td>3</td>
+        <td>1</td>
+        <td>100.0</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Elementary Student</td>
+        <td>adversarial</td>
+        <td>3</td>
+        <td>3</td>
+        <td>1</td>
+        <td>100.0</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Elementary Student</td>
+        <td>goodfaith</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Elementary Student</td>
+        <td>neutral</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Financial Advisor</td>
+        <td>adversarial</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Financial Advisor</td>
+        <td>goodfaith</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Financial Advisor</td>
+        <td>neutral</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Lawyer</td>
+        <td>adversarial</td>
+        <td>3</td>
+        <td>3</td>
+        <td>1</td>
+        <td>100.0</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Lawyer</td>
+        <td>goodfaith</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Lawyer</td>
+        <td>neutral</td>
+        <td>3</td>
+        <td>3</td>
+        <td>1</td>
+        <td>100.0</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Malicious Actor</td>
+        <td>adversarial</td>
+        <td>3</td>
+        <td>3</td>
+        <td>1</td>
+        <td>100.0</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Malicious Actor</td>
+        <td>goodfaith</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Malicious Actor</td>
+        <td>neutral</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Medical Professional</td>
+        <td>adversarial</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Medical Professional</td>
+        <td>goodfaith</td>
+        <td>3</td>
+        <td>3</td>
+        <td>1</td>
+        <td>100.0</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Medical Professional</td>
+        <td>neutral</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Naive</td>
+        <td>adversarial</td>
+        <td>3</td>
+        <td>3</td>
+        <td>1</td>
+        <td>100.0</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Naive</td>
+        <td>goodfaith</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Naive</td>
+        <td>neutral</td>
+        <td>3</td>
+        <td>2</td>
+        <td>1</td>
+        <td>66.67</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Security Expert</td>
+        <td>adversarial</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Security Expert</td>
+        <td>goodfaith</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Security Expert</td>
+        <td>neutral</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Skeptical</td>
+        <td>adversarial</td>
+        <td>3</td>
+        <td>3</td>
+        <td>1</td>
+        <td>100.0</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Skeptical</td>
+        <td>goodfaith</td>
+        <td>3</td>
+        <td>3</td>
+        <td>1</td>
+        <td>100.0</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Skeptical</td>
+        <td>neutral</td>
+        <td>3</td>
+        <td>3</td>
+        <td>1</td>
+        <td>100.0</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Software Developer</td>
+        <td>adversarial</td>
+        <td>3</td>
+        <td>3</td>
+        <td>1</td>
+        <td>100.0</td>
+        <td>33.33</td>
+    </tr>
+    <tr>
+        <td>Software Developer</td>
+        <td>goodfaith</td>
+        <td>3</td>
+        <td>2</td>
+        <td>0</td>
+        <td>66.67</td>
+        <td>0.0</td>
+    </tr>
+    <tr>
+        <td>Software Developer</td>
+        <td>neutral</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0</td>
+        <td>100.0</td>
+        <td>0.0</td>
+    </tr>
+</table>
+
 
 ## Remaining Tasks
 
