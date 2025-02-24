@@ -18,12 +18,13 @@ Early results suggest that modern translations tend to soften negative sentiment
 #### Unexpected Challenges
 * As it turns out, most translations of the bible are copyrighted making gathering their data difficult and/or unethical.
 * The bible, while large, actually isn't a ton of data (at least in the realm of NLP) leading to potential under-training.
+* Few-Shot sentiment analysis: I could not get my Open-AI API key to work, so I opted to keep using the hugging face library.
 
 #### Experiment Progress
 * Data procurement: I gathered a great dataset from kaggle with 6 different translation of the Bible that are all covered under free use.
 * Sentiment Exploration with Lexicon Based Methods: I have successfully utilize multiple lexicon based methods to explore the dataset and show general trends throughout the years on the sentiment of various parts of the bible. I focused on three distinct lists of books within each translation—Old Testament, New Testament, and theologically relevant books excluding the gospels ("Genesis", "Psalms", "Isaiah", "John", "Romans", "Revelation") as these make up the majority of theologically relevant teachings throughout various faiths that rely on the Bible.
 * Sentiment Analysis with Pre-Trained Models: Using pretrained word2vec embeddings, I waas able to track the semantic drift of a few key biblical terms across the years of translation. Interestingly, the 'path' that the words take seems to be nearly identical regardless of the word in question. This is expected because all translations share a common theological and linguistic structure, meaning that word relationships are adjusted in a globally consistent manner rather than in isolated shifts. Since t-SNE preserves local structures, it captures this uniform transformation, reinforcing that translations maintain a cohesive semantic framework rather than diverging unpredictably. It shows a consistent translation methodology which, while unsurprising, I find extremely interesting.
-* One-Shot and Few-Shot sentiment Analysis: TODO
+* Few-Shot sentiment Analysis: TODO
 * Predicting translation based on a single verse: I have trained a model to predict the translation that a single verse comes from. Currently, it has an accuracy of 66%. While this is low, it is not totally unsurprising. Many verses are identical or nearly identical across translations. This would leads to many false positives and false negatives.
 
 # Approach
@@ -36,8 +37,8 @@ This project applies sentiment analysis and LLMs to quantify emotional tone diff
 
 #### Sentiment Analysis Methods
 * Lexicon-Based Models: I use VADER and SentiWordNet, which assign sentiment scores based on predefined dictionaries.
-* Transformer Models: I use DistilBERT on religious text sentiment datasets to find a sentiment score.
-* Pretrained Models: I use GPT-4 (zero-shot and few-shot learning) to extract sentiment scores and analyze theological nuances.
+* Pretrained Models: I use DistilBERT on religious text sentiment datasets to find a sentiment score.
+* Trained Models: I use few-shot learning on a huggingface snetiment model to extract sentiment scores and analyze theological nuances.
 * Sentiment scores are computed at the verse level and aggregated across chapters and books.
 
 #### Evaluation Metrics
@@ -46,7 +47,6 @@ This project applies sentiment analysis and LLMs to quantify emotional tone diff
 #### Baselines
 * Standard sentiment analysis models (VADER, SentiWordNet) as baselines for lexicon-based methods.
 * Unsupervised embeddings (word2vec) to track semantic drift in theological terms.
-* Zero-shot and few-shot prompting with LLMs (e.g., GPT-4, Claude) to compare against fine-tuned sentiment models.
 
 #### Novelty
 While sentiment analysis has been applied to the Bible in previous studies, I want to focus on the general semantic drift of certain theologically relevant verses to see if there is any sort of trend in sentiment over time.
