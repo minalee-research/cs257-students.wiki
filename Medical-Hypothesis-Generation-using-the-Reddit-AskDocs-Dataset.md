@@ -103,5 +103,3 @@ We will also refine our similarity metric to improve the accuracy of our AI vs. 
 Additionally, we aim to conduct manual evaluations where we review a subset of AI-generated responses to identify patterns of errors, potential hallucinations, and areas for improvement. This will help us assess how well the model balances accuracy, readability, and adherence to expert medical advice.
 
 For our final presentation and report, we will focus on synthesizing key findings, visualizing results, and discussing the practical implications of our study. We plan to include case studies showcasing instances where the AI performed well and where it failed, along with recommendations for future improvements.
-
-By the end of this phase, we expect to have a fully developed evaluation framework, comprehensive analysis of AI-generated medical responses, and well-documented insights into whether NLP models can reliably assist in preliminary health assessments.
