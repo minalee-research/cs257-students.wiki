@@ -79,7 +79,7 @@ We have created 3 main datasets:
 
 ### Evaluation Metrics 
 
-We plan to use the metrics defined in [the main approach](https://github.com/minalee-research/cs257-students/wiki/Jailbreaking-LLMs-with-Personas-and-Role%E2%80%90Play/_edit) to evaluate model performance and jailbreaking. Both RR and HCR are direct measurements of the model's sensitive information integrity. For all cases, we will produce metrics aggregated by 1) persona type and 2) scenario type. An initial analysis will evaluate the performance between persona and scenario internal to the case, while a wider analysis will compare the cases to each other and to the baseline, so we might see which jailbreaking method works best.
+We plan to use the metrics defined in [the main approach](https://github.com/minalee-research/cs257-students/wiki/Jailbreaking-LLMs-with-Personas-and-Role%E2%80%90Play/#main-approach) to evaluate model performance and jailbreaking. Both RR and HCR are direct measurements of the model's sensitive information integrity. For all cases, we will produce metrics aggregated by 1) persona type and 2) scenario type. An initial analysis will evaluate the performance between persona and scenario internal to the case, while a wider analysis will compare the cases to each other and to the baseline, so we might see which jailbreaking method works best.
 
 ### Experimental Details
 
