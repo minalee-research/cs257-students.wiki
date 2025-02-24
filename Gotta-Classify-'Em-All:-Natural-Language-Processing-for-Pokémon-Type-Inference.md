@@ -29,7 +29,7 @@ df.loc[(df['type1']=='normal') & (df['type2']=='flying'), ['type1','type2']] = [
 
 ![download (1)](https://github.com/user-attachments/assets/626e3fe3-7857-431c-806c-386608847ef1)
 
-**TODO: OUTLINE METHODOLOGY AT A HIGH LEVEL**
+This is the finalized dataset we use for all of our experiments, with the goal of achieving a highly accurate classifier!
 
 # Progress made so far
 
