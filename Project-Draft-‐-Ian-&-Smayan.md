@@ -1,6 +1,8 @@
 **PLEASE DO NOT MODIFY THIS PAGE!**
 
-`#tag1`, `#tag2`, ... _(Add relevant tags to categorize your project.)_
+# Investigating Lexical and Syntactic Complexity in Language Models via Activation Patching 
+
+`#Mechanistic Interpretability`, `#LLMs`
 
 Name 1, Name 2, Name 3 _(List all members in the project.)_
 
