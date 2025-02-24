@@ -22,7 +22,9 @@ Early results suggest that modern translations tend to soften negative sentiment
 #### Experiment Progress
 * Data procurement: I gathered a great dataset from kaggle with 6 different translation of the Bible that are all covered under free use.
 * Sentiment Exploration with Lexicon Based Methods: I have successfully utilize multiple lexicon based methods to explore the dataset and show general trends throughout the years on the sentiment of various parts of the bible. I focused on three distinct lists of books within each translation—Old Testament, New Testament, and theologically relevant books excluding the gospels ("Genesis", "Psalms", "Isaiah", "John", "Romans", "Revelation") as these make up the majority of theologically relevant teachings throughout various faiths that rely on the Bible.
-* Sentiment Analysis with Pre-Trained Models:
+* Sentiment Analysis with Pre-Trained Models: Using pretrained word2vec embeddings, I waas able to track the semantic drift of a few key biblical terms across the years of translation. Interestingly, the 'path' that the words take seems to be nearly identical regardless of the word in question. This is expected because all translations share a common theological and linguistic structure, meaning that word relationships are adjusted in a globally consistent manner rather than in isolated shifts. Since t-SNE preserves local structures, it captures this uniform transformation, reinforcing that translations maintain a cohesive semantic framework rather than diverging unpredictably. It shows a consistent translation methodology which, while unsurprising, I find extremely interesting.
+* One-Shot and Few-Shot sentiment Analysis: TODO
+* Predicting translation based on a single verse: I have trained a model to predict the translation that a single verse comes from. Currently, it has an accuracy of 66%. While this is low, it is not totally unsurprising. Many verses are identical or nearly identical across translations. This would leads to many false positives and false negatives.
 
 # Approach
 This project applies sentiment analysis and LLMs to quantify emotional tone differences across Bible translations. I use lexicon-based models, fine-tuned transformer models, and foundation LLMs to analyze sentiment polarity (positive, negative, neutral) and emotional intensity. The approach consists of the following steps:
@@ -201,7 +203,63 @@ I wanted to see if it was possible to predict which translation a particular ver
 
 I chose to use tensorflow's keras for creating a model to classify Bible verses by translation due to it's ease of use and performance on CPUs (I didn't want to pay for Google Colab compute credits). It provides built-in tools for text tokenization, word embeddings, and deep learning architectures, making it well-suited for text classification.
 
+### Results
+<img width="471" alt="Screenshot 2025-02-24 at 1 17 09 PM" src="https://github.com/user-attachments/assets/1a9ae935-c040-4e33-a768-4c066e039678" />
 
+Consistent with the lexicon based analysis, t_bbe (Bible in Basic English) is the easiest to predict and t_kjv (King James Version) is the hardest for the model to predict. Due to the archaic language in the t_kjv, I would have anticipated the accuracy to be a lot higher. I think this warrant further exploration.
+
+#### 1. Precision
+Precision measures how many predicted instances for a class were actually correct.
+
+$$
+\text{Precision} = \frac{\text{True Positives (TP)}}{\text{True Positives (TP)} + \text{False Positives (FP)}}
+$$
+
+Example: If the model predicts a verse as t_bbe, precision tells us how often that prediction is correct.
+
+#### 2. Recall (Sensitivity)
+Recall measures how many actual instances of a class were correctly identified.
+
+$$
+\text{Recall} = \frac{\text{True Positives (TP)}}{\text{True Positives (TP)} + \text{False Negatives (FN)}}
+$$
+
+Example: If there are many t_ylt verses, recall tells us how many were correctly classified.
+
+#### 3. F1-Score
+The F1-score is the harmonic mean of precision and recall, balancing both metrics.
+
+$$
+F1 = 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+$$
+
+Example: If a translation has high precision but low recall, or vice versa, the F1-score reflects this balance.
+
+#### 4. Support
+Support refers to the*number of actual instances in each class.
+
+Example: Each translation has around 6,220 examples, meaning we have a balanced dataset.
+
+#### Model Performance on Bible Translations
+
+| Translation | Precision | Recall | F1-Score | Support |
+|-------------|------------|--------|---------|---------|
+| **t_wbt**  | 0.51 | 0.51 | 0.51 | 6220 |
+| **t_asv**  | 0.50 | 0.43 | 0.46 | 6221 |
+| **t_web**  | 0.76 | 0.81 | 0.79 | 6220 |
+| **t_ylt**  | 0.81 | 0.83 | 0.82 | 6221 |
+| **t_bbe**  | 0.94 | 0.95 | 0.95 | 6221 |
+| **t_kjv**  | 0.44 | 0.46 | 0.45 | 6221 |
+
+#### Confusion Matrix
+![image](https://github.com/user-attachments/assets/223b6aab-bd47-42f5-8b09-1f8f3034ceb8)
+
+
+#### Takeaways
+- **t_bbe (Bible in Basic English) has the best performance** with an **F1-score of 0.95**, meaning it is highly accurate in classification.
+- **t_ylt (Young’s Literal Translation) and t_web (World English Bible) also perform well**, with F1-scores of **0.82 and 0.79**.
+- **t_kjv (King James Version) and t_asv (American Standard Version) perform the worst**, with **low precision, recall, and F1-scores (~0.45-0.46)**. This suggests the model struggles to distinguish these translations.
+- **Overall Accuracy is 66%**, meaning the model classifies about **two-thirds of verses correctly**.
 
 # Remaining tasks
 * Zero-shot and few-shot prompting with LLMs (e.g., GPT-4, Claude) to compare against fine-tuned sentiment models.
