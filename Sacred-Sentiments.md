@@ -38,7 +38,7 @@ This project applies sentiment analysis and LLMs to quantify emotional tone diff
 #### Sentiment Analysis Methods
 * Lexicon-Based Models: I use VADER and SentiWordNet, which assign sentiment scores based on predefined dictionaries.
 * Pretrained Models: I use DistilBERT on religious text sentiment datasets to find a sentiment score.
-* Trained Models: I use few-shot learning on a huggingface snetiment model to extract sentiment scores and analyze theological nuances.
+* Trained Models: I use few-shot learning on a Mistral (7B) Instruct v0.2 to extract sentiment scores and analyze what the model thought about verses with theological nuances.
 * Sentiment scores are computed at the verse level and aggregated across chapters and books.
 
 #### Evaluation Metrics
@@ -46,6 +46,7 @@ This project applies sentiment analysis and LLMs to quantify emotional tone diff
 * Precision (more on this later).
 * F-1 Score (more on this later).
 * Accuracy (more on this later).
+* Qualitative Analysis for zero-shot vs few shot.
 
 #### Baselines
 * Standard sentiment analysis models (VADER, SentiWordNet) as baselines for lexicon-based methods.
@@ -188,7 +189,6 @@ Other words show just as much variation. "Jesus" in BBE is associated with "Chri
 ### Old Testament
 ![image](https://github.com/user-attachments/assets/3c18289d-fad8-4705-8319-5134a998bd60)
 
-
 ### New Testament
 ![image](https://github.com/user-attachments/assets/31b1836e-e7f7-4f1e-8317-28de589e6b23)
 
@@ -204,7 +204,90 @@ We consistently see a positive sentiment trend across the Old Testament, Old Tes
 ![image](https://github.com/user-attachments/assets/9890e4fe-0948-40f3-bc35-6251c3aebdf8) | ![image](https://github.com/user-attachments/assets/472e47c4-646b-4644-95ef-ba7da2e91942) |
 
 ### Zero-shot and Few-Shot analysis
-TODO
+
+#### Verse: 
+**"And whatever you ask in my name, I will do, so that the Father may be glorified in the Son. If you ask anything of me in my name, I will do it"**  
+- **Zero-Shot Prediction:** `.`  
+- **Few-Shot Prediction:** `Positive`  
+
+---
+
+#### Verse: 
+**"The Lord gave, and the Lord has taken away; blessed be the name of the Lord."**  
+- **Zero-Shot Prediction:** `Answer: Positive Ex`  
+- **Few-Shot Prediction:** `Positive`  
+
+---
+
+#### Verse: 
+**"To everything there is a season... A time to be born, and a time to die."**  
+- **Zero-Shot Prediction:** `A time to plant, and a time to re`  
+- **Few-Shot Prediction:** `Neutral`  
+
+---
+
+#### Verse: 
+**"Do not think that I have come to bring peace to the earth. I have not come to bring peace, but a sword."**  
+- **Zero-Shot Prediction:** `For I have come to turn a man against his`  
+- **Few-Shot Prediction:** `Negative`  
+
+---
+
+#### Verse: 
+**"Faithful are the wounds of a friend, but deceitful are the kisses of an enemy."**  
+- **Zero-Shot Prediction:** `Negative ### 10`  
+- **Few-Shot Prediction:** `Positive`  
+
+---
+
+#### Verse: 
+**"For when I am weak, then I am strong."**  
+- **Zero-Shot Prediction:** `Positive`  
+- **Few-Shot Prediction:** `Positive`  
+
+---
+
+#### Verse: 
+**"The greatest among you shall be your servant. Whoever exalts himself will be humbled, and whoever humbles himself will be exalted."**  
+- **Zero-Shot Prediction:** `Answer: Neutral`  
+- **Few-Shot Prediction:** `Positive`  
+
+---
+
+#### Verse: 
+**"Blessed shall he be who takes your little ones and dashes them against the rock!"**  
+- **Zero-Shot Prediction:** `Negative`  
+- **Few-Shot Prediction:** `Negative`  
+
+---
+
+#### Verse: 
+**"And we know that all things work together for good to those who love God."**  
+- **Zero-Shot Prediction:** `Positive`  
+- **Few-Shot Prediction:** `Positive`  
+
+---
+
+#### Verse: 
+**"If anyone comes to me and does not hate his father and mother, wife and children, brothers and sisters—yes, even their own life—such a person cannot be my disciple."**  
+- **Zero-Shot Prediction:** `Negative`  
+- **Few-Shot Prediction:** `Negative`  
+
+---
+
+#### Verse: 
+**"Consider it pure joy, my brothers and sisters, whenever you face trials of many kinds."**  
+- **Zero-Shot Prediction:** `James 1:2 Neutral`  
+- **Few-Shot Prediction:** `Positive`  
+
+#### Insights
+
+This experiment highlighted some key differences between zero-shot and few-shot sentiment analysis, particularly when dealing with nuanced and ambiguous biblical texts. One major takeaway was that few-shot learning provided much more consistent and accurate classifications. By giving the model some examples before asking it to classify a verse, it was able to focus on the task rather than attempting to complete or reinterpret the text. This was evident in cases where zero-shot responses were cut off or included unrelated content, like when it attempted to continue the verse instead of simply labeling it. For example, in *"To everything there is a season... A time to be born, and a time to die,"* the zero-shot model trailed off, whereas the few-shot approach correctly labeled it as neutral.  
+
+Ambiguous verses were particularly challenging, with some classifications varying between zero-shot and few-shot. Take Proverbs 27:6—*"Faithful are the wounds of a friend, but deceitful are the kisses of an enemy."* The zero-shot model classified it as negative, likely focusing on the words “wounds” and “deceitful,” whereas the few-shot model recognized the deeper meaning and labeled it as positive. This suggests that without examples to guide interpretation, the model struggles to capture underlying sentiment in paradoxical or context-heavy statements. However, when sentiment was more extreme, such as in *"Blessed shall he be who takes your little ones and dashes them against the rock!"*, both approaches accurately classified it as negative.  
+
+Ultimately, few-shot learning proved far more reliable, particularly for complex or nuanced religious texts. The additional context helped the model avoid misinterpretations and focus on classification rather than text completion. While zero-shot learning still worked for clearer statements, it often stumbled on verses that required deeper contextual understanding. A logical next step would be testing across different Bible translations or even fine-tuning a model specifically for religious texts to see if accuracy can be further improved.
+
 
 ### Predictive Model Experiment
 I wanted to see if it was possible to predict which translation a particular verse was from by using a trained neural network. Due to the similarity in semantics between versions. However, I think this is still worth pursuing.
