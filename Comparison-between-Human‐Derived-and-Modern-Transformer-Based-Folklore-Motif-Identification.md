@@ -15,18 +15,17 @@ This project aims to answer the question of how well modern transformer-based la
 
 
 # Progress made so far
-Describe what you've accomplished since the original proposal and remaining tasks.
 
-First, I identified and collected the data, before processing it.  Furthermore, all experiemntal results yielding quantitive values have been conducted for all three models used.
+## Approach
+This project aims to build upon the work conducted by Karsdorp and Bosch in their 2013 paper "Identifying motifs in folktales using topic models".
 
-# Approach
 Main approach: Clearly describe the techniques and models you are using. Include key equations, figures, or diagrams if helpful (though time-consuming figures can be deferred to the final report).
 
-Baselines: Describe the baselines you are using for comparison. If it is a standard/common/well-established approach, you may reference existing work instead of providing extensive details.
+The methods used as the baseline will be the tf-idf and the L-LDA model.  I will compute the evaluation metrics for the tf-idf model in addition to the new transformer-based model.  I believe that this model provides a good baseline as it uses more simple statistical methods.  The Karsdorp and Bosch paper established that modeling could be used for such a task, and I want to set a baseline that is a simple model.  The L-LDA model provides a good additional baseline as it was the previous standard of topic modeling when Karsdorp and Bosch conducted their research.  Tf-idf modeling presents another good baseline as it uses pure word frequency to determine topic relevance and does no learning. The two previous methods will be contrasted with the modern BERTopic model and its performance.  By doing so, I hope to gain a better understanding of how modern, more advanced models perform on motif identification and classification tasks.
 
 Novelty: If any part of your approach is original, explicitly highlight what is new and how it differs from prior work. Provide proper citations for models or techniques that are not yours.
 
-# Experiments
+## Experiments
 Data
 * Describe the dataset(s) you are using.
 * Provide references and explain why the dataset is appropriate for your task.
@@ -44,9 +43,5 @@ Results
 * Use tables or plots to compare different results and baselines.
 * If your results are preliminary, discuss what you expect to improve or refine.
 
-# Remaining Tasks
-Outline the remaining work you plan to complete in the next one to two weeks.
-
-Prioritize tasks that are essential for your final presentation and report.
-
-If applicable, briefly mention any additional experiments, refinements, or analyses you intend to conduct.
+## Remaining Tasks
+In the remaining few weeks, I intend to further investigate the differences between the motifs identified by the models and those identified by humans in the ATU index.  This will likely include visualizations related to cluster similarity, and additional literature related to differences in human topic identification and machine topic identification.  I also hope to gain a better understanding of how motifs from different cultures are represented in the model.  For example, I intend to look into whether cultural aspects of a tale, including region-specific names or other proper nouns, affect the ways in which the model identifies motifs (i.e. assigning tales with German names to motifs more common in German folklore).  It would also be interesting to investigate if the model performs better on motifs from certain cultures.
