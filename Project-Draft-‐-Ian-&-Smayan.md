@@ -58,13 +58,32 @@ Topic 1: Politics
 
 ![image](https://github.com/user-attachments/assets/8b7479a4-7d41-4897-bb57-d246ab031a63)
 
+![image](https://github.com/user-attachments/assets/3aeac720-13cf-4d84-9dde-c070e49b7a00)
+
 ![image](https://github.com/user-attachments/assets/3094ee2b-db82-4f50-a4b6-4a84acede02e)
 
+![image](https://github.com/user-attachments/assets/6752c74d-add5-4e40-8867-d9e9fb9bbf9d)
 
 Topic 2: Simple sentences
 
+![image](https://github.com/user-attachments/assets/25124cd0-6404-4245-b822-f6251af4b5e6)
+
+![image](https://github.com/user-attachments/assets/10ad1bb8-ad4a-40ac-a9aa-a1ac7aa216f7)
+
+![image](https://github.com/user-attachments/assets/bce1336a-1f0d-40d8-b65a-930877b51817)
+
+![image](https://github.com/user-attachments/assets/8c107419-545a-400a-9b55-b96d27e34f99)
 
 Topic 3: Science
+
+![image](https://github.com/user-attachments/assets/5f10f01a-2663-48ce-9245-791d946434a2)
+
+![image](https://github.com/user-attachments/assets/d4a9196b-0337-48f0-b3aa-f6452250aeb2)
+
+![image](https://github.com/user-attachments/assets/b57583df-5a8d-412b-8765-c3d0dd602821)
+
+![image](https://github.com/user-attachments/assets/cbe23244-a2f4-42c1-a7f0-499ef624e187)
+
 
 * **Data**
   * Describe the dataset(s) you are using.
