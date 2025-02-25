@@ -59,7 +59,7 @@ Below is a visualization of VQ, where each datapoint is mapped to its closest re
   * We trained the discriminator using Google Colab’s T4 GPU and the TripAdvisor dataset. We used an 80/20 split of all the human and AI-generated sentences. We started with the pre-trained BERT-based-uncased model, which is also a transformer-based language model with 12 layers, 12 attention heads in each layer, vocabulary/token size 30,522. We used 3 training epochs, batch size of 8, and weight decay 0.01. 
 
 * **Results**
-  * The information loss model has an evaluation loss MSE score of 0.0758. Since the similarity scores are on a scale of 0 to 1, the MSE indicates decent performance. Below is a comparison of the improvement before and after fine-tuning. These sentence pairs are arranged in order of expected similarity, and are presented with their similarity scores before and after fine-tuning. 
+  * The information loss model has an evaluation loss MSE score of 0.0758. Since the similarity scores are on a scale of 0 to 1, the MSE indicates decent performance. Below is a comparison of the improvement before and after fine-tuning. These sentence pairs are arranged in order of expected similarity, and are presented with their similarity scores before and after fine-tuning. Notably, despite the structural similarity of the 4th pair, it's correct scored as having almost no similarity.
     + ("The dog chased the cat.", "The cat was chased by the dog") | 0.01862064152956009 | 0.899785041809082
 
     + ("The dog chased the cat.", "The dog was chased by the dog") | 0.017950563132762908 | 0.5314149379730224
