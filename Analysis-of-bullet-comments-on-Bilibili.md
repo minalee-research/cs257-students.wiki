@@ -54,8 +54,9 @@ Parameters: the training batch size is 8, the number of training epochs is 3, an
 On the one hand, the current bullet comment model is still far from well-trained. I aim for around 50k bullet comments as the final size of my dataset. For model architecture, I will seek to improve my model via either a better training device or fine-tuning on existing pre-trained models.
 On the other hand, I haven't started work on training the model in the direction of meme detection and context recognition. I will probably analyze patterns of some common bullet comment features (e.g., typing with space between each character or special usage of punctuation marks) and see whether this language model could capture the features with suitable instructions.
 
-##Appendix
+## Appendix
 Some sample bullet comments:
+
 发量令人羡慕……！
 2024年11月11日
 我只能说nb！！！
