@@ -60,18 +60,31 @@ Source code for the bullet comment capturer and the primary bullet comment model
 Some sample bullet comments:
 
 发量令人羡慕……！
+
 2024年11月11日
+
 我只能说nb！！！
+
 up主一直在陪笑
-[ohh] [ohh]
+
+[ohh] [ohh] (probably an emoji symbol)
+
 这是他们生活了一辈子的家园啊。。。谁愿意自己的家园变成这样呢
+
 花西子币时代烤糊
+
 2023年底回来考古，真结局，动画基本按照漫画拍的
+
 说低，你跟刚才2.5甚至树林里5-10的比，0.26肯定算低，相对的
+
 23年新人准备了解一下这两个比我大的老古董
+
 不是，过分了哦，打人不打脸，骂人不揭短。。
+
 这比九出十三归还厉害
+
 "[0.1,0.01,""1-1"",9,"".     .::ivVOmU,           :c;:.   ,..c.,,::,.. :KqU5vzscz:.,::;::::.,zCGz,.i        ;sc1qqgL;s$Z             "",0,0,0.1,0.47,500,0,true,""黑体"",1]" (the square brackets indicates that it is a list object, which means it's a styled bullet comment with special font and size)
+
 【伪装学渣】一起去啊，去更远的地方！
 
 
