@@ -26,6 +26,67 @@ To explore this, we analyze GPT-2’s internal activations to determine how ling
 
 ## Approach
 
+**Fine-tuning & Complexity Controlling**
+
+We fine-tune a pre-trained GPT-2 model (114M parameters) to explicitly control linguistic complexity. Following the controlled text generation approach used in the CTRL model (Keskar et al., 2019), we introduce two control tokens—[BABY] for simpler text and [ADULT] for more complex text. Each sentence from the BabyLM dataset is prepended with the [BABY] token, while sentences from the Wikipedia corpus are prepended with the [ADULT] token. This enables the model to adjust its output complexity based on the control token - allowing us to directly manipulate language complexity through prompting.
+To ensure balanced training, we use approximately 1.5 million tokens from each dataset and structure fine-tuning in two sequential phases—first training on the [BABY] sentences, followed by the [ADULT] sentences. We fine-tune the model for 3 epochs with a batch size of 8 on Google Colab using A100 GPUs. 
+
+**Experimental Methodology: **
+
+Experiment 1:
+
+In Experiment 1, we perform activation patching by systematically swapping activations across different layers within GPT-2’s transformer architecture using TransformerLens, a state-of-the-art library for mechanistic interpretability.
+Our goal is to evaluate how injecting activations from a forward pass of our fine-tuned model on an "adult" prompt(e.g., "[ADULT] Dogs like to play!") affects the per-token prediction complexity of an equivalent "baby" prompt(e.g., "[BABY] Dogs like to play!")—and vice versa.
+
+To ensure a fair comparison, the prompts remain identical except for the control token at the beginning of the sentence. This allows us to isolate the effect of activation patching and determine whether it truly influences the complexity of the output.
+
+It is important to note that activation patching is purely an inference-time process—we are not modifying the model’s weights in any way. Instead, we first store activations from separate forward passes of the model, and then conduct a new forward pass while injecting activations from one stored pass into another.
+
+Using TransformerLens, we can systematically patch individual activations while keeping all other activations unchanged. This enables us to obtain a precise estimate of how each activation contributes to the model’s encoding of linguistic complexity. By analyzing these effects across different layers and components, we aim to pinpoint where and how GPT-2 encodes lexical and syntactic complexity.
+
+**How do we measure shifts in complexity?**
+
+When we perform a forward pass of a prompt, such as "[ADULT] Dogs like", we obtain the logits associated with each token in the sequence. These logits represent the model’s predicted probability distribution over possible next tokens. For example:
+Given the token "Dogs", the model might assign the highest probability to words like "are" or "like" etc.
+Given the token "like", (and the previous tokens in the prompt) the model might then predict words like "cheese" or "socializing" as the most likely continuations.
+
+To quantify changes in complexity, we compare the top 10 predicted logits for each token in the sequence across both prompts—one using the [ADULT] control token and one using the [BABY] control token. Importantly, we ignore the logits associated with the control tokens themselves, as they are only used for conditioning and do not contribute directly to content generation.
+
+**Complexity Metric**
+
+To compare the complexity difference between two prompts (e.g., "[ADULT] Dogs like" and "[BABY] Dogs like"), we analyze the predicted token distributions using a frequency-based complexity score:
+
+1. We retrieve the top 10 candidate completions for each token in the sequence based on model logits.
+2. We filter out punctuation, white-spaces or special characters like “\n” (new-line)
+3. For the valid words out of the top 10 candidate words, C(w) = -\log_{10} \left( f(w) + 10^{-9} \right), we compute a frequency score C(w). The frequency value f(w) is computed using the word frequency python library, which estimates how rare a word is based on its prevalence in google books, wikipedia etc. Lower frequency/ rarer words get a higher “complexity score” .
+4. We average this score across the candidate words for each token 
+5. We then aggregate these scores the prompt  and take its average to get a final complexity value  
+
+We observe that including the [ADULT] tag consistently increases the complexity value as compared to the [BABY] tag for the same prompt. By conditioning on [ADULT], we observe the model learns to favor more complex, lower-frequency words. Likewise, the [BABY] token biases the model toward simpler, high-frequency words.
+
+With this, we get a quantitative way to compare the complexity of two identical prompts with different control tokens. 
+
+At a high-level, we perform two types of patching sub-experiments (for experiment 1):
+
+**1) [ADULT] → [BABY] Patch**
+The first is where we take the activations of an [ADULT] forward-pass and patch them into a [BABY] forward-pass and measure the difference in complexity, using the score above, between the unpatched and patched outputs. 
+
+**2) [BABY] → [ADULT] Patch**
+
+The second is exactly the same except we take the activations of an [BABY]  forward-pass and patch them into a [ADULT] forward-pass.
+Importantly, for both experiments, we need a pre-patching baseline: we compute the complexity score for both prompts as the first step in both experiments. For each experiment, we rescale the baseline scores as follows:
+
+1) [ADULT] → [BABY] Patch
+The [BABY] baseline = 0 (simpler language).
+The [ADULT] baseline = 1 (higher complexity).
+Thus, if we patch the baby prompt and the score for one layer is higher than 0 it means the predictions are more complex. If it is less than 0 then the complexity decreased.
+
+2) [BABY] → [ADULT] Patch
+The [BABY] baseline = -1 (simpler language).
+The [ADULT] baseline = 0 (higher complexity).
+
+We will explain what layers we patched in the Experiments section. 
+
 **Experiment 2:**
 
 In **Experiment 2**, we test the hypothesis that activations for simple language are consistently and distinctively different from those for complex language. We first estimate a "complexity difference vector" by computing the activation difference between complex ([ADULT]) and simple ([BABY]) prompts. We then add this vector to activations from simple prompts to see if it systematically increases the complexity of the generated outputs.
