@@ -1,4 +1,4 @@
-`#tag1`, `#tag2`, ... _(Add relevant tags to categorize your project.)_
+`#Creativity`
 
 Illia Voloshyn, Miles Brown
 # Abstract
@@ -7,23 +7,18 @@ _(~3–5 sentences, max 150 words)_
 
 Your abstract should:
 
-* Motivate the problem (Why is this problem important?)
-* Describe your goals (What are you trying to achieve?)
-* Highlight key findings (What have you discovered so far?)
-
-Since your project is still in progress, it’s fine if your findings are incomplete. However, try to frame your work in a concise, high-level, and convincing way.
+The debate over whether LLMs can truly exhibit creativity or merely reproduce information from their training data has significant implications for the creative industry. Our project aims to explore this question by assessing the extent to which LLMs demonstrate genuine creativity. To do this, we are utilizing two methods that assess different aspects of creativity: novelty–the model’s ability to combine concepts in ways not explicitly present in its training data–and effectiveness–the capacity to communicate ideas in a clear and meaningful way. These two scores serve as benchmarks for the next phase of our project, where we utilize prompting techniques to enhance the model’s creativity across both dimensions.
 
 # What this project is about
 
 _(~300 words; guideline, not a hard limit--adjust as necessary)_
 
-Provide a clear, self-contained explanation of your project. While you can reuse parts of your project proposal (e.g., goal, task, data, methods, etc.), ensure the content is understandable by a broader audience.
+LLMs have seamlessly integrated into everyday life, transforming how we tackle everything from crafting routine emails to pushing the boundaries of creativity in fields such as story composition, where AI is now a powerful collaborator in such processes. To produce compelling and original creative works, these models must possess the ability to generate ideas that are not only innovative but also resonate with human imagination and emotion. This concept motivates the foundation of our project: if an LLM can effectively assess its own creativity, it can iteratively refine its outputs until it produces a truly creative and high-quality result. 
 
-* Explain the motivation for your project.
-* Clearly define the task and scope.
-* Outline the data and methodology at a high level.
+For this to be achievable, the model must be capable of distinguishing between something that is genuinely creative and an original piece that lacks meaning or coherence. Creativity is not merely about novelty; it also requires relevance, depth, and the ability to evoke thought or emotion. Therefore, to succeed in our task, we had to ensure that the LLM could create something both novel and meaningful. This led us to develop our two pronged approach: DJ search and an LLM based evaluation. 
 
-Ideally, anyone in this class—or even those with limited exposure to NLP, outside of this class—would be able to understand your work.
+The first, DJ search, tests the n-grams to to determine whether the LLM is generating something truly novel. However, this approach alone cannot prevent the model from generating original but nonsensical content. This is where the second method comes into play. The LLM-based evaluation assesses short stories using a set of questions inspired by the Torrance Test for Creative Thinking (TTCT), which measures four key dimensions of creativity: Fluency, Originality, Elaboration, and Flexibility. By combining these two methods, we can evaluate both the novelty and the meaningfulness of the LLM’s outputs. This dual approach then allows us to refine prompts given to the LLM to attempt to iteratively improve its performance on both metrics.
+
 
 # Progress made so far
 
