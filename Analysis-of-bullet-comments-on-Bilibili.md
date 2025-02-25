@@ -48,6 +48,8 @@ A surprising fact is that the model seems to capture some simple features for bu
 
 For sentiment analysis, the model is able to produce the sentence with the expected sentiment via loops, but it seems that the model has not understand to fit into the context - it just received the negative feedback that prevent it from producing ones with the wrong mood.
 
+Parameters: the training batch size is 8, the number of training epochs is 3, and current loss of the model on the traning data is 0.855100.
+
 ## Remaining tasks
 On the one hand, the current bullet comment model is still far from well-trained. I aim for around 50k bullet comments as the final size of my dataset. For model architecture, I will seek to improve my model via either a better training device or fine-tuning on existing pre-trained models.
 On the other hand, I haven't started work on training the model in the direction of meme detection and context recognition. I will probably analyze patterns of some common bullet comment features (e.g., typing with space between each character or special usage of punctuation marks) and see whether this language model could capture the features with suitable instructions.
