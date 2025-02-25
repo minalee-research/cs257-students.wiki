@@ -39,11 +39,11 @@ Activation patching is an existing interpretability technique for identifying wh
 
 One solution is attribution patching. Attribution patching (https://www.neelnanda.io/mechanistic-interpretability/attribution-patching) is a technique that uses a first order Taylor expansion to approximate activation patching. Viewing the metric $m$ as a function of the activation location $a$, we approximate
 
-$$m(x_{clean} | do(a = a_{patch}) - m(x_{clean})\approx \nabla_am|_{a = a_{clean}}(a_{patch} - a_{clean})$$.
+$m(x_{clean} | do(a = a_{patch}) - m(x_{clean})\approx \nabla_am|_{a = a_{clean}}(a_{patch} - a_{clean})$.
 
 A special case of activation patching is zero ablation, where we intervene on a forward pass by simply replacing activations by a zero vector. The goal of this intervention is to simulate the effect of the activation not being active. Often times, the more appropriate ablation would be mean ablation (set the activation to its mean over some set of training examples), since that better simulates the activation not responding to the input. However, in the case of SAE latents, their activations are extremely sparse by design (a latent has a non-zero activation more than 1% of the time would be a very high frequency latent), so setting a latent activation to zero is most principled for simulating the activation not responding to the input. The attribution patching approximation for zero ablation reads as 
 
-$$m(x_{clean}) - m(x_{clean} | do(a = 0)\approx \nabla_am|_{a = a_{clean}}(a_{clean})$$
+$m(x_{clean}) - m(x_{clean} | do(a = 0)\approx \nabla_am|_{a = a_{clean}}(a_{clean})$
 
 _(~300 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)_
 
