@@ -140,3 +140,4 @@ The fixed CI with equal weights (0.3, 0.3, 0.3) serves as a baseline, compared t
 2. Scale to 200-text comparison (~2 hours), correlating with simulated human scores.
 3. Integrate Reddit data (~1M words) for conversational domain.
 4. Fix attribution (`IntegratedGradients`).
+5. Replace the fixed weight model with a weighted regression model; wherein the weights are trained on the constrastive inputs
