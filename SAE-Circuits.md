@@ -24,7 +24,6 @@ That said, the basic science of SAE circuits is not entirely clear. The task of 
 By understand, we mean general observations about the typical features of the three relationships, as well as in-depth case studies of relationships that can help explain the SAE circuit better.
 
 The main technique we use is attribution patching. Attribution patching is an inexpensive way to measure the effect of earlier nodes on later nodes (made more precise in experiments) using only a single forward and single backward pass through the model. So far, all analysis has been made on the example input "The Eiffel Tower is in Paris". Attribution patching as a first step is a useful heuristic in that it gives a signal for all significant relationships in the SAE circuit, which can help guide further investigation like manually inspecting certain latent-to-latent relationships.
-_(~300 words; guideline, not a hard limit--adjust as necessary)_
 
 # Progress made so far
 So far, we have built an efficient implementation for computing attributions (attribution patching) between all nodes in the SAE circuit (built off of https://arena-chapter1-transformer-interp.streamlit.app/[1.3.2]_Interpretability_with_SAEs). The implementation is geared towards the efficient computation and storage of sparse Jacobians. This basic tooling means that all that remains is to conduct analysis -- we can compute attributions between any SAE latents on any input example with this tooling.
@@ -72,7 +71,7 @@ Often, a more appropriate ablation would be mean ablation (setting the activatio
 
 The attribution patching approximation for zero ablation is:
 
-$$m(x_{clean}) - m(x_{clean} | do(a = 0)) \approx \nabla_a m|_{a = a_{clean}} \cdot a_{clean}$$
+$$m(x_{clean}) - m(x_{clean} | do(a = 0)) \approx (\nabla_{a = a_{clean}}m)(a_{clean})$$
 
 This formulation allows us to efficiently estimate the effect of zeroing out specific activations without performing separate forward passes for each one.
 
