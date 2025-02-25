@@ -67,12 +67,13 @@ The dataset outlined above was used for all of our experiments.
 
 ## Remaining tasks
 
-The next phase of the project focuses on extending classification to predicting both primary and secondary types, requiring adaptation to multi-label classification methods. We will implement transformer-based models like BERT and sequence-aware architectures like BiLSTM with attention, comparing their performance in multi-label settings. Our final goal is to analyze model behavior, assess trade-offs, and classify 'em all! 
+The next phase of the project focuses on extending classification to predicting both primary and secondary types, requiring adaptation to multi-label classification methods. We will implement transformer-based models like BERT and sequence-aware architectures like BiLSTM with attention and compare their performance in multi-label settings. We will also fine-tune hyperparameters to optimize performance for our best-performing models. Our final goal is to analyze model behavior, assess accuracy vs. runtime trade-offs, and classify 'em all!
 
 In the next 1-2 weeks we will:
- - Refactor initial experiments
- - Improve single-type classification accuracy (if possible).
  - Implement BERT and BiLSTM for multi-label classification
  - Continue to experiment with batch sizes, learning rates, and other hyperparameters to find the best-performing configurations
- - Evaluate the finalized models (i.e., using F1-score)
+ - Evaluate the finalized models
+   - We will use metrics including F1-score, validation set accuracy, etc. We will also identify patterns in classification failures to better understand which features of the dataset are more challenging for the model to interpret.
  - Complete the final comparisons and reporting
+
+Using a fine-tuned version of BERT, we achieve our current highest validation accuracy of ~60%. By implementing these approaches in the coming weeks, our goal is to achieve single- and multi-type classification accuracy rates of over 80%. We anticipate that experimenting with approaches that extend upon our current successes, such as using other models in the BERT family (RoBERTa, SBERT), investigating the impact of sequence-aware architectures with bidirectional LSTMs, and tweaking hyperparameters, will contribute to the desired accuracy improvement.
