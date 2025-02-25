@@ -55,24 +55,6 @@ This section details your approach to the problem.
 
 ## Experiments
 
-_(~300–800 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)_
-
-Your experiments should cover the following:
-
-* **Data**
-  * Describe the dataset(s) you are using.
-  * Provide references and explain why the dataset is appropriate for your task.
-  * Clearly describe the task associated with the dataset.
-* **Evaluation method**
-  * Define the evaluation metric(s) you are using.
-  * Provide any necessary details to understand your evaluation.
-* **Experimental details**
-  * Explain how you ran your experiments, including model configurations, hyperparameters, training setup, and hardware specifications if relevant.
-* **Results**
-  * Report quantitative or qualitative results collected so far.
-  * Use tables or plots to compare different results and baselines.
-  * If your results are preliminary, discuss what you expect to improve or refine.
-
 #### Data  
 For this experiment, we use the **CoAuthor: Human-AI Collaborative Writing Dataset**, which consists of 1,447 writing sessions. The analysis focuses specifically on the `currentDoc` and `currentSuggestions` fields, which contain human-authored prompts and AI-generated responses.  
 
