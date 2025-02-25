@@ -101,22 +101,20 @@ No techniques used in this paper are novel. Attribution patching is credited to 
 All experiments so far have been done with two pretrained SAEs for the first and third layer residual streams of GPT-2 small. 
 So far, the only data used is the single training example "The Eiffel Tower is in Paris".
 
-Evaluation method: looking at autointerp and top activating examples.
+After computing attributions as describe in Approach, we create 3 plots for latent-to-latent, latent-to-token, and logit-to-latent. Visual inspection of these plots suggests methods for further evaluation. For example, we observe a "staircase" pattern in the latent-to-latent attributions plot where the vast majority of attributions are between latents with the same token position. Hence, we filter for latent-to-latent attributions above an attribution theshold between pairs of latents with different token positions. By appropriately choosing the attribution threshold, we are able to isolate just a few interesting examples of off-token latent pairs. We then compare these pairs with their autointerp explanations and top activating examples. 
+
+For latent-to-token and logit-to-latent, we expect them both to have distinct evaluation methods as suggested by their plots (TO-DO).
+
+## Experimental Details
+We use the sae_lens library with its HookedSAETransformer class for GPT-2 small to run experiments. The SAEs are pre-trained residual stream SAEs for GPT-2 small, available within sae_lens. We also use Neuronpedia dashboards to visualize features, which provide important information such as autointerp explanations, top activating examples, top/bottom logits (given by unembedding matrix applied to latent's decoder direction), and activation density for all latents in our pre-trained residual stream SAEs. 
+
+Attribution patching is done via the `torch.func.jacrev` wrapper, which allows us to take custom Jacobians with respect to activations (not parameters!) in the model and SAEs. While the direct approach for computing latent to latent activations would be a $d_{sae}xd_{sae}$ Jacobian, we utilize the fact that if either the upstream or downstream latent has a zero activation, the derivative between them will be zero. Since activations are almost always zero, this means the Jacobian will be highly sparse and computing the entire Jacobian would be wasteful. Hence, we implement this with a SparseTensor class, which stores a sparse tensor as a triple `(nonzero_activations, nonzero_indices, shape)`. 
+
+## Results
+Here is the latent-to-latent attribution plot:
+![image](https://github.com/user-attachments/assets/cbe6046f-7b48-4786-aa54-808535675610)
 
 
-_(~300–800 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)_
-
-Your experiments should cover the following:
-
-* **Data**
-  * Describe the dataset(s) you are using.
-  * Provide references and explain why the dataset is appropriate for your task.
-  * Clearly describe the task associated with the dataset.
-* **Evaluation method**
-  * Define the evaluation metric(s) you are using.
-  * Provide any necessary details to understand your evaluation.
-* **Experimental details**
-  * Explain how you ran your experiments, including model configurations, hyperparameters, training setup, and hardware specifications if relevant.
 * **Results**
   * Report quantitative or qualitative results collected so far.
   * Use tables or plots to compare different results and baselines.
