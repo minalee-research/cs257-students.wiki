@@ -1,8 +1,8 @@
 **PLEASE DO NOT MODIFY THIS PAGE!**
 
-`#tag1`, `#tag2`, ... _(Add relevant tags to categorize your project.)_
+`#Interpretability`
 
-Name 1, Name 2, Name 3 _(List all members in the project.)_
+Aditya Singh
 
 # Abstract
 
@@ -35,6 +35,7 @@ As a second step, we have analyzed six case-studies of particularly interesting 
 relationship, while for others the bigram relationship comes across as surprising.
 
 ## Approach
+Activation patching is an existing interpretability technique for identifying which model activations are most important for determining model behavior between two similar prompts that differ in a key detail (https://www.neelnanda.io/mechanistic-interpretability/attribution-patching). Given a clean prompt $x$
 
 _(~300 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)_
 
