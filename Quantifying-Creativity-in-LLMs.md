@@ -52,7 +52,7 @@ These metrics are aggregated in two ways:
    
 2. **Trained Model**: A CompositeRegressor averages [N, C, CT] per text, trained on 471 GPT-4-judged pairs with contrastive loss (margin=0.1), using a 3-layer MLP (3→16→16→1).
 
-Text is segmented using SpaCy with custom `\n\n` rules, and the model is trained with contrastive pairs judged by GPT-4 for creativity.
+Text is segmented using SpaCy with custom rules, and the model is trained with contrastive pairs judged by GPT-4 for creativity.
 
 ### Baselines
 
