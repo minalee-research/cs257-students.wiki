@@ -24,10 +24,6 @@ To explore this, we analyze GPT-2’s internal activations to determine how ling
 
 # Progress made so far
 
-Describe what you've accomplished since the original proposal and remaining tasks.
-
-Note that depending on your project type, you might want to modify the order of the contents (e.g., talk about metrics first instead of models, if your project is proposing a new metric). Please consider this template as a guideline, not a hard requirement.
-
 ## Approach
 
 **Experiment 2:**
