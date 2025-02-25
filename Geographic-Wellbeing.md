@@ -43,3 +43,15 @@ To obtain the sentence embeddings, I used the SBERT python module and the mpnet-
 1. The first order concern currently is to replicate the previous study's method to serve as comparison for our model. Their library is outdated so we need to replicate by following the procedure in their supplement.
 2. I mentioned that the previous study used ridge regression. That actually also use post-stratification to ensure that the Twitter and Gallup populations are comparable. In the study, the effect of adjusting for this was not significant, although we could also do this to add rigor.
 3. I also hope to use more advanced models such neural networks for supervised learning as an extension.
+
+
+#References
+SBERT. https://sbert.net/index.html
+
+Graham, Carol (2021). Making well-being a policy priority: Lessons from the 2021 World Happiness Report. https://www.brookings.edu/articles/making-well-being-a-policy-priority-lessons-from-the-2021-world-happiness-report/
+
+Jaidka, K., Giorgi, S., Schwartz, H. A., Kern, M. L., Ungar, L. H., & Eichstaedt, J. C. (2020). Estimating geographic subjective well-being from Twitter: A comparison of dictionary and data-driven language methods. Proceedings of the National Academy of Sciences, 117(19), 10165-10171.
+
+Z. Cheng, J. Caverlee, and K. Lee. You Are Where You Tweet: A Content-Based Approach to Geo-locating Twitter Users. In Proceeding of the 19th ACM Conference on Information and Knowledge Management (CIKM), Toronto, Oct 2010.
+
+County Health Rankings. https://www.countyhealthrankings.org/
