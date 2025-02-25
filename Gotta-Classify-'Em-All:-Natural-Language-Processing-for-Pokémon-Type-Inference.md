@@ -8,7 +8,7 @@ Predicting a Pokémon's type based on its Pokédex entry is a challenging single
 
 Beyond just the mechanics, this problem is inherently fun: can we predict the types of newly leaked Pokémon before they're officially revealed? Can we take characters from TV shows, movies, or other media and classify them as if they were Pokémon? We aim to find the best approach while also exploring the creative and unexpected ways type classification can be applied beyond just the games. 
 
-Thus far, our best model has achieved an accuracy of 60% - using 
+Thus far, our best model has achieved an accuracy of 60% - using a fine-tuned implementation of BERT.
 
 # What this project is about
 
