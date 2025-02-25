@@ -54,6 +54,7 @@ Username and Bio | 71.0% | 79.4%
 Location | 47.5% | 48.7%
 
 </div></b>
+
 - Results are based off testing on 500 tweets out-of-sample.
 - The base model, which relies solely on tweet text, performs modestly—only slightly better than chance for a three-class problem.
 - When used individually, both username and bio improve accuracy noticeably compared to the base model. More importantly, when these two metadata fields are combined, they work synergistically, and improve the out-of-sample accuracy to nearly 80%. This suggests that the linguistic patterns or personal identifiers in usernames and bios are strong indicators of gender in the dataset.
