@@ -17,9 +17,9 @@ Sparse autoencoder (SAE) circuits have emerged as a promising tool for understan
 Large language models are reaching human-level performance in many different areas, yet their inner working often remain opaque. The field of interpretability aims to better understand how large language models work. Prior interpretability work used units such as neurons or attention heads as the basic building blocks of reasoning about language model behavior. However, such units can be difficult to interpret, since they may respond to several different features in the data. On the other hand, sparse autoencoders (SAEs) have emerged as a technique to reconstruct a model's activations into a more interpretable "dictionary" of features. The SAE activations are called latents. The hope is then that each latent corresponds to exactly one human-interpretable feature (for example, a particular subject matter or grammatical structure). Over ~the past year, an attempt has been made to use SAE latents as the basic units of reasoning about language model behavior, since by construction they tend to be more interpretable. By an SAE circuit, we mean any arrangement of latents that seem to come together in a meaningful way to help the LLM perform a task.
 
 That said, the basic science of SAE circuits is not entirely clear. The task of this project is to better understand three types of relationships within an SAE circuit:
-   -- Latent‐to‐Latent: How latents in earlier layers influence latents in later layers.
-   -- Latent‐to‐Token: How input tokens affect latents.
-   -- Latent‐to‐Logit: How each latent ultimately affects the model’s predicted vocabulary logits.
+- Latent‐to‐latent: How latents in earlier layers influence latents in later layers.
+- Latent‐to‐token: How input tokens affect latents.
+- Latent‐to‐logit: How each latent ultimately affects the model’s predicted vocabulary logits.
 
 By understand, we mean general observations about the typical features of the three relationships, as well as in-depth case studies of relationships that can help explain the SAE circuit better.
 
