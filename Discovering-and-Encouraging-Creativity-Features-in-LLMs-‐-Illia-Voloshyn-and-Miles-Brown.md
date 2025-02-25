@@ -7,8 +7,6 @@ The debate over whether LLMs can truly exhibit creativity or merely reproduce in
 
 # What this project is about
 
-_(~300 words; guideline, not a hard limit--adjust as necessary)_
-
 LLMs have seamlessly integrated into everyday life, transforming how we tackle everything from crafting routine emails to pushing the boundaries of creativity in fields such as story composition, where AI is now a powerful collaborator in such processes. To produce compelling and original creative works, these models must possess the ability to generate ideas that are not only innovative but also resonate with human imagination and emotion. This concept motivates the foundation of our project: if an LLM can effectively assess its own creativity, it can iteratively refine its outputs until it produces a truly creative and high-quality result. 
 
 For this to be achievable, the model must be capable of distinguishing between something that is genuinely creative and an original piece that lacks meaning or coherence. Creativity is not merely about novelty; it also requires relevance, depth, and the ability to evoke thought or emotion. Therefore, to succeed in our task, we had to ensure that the LLM could create something both novel and meaningful. This led us to develop our two pronged approach: DJ search and an LLM based evaluation. 
