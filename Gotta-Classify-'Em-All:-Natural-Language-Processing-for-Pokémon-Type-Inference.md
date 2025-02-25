@@ -73,7 +73,7 @@ In the next 1-2 weeks we will:
  - Implement BERT and BiLSTM for multi-label classification
  - Continue to experiment with batch sizes, learning rates, and other hyperparameters to find the best-performing configurations
  - Evaluate the finalized models
-   - We will use metrics including F1-score, validation set accuracy, etc. We will also identify patterns in classification failures to better understand which features of the dataset are more challenging for the model to interpret.
- - Complete the final comparisons and reporting
+   - In addition to validation set accuracy, we will use metrics including F1-score, precision, and recall. We will also identify patterns in classification failures to better understand which features of the dataset are more challenging for the model to interpret, allowing us to better understand which features are more important to the model in making predictions.
+ - Complete the final comparisons and report strengths and weaknesses of each approach with appropriate visualizations
 
-Using a fine-tuned version of BERT, we achieve our current highest validation accuracy of ~60%. By implementing these approaches in the coming weeks, our goal is to achieve single- and multi-type classification accuracy rates of over 80%. We anticipate that experimenting with approaches that extend upon our current successes, such as using other models in the BERT family (RoBERTa, SBERT), investigating the impact of sequence-aware architectures with bidirectional LSTMs, and tweaking hyperparameters, will contribute to the desired accuracy improvement.
+Using a fine-tuned version of BERT, we achieve our current highest validation accuracy of ~60%. By implementing these approaches in the coming weeks, our goal is to achieve single- and multi-type classification accuracy rates of over 80%. We anticipate that experimenting with approaches that extend upon our current successes, such as using other models in the BERT family (RoBERTa, SBERT), investigating the impact of sequence-aware architectures with bidirectional LSTMs, and tweaking hyperparameters, will contribute to the desired increase in accuracy.
