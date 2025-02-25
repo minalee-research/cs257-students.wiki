@@ -61,7 +61,7 @@ Similar to the Logistic model, we trained on an 80-20 train-test split, ensuring
 
 In the above training, Grid Search was performed to optimize the parameters.
 
-## Progress Report:
+## More Detail on Progress Report, using Code Output:
 
 We've already completed all of the above experiments, and basically 100% of what we set as our primary goal in the project proposal. Though we see more room for improvement in our performance metrics, and that is what we will be working on next.
 
