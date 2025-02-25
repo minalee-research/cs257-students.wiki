@@ -1,18 +1,10 @@
-`#tag1`, `#tag2`, ... _(Add relevant tags to categorize your project.)_
+#application, #task, #tool-calling
 
 Preston Thiele
 
 # Abstract
 
-_(~3–5 sentences, max 150 words)_
-
-Your abstract should:
-
-* Motivate the problem (Why is this problem important?)
-* Describe your goals (What are you trying to achieve?)
-* Highlight key findings (What have you discovered so far?)
-
-Since your project is still in progress, it’s fine if your findings are incomplete. However, try to frame your work in a concise, high-level, and convincing way.
+Large language models (LLMs) hold promise for automating complex, real-world tasks via programmatic APIs. In my project I evaluate how well the Llama-3.1-8B-Instruct model performs on the AppWorld benchmark which simulates real applications and provides a dataset consisting of tasks and unit tests for evaluation of model performance. I utilize a ReACT (Reasoning and Action) agent framework and explore how LoRA (Low-Rank Adaptation) fine-tuning on the AppWorld API documentation and distillation on output from a larger Llama-3.1-70B-Instruct model improves agent performance on the AppWorld benchmarks. Further, I experiment with various zero, one, and few-shot prompting techniques on the base Llama model to explore how they impact performance. Preliminary findings suggest that prompting techniques alone are insufficient for consistent success on complex tasks. However, both fine-tuning on AppWorld API documentation and distillation on the larger Llama model substantially improves model performance on tasks and reduce syntactic errors in the model's code output.
 
 # What this project is about
 
