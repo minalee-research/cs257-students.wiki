@@ -111,6 +111,8 @@ The fixed CI with equal weights (0.3, 0.3, 0.3) serves as a baseline, compared t
   - 20-Text Comparison: Fixed Mean=0.3959, Model Mean=2.1384, Pearson=-0.521 (p=0.018).
   - Fixed vs. Model Scores Scatter Plot: 
 ![model_vs_fixed_comparison](https://github.com/user-attachments/assets/fb55e160-9339-4fcd-b26d-e886cafafd81)
+![model_vs_fixed_comparison_tech](https://github.com/user-attachments/assets/837de908-5708-4362-b13a-9c62b61f57a4)
+![model_vs_fixed_comparison_lit](https://github.com/user-attachments/assets/a1f49e16-2129-4f6b-966e-9a329b8a0165)
 
 - **Ablation**: Literary w/o C=0.3457; Technical w/o CT=0.3200.
 
