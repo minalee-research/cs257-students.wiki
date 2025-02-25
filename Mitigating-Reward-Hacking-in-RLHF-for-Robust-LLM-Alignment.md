@@ -29,11 +29,11 @@ Since the original proposal, we have successfully integrated causal inference in
 
 We modified the standard RLHF reward model and propose causal reward modeling (CRM) which incorporats an MMD-based loss term into its training objective. This term minimizes the discrepancy between reward predictions across different bins of spurious factors, effectively reducing biases like sycophancy, length bias, concept bias, and discrimination.
 
-Specifically, CRM leverages a causal diagram where $Z$ (e.g., response length) is a spurious factor. The key insight is to enforce counterfactual invariance by making the learned reward model’s latent representation $f(T)$ independent of $Z$.
+Specifically, CRM leverages a causal diagram and represents the spurious factor as $Z$ (e.g., response length). The key insight is to enforce counterfactual invariance by making the learned reward model’s latent representation $f(T)$ independent of $Z$.
 
-In practice, $T$ can be decomposed into components $T_{Z,\perp}$, $T_{Z\wedge L}$, and $T_{L,\perp}$ based on their causal relationships with \(Z\) and the preference label $L$. Since $T_{L,\perp}$ does not causally affect $L$ and is independent of $Z$, the model must learn from features that are similarly invariant, mitigating spurious correlations.
+In practice, $T$ can be decomposed into the following three components, i.e., $T^{Z,\perp}$, $T^{Z\wedge L}$, and $T^{L,\perp}$ based on their causal relationships with $Z$ and the preference label $L$. Since $T^{L,\perp}$ does not causally affect $L$ and is independent of $Z$, the model must learn from these invariant features such that we can mitigate spurious correlations.
 
-The technique employs Maximum Mean Discrepancy (MMD) to ensure distributional invariance across different values (or bins) of $Z$. Concretely, MMD measures the difference between distributions $P$ and $Q$:
+Therefore, we propose to employ Maximum Mean Discrepancy (MMD) to ensure distributional invariance across different values (or bins) of $Z$. Concretely, MMD measures the difference between distributions $P$ and $Q$:
 
 $$
 MMD(P, Q, H_k) = sup_{f ∈ F} (E_{x∼P} [f(x)] - E_{y∼Q} [f(y)])^2
