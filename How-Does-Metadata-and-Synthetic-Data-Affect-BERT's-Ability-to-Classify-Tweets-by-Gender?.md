@@ -24,9 +24,9 @@ Our project utilizes BERT in two stages. We first fine-tune a tweet-only model, 
 
 ## Experiments 
 
-### Dataset
+## Dataset
 
-This project uses the Twitter User Gender Classification, available publicly on Kaggle, containing 13,804 rows of labeled demographic information including gender classification (male, female, and brand), username, bios, location, and various engagement metrics. This dataset is appropriate for our task because it provides a wide-range of profile information (further information is not available in publicly available datasets due to privacy restrictions) that can serve to understand what kind of variables are most influential in improving classification accuracy. Using this dataset, we derive demographic classification using tweet content as our baseline, to which we compare additional profile metadata metrics in order to evaluate and further improve our model. 
+This project uses the Twitter User Gender Classification, available publicly on Kaggle, containing 13,804 rows of labeled demographic information including gender classification (male, female, and brand), username, bios, location, and various engagement metrics. This dataset is appropriate for our task because it provides a wide-range of profile information (further information is not available in publicly available datasets due to privacy restrictions) that can serve to understand what kind of variables are most influential in improving classification accuracy. Using this dataset, we derive demographic classification using tweet content as our baseline, to which we compare additional profile metadata metrics in order to evaluate and further improve our model. For now, we only use 1000 rows of the dataset to train/validate the model and another 500 rows to test the model.
 
 ## Evaluation Method
 
@@ -54,7 +54,7 @@ Username and Bio | 71.0% | 79.4%
 Location | 47.5% | 48.7%
 
 </div></b>
-
+- Results are based off testing on 500 tweets out-of-sample.
 - The base model, which relies solely on tweet text, performs modestly—only slightly better than chance for a three-class problem.
 - When used individually, both username and bio improve accuracy noticeably compared to the base model. More importantly, when these two metadata fields are combined, they work synergistically, and improve the out-of-sample accuracy to nearly 80%. This suggests that the linguistic patterns or personal identifiers in usernames and bios are strong indicators of gender in the dataset.
 - In contrast, location metadata performs poorly, even below the base model. This implies that location either has a weak or non-existent correlation with gender in the dataset or that its signal is too noisy. Moreover, when location is added to username and bio (resulting in "All Metadata"), the in-sample accuracy is decent (70.0%) but the out-of-sample accuracy drops dramatically to 50.9%. This deterioration strongly suggests that location introduces noise.
