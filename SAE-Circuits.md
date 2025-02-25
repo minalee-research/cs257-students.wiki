@@ -62,7 +62,7 @@ One solution to the computational cost issue is attribution patching. Attributio
 
 Viewing the metric $m$ as a function of the activation location $a$, we approximate:
 
-$$m(x_{clean} | do(a = a_{patch})) - m(x_{clean}) \approx \nabla_a m|_{a = a_{clean}} \cdot (a_{patch} - a_{clean})$$
+$$m(x_{clean} | do(a = a_{patch})) - m(x_{clean}) \approx \frac{\partial m}{\partial a}|_{a = a_{clean}} \cdot (a_{patch} - a_{clean})$$
 
 ## Zero Ablation
 
