@@ -59,6 +59,40 @@ LightGBM is a gradient boosting framework optimized for speed and efficiency. We
 
 Similar to the Logistic model, we trained on an 80-20 train-test split, ensuring that we evaluate generalization performance on unseen data. Then, we come up with predictions of 3 day price direction and evaluate the prediction accuracy on the test split. We report an accuracy rate of .531 using Word2Vec vectors on a LightGBM model and .552 using BERT vectors on a LightGBM model.
 
+In the above training, Grid Search was performed to optimize the parameters.
+
+## Progress Report:
+
+We've already completed all of the above experiments, and basically 100% of what we set as our primary goal in the project proposal. Though we see more room for improvement in our performance metrics, and that is what we will be working on next.
+
+To begin, we plotted some data distributions.
+
+![image](https://github.com/user-attachments/assets/725f6ba3-2ebd-4dc8-9bcb-a69d27ab3dc5)
+
+![image](https://github.com/user-attachments/assets/06dcec8c-a676-4bd4-b4d0-1bcce8078235)
+
+We can see that the up and downs are mostly even, but not completely, therefore to negate some of this bias, we downsampled the larger set using random sampling without replacement to match the smaller set. This ensures that our binary classification model doesn't just uniformly predict the larger class's label. 
+
+Then we did some conversion of the price dataset's Date type, from utc to US Eastern time, then merged it with the news dataset which already had Date in Eastern time.
+
+Then we successfully generated bert and word2vec embeddings for each word and used average method to obtain embedding for each sentence. Then we have trained and finetuned the Logistic and LightGBM model for each embedding type. Here are their performance metrics, according to what we outlines in the proposal:
+
+Logistic:
+
+![image](https://github.com/user-attachments/assets/7e082c74-a18c-4901-bdff-349176c88162)
+
+LightGBM:
+
+![image](https://github.com/user-attachments/assets/12f81c53-4711-40d7-a203-021b9cf640c0)
+
+ARIMA:
+![image](https://github.com/user-attachments/assets/e7a9d7b6-aaae-4f96-a64b-26e1f0a00794)
+
+And yes, while our model does better than random guessing (0.54 > 0.5), it false short of the ARIMA model which has 0.6 accuracy. Therefore, although we've done 100% of the work outlined in our original proposal, we see room for more improvements as we completed our experiments.
+
 Remaining tasks
 
 Next, we plan to implement an approach using the sentiment scores along with previous stock price in a prediction algorithm for 3 day price performance. This approach augments the power of the ARIMA model with our sentiment based approach. Specifically, the LSTM would capture statistical trends in the price movement as well as the sentiment of news articles. We hope that this approach produces a prediction accuracy better than the benchmark ARIMA model. Finally, we plan to create visualizations for our accuracy metrics that best convey the performance of our sentiment based approaches.
+
+Here's a repo of our code:
+https://github.com/JerryChinaL/nlp-final-code/tree/main
