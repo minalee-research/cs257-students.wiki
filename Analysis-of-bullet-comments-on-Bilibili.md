@@ -23,19 +23,26 @@ Ideally, the final model should not only generate readable short comments, but t
 
 # Progress made so far
 
-I have programmed a danmaku capturer that does the following:
+Since there are no great dataset for bullet comments so far, I have programmed a danmaku capturer that does the following:
 1. capture the bullet comments of the target video via api (I also get the categories at the same time - the categories are determined officially by Bilibili and could potentially be used for improving model's generation based on context)
 2. extract the text portion from the raw xml files
 3. while saving the comments separately by videos, integrate all comments to form an aggregate dataset for training
 
 After building the dataset for bullet comments, I have trained a primary version of the bullet comment language model using Jieba (adpated to gpt2tokenizer) as tokenizer and gpt2 transformer.
 
-## Approach
-For the sample, videos with massive number of bullet comments are preferred (usually >=5000), and videos come from a range of categories, including music, kichiku (funny re-cut and creation of video contents), technology, food, etc..
+## Current status of the dataset
 
-## Experiments
+### Data Selection Criteria
+
+For the sample, videos with massive number of bullet comments are preferred (usually >=5000), and videos come from a range of categories, including music, kichiku (funny re-cut and creation of video contents), technology, food, etc. (Currently, there's a small problem - I can only capture what are stored as 'recent bullet comments' - for performance efficiency, when number of bullet comments exceed certain amount, which depends on the played times of the video, older bullet comments are stacked into another file called 'history_danmaku'. While that file is difficult to access, I am trying to get them to get more data).
+
+### Data Size
+Current dataset has around 70k unique bullet comments, which is not sufficient for a well-trained model. I am still collecting more samples from each category.
+
+## Primary Model Performance
 
 
 ## Remaining tasks
-
+On the one hand, the current bullet comment model is still far from well-trained. I aim for around 50k bullet comments as the final size of my dataset. For model architecture, I will seek to improve my model via either a better training device or fine-tuning on existing pre-trained models.
+On the other hand, I haven't started work on training the model in the direction of meme detection and context recognition. I will probably analyze patterns of some common bullet comment features (e.g., typing with space between each character or special usage of punctuation marks) and see whether this language model could capture the features with suitable instructions.
 
