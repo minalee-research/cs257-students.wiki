@@ -29,7 +29,7 @@ Since the original proposal, we have successfully integrated causal inference in
 
 * **Baselines:** For comparison, we use the vanilla RLHF reward model that lacks any causal regularization. Our experimental results indicate that both unconditional and conditional variants of CRM outperform the baseline in mitigating reward hacking. For instance, our tests on semi-synthetic sycophantic prompts, AlpacaEval for length bias, and reformatted sentiment datasets for concept and discrimination biases consistently show lower bias metrics and improved alignment with human preferences.
 
-* **Novelty:** The novelty of our work lies in leveraging causal regularization to directly counteract spurious correlations—a method not commonly applied in RLHF. Remaining tasks include further hyperparameter tuning, extensive ablation studies to explore the trade-offs between bias reduction and model utility, and scaling our approach to larger datasets and models. Additionally, we plan to optimize the computational efficiency of CRM to ensure its seamless integration into existing RLHF workflows.
+* **Novelty:** The originality of our work lies in directly addressing spurious correlations through causal regularization—a strategy not commonly applied in RLHF. By enforcing counterfactual invariance, our approach focuses the reward model on true causal relationships, leading to more reliable and fair model alignment. This innovative integration of causal inference into reward modeling paves the way for creating AI systems that align more faithfully with human values.
 
 ## Experiments
 
@@ -53,10 +53,16 @@ Your experiments should cover the following:
 
 ## Remaining tasks
 
-_(~100–300 words)_
+Over the next one to two weeks, our focus will be on finalizing the presentation and analysis of our experimental results as described in the paper. We will refine our evaluation of the CRM framework by consolidating the findings from our experiments on both synthetic and real-world datasets. In particular, we plan to:
 
-* Outline the remaining work you plan to complete in the next one to two weeks.
-* Prioritize tasks that are essential for your final presentation and report.
-* If applicable, briefly mention any additional experiments, refinements, or analyses you intend to conduct.
+* Finalize the analysis of sycophantic bias using our semi-synthetic prompts to clearly demonstrate how CRM reduces the tendency toward overly agreeable responses.
+
+* Consolidate the results from our length bias experiments with the AlpacaEval dataset, ensuring that the impact of the MMD-based regularization on mitigating verbosity is clearly quantified.
+
+* Refine the presentation of our results on concept bias and discrimination bias obtained from reformatted sentiment and demographic-specific evaluation sets, highlighting the improved alignment with human preferences.
+
+* Polish the key visualizations and tables (e.g., performance curves and bias metrics) to clearly illustrate how the integration of causal inference via counterfactual invariance enhances the overall reliability and fairness of the reward model.
+
+These tasks will help ensure that our final report and presentation effectively capture the progress made and the impact of our causal reward modeling approach in mitigating reward hacking in RLHF.
 
 (The content is based on Stanford CS224N’s Custom Final Project.)
