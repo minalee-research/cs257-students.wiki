@@ -12,13 +12,7 @@ The goal of this project is to further the knowledge of emotional classification
 
 # Progress Made So Far
 
-Since our proposal, we have downloaded our datasets. We have preprocessed our datasets into Data Loaders, as well as separated them into positive and negative emotion labels. We then plotted the emotion label distributions to get a sense of our data. 
-
-<img width="500" alt="image" src="https://github.com/user-attachments/assets/7499164e-5916-433a-9bc3-f8d8f7e17aa2" />
-
-<img width="500" alt="image" src="https://github.com/user-attachments/assets/5a947da9-9d35-4b71-b810-cc6d27b6c674" />
-
-We then created the classes for our four types of models, and loaded the pre-trained BERT. We trained and validated the four types of models on the Twitter dataset. Finally, we calculated accuracy score, f1-score, cross-entropy loss, and McNemar's test on the Twitter model performances. 
+Since our proposal, we have downloaded our datasets. We have preprocessed our datasets into Data Loaders, as well as separated them into positive and negative emotion labels. We then plotted the emotion label distributions to get a sense of our data. We then created the classes for our four types of models, and loaded the pre-trained BERT. We trained and validated the four types of models on the Twitter dataset. Finally, we calculated accuracy score, f1-score, cross-entropy loss, and McNemar's test on the Twitter model performances. 
 
 
 # Approach
@@ -42,6 +36,13 @@ To run our experiments, so far, we have trained four new models (Vanilla RNN, LS
 
 
 **Results:**
+
+As mentioned earlier, we plotted the emotion label distributions from the two datasets:
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/7499164e-5916-433a-9bc3-f8d8f7e17aa2" />
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/5a947da9-9d35-4b71-b810-cc6d27b6c674" />
+
 
 For preliminary results, we set up the four models and trained them on the twitter training set. We evaluated their performance against the test set using cross entropy loss and f1 score, shown here:
 
