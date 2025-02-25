@@ -35,7 +35,15 @@ As a second step, we have analyzed six case-studies of particularly interesting 
 relationship, while for others the bigram relationship comes across as surprising.
 
 ## Approach
-Activation patching is an existing interpretability technique for identifying which model activations are most important for determining model behavior between two similar prompts that differ in a key detail (https://www.neelnanda.io/mechanistic-interpretability/attribution-patching). Given a clean prompt $x$
+Activation patching is an existing interpretability technique for identifying which model activations are most important for determining model behavior between two similar prompts that differ in a key detail. Given a clean prompt $x_{clean}$, a patch prompt $x_{patch}$, and a model activation location $a$ to patch, we quantify the importance of $a$ on the pair of inputs $(x_{clean}, x_{patch}) by $m(x_{clean} | do(a = a_{patch})) - m(x_{clean})$ where $m$ is some metric (for e.g. the value of a logit) (sparse feature circuits). If $\Delta m$ is large, this is causal evidence that the activation location $a$ matters a lot for the metric on $x_{clean}$ (more precisely, it is \textbf{necessary}). Apriori, it is not entirely clear which activation locations will matter the most. Hence, a direct approach is to iterate over all activations in the model (or more generally, the circuit one is analyzing), and patch in the activation from the patch run. However, the running cost of this is high, as each data point for activation patching will require a separate forward pass.
+
+One solution is attribution patching. Attribution patching (https://www.neelnanda.io/mechanistic-interpretability/attribution-patching) is a technique that uses a first order Taylor expansion to approximate activation patching. Viewing the metric $m$ as a function of the activation location $a$, we approximate
+
+$$m(x_{clean} | do(a = a_{patch}) - m(x_{clean})\approx \nabla_am|_{a = a_{clean}}(a_{patch} - a_{clean})$$.
+
+A special case of activation patching is zero ablation, where we intervene on a forward pass by simply replacing activations by a zero vector. The goal of this intervention is to simulate the effect of the activation not being active. Often times, the more appropriate ablation would be mean ablation (set the activation to its mean over some set of training examples), since that better simulates the activation not responding to the input. However, in the case of SAE latents, their activations are extremely sparse by design (a latent has a non-zero activation more than 1% of the time would be a very high frequency latent), so setting a latent activation to zero is most principled for simulating the activation not responding to the input. The attribution patching approximation for zero ablation reads as 
+
+$$m(x_{clean}) - m(x_{clean} | do(a = 0)\approx \nabla_am|_{a = a_{clean}}(a_{clean})$$
 
 _(~300 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)_
 
