@@ -44,7 +44,7 @@ Our approach is novel in its specific focus on memecoins. Additionally, traditio
 # Experiments
 
 ## Data:
-	We are using a dataset composed of tweets that we web-scraped using Selenium and a custom scraper written in Python. The tweets are from the official accounts of various meme coins, with a roughly even split between scam/non-scam coins.
+We are using a dataset composed of tweets that we web-scraped using Selenium and a custom scraper written in Python. The tweets are from the official accounts of various meme coins, with a roughly even split between scam/non-scam coins.
 We tested this across different settings to test samples and splits for possible confounding variables that we didn’t consider. One such hypothesis was that the model was simply learning the names of the coins that were scams as these names would commonly be included in marketing tweets of the official coin accounts. 
 
 ## Evaluation:
