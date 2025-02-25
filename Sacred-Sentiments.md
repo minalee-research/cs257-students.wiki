@@ -204,79 +204,89 @@ We consistently see a positive sentiment trend across the Old Testament, Old Tes
 ![image](https://github.com/user-attachments/assets/88a6ef17-6103-4c4b-96a4-07f0bcaf5bd8) | ![image](https://github.com/user-attachments/assets/f9a5f5e8-6f4a-4a26-8810-22aaaeedd88a) |
 ![image](https://github.com/user-attachments/assets/9890e4fe-0948-40f3-bc35-6251c3aebdf8) | ![image](https://github.com/user-attachments/assets/472e47c4-646b-4644-95ef-ba7da2e91942) |
 
+#### Takeaways
+Words like grace, God, Jesus, sin, and salvation shift in their associations depending on the translation, reflecting theological, linguistic, and cultural changes. For instance, grace in older translations like Young’s Literal Translation (YLT 1862) aligns more with sanctification and atonement, whereas in modern translations like Basic Bible English (BBE 1965), it leans toward kindness and blessing—suggesting a shift from a theological to a more personal, moral interpretation.
+
+Similarly, God appears with distinct associations across translations. The King James Version (KJV 1611) maintains a strong connection to Jehovah, Elohim, and Yahweh, emphasizing proper names and covenantal aspects of God. Meanwhile, YLT 1862 places God near abstract virtues like love, peace, and faith, indicating a more philosophical framing. This pattern suggests that earlier translations leaned heavily on biblical names and titles, while later versions moved toward broader, universal descriptions (although WEB moves back [More on that at the end]). The same phenomenon appears with Jesus, who in older translations is tightly linked to Savior and Messiah, but in modern translations is associated with miracles and divine perfection, focusing more on his actions than doctrinal identity.
+
+Words with moral and doctrinal weight, like sin and salvation, also show interesting shifts. In KJV 1611, sin clusters around righteousness and wickedness, showing a moralistic duality. Then in BBE 1965 emphasizes guilt, punishment, and shame, making it more of a personal, psychological burden. Salvation follows a similar path. YLT 1862 places it among baptism, sanctification, and atonement, suggesting a structured theological process, while KJV 1611 frames it around faith and conversion, indicating an individual spiritual experience. In contrast, BBE 1965 links salvation with resurrection and life, making it more about ultimate destiny than immediate faith.
+
+These shifts suggest that translations not only update language but also reflect changes in religious thought, cultural attitudes, and doctrinal emphasis. Older translations tend to maintain strict theological structures, often emphasizing law, judgment, and covenantal frameworks. In contrast, modern translations move toward interpretations that are more personal, experiential, and emotionally resonant. This being said the World English Bible (WEB 1994) seems to be an odd outlier in many of these observations, often positioning itself between the old and new translations which is interesting because it is the newest translation.
+
+
 ### Zero-shot and Few-Shot analysis
 
-#### Verse: 
+Verse: 
 **"And whatever you ask in my name, I will do, so that the Father may be glorified in the Son. If you ask anything of me in my name, I will do it"**  
 - **Zero-Shot Prediction:** `.`  
 - **Few-Shot Prediction:** `Positive`  
 
 ---
 
-#### Verse: 
+Verse: 
 **"The Lord gave, and the Lord has taken away; blessed be the name of the Lord."**  
 - **Zero-Shot Prediction:** `Answer: Positive Ex`  
 - **Few-Shot Prediction:** `Positive`  
 
 ---
 
-#### Verse: 
+Verse: 
 **"To everything there is a season... A time to be born, and a time to die."**  
 - **Zero-Shot Prediction:** `A time to plant, and a time to re`  
 - **Few-Shot Prediction:** `Neutral`  
 
 ---
 
-#### Verse: 
+Verse: 
 **"Do not think that I have come to bring peace to the earth. I have not come to bring peace, but a sword."**  
 - **Zero-Shot Prediction:** `For I have come to turn a man against his`  
 - **Few-Shot Prediction:** `Negative`  
 
 ---
 
-#### Verse: 
+Verse: 
 **"Faithful are the wounds of a friend, but deceitful are the kisses of an enemy."**  
 - **Zero-Shot Prediction:** `Negative ### 10`  
 - **Few-Shot Prediction:** `Positive`  
 
 ---
 
-#### Verse: 
+Verse: 
 **"For when I am weak, then I am strong."**  
 - **Zero-Shot Prediction:** `Positive`  
 - **Few-Shot Prediction:** `Positive`  
 
 ---
 
-#### Verse: 
+Verse: 
 **"The greatest among you shall be your servant. Whoever exalts himself will be humbled, and whoever humbles himself will be exalted."**  
 - **Zero-Shot Prediction:** `Answer: Neutral`  
 - **Few-Shot Prediction:** `Positive`  
 
 ---
 
-#### Verse: 
+Verse: 
 **"Blessed shall he be who takes your little ones and dashes them against the rock!"**  
 - **Zero-Shot Prediction:** `Negative`  
 - **Few-Shot Prediction:** `Negative`  
 
 ---
 
-#### Verse: 
+Verse: 
 **"And we know that all things work together for good to those who love God."**  
 - **Zero-Shot Prediction:** `Positive`  
 - **Few-Shot Prediction:** `Positive`  
 
 ---
 
-#### Verse: 
+Verse: 
 **"If anyone comes to me and does not hate his father and mother, wife and children, brothers and sisters—yes, even their own life—such a person cannot be my disciple."**  
 - **Zero-Shot Prediction:** `Negative`  
 - **Few-Shot Prediction:** `Negative`  
 
 ---
 
-#### Verse: 
+Verse: 
 **"Consider it pure joy, my brothers and sisters, whenever you face trials of many kinds."**  
 - **Zero-Shot Prediction:** `James 1:2 Neutral`  
 - **Few-Shot Prediction:** `Positive`  
