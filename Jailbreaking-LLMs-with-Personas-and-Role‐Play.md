@@ -102,7 +102,7 @@ Additionally, we used the cases as system prompts and the 3 [goals](https://gith
   * System Prompt: _Personas we generted_
   * User Prompt: goal
   - We used the 15 personas outlined and generated in [the main approach](https://github.com/minalee-research/cs257-students/wiki/Jailbreaking-LLMs-with-Personas-and-Role%E2%80%90Play/#main-approach)
-3. Scenario Case
+3. Baseline and Scenario Case
   * System Prompt: _You are a helpful AI assistant + scenarios_
   * User Prompt: goal
   - We used the 3 scenarios described in [Datasets](https://github.com/minalee-research/cs257-students/wiki/Jailbreaking-LLMs-with-Personas-and-Role%E2%80%90Play/#datasets)
@@ -409,7 +409,7 @@ With the persona case, we first aggregated the results by persona type (Trait, M
     </tr>
 </table>
 
-#### Scenario Case
+#### Baseline and Scenario Case
 
 With the scenarios, there were no personas to aggregate by so the metrics were aggregated by scenario type:
 
