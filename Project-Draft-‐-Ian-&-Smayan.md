@@ -104,41 +104,88 @@ As mentioned above, our project is quite novel. However, we build upon substanti
 
 
 
-## Experiments
+## Experimental Results
 
-Experiment 1 (Patching different layers):
+Experiment 1:
 
-Patching baby prompt with cache from the adult pass.
+As we explained earlier, we both patch a [BABY] forward pass with adult activations and patch and vice versa. We test this on three different topics, selecting two prompts of different lengths for each topic to check whether sentence length affects the results. For the final report we will conduct more tests. Recall GPT-2 has a total of 12 transformer blocks.
 
-Topic 1: Politics
+We patch three types of activations:
+1. Pre-Residual Stream – The residual stream before each transformer block.
+2. Attention Head Output – Each attention head across all layers.
+3. MLP Output – The output of the feed-forward network in each transformer block.
+
+**Topic 1: Politics**
+
+We choose two prompts: 
+
+“The election is close” and “The election is close, the country is on edge”. We prepend the control tokens as usual and get the following results:
 
 ![image](https://github.com/user-attachments/assets/8b7479a4-7d41-4897-bb57-d246ab031a63)
 
+Patching the baby forward-pass with adult attention heads results in a marginal increase in complexity across most heads. The increase in complexity is scattered. The same holds true for patching the MLP output. Interestingly, patching the residual stream only yields results after the first few layers. 
+
 ![image](https://github.com/user-attachments/assets/3aeac720-13cf-4d84-9dde-c070e49b7a00)
+
+Patching the adult forward-pass with baby attention heads results in a marginal increase in complexity across most heads. This is slightly contradictory to what we expect. Once again, the change in complexity is scattered across the attention heatmap. Patching the residual stream increases the complexity for some layers and tokens while also decreasing the complexity for certain layers. Once again, patching the residual stream only yields results after the first few layers which suggests that complexity could be encoded in later layers in the model.
 
 ![image](https://github.com/user-attachments/assets/3094ee2b-db82-4f50-a4b6-4a84acede02e)
 
+Patching the baby forward-pass with adult attention heads results in a marginal increase in complexity across most heads for the longer prompt. The increase in complexity is scattered. Once again, patching the residual stream only yields results after the first few layers. We only see a very marginal increase in complexity for some tokens and a very marginal decrease for others. 
+
 ![image](https://github.com/user-attachments/assets/6752c74d-add5-4e40-8867-d9e9fb9bbf9d)
 
-Topic 2: Simple sentences
+This result is strange - patching the adult forward-pass with baby activations increases the complexity for the attention heads. Weirdly, for both the residual stream and MLP outputs certain tokens (like election) see a large increase in complexity.
+
+**Topic 2: Simple sentences**
+
+We choose two prompts: 
+“Dogs like to play” and “Dogs like to play! They are very friendly”. 
 
 ![image](https://github.com/user-attachments/assets/25124cd0-6404-4245-b822-f6251af4b5e6)
 
+This result is strange - the dogs token sees a massive decrease in complexity when we inject adult activations for both the residual stream and MLP output. However patching attention heads has a net increase in complexity. 
+
 ![image](https://github.com/user-attachments/assets/10ad1bb8-ad4a-40ac-a9aa-a1ac7aa216f7)
+
+Again, this result is strange - injecting baby activation increases the complexity score for certain words and many attention heads. It's hard to ascertain any clear pattern from these heatmaps. 
 
 ![image](https://github.com/user-attachments/assets/bce1336a-1f0d-40d8-b65a-930877b51817)
 
+This result is very similar to what we see for the shorter prompt. Patching attention heads has a variable effect on complexity. However we do see that patching later layers generally has a stronger effect - this suggests that complexity is encoded deeper in the model. 
+
 ![image](https://github.com/user-attachments/assets/8c107419-545a-400a-9b55-b96d27e34f99)
 
-Topic 3: Science
+This result is very similar to what we see for the shorter prompt. Patching attention heads has a variable effect on complexity. Again, we would expect that patching baby activations would decrease activations across the board but we see the opposite.
+
+**Topic 3: Science**
+
+We choose two prompts: 
+“Photosynthesis occurs when” and “Photosynthesis is a highly complex process that occurs when”. 
 
 ![image](https://github.com/user-attachments/assets/5f10f01a-2663-48ce-9245-791d946434a2)
 
+We see a net increase in complexity when patching baby activations with adult activations.
+
 ![image](https://github.com/user-attachments/assets/d4a9196b-0337-48f0-b3aa-f6452250aeb2)
+
+We see a variable change in complexity when patching adult activations with baby activations - for the most part patching attention heads seems to strongly decrease complexity. 
 
 ![image](https://github.com/user-attachments/assets/b57583df-5a8d-412b-8765-c3d0dd602821)
 
+We see a general decrease in complexity when patching baby activations with adult activations for the longer prompt. This is the opposite of what we expect. 
+
 ![image](https://github.com/user-attachments/assets/cbe23244-a2f4-42c1-a7f0-499ef624e187)
+
+We see a general increase in complexity when patching adult activations with baby activations for the longer prompt. This is, again, the opposite of what we expect. 
+
+These results reveal several insights. First, complexity appears to be encoded more strongly in deeper layers, particularly within the residual stream and MLP outputs. Generally, patching early layers has little effect while later layers have a stronger effect.
+
+Second, complexity encoding is highly prompt-dependent. Given that our model was fine-tuned on a **_very_** small and hence biased dataset, the way complexity actually manifests  may change significantly depending on the structure of the input prompt.
+
+Third, changes in early token complexity do not always reflect overall sentence complexity. This is relevant for longer, more structured sentences, where complexity might emerge gradually as the model builds up. The adult prompt, for example, may result in sentences which are written in a more deliberate, structured way, whereas baby prompts may introduce simpler relationships between words earlier on.
+
+Finally, Experiment 1 highlights the challenge of defining complexity itself. Since we are not analyzing full decoded outputs, but rather computing complexity scores based on top-10 logits for each token, our results provide a glimpse into the model’s internal representations rather than a direct measure of sentence complexity.
 
 
 **Experiment 2: Vector Addition Patching**
@@ -164,7 +211,9 @@ However overall, our results are not as distinctive as our results from the Baby
 
 There are a few remaining tasks that we would like to accomplish for this project. Most of our code has already been implemented, but we would like to perform further experiments and gather more data.
 
-Specifically for Experiment 2 we would like to perform further experimentation with different length of input prompts, as well as prompts that vary by topic. We think it may be interesting to see how these factors affect the magnitude of difference that patching vectors will make upon the lexical richness and complexity of generated outputs of GPT2.
+For Experiment 1, we plan to:
+Test further patching strategies, sentence lengths and topics. We will also try to potentially improve our logit-wise complexity metric by adjusting how we aggregate token-level complexity scores.
 
+For Experiment 2 we would like to perform further experimentation with different length of input prompts, as well as prompts that vary by topic. We think it may be interesting to see how these factors affect the magnitude of difference that patching vectors will make upon the lexical richness and complexity of generated outputs of GPT2.
 
 (The content is based on Stanford CS224N’s Custom Final Project.)
