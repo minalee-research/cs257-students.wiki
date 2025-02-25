@@ -80,7 +80,7 @@ For this experiment, I use the **CoAuthor: Human-AI Collaborative Writing Datase
 
 This dataset is well-suited for evaluating stylistic fit, as it provides data where AI-generated text is intended to align with human-authored prompts in terms of tone, style, and vocabulary. The dataset enables a structured comparison between human and AI text.  
 
-**Reference:** [CoAuthor Dataset](https://coauthor.stanford.edu/)  
+- **Reference:** [CoAuthor Dataset](https://coauthor.stanford.edu/)  
 
 #### Evaluation Method  
 
@@ -150,7 +150,7 @@ The primary objective of this experiment is to assess whether AI-generated text 
 - POS similarity significantly affects acceptance, indicating that users prefer AI-generated suggestions that structurally align with their own writing style.  
 
 
-## Remaining tasks
+## Remaining tasks {In Progress}
 
 _(~100–300 words)_
 
