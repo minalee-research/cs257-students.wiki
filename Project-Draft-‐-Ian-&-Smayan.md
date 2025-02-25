@@ -31,7 +31,7 @@ To explore this, we analyze GPT-2’s internal activations to determine how ling
 We fine-tune a pre-trained GPT-2 model (114M parameters) to explicitly control linguistic complexity. Following the controlled text generation approach used in the CTRL model (Keskar et al., 2019), we introduce two control tokens—[BABY] for simpler text and [ADULT] for more complex text. Each sentence from the BabyLM dataset is prepended with the [BABY] token, while sentences from the Wikipedia corpus are prepended with the [ADULT] token. This enables the model to adjust its output complexity based on the control token - allowing us to directly manipulate language complexity through prompting.
 To ensure balanced training, we use approximately 1.5 million tokens from each dataset and structure fine-tuning in two sequential phases—first training on the [BABY] sentences, followed by the [ADULT] sentences. We fine-tune the model for 3 epochs with a batch size of 8 on Google Colab using A100 GPUs. 
 
-**Experimental Methodology: **
+**Experimental Methodology:**
 
 Experiment 1:
 
@@ -58,7 +58,7 @@ To compare the complexity difference between two prompts (e.g., "[ADULT] Dogs li
 
 1. We retrieve the top 10 candidate completions for each token in the sequence based on model logits.
 2. We filter out punctuation, white-spaces or special characters like “\n” (new-line)
-3. For the valid words out of the top 10 candidate words, C(w) = -\log_{10} \left( f(w) + 10^{-9} \right), we compute a frequency score C(w). The frequency value f(w) is computed using the word frequency python library, which estimates how rare a word is based on its prevalence in google books, wikipedia etc. Lower frequency/ rarer words get a higher “complexity score” .
+3. For the valid words out of the top 10 candidate words, $ C(w) = -\log_{10} \left( f(w) + 10^{-9} \right)$, we compute a frequency score C(w). The frequency value f(w) is computed using the word frequency python library, which estimates how rare a word is based on its prevalence in google books, wikipedia etc. Lower frequency/ rarer words get a higher “complexity score” .
 4. We average this score across the candidate words for each token 
 5. We then aggregate these scores the prompt  and take its average to get a final complexity value  
 
