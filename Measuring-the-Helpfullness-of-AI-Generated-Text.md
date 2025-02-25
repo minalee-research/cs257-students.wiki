@@ -142,7 +142,7 @@ The primary objective of this experiment is to assess whether AI-generated text 
 - POS is performed using spaCy, and cosine similarity is computed to measure structural alignment between human and AI text.  
 
 ##### **Significance Testing**  
-- A **t-test** is conducted to determine whether the tone similarity of accepted AI-generated suggestions is significantly different from that of rejected suggestions.  
+- A t-test is conducted to determine whether the tone similarity of accepted AI-generated suggestions is significantly different from that of rejected suggestions.  
 
 #### Results  
 
