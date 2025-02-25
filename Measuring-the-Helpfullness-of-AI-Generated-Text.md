@@ -1,4 +1,4 @@
-`#helpfulness`, `#ai-generated-text`
+`#helpfulness`, `#ai-generated-text`, `#CoAuthor`
 
 Esther Goldberg, Yuzhou Wang, Sophia North
 
