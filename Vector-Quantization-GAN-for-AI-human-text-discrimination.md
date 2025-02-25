@@ -90,8 +90,8 @@ We feed this sentence into the quantizer: Hospitals have systems of clinics arou
 The quantizer maps this sentence to its closest cluster center for paraphrase structures: 
     + Cluster ID: 8
     + Cluster structure: ['quantmod-NUM', 'punct-SYM', 'nummod-NUM', 'dep-NOUN', 'mark-SCONJ', 'det-DET', 'nsubj-NOUN', 'aux-AUX', 'ROOT-VERB', 'amod-ADJ', 'dobj-NOUN', 'prep-ADP', 'pobj-NOUN', 'prep-ADP', 'pcomp-VERB', 'punct-PUNCT']
-    + The generator takes in the original sentence and the given sentence structure and rewrites the sentence to: "The healthcare facilities possess numerous networks of medical centers throughout the Midwest."
-    + We also run the sentences through our discriminator and information loss model: The discriminator says the rewritten text is human-generated. The rewritten text's information retention score from its original sentence is 0.6081888198852539.
+    + The generator takes in the original sentence and the given sentence structure and rewrites the sentence to: "Three hospitals are equipped with a variety of clinics throughout the Midwest."
+    + We also run the sentences through our discriminator and information loss model: The discriminator says the rewritten text is human-generated. The rewritten text's information retention score from its original sentence is 0.626161003112793.
 
 ## Remaining tasks
 
