@@ -37,9 +37,7 @@ Our methodology involves extracting linguistic features (e.g., lexical cohesion,
 
 # Progress made so far
 
-Describe what you've accomplished since the original proposal and remaining tasks.
-
-Note that depending on your project type, you might want to modify the order of the contents (e.g., talk about metrics first instead of models, if your project is proposing a new metric). Please consider this template as a guideline, not a hard requirement.
+We are currently each working on creating a metric for each of the four key aspects of helpfulness so that we can aggregate them into one overall helpfulness score.
 
 ## Approach
 
