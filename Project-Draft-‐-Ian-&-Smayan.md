@@ -85,6 +85,26 @@ Topic 3: Science
 ![image](https://github.com/user-attachments/assets/cbe23244-a2f4-42c1-a7f0-499ef624e187)
 
 
+Experiment 2: Vector Addition Patching
+
+The results for Baby-to-Adult patching are shown below. Each row denotes the layer being patched. The first column denotes TTR (Type-Token Ratio), and the second column denotes MTLD (Measure of Textual Lexical Diversity). The upper chart shows the unpatched baseline, and the lower chart shows the patched experimental results.
+
+<img width="467" alt="image" src="https://github.com/user-attachments/assets/c00dd9df-99c6-47a9-94da-36018b361f9e" />
+
+In the chart below, we can see that the lexical richness measures of the unpatched baseline baby prompts (orange) are usually lower than our patched outputs (blue). We can also see that patching in the first few layers has relatively little impact upon the lexical richness of output generated. Patching in layers 4-6 began to have a noticeable effect upon the output richness, but the largest differences were noticed in the latest layers, of 10-12. 
+
+<img width="475" alt="image" src="https://github.com/user-attachments/assets/a82e81f8-5fec-45eb-aa22-eb9611b3773c" />
+
+We then do the same thing, patching prompts starting with [Adult], and attempting to lower lexical richness of generation by subtracting the calculated vector during each forward pass. The results of Adult-to-Baby patching are shown below. Across our relatively small sample set (of 40 prompts), our TTL of patched generations is overall lower than the TTL of unpatched generations, showing that our “backwards” patching likely had some effect in decreasing the complexity of output.
+
+<img width="380" alt="image" src="https://github.com/user-attachments/assets/88268587-8335-414f-8674-2b514d7a7e77" />
+
+However overall, our results are not as distinctive as our results from the Baby-to-Adult patching. Although on average, TTR and MTLD decreased, there are certain layers in which the TTR and MTLD of generated output actually increased after patching. This might be because of our relatively small number of prompts, along with the random choice of prompts to begin with. Patching the central layers (3-6) with the Adult-to-Baby vector resulted in significantly lower TTR and MTLD. Patching earlier layers did not have much of an effect on either TTR or MTLD, and in some cases even increased these measures. Finally, patching later layers had a mixed effect: TTR slightly increased, whereas MTLD decreased with the addition of the Adult-to-Baby vector.
+
+<img width="481" alt="image" src="https://github.com/user-attachments/assets/65ab0e62-e2e7-4951-a01d-91b30b1b31b9" />
+
+
+
 * **Data**
   * Describe the dataset(s) you are using.
   * Provide references and explain why the dataset is appropriate for your task.
