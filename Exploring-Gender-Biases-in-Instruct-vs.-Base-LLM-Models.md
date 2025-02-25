@@ -1,6 +1,9 @@
 #analysis, #evaluation, #ethics  
 *Kaitlyn Li, Arnav Agarwal, Kyle Wong*  
 
+## **Code found here** 
+https://github.com/kylnwon/nlp_final_project
+
 ## **Abstract**  
 Bias in language models, particularly gender bias, can lead to unfair and discriminatory outcomes in AI applications. Large language models trained on vast amounts of internet text inherently learn societal biases present in the data. However, instruction tuning has been shown to align models more closely with human intentions and ethical guidelines. This project investigates whether instruction tuning mitigates gender bias and whether instruction-tuned models produce fairer outputs than their base, non-instruction-tuned counterparts. We query both base and instruct models using a custom dataset of ambiguous pronoun resolution tasks, comparing their outputs against real-world labor statistics. By analyzing model responses and deviations from actual demographic distributions, we aim to better understand how instruction tuning affects bias in LLMs.  
 
