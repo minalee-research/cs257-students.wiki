@@ -1,7 +1,6 @@
 `#tag1`, `#tag2`, ... _(Add relevant tags to categorize your project.)_
 
-Name 1, Name 2, Name 3 _(List all members in the project.)_
-
+Illia Voloshyn, Miles Brown
 # Abstract
 
 _(~3–5 sentences, max 150 words)_
