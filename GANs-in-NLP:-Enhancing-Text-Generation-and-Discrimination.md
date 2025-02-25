@@ -85,7 +85,7 @@ Below, we used PCA with 2 dimensions to visualize the resulting 16 clusters. Eve
 
 <img width="356" alt="Screenshot 2025-02-24 at 11 48 40 PM" src="https://github.com/user-attachments/assets/12323aa3-1765-4e18-b72c-a43b76f00b17" />
 
-  * We have a completed generator (quantizer + generator). In our linked [Github repository] (https://github.com/jzyu96/nlp-vqgan) the README provides instructions on using the generator demo to test out your own sentences.  It consists of a trained quantizer and generator that can take in a human sentence. The quantizer takes in the original sentence and returns a sentence structure for the paraphrasing, the generator generates a new sentence based on that sentence structure, and returns its information loss score and the discriminator’s evaluation of it. It still remains to evaluate its performance against the discriminator, which we plan to do before the final report. Below is an example:
+  * We have a completed generator (quantizer + generator). In our linked [Github repository] (https://github.com/jzyu96/nlp-vqgan) the README provides instructions on using the generator demo to test out your own sentences.  It consists of a trained quantizer and generator that can take in a human sentence. The quantizer takes in the original sentence and returns a sentence structure for the paraphrasing, the generator generates a new sentence based on that sentence structure, and returns its information loss score and the discriminator’s evaluation of it. It still remains to evaluate those performance metrics on a large dataset, which we plan to do before the final report. Below is an example:
 We feed this sentence into the quantizer: Hospitals have systems of clinics around the Midwest.
 The quantizer maps this sentence to its closest cluster center for paraphrase structures: 
     + Cluster ID: 8
@@ -96,7 +96,6 @@ The quantizer maps this sentence to its closest cluster center for paraphrase st
 ## Remaining tasks
 
 Our remaining tasks are
-  * Combining our generator and discriminator into a GAN so that we can evaluate the discriminability of our generator.
-  * Evaluating and reporting our generator’s performance on the discriminator, the information loss model, and a pre-trained model like GPT-2 to check for perplexity.
+  * Evaluating our GAN's performance on the evaluation portion of the TripAdvisor dataset to get average information loss, discriminability, and perplexity.
   * If time allows, creating a generator that doesn’t rely on the OpenAI API. We originally explored training a generator using pre-trained models like BERT, but all of them were very unsuccessful so we temporarily fell back on the OpenAI API.
 
