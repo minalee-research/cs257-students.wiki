@@ -73,14 +73,14 @@ Your experiments should cover the following:
   * Use tables or plots to compare different results and baselines.
   * If your results are preliminary, discuss what you expect to improve or refine.
 
+#### Data  
+For this experiment, I use the **CoAuthor: Human-AI Collaborative Writing Dataset**, which consists of 1,447 writing sessions. My analysis focuses specifically on the `currentDoc` and `currentSuggestions` fields, which contain human-authored prompts and AI-generated responses.  
+
+This dataset is well-suited for evaluating stylistic fit, as it provides data where AI-generated text is intended to align with human-authored prompts in terms of tone, style, and vocabulary. The dataset enables a structured comparison between human and AI text.  
+
+- **Reference:** [CoAuthor Dataset](https://coauthor.stanford.edu/)  
+
 ### Experiment 1 - Coherence
-
-#### Data
-We are using the CoAuthor dataset, which is a large-scale dataset designed for studying human-AI collaborative writing. It captures interactions between 63 writers and GPT-3 across 1445 writing sessions.
-
-I looked at the currentDoc and currentSuggestions fields, which gave us the context of what the human has already written up to that point and the AI suggestion of what to write next. 
-
-The task is to measure the coherence of the AI-generated suggestions during collaborative writing. We will input the context of the current document and the suggestion that the AI generates, and then compute a coherence score that quantifies how well the suggestion fits within the context of the ongoing narrative or argument.
 
 #### Evaluation method
 - I used the all-MiniLM-L6-v2 model which is a sentence embedding model that maps sentences and paragraphs to a 384 dimensional dense vector space and is intended to be used as a sentence and short paragraph encoder. Given an input text, it outputs a vector which captures the semantic information.
@@ -102,13 +102,6 @@ The task is to measure the coherence of the AI-generated suggestions during coll
 - I still need to do further analysis of if a higher coherence is correlated with a "better" suggestion.
 
 ### Experiment 3 - Stylistic Fit  
-
-#### Data  
-For this experiment, I use the **CoAuthor: Human-AI Collaborative Writing Dataset**, which consists of 1,447 writing sessions. My analysis focuses specifically on the `currentDoc` and `currentSuggestions` fields, which contain human-authored prompts and AI-generated responses.  
-
-This dataset is well-suited for evaluating stylistic fit, as it provides data where AI-generated text is intended to align with human-authored prompts in terms of tone, style, and vocabulary. The dataset enables a structured comparison between human and AI text.  
-
-- **Reference:** [CoAuthor Dataset](https://coauthor.stanford.edu/)  
 
 #### Evaluation Method  
 
