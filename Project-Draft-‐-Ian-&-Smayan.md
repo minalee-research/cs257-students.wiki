@@ -6,27 +6,21 @@ Smayan Khanna, Ian Zhang
 
 # Abstract
 
-_(~3–5 sentences, max 150 words)_
-
-Your abstract should:
-
-* Motivate the problem (Why is this problem important?)
-* Describe your goals (What are you trying to achieve?)
-* Highlight key findings (What have you discovered so far?)
-
-Since your project is still in progress, it’s fine if your findings are incomplete. However, try to frame your work in a concise, high-level, and convincing way.
+Large Language Models have become increasingly prevalent in the modern world, but little is actually understood about how individual layers and blocks interact with each other and contribute to the generated outputs. The goal of our project is to shine some light on this black box, and attempt to understand where lexical richness and semantic complexity develop within a GPT-2 model. We also examine whether certain “vectors” may encode complexity: can we add a series of values to activations which output simple text and consequently increase output complexity (and vice versa)? Preliminary results suggest that linguistic complexity is influenced by specific activation layers, though the effects vary greatly depending on prompt structure and topic.
 
 # What this project is about
 
-_(~300 words; guideline, not a hard limit--adjust as necessary)_
+The internal mechanisms that give rise to linguistic richness remain poorly understood in Large Language Models. In particular, it is unclear how different layers of a transformer encode and manipulate lexical richness (word variety and complexity) and syntactic complexity (sentence structure). Our project aims to shed light on these internal processes using **mechanistic interpretability (MI)** techniques, specifically **activation patching** - a method where we swap intermediate activations between different inputs to identify which layers or neurons contribute to specific model behaviors.
 
-Provide a clear, self-contained explanation of your project. While you can reuse parts of your project proposal (e.g., goal, task, data, methods, etc.), ensure the content is understandable by a broader audience.
+While existing work in interpretability has identified circuits responsible for individual tasks (e.g., factual recall, syntax parsing), little attention has been given to how models encode **linguistic complexity** itself. Do deeper layers contribute more to complex sentence formation? Can we intervene in a model's processing to deliberately make its outputs simpler or more sophisticated? 
 
-* Explain the motivation for your project.
-* Clearly define the task and scope.
-* Outline the data and methodology at a high level.
+To explore this, we analyze GPT-2’s internal activations to determine how linguistic complexity develops across layers. We use two datasets: **BabyLM**, which consists of child-directed speech, and **Wikipedia**, which represents formal adult text. Both are sourced from HuggingFace and were chosen because they naturally provide a clear contrast in complexity.
 
-Ideally, anyone in this class—or even those with limited exposure to NLP, outside of this class—would be able to understand your work.
+**Broadly, our methodology consists of two key experiments:**
+
+1. **Activation Patching Experiment:** We swap activations between simple and complex text inputs at different layers of GPT-2 to determine where linguistic complexity is encoded. 
+
+2. **Vector Addition Experiment:** We test whether a "complexity vector" can be identified and used to artificially modify text complexity. By adding or subtracting learned activation patterns, we investigate whether complexity is encoded in a structured, manipulable way.
 
 # Progress made so far
 
@@ -36,19 +30,24 @@ Note that depending on your project type, you might want to modify the order of 
 
 ## Approach
 
-_(~300 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)_
+**Experiment 2:**
 
-This section details your approach to the problem.
+In **Experiment 2**, we test the hypothesis that activations for simple language are consistently and distinctively different from those for complex language. We first estimate a "complexity difference vector" by computing the activation difference between complex ([ADULT]) and simple ([BABY]) prompts. We then add this vector to activations from simple prompts to see if it systematically increases the complexity of the generated outputs.
+Specifically, we first take a random sample of 1000 Baby training examples, and 1000 Adult training examples, performing forward passes for each prompt. During the forward pass, we used TransformerLens to track the activations of each neuron across each layer. We then compute the average difference between neuron activations across Baby- and Adult-labeled prompts, for each layer of our model. We hypothesize that this “vector” may capture some data relevant to lexical richness of output.
 
-* **Main approach:** Clearly describe the techniques and models you are using. Include key equations, figures, or diagrams if helpful (though time-consuming figures can be deferred to the final report).
-* **Baselines:** Describe the baselines you are using for comparison. If it is a standard/common/well-established approach, you may reference existing work instead of providing extensive details.
-* **Novelty:** If any part of your approach is original, explicitly highlight what is new and how it differs from prior work. Provide proper citations for models or techniques that are not yours.
+To patch, we randomly choose 40 [Baby] prompts from our dataset, which we run forward passes on. During these forward passes, we utilize TransformerLens to edit the activations, “adding back” the previously calculated vector, before letting the model finish the forward pass and generate 50 tokens of text. We repeat this process with patching across all 12 layers of our GPT-2 model’s “residual stream post-attention” segment, which is located after self-attention, but before the MLP. (In the future, we plan to experiment with patching other locations as well). We then estimate lexical richness of the generations, using metrics such as TTR (type-token ratio) and MTLD (measure of textual lexical diversity) from the LexicalRichness library. We finally compute these metrics using the same prompts run on a completely un-patched model as a basis for comparison.
+
+**Baselines**
+
+However, we will use generated outputs from our unpatched, finetuned GPT2 model as a basis of comparison. This will provide outputs that incorporate all of the same data from fine-tuning, while also providing a control group for comparison when we do run our activation patching and vector addition experiments. 
+
+**Novelty**
+
+As mentioned above, our project is quite novel. However, we build upon substantial research and work of others to accomplish this project. We heavily utilize the [TransformerLens library](https://transformerlensorg.github.io/TransformerLens/) (Nanda et al., 2022) to perform our activation observation and patching tasks. We decide to prefix simple and complex language examples with corresponding [Baby] and [Adult] tokens with guidance from the CTRL model (Keskar et al., 2019). Our vector patching experiment takes inspiration from a (Arditi et al., 2024), which utilizes vector patching to bypass model refusal “filters” for ill-willed requests. Finally, we take large inspiration from other Mechanistic Interpretation works such as the ROME paper (Meng et al., 2022), which aimed to patch mid-layer MLPs to alter model knowledge, while retaining fluency and coherence.
+
+
 
 ## Experiments
-
-_(~300–800 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)_
-
-Your experiments should cover the following:
 
 Experiment 1 (Patching different layers):
 
@@ -85,7 +84,7 @@ Topic 3: Science
 ![image](https://github.com/user-attachments/assets/cbe23244-a2f4-42c1-a7f0-499ef624e187)
 
 
-Experiment 2: Vector Addition Patching
+**Experiment 2: Vector Addition Patching**
 
 The results for Baby-to-Adult patching are shown below. Each row denotes the layer being patched. The first column denotes TTR (Type-Token Ratio), and the second column denotes MTLD (Measure of Textual Lexical Diversity). The upper chart shows the unpatched baseline, and the lower chart shows the patched experimental results.
 
@@ -104,27 +103,11 @@ However overall, our results are not as distinctive as our results from the Baby
 <img width="481" alt="image" src="https://github.com/user-attachments/assets/65ab0e62-e2e7-4951-a01d-91b30b1b31b9" />
 
 
-
-* **Data**
-  * Describe the dataset(s) you are using.
-  * Provide references and explain why the dataset is appropriate for your task.
-  * Clearly describe the task associated with the dataset.
-* **Evaluation method**
-  * Define the evaluation metric(s) you are using.
-  * Provide any necessary details to understand your evaluation.
-* **Experimental details**
-  * Explain how you ran your experiments, including model configurations, hyperparameters, training setup, and hardware specifications if relevant.
-* **Results**
-  * Report quantitative or qualitative results collected so far.
-  * Use tables or plots to compare different results and baselines.
-  * If your results are preliminary, discuss what you expect to improve or refine.
-
 ## Remaining tasks
 
-_(~100–300 words)_
+There are a few remaining tasks that we would like to accomplish for this project. Most of our code has already been implemented, but we would like to perform further experiments and gather more data.
 
-* Outline the remaining work you plan to complete in the next one to two weeks.
-* Prioritize tasks that are essential for your final presentation and report.
-* If applicable, briefly mention any additional experiments, refinements, or analyses you intend to conduct.
+Specifically for Experiment 2 we would like to perform further experimentation with different length of input prompts, as well as prompts that vary by topic. We think it may be interesting to see how these factors affect the magnitude of difference that patching vectors will make upon the lexical richness and complexity of generated outputs of GPT2.
+
 
 (The content is based on Stanford CS224N’s Custom Final Project.)
