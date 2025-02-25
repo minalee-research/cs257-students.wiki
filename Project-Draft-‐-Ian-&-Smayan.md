@@ -58,13 +58,13 @@ To compare the complexity difference between two prompts (e.g., "[ADULT] Dogs li
 
 1. We retrieve the top 10 candidate completions for each token in the sequence based on model logits.
 2. We filter out punctuation, white-spaces or special characters like “\n” (new-line)
-3. For the valid words out of the top 10 candidate words, $C(w) = -\log_{10} \left( f(w) + 10^{-9} \right)$, we compute a frequency score C(w). The frequency value f(w) is computed using the word frequency python library, which estimates how rare a word is based on its prevalence in google books, wikipedia etc. Lower frequency/ rarer words get a higher “complexity score” .
+3. For the valid words out of the top 10 candidate words, we compute a frequency score $C(w) = -\log_{10} \left( f(w) + 10^{-9} \right)$,. The frequency value $f(w)$ is computed using the word frequency python library, which estimates how rare a word is based on its prevalence in google books, wikipedia etc. Lower frequency/ rarer words get a higher “complexity score”.
 4. We average this score across the candidate words for each token 
 5. We then aggregate these scores the prompt  and take its average to get a final complexity value  
 
-We observe that including the [ADULT] tag consistently increases the complexity value as compared to the [BABY] tag for the same prompt. By conditioning on [ADULT], we observe the model learns to favor more complex, lower-frequency words. Likewise, the [BABY] token biases the model toward simpler, high-frequency words.
+We find that including the [ADULT] tag consistently increases the complexity value as compared to the [BABY] tag for the same prompt.
 
-With this, we get a quantitative way to compare the complexity of two identical prompts with different control tokens. 
+With this, we get a quantitative way to compare the complexity of two identical prompts with different control tokens!
 
 At a high-level, we perform two types of patching sub-experiments (for experiment 1):
 
