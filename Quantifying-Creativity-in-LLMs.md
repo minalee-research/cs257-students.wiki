@@ -10,7 +10,7 @@ The goal is to develop a novel creativity index for LLM-generated text that quan
 
 Large language models (LLMs) like GPT-4 and Mistral can produce impressive text—sonnets, technical abstracts, potential dialogues—but there’s no standard way to measure their creativity quantitatively. I’m driven to address this gap because understanding AI’s creative potential is key as it shapes writing, research, and communication. My task is to create a creativity index for LLM-generated text across literary (e.g., sonnets from Gutenberg) and technical (e.g., arXiv abstracts) domains, with plans for conversational text, using two metrics: a fixed-weight formula and a trained neural model. I aim to quantify how unique, fluent, and prompt-aligned these outputs are compared to human writing, exploring each component’s impact.
 
-The scope involves generating text with GPT-4 and Mistral, segmenting it with SpaCy, and scoring it against human baselines from Project Gutenberg (literary) and arXiv (technical), with Reddit data planned for conversational analysis. I compute novelty (uniqueness via KL divergence), coherence (fluency via GPT-2 perplexity), and contextual fit (prompt alignment via Sentence-BERT cosine similarity), aggregating them in two ways: a formula with equal weights (0.3 each) and a CompositeRegressor model contrastively trained on GPT-4-judged pairs. The model is tested across different prompt types:
+The scope involves generating text with GPT-4 and Mistral, segmenting it with SpaCy, and scoring it against human baselines from Project Gutenberg (literary) and arXiv (technical), with Reddit data planned for conversational analysis. I compute novelty (uniqueness via KL divergence), coherence (fluency via GPT-2 perplexity), and contextual fit (prompt alignment via Sentence-BERT cosine similarity), aggregating them in two ways: a formula with weights and a CompositeRegressor model contrastively trained on GPT-4-judged pairs. The model is tested across different prompt types:
 
 - **Constrained** (e.g., “Write a sonnet about quantum physics”)
 - **Semi-constrained** (e.g., “Create a robot story”)
@@ -45,9 +45,10 @@ These metrics are aggregated in two ways:
 
 1. **Fixed-Weight Formula**:
 
-   **CI = Σ l_i (0.3 N_i + 0.3 C_i + 0.3 CT_i) / Σ l_i**
+   **CI = Σ l_i (alpha * N_i + beta * C_i + gamma * CT_i) / Σ l_i**
    
-   - Equal weights (0.3 each) balance contributions across domains; **l_i** is segment length.
+   - Currently using alpha=0.3, beta=0.3, gamma=0.3 as baseline.
+   - Will replace with a weighted regression model wherein the weights are trained on contrastive inputs.
    
 2. **Trained Model**: A CompositeRegressor averages [N, C, CT] per text, trained on 471 GPT-4-judged pairs with contrastive loss (margin=0.1), using a 3-layer MLP (3→16→16→1).
 
