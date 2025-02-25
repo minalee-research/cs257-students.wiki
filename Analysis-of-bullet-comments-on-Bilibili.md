@@ -41,7 +41,11 @@ Current dataset has around 70k unique bullet comments, which is not sufficient f
 
 ## Primary Model Performance
 Currently, the primary model works well on produce very short bullet comments. For instance, given the prompt "哈哈" (laughter), it is able to produce something like "哈哈嗯啊嗯" (continous laughter with no solid semantic meaning). However, given punctuations, it started to produce some strange patterns. For instance, given "!" as a prompt, it will generate something like "！～￼ﾟ﹁ SimHeiﻏ��", which I assume to be some patterns or Japanese kanas that fail to be coded correctly (I'll try to fix this problem).
+
 The performance of the model on longer texts is expectedly bad. For instance, if the model is given prompt "我们"（we），it started to produce some fragemented sentences such as "我们这个视频，或者以为是自己" (our video, or think it is ourselves). While this is not good news for normal language models, I pretty much anticipated this, since most bullet comments rely on the video content as its context, thus it's hard to produce long chunks of texts without refering to the original video content. No great improvements are expected on this end.
+
+A surprising fact is that the model seems to capture some simple features for bullet comments. For instance, given the prompt "1" and a short length limit, it could produce response such as "1.5倍速通" (watch with 1.5x speed)， which usually refers to music or fun videos that gains a better visual effect when the speed is adjusted. Though it's highly suspicious that there have been similar texts of large quantity in the training data, the model's ability to generate such featured comments indicates that, with improvement, the model might be able to generate more samples that give senior bilibili users senses of bullet comments.
+
 For sentiment analysis, the model is able to produce the sentence with the expected sentiment via loops, but it seems that the model has not understand to fit into the context - it just received the negative feedback that prevent it from producing ones with the wrong mood.
 
 ## Remaining tasks
