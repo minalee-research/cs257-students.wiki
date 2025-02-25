@@ -32,13 +32,13 @@ Finally we have trained a logistic model and a LightGBM decision tree model with
 
 ### Benchmarking with ARIMA Model
 
-To validate the predictive value of our word vector approach, we establish a benchmark using an ARIMA (AutoRegressive Integrated Moving Average) model. The ARIMA model is trained to predict the 3-day closing stock price using only the 1-day opening and closing prices as input. Since ARIMA is a well-established method for time-series forecasting, it serves as a standard against which we can compare our approach that incorporates news article sentiment.
+To validate the predictive value of our word vector approach, we establish a benchmark using an ARIMA (AutoRegressive Integrated Moving Average) model. The ARIMA model is trained to predict the 3-day closing stock price minus the 1-day opening price, using historical price data. Since ARIMA is a well-established method for time-series forecasting, it serves as a standard against which we can compare our approach that incorporates news article sentiment.
 
-Model Setup: We use a simple ARIMA(1,0,1) model to predict the 3 day price movement for each day or row in the dataset. 
+Model Setup: We use a simple ARIMA(1,0,1) model to predict the 3-day price movement for each day or row in the dataset. 
 
 Performance Metric: ARIMA’s predictive accuracy is measured by the number of times it correctly predicts the direction of price movement with -1 mapping to down and 1 mapping to up. 
 
-Comparison Results: We find that the ARIMA model correctly predicts the price movement on 60% of days when a news article is released.
+Comparison Results: We find that the ARIMA model correctly predicts the price movement on 60% of days when a news article is released. Here, the ARIMA doesn't take in any news data: we're just testing its performing on the subset of dates that follows news release.
 
 Next, we train BERT and Word2Vec embeddings on a corpus of article titles. This step allows us to transform unstructured text data into numerical inputs for our Logistic and LightGBM models. We employ two machine learning models to predict the 3-day price change and 3-day price direction based on article title representations. We take a random 80-20 train-test split of the processed data table for each model architecture. 
 
