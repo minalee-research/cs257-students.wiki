@@ -152,10 +152,8 @@ The primary objective of this experiment is to assess whether AI-generated text 
 
 ## Remaining tasks {In Progress}
 
-_(~100–300 words)_
+Over the next two weeks, our goal is to integrate the various metrics we have analyzed (creativity, coherence, and stylistic fit) into a single, overarching measure of helpfulness. This creates a more holistic review of the helpfulness of the ai-generated suggestions.  
 
-* Outline the remaining work you plan to complete in the next one to two weeks.
-* Prioritize tasks that are essential for your final presentation and report.
-* If applicable, briefly mention any additional experiments, refinements, or analyses you intend to conduct.
+We plan to develop a weighted sum model that combines these metrics. This includes determining the relative importance of each metric by analyzing user interactions. Specifically, we will assess whether users accept or reject AI-generated suggestions, using this behavior as a way to represent the usefulness of the text. This will help us identify which aspects of helpfulness are most influential in user decision-making.
 
-(The content is based on Stanford CS224N’s Custom Final Project.)
+These tasks are essential for our final presentation and report, as they will provide a clearer picture of how AI-generated suggestions align with user needs and expectations and determine the most useful metrics of helpfulness when determining whether a use will accept suggestions.
