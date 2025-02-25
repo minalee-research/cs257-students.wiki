@@ -48,6 +48,8 @@ For preliminary results, we set up the four models and trained them on the twitt
 
 <img width="369" alt="image" src="https://github.com/user-attachments/assets/e8ae42c7-c8fd-4e48-8f03-c83a5d03d6e7" />
 
+These results indicate that the Vanilla RNN performs slightly worse at emotion classification than LSTMs, Bi-Directional LSTM, and Attention-Based RNNs. They also indicate that the bi-directionality of the LSTM does not improve its classification ability, but the attention mechanism within the RNN does improve its classification ability. 
+
 We also compared the models performance with a McNemar's test, shown here:
 
 <img width="389" alt="image" src="https://github.com/user-attachments/assets/a8f7cf3c-0712-4bc9-bbe4-ac699385be1e" />
