@@ -1,6 +1,7 @@
 `#vector_quantization`, `#GAN`
 
-James Yu, Simon Chong, Allie Yang
+James Yu, Simon Chong, Allie Yang <br />
+Our code is here: https://github.com/jzyu96/nlp-vqgan
 
 # Abstract
 
