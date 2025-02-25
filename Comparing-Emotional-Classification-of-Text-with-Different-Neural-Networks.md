@@ -18,6 +18,8 @@ Since our proposal, we have downloaded our datasets. We have preprocessed our da
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/5a947da9-9d35-4b71-b810-cc6d27b6c674" />
 
+We then created the classes for our four types of models, and loaded the pre-trained BERT. We trained and validated the four types of models on the Twitter dataset. Finally, we calculated accuracy score, f1-score, cross-entropy loss, and McNemar's test on the Twitter model performances. 
+
 
 # Approach
 
