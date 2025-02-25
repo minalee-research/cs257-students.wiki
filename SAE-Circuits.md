@@ -78,8 +78,8 @@ All attributions done in this project follow the above equation, where $x_{clean
 ## What We are Looking At
 
 So far, we have looked at the SAE circuits obtained from placing two SAEs on the layer 1 and layer 3 residual streams of GPT-2 small. These SAEs reconstruct residual stream activation vectors as 
-$$x = \sum_{i = 0}^{d_sae}f_id_i + x_0$$,
-where the $f_i$ are the latent activations, the $d_i$ are their corresponding directions in the residual stream, and $x_0$ is a bias. The dimension $d_sae$ is much larger than the dimension of the residual stream, so we can expect the reconstruction to be sparse in that the vast majority of the $f_i$ will be zero. 
+$$x = \sum_{i = 0}^{d_{sae}}f_id_i + x_0$$,
+where the $f_i$ are the latent activations, the $d_i$ are their corresponding directions in the residual stream, and $x_0$ is a bias. The dimension $d_{sae}$ is much larger than the dimension of the residual stream, so we can expect the reconstruction to be sparse in that the vast majority of the $f_i$ will be zero. 
 
 We perform very high-level circuit analysis by attribution patching, where the metric $m$ is the activation of a layer $3$ SAE latent (downstream latent) and the gradient is being taken with respect to a layer $1$ SAE latent (downstream latent). This gives all latent-to-latent attributions.
 
