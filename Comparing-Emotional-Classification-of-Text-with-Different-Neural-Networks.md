@@ -29,10 +29,13 @@ At a basic level, we can use the percentage of correctly classified Tweets per m
 
 **Experimental Details:**
 
-TBD
+To run our experiments, so far, we have trained four new models (Vanilla RNN, LSTM, BiLSTM, Attention-based RNN) through PyTorch on the Twitter dataset using the following parameters: epochs = 10, batch size = 48, word and hidden embedding dimensions = 256, model layers = 1 for RNNs and 2 for LSTMs, dropout rate = 0.5, gradient clipping value = 0.25, and backpropagation through time = 50. We also used the default settings of the Adam optimizer and Cross Entropy loss and trained the models on a Tesla T4 GPU through Google Colab. The same parameters will be used when training the models on the Reddit dataset to maintain consistency. The training process involves: initializing the correct vocab size, initializing the hidden state per batch, passing the input batch through model, compute loss, backpropogate and update weights, and then validate the performance every epoch. The models were also saved locally to allow for later use.
+
 
 **Results:**
 
-TBD
+
+
 
 # Remaining Tasks
+
