@@ -26,7 +26,7 @@ By understand, we mean general observations about the typical features of the th
 The main technique we use is attribution patching. Attribution patching is an inexpensive way to measure the effect of earlier nodes on later nodes (made more precise in experiments) using only a single forward and single backward pass through the model. So far, all analysis has been made on the example input "The Eiffel Tower is in Paris". Attribution patching as a first step is a useful heuristic in that it gives a signal for all significant relationships in the SAE circuit, which can help guide further investigation like manually inspecting certain latent-to-latent relationships.
 
 # Progress made so far
-So far, we have built an efficient implementation for computing attributions (attribution patching) between all nodes in the SAE circuit (built off of https://arena-chapter1-transformer-interp.streamlit.app/[1.3.2]_Interpretability_with_SAEs). The implementation is geared towards the efficient computation and storage of sparse Jacobians. This basic tooling means that all that remains is to conduct analysis -- we can compute attributions between any SAE latents on any input example with this tooling.
+So far, we have built an efficient implementation for computing attributions (attribution patching) between all nodes in the SAE circuit (built off of code in ARENA, 2024). The implementation is geared towards the efficient computation and storage of sparse Jacobians. This basic tooling means that all that remains is to conduct analysis -- we can compute attributions between any SAE latents on any input example with this tooling.
 
 After computing attributions on the example prompt of "The Eiffel Tower is in Paris," we have made initial plots of latent-to-latent, latent-to-logit, and latent-to-token relationships. These plots are the foundations of some of the high-level findings made so far on the sparsity of attributions and token positions of significant latent-to-latent relationships (as described in abstract).
 
@@ -57,7 +57,7 @@ A priori, it is not entirely clear which activation locations will matter the mo
 
 ## Attribution Patching
 
-One solution to the computational cost issue is attribution patching. Attribution patching ([Nanda, 2023](https://www.neelnanda.io/mechanistic-interpretability/attribution-patching)) is a technique that uses a first-order Taylor expansion to approximate activation patching.
+One solution to the computational cost issue is attribution patching. Attribution patching (Nanda, 2023) is a technique that uses a first-order Taylor expansion to approximate activation patching.
 
 Viewing the metric $m$ as a function of the activation location $a$, we approximate:
 
@@ -94,7 +94,7 @@ The main baseline we compare our findings to are autointerp explanations provide
 
 For example, if we find two latents that appear to be performing a bigram circuit, we cross-reference with their autointerp explanations. Does the bigram circuit make sense from the autointerp explanations? Autointerp is a limited baseline, so we also manually inspect top activating examples of latents to better understand our findings.
 
-No techniques used in this paper are novel. Attribution patching is credited to https://www.neelnanda.io/mechanistic-interpretability/attribution-patching, while the idea of using attribution patching at scale on circuits of SAE latents was done in (Sparse Feature Circuits). However, Marks et. al. look at circuits where SAEs are placed on every single layer of a model, which is a very expensive approach. One unique feature about our approach is that the circuits only involve two SAEs placed apart on residual stream layers of a model, and hence allows us to explore whether less expensive circuit analysis with only a few SAEs can be an effective tool to understand model behavior. The goal of the project is to better understand the basic science of SAE circuits, and this aspect is relevant: do we really need an SAE on every single layer of the model, or are less expensive set-ups such as just a few SAEs placed far apart a viable alternative?
+No techniques used in this paper are novel. Attribution patching is credited to (Nanda 2023), while the idea of using attribution patching at scale on circuits of SAE latents was done in (Mars et al., 2024). However, Marks et. al. look at circuits where SAEs are placed on every single layer of a model, which is a very expensive approach. One unique feature about our approach is that the circuits only involve two SAEs placed apart on residual stream layers of a model, and hence allows us to explore whether less expensive circuit analysis with only a few SAEs can be an effective tool to understand model behavior. The goal of the project is to better understand the basic science of SAE circuits, and this aspect is relevant: do we really need an SAE on every single layer of the model, or are less expensive set-ups such as just a few SAEs placed far apart a viable alternative?
 
 ## Experiments
 
