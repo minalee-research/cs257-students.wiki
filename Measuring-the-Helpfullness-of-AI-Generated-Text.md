@@ -74,9 +74,9 @@ Your experiments should cover the following:
   * If your results are preliminary, discuss what you expect to improve or refine.
 
 #### Data  
-For this experiment, I use the **CoAuthor: Human-AI Collaborative Writing Dataset**, which consists of 1,447 writing sessions. My analysis focuses specifically on the `currentDoc` and `currentSuggestions` fields, which contain human-authored prompts and AI-generated responses.  
+For this experiment, we use the **CoAuthor: Human-AI Collaborative Writing Dataset**, which consists of 1,447 writing sessions. The analysis focuses specifically on the `currentDoc` and `currentSuggestions` fields, which contain human-authored prompts and AI-generated responses.  
 
-This dataset is well-suited for evaluating stylistic fit, as it provides data where AI-generated text is intended to align with human-authored prompts in terms of tone, style, and vocabulary. The dataset enables a structured comparison between human and AI text.  
+This dataset is well-suited for evaluating helpfulness metrics, including coherence, creativity and stylistic fit, as it provides data where AI-generated text is intended to align with human-authored prompts. The dataset enables a structured comparison between human and AI text.  
 
 - **Reference:** [CoAuthor Dataset](https://coauthor.stanford.edu/)  
 
