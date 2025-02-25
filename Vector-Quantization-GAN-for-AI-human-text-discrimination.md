@@ -98,5 +98,5 @@ The quantizer maps this sentence to its closest cluster center for paraphrase st
 Our remaining tasks are
   * Combining our generator and discriminator into a GAN so that we can evaluate the discriminability of our generator.
   * Evaluating and reporting our generator’s performance on the discriminator, the information loss model, and a pre-trained model like GPT-2 to check for perplexity.
-Creating a generator that doesn’t rely on the OpenAI API.
+  * If time allows, creating a generator that doesn’t rely on the OpenAI API. We originally explored training a generator using pre-trained models like BERT, but all of them were very unsuccessful so we temporarily fell back on the OpenAI API.
 
