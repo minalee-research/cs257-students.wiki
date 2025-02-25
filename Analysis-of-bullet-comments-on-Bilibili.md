@@ -40,7 +40,8 @@ For the sample, videos with massive number of bullet comments are preferred (usu
 Current dataset has around 70k unique bullet comments, which is not sufficient for a well-trained model. I am still collecting more samples from each category.
 
 ## Primary Model Performance
-
+Currently, the primary model works well on produce very short bullet comments. For instance, given the prompt "哈哈" (laughter), it is able to produce something like "哈哈嗯啊嗯" (continous laughter with no solid semantic meaning). However, given punctuations, it started to produce some strange patterns. For instance, given "!" as a prompt, it will generate something like "！～￼ﾟ﹁ SimHeiﻏ��", which I assume to be some patterns or Japanese kanas that fail to be coded correctly (I'll try to fix this problem).
+The performance of the model on longer texts is expectedly bad. For instance, if the model is given prompt "我们"（we），it started to produce some fragemented sentences such as "我们这个视频，或者以为是自己" (our video, or think it is ourselves). While this is not good news for normal language models, I pretty much anticipated this, since most bullet comments rely on the video content as its context, thus it's hard to produce long chunks of texts without refering to the original video content.
 
 ## Remaining tasks
 On the one hand, the current bullet comment model is still far from well-trained. I aim for around 50k bullet comments as the final size of my dataset. For model architecture, I will seek to improve my model via either a better training device or fine-tuning on existing pre-trained models.
