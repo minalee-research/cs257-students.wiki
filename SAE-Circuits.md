@@ -99,6 +99,11 @@ No techniques used in this paper are novel. Attribution patching is credited to 
 ## Experiments
 
 All experiments so far have been done with two pretrained SAEs for the first and third layer residual streams of GPT-2 small. 
+So far, the only data used is the single training example "The Eiffel Tower is in Paris".
+
+Evaluation method: looking at autointerp and top activating examples.
+
+
 _(~300–800 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)_
 
 Your experiments should cover the following:
@@ -119,10 +124,6 @@ Your experiments should cover the following:
 
 ## Remaining tasks
 
-_(~100–300 words)_
+So far, we have obtained high level findings on what one can expect when looking at various attributions in an SAE circuit. However, post-attribution investigation of autointerp explanations of latents has primarily focused on latent-to-latent relationships. We intend to repeat this analysis but on the latent-to-token and logit-to-latent attributions. Additionally, it may be useful to take the high-level findings from the Eiffel Tower prompt as a baseline, and see if the results replicate by aggregating statistics over say 10,000 prompts.
 
-* Outline the remaining work you plan to complete in the next one to two weeks.
-* Prioritize tasks that are essential for your final presentation and report.
-* If applicable, briefly mention any additional experiments, refinements, or analyses you intend to conduct.
-
-(The content is based on Stanford CS224N’s Custom Final Project.)
+The above paragraph can be thought of as answering the question of what does cheap, high-level circuit analysis look like? While this is one way of answering our original goal of the basic science of SAEs, the next step that would add value to this project is doing an in-depth case study on a particular latent to see if we can better understand it. This is more geared towards answering the question: does this even work at all? This likely will involve looking at more interesting metrics that target specific model behaviors. For example, in their March 2024 monthly update, Anthropic discussing the following example of detecting important features with attribution (https://transformer-circuits.pub/2024/march-update/index.html#feature-heads): they begin with the example text "Fact: Michael Jordan plays the sport of", and then compute attributions where the metric $m$ is the logit difference between basketball and golf, and gradients are taken with respect to latents. They find a clear top latent by attribution, which then opens up further insight on that latent.  
