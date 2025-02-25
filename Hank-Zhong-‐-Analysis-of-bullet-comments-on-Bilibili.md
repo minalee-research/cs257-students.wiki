@@ -30,13 +30,6 @@ I have programmed a danmaku capturer that does the following:
 
 ## Approach
 
-_(~300 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)_
-
-This section details your approach to the problem.
-
-* **Main approach:** Clearly describe the techniques and models you are using. Include key equations, figures, or diagrams if helpful (though time-consuming figures can be deferred to the final report).
-* **Baselines:** Describe the baselines you are using for comparison. If it is a standard/common/well-established approach, you may reference existing work instead of providing extensive details.
-* **Novelty:** If any part of your approach is original, explicitly highlight what is new and how it differs from prior work. Provide proper citations for models or techniques that are not yours.
 
 ## Experiments
 
