@@ -19,7 +19,7 @@ The scope involves generating text with GPT-4 and Mistral, segmenting it with Sp
 ## Progress Made So Far
 
 - **Developed Two Metrics**: A fixed-weight formula and a CompositeRegressor trained on 471 contrastive pairs (248 literary, 223 technical).
-- **Integrated Data**: Used Gutenberg (~5.5M words) and arXiv (~1M words) baselines with FAISS indexing (not yet queried); Reddit data is pending.
+- **Integrated Data**: Used Gutenberg (~5.5M words) and arXiv (~1M words) baselines with FAISS indexing; Reddit data is pending.
 - **Tested Outputs**: Analyzed 10 outputs per prompt (literary/technical), plus Mistral, with ablation and a 20-text comparison.
 - **Trained via Contrastive Learning**: Collected pairs judged by GPT-4.
 
