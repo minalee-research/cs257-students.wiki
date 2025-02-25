@@ -34,8 +34,12 @@ To run our experiments, so far, we have trained four new models (Vanilla RNN, LS
 
 **Results:**
 
+For preliminary results, we set up the four models and trained them on the twitter training set. We evaluated their performance against the test set using cross entropy loss and f1 score, shown here:
 
+
+Since we only used epochs=10 for this training scheme, our results are very low. Since we already have our training-evaluation pipeline configured, this won't be a big fix for the future. We hope that a more comprehensive training scheme with a greater number epochs will improve our accuracy scores.
 
 
 # Remaining Tasks
 
+For the remainder of our project, in addition to training our models with a greater number of epochs, we will replicate the steps from above with the Reddit dataset. We will also evaluate the performance of a pre-trained BERT classifier on both datasets, as well.
