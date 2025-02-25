@@ -24,9 +24,11 @@ Ideally, the final model should not only generate readable short comments, but t
 # Progress made so far
 
 I have programmed a danmaku capturer that does the following:
-1. capture the bullet comments of the target video via api and extract the text portion
-2. while saving the comments separately by videos, integrate all comments to form an aggregate dataset for training
-3. capture the categories of the video at the same time for further fine-tuning on context
+1. capture the bullet comments of the target video via api (I also get the categories at the same time - the categories are determined officially by Bilibili and could potentially be used for improving model's generation based on context)
+2. extract the text portion from the raw xml files
+3. while saving the comments separately by videos, integrate all comments to form an aggregate dataset for training
+
+After building the dataset for bullet comments, I have trained a primary version of the bullet comment language model using Jieba (adpated to gpt2tokenizer) as tokenizer and gpt2 transformer.
 
 ## Approach
 
