@@ -1,5 +1,7 @@
 #application, #task, #tool-calling
 
+**In Progress**
+
 Preston Thiele
 
 # Abstract
@@ -23,21 +25,25 @@ These models will be evaluated via the AppWorld environment to see how well they
 
 # Progress made so far
 
-Describe what you've accomplished since the original proposal and remaining tasks.
-
-Note that depending on your project type, you might want to modify the order of the contents (e.g., talk about metrics first instead of models, if your project is proposing a new metric). Please consider this template as a guideline, not a hard requirement.
-
 ## Approach
 
-_(~300 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)_
+**ReACT Agent Framework**\
+Tasks in the AppWorld framework often require multiple API calls, error handling, and mid-task corrections. To address this complexity, I employ a ReACT (Reasoning and Action) workflow, where the model receives an initial prompt describing the available APIs and is instructed to respond in Python code. This code is executed in the AppWorld environment, and the resulting output is appended to the model’s context before the next iteration. This iterative loop continues until the model either solves the task or reaches a predefined maximum number of iterations. By letting the model observe and refine its own outputs, ReACT improves interpretability and reliability on multi-step tasks.\
+\
+**Prompt Engineering**\
+I test various prompt creation techniques on the Llama‑3.1‑8B‑Instruct model to see if prompting alone can improve task performance. Specifically, I provide examples of simple tasks and demonstrate correct execution flows and chain-of-thought reasoning. However, when provided with examples in one and few shot prompting, the model aims to generate its own code output which leads it astray.\
+\
+**Fine-Tuning**\
+To improve performance, I apply LoRA (Low-Rank Adaptation) fine-tuning using two data sources. First, I extract AppWorld’s official API documentation and compile it into a corpus, helping the model internalize each endpoint’s specifications. Second, I distill knowledge from a larger model—Llama‑70B—by generating solution transcripts for selected AppWorld tasks via the Together API. From the successful task completions, I collect (task, output) pairs that demonstrate correct multi-step reasoning. Fine-tuning on these transcripts appears to reduce syntactic errors and improve the smaller model’s ability to call APIs accurately. Notably, all final evaluations occur on an evaluation subset of AppWorld tasks, avoiding any overlap that could cause data leakage from the distilled task executions.\
+\
+**Baselines**\
+For benchmarking, I evaluate the original Llama‑3.1‑8B‑Instruct with zero‑shot, one‑shot, and few‑shot prompting. Although AppWorld provides a leaderboard of frontier models, they contain many more parameters than my 8B model, making comparisons with these models not very insightful. Nevertheless, the leaderboard results confirm that even very large models struggle with many AppWorld tasks.
 
-This section details your approach to the problem.
-
-* **Main approach:** Clearly describe the techniques and models you are using. Include key equations, figures, or diagrams if helpful (though time-consuming figures can be deferred to the final report).
-* **Baselines:** Describe the baselines you are using for comparison. If it is a standard/common/well-established approach, you may reference existing work instead of providing extensive details.
-* **Novelty:** If any part of your approach is original, explicitly highlight what is new and how it differs from prior work. Provide proper citations for models or techniques that are not yours.
+![Screenshot 2025-02-25 at 1 48 46 AM](https://github.com/user-attachments/assets/a4f05540-7bc4-4f57-afcc-f5b1bdafc96f)
 
 ## Experiments
+
+**In Progress**
 
 _(~300–800 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)_
 
@@ -58,6 +64,8 @@ Your experiments should cover the following:
   * If your results are preliminary, discuss what you expect to improve or refine.
 
 ## Remaining tasks
+
+**In Progress**
 
 _(~100–300 words)_
 
