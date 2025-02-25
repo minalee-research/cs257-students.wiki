@@ -1,4 +1,6 @@
-# How Does Metadata and Synthetic Data Affect BERT's Ability to Classify Tweets by Gender?
+#application #task #dataset
+
+Robert Wang, Olivia Joergens, & Margaux Reyl
 
 ## Abstract 
 
