@@ -1,4 +1,4 @@
-`#task`, `#analysis`, #evaluation
+`#task`, `#analysis`, `#evaluation`
 
 Alexander Bacro, Samuel Levine, Grant Harris
 
