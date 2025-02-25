@@ -45,6 +45,13 @@ To run our experiments, so far, we have trained four new models (Vanilla RNN, LS
 
 For preliminary results, we set up the four models and trained them on the twitter training set. We evaluated their performance against the test set using cross entropy loss and f1 score, shown here:
 
+<img width="369" alt="image" src="https://github.com/user-attachments/assets/e8ae42c7-c8fd-4e48-8f03-c83a5d03d6e7" />
+
+We also compared the models performance with a McNemar's test, shown here:
+
+<img width="389" alt="image" src="https://github.com/user-attachments/assets/a8f7cf3c-0712-4bc9-bbe4-ac699385be1e" />
+
+These results make sense given that the Vanilla RNN was the only model with a significantly different outcome. 
 
 Since we only used epochs=10 for this training scheme, our results are very low. Since we already have our training-evaluation pipeline configured, this won't be a big fix for the future. We hope that a more comprehensive training scheme with a greater number epochs will improve our accuracy scores.
 
