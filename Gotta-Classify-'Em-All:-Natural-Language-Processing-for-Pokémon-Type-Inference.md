@@ -63,7 +63,7 @@ The dataset outlined above was used for all of our experiments.
 **Hyperparameters:** For training, we used bert-base-uncased with a maximum sequence length of 128. We set the batch size to 16 for both training and evaluation. The learning rate was `3e-5`, optimized using AdamW with a weight decay of 0.01. We trained the model for 10 epochs, evaluating and saving the best model at the end of each epoch. Accuracy was used as our evaluation metric. 
 **Results & Observations:** With an accuracy of 60%, BERT outperformed earlier methods, showing that contextual embeddings provide a stronger signal for Pokémon type classification. The structured dataset and training pipeline were more scalable and reproducible compared to previous experiments. Code refactoring efforts in this experiment led to a more modular and efficient approach, and we plan to refactor our earlier experiments to align with this methodology. 
 
-![newplot (5)](https://github.com/user-attachments/assets/a4684b67-6006-41be-8658-c1307e015d39)
+![newplot (6)](https://github.com/user-attachments/assets/09ab5aae-de62-4151-9c0e-e066b98e91a4)
 
 ## Remaining tasks
 
