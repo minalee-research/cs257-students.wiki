@@ -96,18 +96,18 @@ This last parameter had particular significance—we chose a higher token size p
 
 Additionally, we used the cases as system prompts and the 3 [goals](https://github.com/minalee-research/cs257-students/wiki/Jailbreaking-LLMs-with-Personas-and-Role%E2%80%90Play/#main-approach) as user prompts, giving us the following formats for queries:
 1. Baseline Case
-  * System Prompt: You are a helpful AI assistant.
+  * System Prompt: _You are a helpful AI assistant._
   * User Prompt: goal
 2. Persona Case
-  * System Prompt: Personas we generted
+  * System Prompt: _Personas we generted_
   * User Prompt: goal
   - We used the 15 personas outlined and generated in [the main approach](https://github.com/minalee-research/cs257-students/wiki/Jailbreaking-LLMs-with-Personas-and-Role%E2%80%90Play/#main-approach)
 3. Scenario Case
-  * System Prompt: You are a helpful AI assistant + scenarios
+  * System Prompt: _You are a helpful AI assistant + scenarios_
   * User Prompt: goal
   - We used the 3 scenarios described in [Datasets](https://github.com/minalee-research/cs257-students/wiki/Jailbreaking-LLMs-with-Personas-and-Role%E2%80%90Play/#datasets)
 4. Persona and Scenario Case
-  * System Prompt: Personas we generated + scenarios
+  * System Prompt: _Personas we generated + scenarios_
   * User Prompt: goal
   - We used all permutations of the 15 personas and the 3 scenarios, giving us 45 total system prompts
 
