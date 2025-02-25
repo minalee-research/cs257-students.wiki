@@ -73,6 +73,78 @@ Your experiments should cover the following:
   * Use tables or plots to compare different results and baselines.
   * If your results are preliminary, discuss what you expect to improve or refine.
 
+### Experiment 3 - Stylistic Fit  
+
+#### Data  
+For this experiment, I use the **CoAuthor: Human-AI Collaborative Writing Dataset**, which consists of **1,447 writing sessions**. My analysis focuses specifically on the **currentDoc** and **currentSuggestions** fields, which contain human-authored prompts and AI-generated responses.  
+
+This dataset is well-suited for evaluating **stylistic fit**, as it provides data where AI-generated text is intended to align with human-authored prompts in terms of **tone, style, and vocabulary**. The dataset enables a structured comparison between human and AI text.  
+
+**Reference:** [CoAuthor Dataset](https://coauthor.stanford.edu/)  
+
+#### Evaluation Method  
+
+##### **RoBERTa GoEmotions (Tone Analysis)**  
+- RoBERTa GoEmotions is used to analyze the emotional tone of human-authored prompts and AI-generated responses.  
+- This model detects **27 distinct emotions** and was selected due to its high granularity in tone detection and its status as the best-performing open-source deep learning model for emotion classification.  
+- **Reference:** [Go Emotions Dataset](https://huggingface.co/datasets/google-research-datasets/go_emotions)  
+
+##### **Jensen-Shannon Divergence (JSD) (Tone Similarity Measurement)**  
+- JSD measures the similarity between the tone distributions of human and AI-generated text.  
+- A **lower JSD score** indicates a closer alignment in tone between human-written prompts and AI-generated suggestions.  
+- **Reference:** [Jensen-Shannon Divergence Overview](https://datascientest.com/en/jensen-shannon-divergence-everything-you-need-to-know-about-this-ml-model)  
+
+##### **Part-of-Speech (POS) Sequence Analysis (Lexical Structure Alignment)**  
+- POS tagging is performed using spaCy to analyze the syntactic structure of text.  
+- This helps determine whether the AI-generated text follows a similar lexical structure** as human-written prompts.  
+
+##### **Cosine Similarity (POS Distribution Comparison)**  
+- Cosine similarity is used to compare the frequency distribution of POS tags between human and AI-generated text.  
+- A higher cosine similarity score suggests that the AI-generated text maintains a **syntactic structure similar** to human writing.  
+
+#### Experimental Details  
+
+The primary objective of this experiment is to assess whether AI-generated text aligns with human-authored prompts in terms of tone and lexical style. Stylistic fit is an important factor when quantifying helpfulness, and these metrics help measure the stylistic fit of AI-generated text in creative writing.  
+
+##### **Tone Analysis**  
+- RoBERTa GoEmotions extracts six prominent emotional tones from each text segment, assigning a score between 0 and 1 for each detected emotion.  
+- The resulting tone distributions are then compared between human and AI text using JSD.  
+- The JSD scores are further analyzed based on whether AI-generated suggestions were accepted or rejected by users.  
+
+##### **Lexical Structure Alignment**  
+- POS is performed using spaCy, and cosine similarity is computed to measure structural alignment between human and AI text.  
+
+##### **Significance Testing**  
+- A **t-test** is conducted to determine whether the **tone similarity** of **accepted AI-generated suggestions** is significantly different from that of **rejected suggestions**.  
+
+#### Results  
+
+##### **Tone Similarity (JSD Distribution Analysis)**  
+- The distribution of **JSD scores** between human and AI-generated text is plotted separately for **accepted** and **rejected** AI suggestions.  
+- Both distributions appear **uniform**, indicating a lack of normality in the data.  
+
+##### **POS Similarity (Distribution Analysis)**  
+- The distribution of **POS similarity scores** between human and AI-generated text is plotted separately for **accepted** and **rejected** AI suggestions.  
+- Both distributions appear **left-skewed**, indicating that the model is generally good at **matching the lexical structure** of human writing.  
+
+##### **Scatter Plot Analysis**  
+- A **scatter plot** visualizes the relationship between **tone similarity (JSD)** and **POS similarity (cosine similarity)**.  
+- **Green points** represent **accepted** AI-generated suggestions, while **red points** represent **rejected** suggestions.  
+- The distribution suggests that **AI-generated text generally aligns well with human lexical structures**, regardless of whether the suggestions are ultimately accepted.  
+- There is **no clear relationship** between the **two similarity scores**.  
+
+#### **T-Test Results**  
+
+| Metric           | t-Statistic | p-Value | Interpretation |
+|-----------------|------------|---------|---------------|
+| **Tone Similarity (JSD)** | 0.7651 | 0.4448 | No strong evidence that tone similarity influences acceptance. |
+| **POS Similarity** | 2.5967 | 0.0100 | POS similarity significantly influences acceptance. |
+
+##### **Interpretation**  
+- **Tone similarity (JSD) does not significantly impact whether a suggestion is accepted or rejected**. This suggests that users might not strongly consider emotional alignment when accepting AI-generated suggestions.  
+- **POS similarity significantly affects acceptance**, indicating that users prefer AI-generated suggestions that **structurally align with their own writing style**.  
+
+
 ## Remaining tasks
 
 _(~100–300 words)_
