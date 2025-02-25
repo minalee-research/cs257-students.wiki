@@ -55,6 +55,8 @@ On the one hand, the current bullet comment model is still far from well-trained
 On the other hand, I haven't started work on training the model in the direction of meme detection and context recognition. I will probably analyze patterns of some common bullet comment features (e.g., typing with space between each character or special usage of punctuation marks) and see whether this language model could capture the features with suitable instructions.
 
 ## Appendix
+Source code for the bullet comment capturer (under revision):https://github.com/HankDUMPLINGZhong/danmaku_finder
+
 Some sample bullet comments:
 
 发量令人羡慕……！
