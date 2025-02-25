@@ -27,7 +27,7 @@ Since the original proposal, we have successfully integrated causal inference in
 
 ### Main approach
 
-We modified the standard RLHF reward model and propose causal reward modeling (CRM) by incorporating an MMD-based loss term into its training objective. This term minimizes the discrepancy between reward predictions across different bins of spurious factors, effectively reducing biases like sycophancy, length bias, concept bias, and discrimination.
+We modified the standard RLHF reward model and propose causal reward modeling (CRM) which incorporats an MMD-based loss term into its training objective. This term minimizes the discrepancy between reward predictions across different bins of spurious factors, effectively reducing biases like sycophancy, length bias, concept bias, and discrimination.
 
 Specifically, CRM leverages a causal diagram where $Z$ (e.g., response length) is a spurious factor. The key insight is to enforce counterfactual invariance by making the learned reward model’s latent representation $f(T)$ independent of $Z$.
 
