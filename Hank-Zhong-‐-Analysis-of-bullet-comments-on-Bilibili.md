@@ -1,38 +1,32 @@
-**PLEASE DO NOT MODIFY THIS PAGE!**
+`#NLP`, `#Bulletcomment`, `#Chinese`
 
-`#tag1`, `#tag2`, ... _(Add relevant tags to categorize your project.)_
-
-Name 1, Name 2, Name 3 _(List all members in the project.)_
+Hank Zhong
 
 # Abstract
 
-_(~3–5 sentences, max 150 words)_
-
-Your abstract should:
-
-* Motivate the problem (Why is this problem important?)
-* Describe your goals (What are you trying to achieve?)
-* Highlight key findings (What have you discovered so far?)
-
-Since your project is still in progress, it’s fine if your findings are incomplete. However, try to frame your work in a concise, high-level, and convincing way.
+This project studies bullet comment on Bilibili and aims to build a language model that generates bullet comments (also danmaku comments, may be used alternatively). Generated bullet comments are expected to match the environment sentiment, and it will also be trained to capture and create online Chinese slang/memes.
 
 # What this project is about
 
-_(~300 words; guideline, not a hard limit--adjust as necessary)_
+This project investigates the use of bullet comments (danmu) on Bilibili, a popular Chinese video-sharing platform. The primary objective is to analyze the lexical patterns, temporal dynamics, and metadata of bullet comments to develop a language model capable of generating contextually appropriate comments. It answers an interesting question: can language models talk with online slang?
 
-Provide a clear, self-contained explanation of your project. While you can reuse parts of your project proposal (e.g., goal, task, data, methods, etc.), ensure the content is understandable by a broader audience.
+The core task is to train the language model as a bullet comment expert. There are two major
+requirements:
+1. the output must fit the discussing environment;
+2. the output should follow online Chinese slang habits, innovations are encouraged.
 
-* Explain the motivation for your project.
-* Clearly define the task and scope.
-* Outline the data and methodology at a high level.
+The dataset consists of bullet comments collected via the Bilibili API. The API provides
+access to: Video metadata (title, uploader, category, engagement metrics) and Bullet comments
+(timestamp, text, font size, color, position).
 
-Ideally, anyone in this class—or even those with limited exposure to NLP, outside of this class—would be able to understand your work.
+Ideally, the final model should not only generate readable short comments, but the generated texts should also meet the features of bullet comments and fits into the content of the video, as they are syncronous discussions of the video on which they are sent.
 
 # Progress made so far
 
-Describe what you've accomplished since the original proposal and remaining tasks.
-
-Note that depending on your project type, you might want to modify the order of the contents (e.g., talk about metrics first instead of models, if your project is proposing a new metric). Please consider this template as a guideline, not a hard requirement.
+I have programmed a danmaku capturer that does the following:
+1. capture the bullet comments of the target video via api and extract the text portion
+2. while saving the comments separately by videos, integrate all comments to form an aggregate dataset for training
+3. capture the categories of the video at the same time for further fine-tuning on context
 
 ## Approach
 
@@ -46,30 +40,7 @@ This section details your approach to the problem.
 
 ## Experiments
 
-_(~300–800 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)_
-
-Your experiments should cover the following:
-
-* **Data**
-  * Describe the dataset(s) you are using.
-  * Provide references and explain why the dataset is appropriate for your task.
-  * Clearly describe the task associated with the dataset.
-* **Evaluation method**
-  * Define the evaluation metric(s) you are using.
-  * Provide any necessary details to understand your evaluation.
-* **Experimental details**
-  * Explain how you ran your experiments, including model configurations, hyperparameters, training setup, and hardware specifications if relevant.
-* **Results**
-  * Report quantitative or qualitative results collected so far.
-  * Use tables or plots to compare different results and baselines.
-  * If your results are preliminary, discuss what you expect to improve or refine.
 
 ## Remaining tasks
 
-_(~100–300 words)_
 
-* Outline the remaining work you plan to complete in the next one to two weeks.
-* Prioritize tasks that are essential for your final presentation and report.
-* If applicable, briefly mention any additional experiments, refinements, or analyses you intend to conduct.
-
-(The content is based on Stanford CS224N’s Custom Final Project.)
