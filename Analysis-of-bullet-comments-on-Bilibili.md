@@ -31,7 +31,7 @@ I have programmed a danmaku capturer that does the following:
 After building the dataset for bullet comments, I have trained a primary version of the bullet comment language model using Jieba (adpated to gpt2tokenizer) as tokenizer and gpt2 transformer.
 
 ## Approach
-
+For the sample, videos with massive number of bullet comments are preferred (usually >=5000), and videos come from a range of categories, including music, kichiku (funny re-cut and creation of video contents), technology, food, etc..
 
 ## Experiments
 
