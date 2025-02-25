@@ -61,4 +61,4 @@ Since we only used epochs=10 for this training scheme, our results are very low.
 
 # Remaining Tasks
 
-For the remainder of our project, in addition to training our models with a greater number of epochs, we will replicate the steps from above with the Reddit dataset. We will also evaluate the performance of a pre-trained BERT classifier on both datasets, as well.
+For the remainder of our project, in addition to training our models with a greater number of epochs, we will replicate the steps from above with the Reddit dataset. This will not take long, since we already have the Reddit Data Loaders prepared, as well as the model classes established. We will also evaluate the performance of a pre-trained BERT classifier on both datasets, as well. Finally, we will evaluate the cross-applicability of the models by introducing them to each others test sets, measuring which models cross-apply from dataset to dataset better than the others. We will use this information to calculate emotion similarity across dataset between the different label types. 
