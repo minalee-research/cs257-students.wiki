@@ -28,15 +28,9 @@ This project follows a structured comparative methodology, focusing on argument 
 
 Main Approach
 
-Human Argument Selection
-I compiled arguments from high school and college debate formats to provide an authentic human dataset
-Arguments are sampled equally across four topics to maintain balance
-AI Argument Generation
-AI arguments were generated from DeepSeek and ChatGPT for the same topics
-AI models were given the same debate topics and instructed to construct persuasive arguments
-Comparative Analysis
-AI-generated and human-generated arguments are analyzed for logical structure, clarity, and persuasiveness
-I will compare whether AI arguments align more closely with high school or college-level human arguments
+Human Argument Selection: I compiled arguments across four popular topics from high school and college debate formats to provide an authentic human dataset
+AI Argument Generation: AI arguments were generated from DeepSeek and ChatGPT, which were both prompted with stances along with the same topics
+Comparative Analysis: AI-generated and human-generated arguments are analyzed for logical structure, clarity, and persuasiveness, as well as originality, complexity, and other qualitative metrics
 
 Baselines
 
