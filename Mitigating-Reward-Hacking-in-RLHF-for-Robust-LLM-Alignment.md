@@ -21,19 +21,15 @@ By seamlessly integrating CRM into existing RLHF pipelines, our work offers a pr
 
 # Progress made so far
 
-Describe what you've accomplished since the original proposal and remaining tasks.
-
-Note that depending on your project type, you might want to modify the order of the contents (e.g., talk about metrics first instead of models, if your project is proposing a new metric). Please consider this template as a guideline, not a hard requirement.
+Since the original proposal, we have successfully integrated causal inference into the RLHF pipeline by developing a Causal Reward Modeling (CRM) framework. Our approach centers on enforcing counterfactual invariance in the reward model using Maximum Mean Discrepancy (MMD) regularization. This regularizer penalizes variations in reward predictions when irrelevant features—such as response length or overly agreeable language—change, ensuring the model focuses on true causal relationships rather than false associations.
 
 ## Approach
 
-_(~300 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)_
+* **Main approach:** We modified the standard RLHF reward model by incorporating an MMD-based loss term into its training objective. This term minimizes the discrepancy between reward predictions across different bins of spurious factors, effectively reducing biases like sycophancy, length bias, concept bias, and discrimination. Key equations, such as the MMD formulation, were derived and integrated into our training pipeline. Experiments on both synthetic and real-world datasets validate that CRM significantly reduces these biases while preserving overall model performance.
 
-This section details your approach to the problem.
+* **Baselines:** For comparison, we use the vanilla RLHF reward model that lacks any causal regularization. Our experimental results indicate that both unconditional and conditional variants of CRM outperform the baseline in mitigating reward hacking. For instance, our tests on semi-synthetic sycophantic prompts, AlpacaEval for length bias, and reformatted sentiment datasets for concept and discrimination biases consistently show lower bias metrics and improved alignment with human preferences.
 
-* **Main approach:** Clearly describe the techniques and models you are using. Include key equations, figures, or diagrams if helpful (though time-consuming figures can be deferred to the final report).
-* **Baselines:** Describe the baselines you are using for comparison. If it is a standard/common/well-established approach, you may reference existing work instead of providing extensive details.
-* **Novelty:** If any part of your approach is original, explicitly highlight what is new and how it differs from prior work. Provide proper citations for models or techniques that are not yours.
+* **Novelty:** The novelty of our work lies in leveraging causal regularization to directly counteract spurious correlations—a method not commonly applied in RLHF. Remaining tasks include further hyperparameter tuning, extensive ablation studies to explore the trade-offs between bias reduction and model utility, and scaling our approach to larger datasets and models. Additionally, we plan to optimize the computational efficiency of CRM to ensure its seamless integration into existing RLHF workflows.
 
 ## Experiments
 
