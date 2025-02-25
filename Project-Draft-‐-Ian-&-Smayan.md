@@ -94,14 +94,9 @@ Specifically, we first take a random sample of 1000 Baby training examples, and 
 
 To patch, we randomly choose 40 [Baby] prompts from our dataset, which we run forward passes on. During these forward passes, we utilize TransformerLens to edit the activations, “adding back” the previously calculated vector, before letting the model finish the forward pass and generate 50 tokens of text. We repeat this process with patching across all 12 layers of our GPT-2 model’s “residual stream post-attention” segment, which is located after self-attention, but before the MLP. (In the future, we plan to experiment with patching other locations as well). We then estimate lexical richness of the generations, using metrics such as TTR (type-token ratio) and MTLD (measure of textual lexical diversity) from the LexicalRichness library. We finally compute these metrics using the same prompts run on a completely un-patched model as a basis for comparison.
 
-**Baselines**
-
-However, we will use generated outputs from our unpatched, finetuned GPT2 model as a basis of comparison. This will provide outputs that incorporate all of the same data from fine-tuning, while also providing a control group for comparison when we do run our activation patching and vector addition experiments. 
-
 **Novelty**
 
 As mentioned above, our project is quite novel. However, we build upon substantial research and work of others to accomplish this project. We heavily utilize the [TransformerLens library](https://transformerlensorg.github.io/TransformerLens/) (Nanda et al., 2022) to perform our activation observation and patching tasks. We decide to prefix simple and complex language examples with corresponding [Baby] and [Adult] tokens with guidance from the CTRL model (Keskar et al., 2019). Our vector patching experiment takes inspiration from a (Arditi et al., 2024), which utilizes vector patching to bypass model refusal “filters” for ill-willed requests. Finally, we take large inspiration from other Mechanistic Interpretation works such as the ROME paper (Meng et al., 2022), which aimed to patch mid-layer MLPs to alter model knowledge, while retaining fluency and coherence.
-
 
 
 ## Experimental Results
