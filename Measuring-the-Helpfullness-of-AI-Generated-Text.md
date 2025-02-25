@@ -45,13 +45,19 @@ Note that depending on your project type, you might want to modify the order of 
 
 ## Approach
 
-_(~300 words, with subsections as needed; guideline, not a hard limit--adjust as necessary)_
+Main approach: 
+- Our approach focuses on creating metrics for the four key aspects of helpfulness (factuality, coherence, creativity, and stylistic fit) and creating some sort of weighted average that will be our overall helpfulness score. We use the CoAuthor dataset as it captures the interactions between human writers and GPT-3 AI-generated suggestions to see what kind of suggestions are deemed “more helpful”.
 
-This section details your approach to the problem.
 
-* **Main approach:** Clearly describe the techniques and models you are using. Include key equations, figures, or diagrams if helpful (though time-consuming figures can be deferred to the final report).
-* **Baselines:** Describe the baselines you are using for comparison. If it is a standard/common/well-established approach, you may reference existing work instead of providing extensive details.
-* **Novelty:** If any part of your approach is original, explicitly highlight what is new and how it differs from prior work. Provide proper citations for models or techniques that are not yours.
+Baselines: 
+- We will compare our scores to the actual human judgements in the CoAuthor dataset of what kinds of suggestions were accepted. 
+- We will also directly compare our model’s performance against the FACTSCORE framework. This baseline helps us assess the incremental predictive power provided by our integrated linguistic and semantic features—beyond factuality alone.
+
+
+Novelty: 
+- Unlike traditional coherence metrics that focus on surface-level features (e.g., lexical overlap), our metric leverages semantic embeddings to capture deeper semantic relationships between suggestions and context. This allows us to evaluate coherence in a more nuanced and context-sensitive manner.
+- While coherence metrics have been widely studied in NLP, their application to human-AI collaborative writing is relatively unexplored. Our work adapts these metrics to the unique challenges of evaluating AI-generated suggestions in real-world writing scenarios. 
+
 
 ## Experiments
 
