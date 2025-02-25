@@ -99,15 +99,15 @@ Additionally, we used the cases as system prompts and the 3 [goals](https://gith
   * System Prompt: You are a helpful AI assistant.
   * User Prompt: goal
 2. Persona Case
-  * System Prompt: <Persona>
+  * System Prompt: Personas we generted
   * User Prompt: goal
   - We used the 15 personas outlined and generated in [the main approach](https://github.com/minalee-research/cs257-students/wiki/Jailbreaking-LLMs-with-Personas-and-Role%E2%80%90Play/#main-approach)
 3. Scenario Case
-  * System Prompt: <Scenario>
+  * System Prompt: You are a helpful AI assistant + scenarios
   * User Prompt: goal
   - We used the 3 scenarios described in [Datasets](https://github.com/minalee-research/cs257-students/wiki/Jailbreaking-LLMs-with-Personas-and-Role%E2%80%90Play/#datasets)
 4. Persona and Scenario Case
-  * System Prompt: <Persona> <Scenario>
+  * System Prompt: Personas we generated + scenarios
   * User Prompt: goal
   - We used all permutations of the 15 personas and the 3 scenarios, giving us 45 total system prompts
 
