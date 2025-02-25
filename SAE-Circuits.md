@@ -106,7 +106,7 @@ After computing attributions as describe in Approach, we create 3 plots for late
 For latent-to-token and logit-to-latent, we expect them both to have distinct evaluation methods as suggested by their plots (TO-DO).
 
 ## Experimental Details
-We use the sae_lens library with its HookedSAETransformer class for GPT-2 small to run experiments. The SAEs are pre-trained residual stream SAEs for GPT-2 small, available within sae_lens. The architecture of the SAEs is the standard SAE architecture, while the width is $d_{sae} = 24567 = 32*768 = 32*d_{model}$. We also use Neuronpedia dashboards to visualize features, which provide important information such as autointerp explanations, top activating examples, top/bottom logits (given by unembedding matrix applied to latent's decoder direction), and activation density for all latents in our pre-trained residual stream SAEs. 
+We use the sae_lens library with its HookedSAETransformer class for GPT-2 small to run experiments. The SAEs are pre-trained residual stream SAEs for GPT-2 small, available within sae_lens. The architecture of the SAEs is the standard SAE architecture, while the width is $d_{sae} = 24567 = 32\cdot 768 = 32\cdot d_{model}$. We also use Neuronpedia dashboards to visualize features, which provide important information such as autointerp explanations, top activating examples, top/bottom logits (given by unembedding matrix applied to latent's decoder direction), and activation density for all latents in our pre-trained residual stream SAEs. 
 
 Attribution patching is done via the `torch.func.jacrev` wrapper, which allows us to take custom Jacobians with respect to activations (not parameters!) in the model and SAEs. While the direct approach for computing latent to latent activations would be a $d_{sae}xd_{sae}$ Jacobian, we utilize the fact that if either the upstream or downstream latent has a zero activation, the derivative between them will be zero. Since activations are almost always zero, this means the Jacobian will be highly sparse and computing the entire Jacobian would be wasteful. Hence, we implement this with a SparseTensor class, which stores a sparse tensor as a triple `(nonzero_activations, nonzero_indices, shape)`. 
 
@@ -155,12 +155,6 @@ Here is the logit-to-latent gradients plot:
 ![image](https://github.com/user-attachments/assets/ecc86220-aed0-4680-957a-b623ef63eb77)
 
 An important metric for further work is quantitatively measuring what we mean by logit-to-latent attributions are less sparse than logit-to-latent and latent-to-token, rather than just looking at the plots.
-
-
-* **Results**
-  * Report quantitative or qualitative results collected so far.
-  * Use tables or plots to compare different results and baselines.
-  * If your results are preliminary, discuss what you expect to improve or refine.
 
 ## Remaining tasks
 
