@@ -37,7 +37,7 @@ After building the dataset for bullet comments, I have trained a primary version
 For the sample, videos with massive number of bullet comments are preferred (usually >=5000), and videos come from a range of categories, including music, kichiku (funny re-cut and creation of video contents), technology, food, etc. (Currently, there's a small problem - I can only capture what are stored as 'recent bullet comments' - for performance efficiency, when number of bullet comments exceed certain amount, which depends on the played times of the video, older bullet comments are stacked into another file called 'history_danmaku'. While that file is difficult to access, I am trying to get them to get more data).
 
 ### Data Size
-Current dataset has around 70k unique bullet comments, which is not sufficient for a well-trained model. I am still collecting more samples from each category.
+Current model is trained on around 70k unique bullet comments for the purpose of quality check, which is not sufficient for a well-trained model. There are more data in the complete dataset, and I am still collecting more representative samples from each category.
 
 ## Primary Model Performance
 Currently, the primary model works well on produce very short bullet comments. For instance, given the prompt "哈哈" (laughter), it is able to produce something like "哈哈嗯啊嗯" (continous laughter with no solid semantic meaning). However, given punctuations, it started to produce some strange patterns. For instance, given "!" as a prompt, it will generate something like "！～￼ﾟ﹁ SimHeiﻏ��", which I assume to be some patterns or Japanese kanas that fail to be coded correctly (I'll try to fix this problem).
@@ -71,7 +71,7 @@ up主一直在陪笑
 23年新人准备了解一下这两个比我大的老古董
 不是，过分了哦，打人不打脸，骂人不揭短。。
 这比九出十三归还厉害
-"[0.1,0.01,""1-1"",9,"".     .::ivVOmU,           :c;:.   ,..c.,,::,.. :KqU5vzscz:.,::;::::.,zCGz,.i        ;sc1qqgL;s$Z             "",0,0,0.1,0.47,500,0,true,""黑体"",1]"
+"[0.1,0.01,""1-1"",9,"".     .::ivVOmU,           :c;:.   ,..c.,,::,.. :KqU5vzscz:.,::;::::.,zCGz,.i        ;sc1qqgL;s$Z             "",0,0,0.1,0.47,500,0,true,""黑体"",1]" (the square brackets indicates that it is a list object, which means it's a styled bullet comment with special font and size)
 【伪装学渣】一起去啊，去更远的地方！
 
 
