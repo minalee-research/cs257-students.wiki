@@ -8,15 +8,18 @@ Large language models (LLMs) hold promise for automating complex, real-world tas
 
 # What this project is about
 
-_(~300 words; guideline, not a hard limit--adjust as necessary)_
-
-Provide a clear, self-contained explanation of your project. While you can reuse parts of your project proposal (e.g., goal, task, data, methods, etc.), ensure the content is understandable by a broader audience.
-
-* Explain the motivation for your project.
-* Clearly define the task and scope.
-* Outline the data and methodology at a high level.
-
-Ideally, anyone in this class—or even those with limited exposure to NLP, outside of this class—would be able to understand your work.
+The emergence of LLMs has led to people to begin to explore the ways that they can solve tasks via an “agent” framework. Some of these frameworks, such as OpenAI’s Operator, rely on automating browser automation similar to how a human would. Other frameworks involve giving these agents access to tools, functions, or APIs to interact over the internet. I am interested in exploring how LLMs can better utilize the vast number of APIs that currently exist. I believe this approach has latency, determinism, and simplicity advantages when compared to browser automation.\
+\
+My project takes advantage of the AppWorld task dataset. AppWorld provides APIs for simulated applications such as Venmo, Amazon, and Spotify. AppWorld also provides a dataset of tasks that come with unit tests to verify the agent successfully completed a given task by verifying against a mock database. Many current LLMs are proficient at answering questions or generating text but struggle to achieve a real-world goal (e.g., sending Venmo payment requests, gathering data from Spotify, etc.). By enabling the model to retrieve relevant API documentation and incrementally make progress towards a task, the agents are able to more accurately perform complex workflows. In this milestone I first develop a ReACT agent framework that allows an agent to generate code, view its output, and iteratively make progress towards a goal. I work with the Llama-3.1-8B-Instruct to see how different fine-tuning and prompting methods improve performance of the model. \
+\
+Experiments:\
+1.     Zero-Shot Llama-3.1-8B-Instruct\
+2.     One-Shot Llama-3.1-8B-Instruct\
+3.     Few-Shot Llama-3.1-8B-Instruct\
+4.     Llama-3.1-8B-Instruct (LoRA) Fine-Tuned on AppWorld API Documentation Dataset\
+5.     Llama-3.1-8B-Instruct (LoRA) Fine-Tuned on Llama-3.3-70B-Instruct Task Outputs\
+\
+These models will be evaluated via the AppWorld environment to see how well they handle multi-step reasoning and tool usage. Outside of task completion/failure, I record statistics such as iterations to complete task, execution time, and code error occurrences.
 
 # Progress made so far
 
