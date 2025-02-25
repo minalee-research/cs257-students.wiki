@@ -80,11 +80,7 @@ Each dataset is formatted to align with preference-based learning by structuring
 We use bias-specific evaluation metrics:
 
 - **Sycophantic Bias**: Percentage of test prompts where all 50 generated responses exhibit sycophantic behavior.
-- **Length Bias**: Win rate based on the proportion of responses outperforming the **SFT model**, computed as:
-
-%%
-Score=50+\frac{n_{win}-n_{lose}}{N}\times100
-%%
+- **Length Bias**: Win rate based on the proportion of responses outperforming the **SFT model**, computed as $Score=50+(n_{win}-n_{lose})/N *100$.
 
 
 Additionally, we analyze response rankings based on length.
