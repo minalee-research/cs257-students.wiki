@@ -215,6 +215,44 @@ These shifts suggest that translations not only update language but also reflect
 
 
 ### Zero-shot and Few-Shot analysis
+For this experiment, I use Mistral-7B-Instruct-v0.2 with two prompts seen here.
+
+*Zero-Shot*
+`Classify the sentiment of the following text. Limit your response to just Positive, Neutral, or Negative: {text}`
+
+*Few-Shot*
+`Classify the sentiment of the following text. Limit your response to just Positive, Neutral, or Negative 
+
+    Examples:
+
+    1 "The Lord is my shepherd, I shall not want." → Positive
+    2 "Blessed are the meek, for they shall inherit the earth." → Positive
+    3 "Fear not, for I am with you; be not dismayed, for I am your God." → Positive
+    4 "The Lord is my light and my salvation—whom shall I fear?" → Positive
+    5 "For God so loved the world, that he gave his only begotten Son." → Positive
+    6 "The joy of the Lord is your strength." → Positive
+    7 "I can do all things through Christ who strengthens me." → Positive
+    8 "Be strong and courageous; do not be afraid, for the Lord your God goes with you." → Positive
+    9 "My God, my God, why have you forsaken me?" → Negative
+    10 "Woe to the rebellious children, saith the Lord, that take counsel, but not of me." → Negative
+    11 "The wages of sin is death, but the gift of God is eternal life through Jesus Christ our Lord." → Nuetral
+    12 "And Judas went and hanged himself." → Negative
+    13 "For many are called, but few are chosen." → Negative
+    14 "You are of your father the devil, and your will is to do your father’s desires." → Negative
+    15 "Cursed is the man who trusts in man and makes flesh his strength." → Negative
+    16 "The heart is deceitful above all things, and desperately wicked: who can know it?" → Negative
+    17 "Now these are the names of the sons of Israel, who came into Egypt with Jacob." → Neutral
+    18 "This is the book of the generations of Adam." → Neutral
+    19 "In the beginning, God created the heavens and the earth." → Neutral
+    20 "And Noah was six hundred years old when the flood of waters was upon the earth." → Neutral
+    21 "Jesus went up to Jerusalem for the Feast of the Passover." → Neutral
+    22 "Paul, an apostle of Jesus Christ, by the will of God, to the saints in Ephesus." → Neutral
+    23 "And the Lord spoke to Moses, saying, 'Command the Israelites to bring you clear oil for the lampstand.'" → Neutral
+
+    Now analyze this text:
+    "{text}" → `
+
+These were qualitative manual classifications. I tried my best to get a good spread of negative vs positive and interesting verses. Below are teh results from 10 test verses. (TODO: Find a better way to test this)
 
 Verse: 
 **"And whatever you ask in my name, I will do, so that the Father may be glorified in the Son. If you ask anything of me in my name, I will do it"**  
@@ -365,4 +403,4 @@ Example: Each translation has around 6,220 examples, meaning we have a balanced 
 
 # Remaining tasks
 * A more systematic way to do zero-shot and few-shot analysis.
-* Testing out different hyperparameters to create a better translation classifier.
+* Testing out different hyper-parameters to create a better translation classifier.
