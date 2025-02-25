@@ -139,7 +139,7 @@ Latent 15033:
 Latent 8922:
 <img width="596" alt="image" src="https://github.com/user-attachments/assets/eaac3e5f-9a57-4427-8af0-12a48800da63" />
 
-From the top activating examples of latent 8922, we see it activates a lot on the token `el` (hence the autointerp description mentions of the artist "Mandela" -- this is a good example of autointerp not really capturing the whole story). For latent 15033, its autointerp explanation is "technical terms and computer programming syntax." Hence, it seems to be mistakenly firing on `iff` because it may interpret that in the mathematical (if and only if) sense, despite that not at all being the correct interpretation. An important consideration in the analysis of latent 8922 is that it is extremely high density (activation density 5%). Hence, we form the hypothesis that high-density latents which fire on a variety of prompts form parts of miscellaneous bigram circuits due to quirks of tokenization, and this may be a potential explanation for why their activation density is so high compared to other tokens. We hope to investigate this motif further.
+From the top activating examples of latent 8922, we see it activates a lot on the token `el` (hence the autointerp description mentions of the artist "Mandela" -- this is a good example of autointerp not really capturing the whole story). For latent 15033, its autointerp explanation is "technical terms and computer programming syntax." Hence, it seems to be mistakenly firing on `iff` because it may interpret that in the mathematical (if and only if) sense, despite that not at all being the correct interpretation. An important consideration in the analysis of latent 15033 is that it is extremely high density (activation density 5%). Hence, we form the hypothesis that high-density latents which fire on a variety of prompts form parts of miscellaneous bigram circuits due to quirks of tokenization, and this may be a potential explanation for why their activation density is so high compared to other tokens. We hope to investigate this motif further.
 
 Here is the latent-to-token gradients plot:
 ![image](https://github.com/user-attachments/assets/7ac16ec6-3f5a-40e8-90bd-b13b20e62777)
@@ -152,7 +152,7 @@ Here is the logit-to-latent attributions plot:
 Further analysis is needed on this plot. However preliminarily we see that the attributions are less sparse than in the first two cases. This point is driven home if we (somewhat unprincipled) look just at the gradients rather than the latents: 
 
 Here is the logit-to-latent gradients plot:
-![image](https://github.com/user-attachments/assets/1840ae08-d982-4926-8faf-532adf42d4d3)
+![image](https://github.com/user-attachments/assets/ecc86220-aed0-4680-957a-b623ef63eb77)
 
 An important metric for further work is quantitatively measuring what we mean by logit-to-latent attributions are less sparse than logit-to-latent and latent-to-token, rather than just looking at the plots.
 
