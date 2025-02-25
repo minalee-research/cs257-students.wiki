@@ -96,6 +96,7 @@ The quantizer maps this sentence to its closest cluster center for paraphrase st
 ## Remaining tasks
 
 Our remaining tasks are
+  * Setting up simultaneous training for the generator and discriminator so that they become a GAN
   * Evaluating our GAN's performance on the evaluation portion of the TripAdvisor dataset to get average information loss, discriminability, and perplexity.
   * If time allows, creating a generator that doesn’t rely on the OpenAI API. We originally explored training a generator using pre-trained models like BERT, but all of them were very unsuccessful so we temporarily fell back on the OpenAI API.
 
