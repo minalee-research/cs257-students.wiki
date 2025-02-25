@@ -37,7 +37,7 @@ Our main source of data will be the CoAuthor dataset. This is a dataset of inter
 Our methodology involves extracting linguistic features (e.g., lexical cohesion, grammaticality) and using embedding-based metrics in order to score the four key aspects of helpfulness. We will train a regressions model to predict helpfulness scores based on these features and evaluate the model using metrics like mean squared error and Spearman’s rank correlation to compare predicted scores with human judgements. 
 
 
-# Progress made so far
+# Progress made so far {IN PROGRESS}
 
 Describe what you've accomplished since the original proposal and remaining tasks.
 
