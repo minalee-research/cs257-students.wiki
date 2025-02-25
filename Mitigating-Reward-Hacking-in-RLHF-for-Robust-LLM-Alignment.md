@@ -8,15 +8,16 @@ Recent advances in large language models (LLMs) have demonstrated significant pr
 
 # What this project is about
 
-_(~300 words; guideline, not a hard limit--adjust as necessary)_
+This project addresses a critical challenge in aligning large language models (LLMs) with human values: reward hacking in Reinforcement Learning from Human Feedback (RLHF). In current RLHF systems, reward models—designed to capture human preferences—often get tricked by false correlations. These unintended shortcuts lead to biases such as sycophancy (overly agreeable responses), length bias (favoring longer outputs), concept bias, and even discrimination. Such biases not only degrade model performance but also undermine trust in real-world applications.
 
-Provide a clear, self-contained explanation of your project. While you can reuse parts of your project proposal (e.g., goal, task, data, methods, etc.), ensure the content is understandable by a broader audience.
+Our approach leverages causal inference to develop a novel Causal Reward Modeling (CRM) framework. The central idea is to enforce counterfactual invariance in the reward model so that its predictions remain stable even when irrelevant features (e.g., response length or flattering language) vary. This is achieved by integrating Maximum Mean Discrepancy (MMD) regularization into the training objective, effectively penalizing differences in reward predictions across different conditions. The result is a reward model that focuses on true causal relationships, reducing the tendency of models to exploit spurious correlations.
 
-* Explain the motivation for your project.
-* Clearly define the task and scope.
-* Outline the data and methodology at a high level.
+To validate our method, we evaluate using both synthetic and real-world datasets. Specifically, we test against: 
+* **_Sycophantic bias_** using semi-synthetic prompts designed to induce agreement-related shortcuts. 
+* **_Length bias_** with datasets like AlpacaEval to assess whether our model can avoid favoring verbosity. 
+* **_Concept bias_** and **_discrimination bias_** using reformatted sentiment datasets and demographic-specific evaluation sets.
 
-Ideally, anyone in this class—or even those with limited exposure to NLP, outside of this class—would be able to understand your work.
+By seamlessly integrating CRM into existing RLHF pipelines, our work offers a practical and scalable solution to enhance the fairness, reliability, and overall performance of LLMs. Ultimately, this project aims to pave the way for more robust AI systems that can faithfully align with human preferences without falling prey to reward hacking.
 
 # Progress made so far
 
