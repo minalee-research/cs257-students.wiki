@@ -150,10 +150,10 @@ The primary objective of this experiment is to assess whether AI-generated text 
 - POS similarity significantly affects acceptance, indicating that users prefer AI-generated suggestions that structurally align with their own writing style.  
 
 
-## Remaining tasks {In Progress}
+## Remaining tasks
 
 Over the next two weeks, our goal is to integrate the various metrics we have analyzed (creativity, coherence, and stylistic fit) into a single, overarching measure of helpfulness. This creates a more holistic review of the helpfulness of the ai-generated suggestions.  
 
 We plan to develop a weighted sum model that combines these metrics. This includes determining the relative importance of each metric by analyzing user interactions. Specifically, we will assess whether users accept or reject AI-generated suggestions, using this behavior as a way to represent the usefulness of the text. This will help us identify which aspects of helpfulness are most influential in user decision-making.
 
-These tasks are essential for our final presentation and report, as they will provide a clearer picture of how AI-generated suggestions align with user needs and expectations and determine the most useful metrics of helpfulness when determining whether a use will accept suggestions.
+These tasks will be used for our final presentation and report, as they will provide a clearer picture of how AI-generated suggestions align with user needs and expectations and determine the most useful metrics of helpfulness when determining whether a use will accept suggestions.
