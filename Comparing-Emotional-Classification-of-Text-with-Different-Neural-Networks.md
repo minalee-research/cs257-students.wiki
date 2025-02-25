@@ -13,8 +13,10 @@ The goal of this project is to further the knowledge of emotional classification
 # Progress Made So Far
 
 Since our proposal, we have downloaded our datasets. We have preprocessed our datasets into Data Loaders, as well as separated them into positive and negative emotion labels. We then plotted the emotion label distributions to get a sense of our data. 
-<img width="100" alt="image" src="https://github.com/user-attachments/assets/7499164e-5916-433a-9bc3-f8d8f7e17aa2" />
-<img width="100" alt="image" src="https://github.com/user-attachments/assets/5a947da9-9d35-4b71-b810-cc6d27b6c674" />
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/7499164e-5916-433a-9bc3-f8d8f7e17aa2" />
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/5a947da9-9d35-4b71-b810-cc6d27b6c674" />
 
 
 # Approach
