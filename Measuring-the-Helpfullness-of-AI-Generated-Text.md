@@ -2,6 +2,8 @@
 
 Esther Goldberg, Yuzhou Wang, Sophia North
 
+### Turning in Late, but we will identify areas that we are still adding to
+
 # Abstract
 
 Our project aims to explore whether it is possible to develop automatic metrics for helpfulness in ai-generated writing contexts. Existing methods rely heavily on human annotations, which are subjective, resource-intensive, and difficult to scale. We aim to design metrics that capture linguistic features of helpfulness.
@@ -10,7 +12,7 @@ Our project aims to explore whether it is possible to develop automatic metrics 
 For creative writing, AI models can assist with generating characters, world-building, brainstorming, and providing stylistic suggestions. In this context, helpfulness may involve coherence, creativity, and stylistic fit. We aim to use models built around these characteristics to develop metrics that capture helpfulness in creative writing. Our goal is to create a standardized metric or score that can measure helpfulness without relying solely on human evaluations.
 
 
-Need to mention key findings!!!!
+Need to mention key findings!!!! {In progress}
 
 
 # What this project is about
@@ -37,7 +39,9 @@ Our methodology involves extracting linguistic features (e.g., lexical cohesion,
 
 # Progress made so far
 
-We are currently each working on creating a metric for each of the four key aspects of helpfulness so that we can aggregate them into one overall helpfulness score.
+Describe what you've accomplished since the original proposal and remaining tasks.
+
+Note that depending on your project type, you might want to modify the order of the contents (e.g., talk about metrics first instead of models, if your project is proposing a new metric). Please consider this template as a guideline, not a hard requirement.
 
 ## Approach
 
