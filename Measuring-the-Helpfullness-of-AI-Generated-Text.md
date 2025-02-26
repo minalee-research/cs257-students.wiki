@@ -36,26 +36,19 @@ Our main source of data will be the CoAuthor dataset. This is a dataset of inter
 Our methodology involves extracting linguistic features (e.g., lexical cohesion, grammaticality) and using embedding-based metrics in order to score the four key aspects of helpfulness. We will train a regressions model to predict helpfulness scores based on these features and evaluate the model using metrics like mean squared error and Spearman’s rank correlation to compare predicted scores with human judgements. 
 
 
-# Progress made so far {IN PROGRESS}
-
-Describe what you've accomplished since the original proposal and remaining tasks.
-
-Note that depending on your project type, you might want to modify the order of the contents (e.g., talk about metrics first instead of models, if your project is proposing a new metric). Please consider this template as a guideline, not a hard requirement.
+# Progress made so far
 
 ## Approach
 
 Main approach: 
 - Our approach focuses on creating metrics for the four key aspects of helpfulness (factuality, coherence, creativity, and stylistic fit) and creating some sort of weighted average that will be our overall helpfulness score. We use the CoAuthor dataset as it captures the interactions between human writers and GPT-3 AI-generated suggestions to see what kind of suggestions are deemed “more helpful”.
 
-
 Baselines: 
-- We will compare our scores to the actual human judgements in the CoAuthor dataset of what kinds of suggestions were accepted. 
-- We will also directly compare our model’s performance against the FACTSCORE framework. This baseline helps us assess the incremental predictive power provided by our integrated linguistic and semantic features—beyond factuality alone.
-
+- We will compare our scores of helpfulness to the human judgements in the CoAuthor dataset by assessing whether the helpfulness score aligns with suggestions that were accepted. 
 
 Novelty: 
-- Unlike traditional coherence metrics that focus on surface-level features (e.g., lexical overlap), our metric leverages semantic embeddings to capture deeper semantic relationships between suggestions and context. This allows us to evaluate coherence in a more nuanced and context-sensitive manner.
-- While coherence metrics have been widely studied in NLP, their application to human-AI collaborative writing is relatively unexplored. Our work adapts these metrics to the unique challenges of evaluating AI-generated suggestions in real-world writing scenarios. 
+- Unlike traditional coherence metrics that focus on surface-level features (e.g., lexical overlap), our metric leverages semantic embeddings to capture deeper semantic relationships. This allows us to evaluate helpfulness in a more nuanced and context-sensitive manner.
+- While helpfulness metrics have been widely studied in NLP, their application to human-AI collaborative writing is less explored. Our work builds metrics to evaluate AI-generated suggestions in real-world writing scenarios. 
 
 
 ## Experiments
@@ -193,7 +186,7 @@ The primary objective of this experiment is to assess whether AI-generated text 
 
 ## Remaining tasks
 
-Over the next two weeks, our goal is to integrate the various metrics we have analyzed (creativity, coherence, and stylistic fit) into a single, overarching measure of helpfulness. This creates a more holistic review of the helpfulness of the ai-generated suggestions.  
+Over the next two weeks, our goal is to integrate the various metrics we have analyzed (creativity, coherence, stylistic fit, and factuality) into a single, overarching measure of helpfulness. This creates a more holistic review of the helpfulness of the ai-generated suggestions.  
 
 We plan to develop a weighted sum model that combines these metrics. This includes determining the relative importance of each metric by analyzing user interactions. Specifically, we will assess whether users accept or reject AI-generated suggestions, using this behavior as a way to represent the usefulness of the text. This will help us identify which aspects of helpfulness are most influential in user decision-making.
 
