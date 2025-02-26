@@ -63,6 +63,7 @@ This dataset is well-suited for evaluating helpfulness metrics, including cohere
 #### Evaluation method
 - I used the all-MiniLM-L6-v2 model which is a sentence embedding model that maps sentences and paragraphs to a 384 dimensional dense vector space and is intended to be used as a sentence and short paragraph encoder. Given an input text, it outputs a vector which captures the semantic information.
 - I then used cosine similarity of the embeddings to calculate a coherence score. A low score means worse coherence while a high score means better coherence. 
+- Once I had the scores for all suggestions (both accepted suggestions and rejected suggestions), I analyzed the scores for both groups to see if there were correlations between the score and acceptance status.
 - **Reference:** [all-MiniLM-L12-v2 model](https://huggingface.co/sentence-transformers/all-MiniLM-L12-v2)
 
 #### Experimental details
@@ -76,6 +77,7 @@ This dataset is well-suited for evaluating helpfulness metrics, including cohere
 
 #### Results
 - I found that the average coherence score tended to be about 0.34, where scores ranged from -0.09 to 0.9.
+- The average coherence of accepted suggestions were about 0.41 while rejected suggestions were about 0.31. So there seems to be correlation of higher coherence leading to an accepted suggestion.
 - I want to create some graphs where I compare the coherence scores of suggestions that were actually accepted by the user vs suggestions that were rejected.
 - I still need to do further analysis of if a higher coherence is correlated with a "better" suggestion.
 
