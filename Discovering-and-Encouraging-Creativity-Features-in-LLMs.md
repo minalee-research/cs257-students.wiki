@@ -107,10 +107,4 @@ For the LLM-based evaluation, we generated the stories based on the prompts usin
 
 ## Remaining tasks
 
-_(~100–300 words)_
-
-* Outline the remaining work you plan to complete in the next one to two weeks.
-* Prioritize tasks that are essential for your final presentation and report.
-* If applicable, briefly mention any additional experiments, refinements, or analyses you intend to conduct.
-
-(The content is based on Stanford CS224N’s Custom Final Project.)
+In the initial phase of our project, our efforts have been primarily dedicated to building and fine-tuning the models. As we transition into the final stage, our focus will shift towards refining prompts to explore whether we can enhance the creativity of the generated text as measured by our metrics. This process will involve testing multiple prompts, identifying the most effective elements, and combining their strengths to create optimized versions. As we collect more data on the performance of the LLMs with the prompting, we will integrate additional statistical tests to assess the extent to which these prompts affect the creativity scores. Building on these insights, we plan to develop more comprehensive visualizations to effectively communicate our findings.
