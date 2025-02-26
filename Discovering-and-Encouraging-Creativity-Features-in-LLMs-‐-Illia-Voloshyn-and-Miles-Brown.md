@@ -20,7 +20,11 @@ This definition naturally allows us to capture the creativity using two existing
 
 ## Approach
 
-As introduced in the project overview, we use DJ-Search to assess novelty. This algorithm was introduced in _AI as Humanity’s Salieri: Quantifying Linguistic Creativity of Language Models via Systematic Attribution of Machine Text Against Web Text_ paper. One important aspect of this algorithm is that it is **model-agnostic** in the sense that it does not use LLM as a decision-making part, therefore providing robust and deterministic assessment of novelty. In particular, it calculates $L$-uniqueness, which is the fraction of words in the text that appear in unique n-grams for varying lengths $n \ge L$. By summing L-uniqueness across different n-gram sizes, the algorithm captures both the extent of originality and the rate at which uniqueness emerges in longer contextual spans. 
+As introduced in the project overview, we use DJ-Search to assess novelty. This algorithm was introduced in _AI as Humanity’s Salieri: Quantifying Linguistic Creativity of Language Models via Systematic Attribution of Machine Text Against Web Text_ paper. One important aspect of this algorithm is that it is **model-agnostic** in the sense that it does not use LLM as a decision-making part, therefore providing robust and deterministic assessment of novelty. In particular, it calculates $L$-uniqueness, which is the fraction of words in the text that appear in unique n-grams for varying lengths $n \ge L$. By summing L-uniqueness across different n-gram sizes, the algorithm captures both the extent of originality and the rate at which uniqueness emerges in longer contextual spans. To illustrate how this algorithm works, see below diagram:
+
+![DJ_Search_Vizpng_cropepd](https://github.com/user-attachments/assets/5749122f-08df-4e1d-93fb-47da69b3c10a)
+
+Here, for specific $5$-gram in model's output, we show most similar $n$-grams from reference corpus. Their scores and length are stored and aggregated to produce the coverage (how well reference corpus explains model's output), and thus creativity $=1-$coverage
 
 The original DJ-Search algorithm, as released by its authors, assumes access to large-scale computational resources and provides a barebones implementation. Thus, we had to both optimize the code to work on our limited computational resources and build an infrastructure around it.
 #### Reference Corpus Selection and Indexing
