@@ -89,6 +89,23 @@ This dataset is well-suited for evaluating helpfulness metrics, including cohere
 - I want to create some graphs where I compare the coherence scores of suggestions that were actually accepted by the user vs suggestions that were rejected.
 - I still need to do further analysis of if a higher coherence is correlated with a "better" suggestion.
 
+### Experiment 2 - Creativity
+
+To measure creativity, our evaluation framework relies on two complementary components:
+
+1. **Exact-Match Analysis via DJ_search_exact**
+    We use the DJ_search_exact algorithm (Lu et al. 2024) to identify spans in the AI-suggested text that exactly match segments in a large reference corpus. This approach yields a score between 0 and 1, where:
+
+   - **0** indicates that no text spans were found in the corpus (i.e. high novelty), and
+   - **1** indicates that all tokens, up to the last relevant index, are direct matches (i.e. low novelty).
+
+2. **Stylistic Creativity via Stylescore**
+    In parallel, we introduce our self-made **Stylescore** to quantify the stylistic creativity of the text. This metric captures elements of:
+
+   - **Syntactic Complexity:** Measured by calculating the average parse tree depth (normalized by a maximum depth, *d_max*), the number of subordinate clauses per sentence, and the prevalence of passive constructions.
+   - **Figurative Language Use:** Although more qualitative in nature, we incorporate signals from descriptive and figurative language patterns.
+
+   The final Stylescore is computed as the average of the normalized syntactic features, yielding a score in the range [0,1]—with higher scores corresponding to more stylistically elaborate (and potentially creative) language.
 ### Experiment 3 - Stylistic Fit  
 
 #### Evaluation Method  
