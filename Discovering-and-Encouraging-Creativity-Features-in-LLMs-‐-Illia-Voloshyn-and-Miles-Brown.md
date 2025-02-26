@@ -92,6 +92,7 @@ We then wanted to analyze whether it was certain categories that the AI performe
 
 ![image](https://github.com/user-attachments/assets/bf403763-fa9c-4d99-bc2c-a493540eeb28)
 
+The first 7 questions assess fluency, the next 7 measure flexibility, the following 7 evaluate elaboration and finally, the remaining focus on the originality. From the graph, we observe that the AI slightly outperforms human-authors in the fluency metric, but is significantly outpaced in originality. While prior literature often highlights AI’s strong performance in elaboration compared to humans, our initial test results show this distinction to be less clear. We do also see in fluency that both types of authors demonstrate consistently strong performances across nearly all the questions. We do see that there are quite a few questions that both either perform really well on or perform really poorly on.
 STILL IN PROGRESS :)
 
 #### Testing Prompt Enhancements
