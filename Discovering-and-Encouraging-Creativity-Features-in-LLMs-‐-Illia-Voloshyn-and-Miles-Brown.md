@@ -6,7 +6,7 @@ Mentor: Karen Zhou
 
 # Abstract
 
-The debate over whether LLMs can truly exhibit creativity or merely reproduce information from their training data has significant implications for the creative industry. Our project aims to explore this question by assessing the extent to which LLMs demonstrate genuine creativity. To do this, we are utilizing two methods that assess different aspects of creativity: novelty–the model’s ability to combine concepts in ways not explicitly present in its training data–and effectiveness–the capacity to communicate ideas in a clear and meaningful way. These two scores serve as benchmarks for the next phase of our project, where we utilize prompting techniques to enhance the model’s creativity across both dimensions.
+The debate over whether LLMs can truly exhibit creativity or merely reproduce information from their training data has significant implications for the creative industry. This project investigates LLM creativity by evaluating two key dimensions: novelty — the model’s ability to generate unique concept combinations beyond its training data — and effectiveness — its capacity to express ideas clearly and meaningfully. These two scores serve as benchmarks for the next phase of our project, where we utilize prompting techniques to enhance the model’s creativity across both dimensions.
 
 # What this project is about
 
