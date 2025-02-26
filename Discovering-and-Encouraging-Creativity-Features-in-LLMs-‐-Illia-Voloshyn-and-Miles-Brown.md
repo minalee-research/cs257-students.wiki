@@ -21,13 +21,16 @@ This definition naturally allows us to capture the creativity using two existing
 ## Approach
 
 As introduced in the project overview, we use DJ-Search to assess novelty. This algorithm was introduced in _AI as Humanity’s Salieri: Quantifying Linguistic Creativity of Language Models via Systematic Attribution of Machine Text Against Web Text_ paper. One important aspect of this algorithm is that it is **model-agnostic** in the sense that it does not use LLM as a decision-making part, therefore providing robust and deterministic assessment of novelty. In particular, it calculates $L$-uniqueness, which is the fraction of words in the text that appear in unique n-grams for varying lengths $n \ge L$. By summing L-uniqueness across different n-gram sizes, the algorithm captures both the extent of originality and the rate at which uniqueness emerges in longer contextual spans. 
-	The original DJ-Search algorithm, as released by its authors, assumes access to large-scale computational resources and provides a barebones implementation. Thus, we had to both optimize the code to work on our limited computational resources and build an infrastructure around it.
-Reference Corpus Selection and Indexing
-An important component of DJ-Search is the quality and size of the reference corpus. A sufficiently large corpus is necessary to ensure meaningful uniqueness evaluations, but its size also increases the time required for querying relevant documents. To manage this trade-off, we deployed our custom index in Elastic Cloud, leveraging its free tier, which provides 180 GB of storage across two load-bearing servers. We utilized Kibana for monitoring and deployed custom Python scripts for indexing and retrieval, ensuring an efficient workflow for querying documents as needed. 
-For the reference corpus, we decided to use 180 GB subset of RedPajama. For the reference corpus, we selected a 180 GB subset of RedPajama, a high-quality dataset that aligns with our primary model of interest, Llama 3.2 3B. RedPajama was chosen for two key reasons:
-Preprocessing and Structure – Unlike raw web data, RedPajama is already cleaned and structured, significantly reducing preprocessing overhead.
-Temporal Cutoff Alignment – We selected a subset with a 2023 cutoff date, allowing us to test LLM-generated texts from 2024 against a corpus that does not include them, ensuring a fair evaluation of novelty.
-Computational Optimizations
+
+The original DJ-Search algorithm, as released by its authors, assumes access to large-scale computational resources and provides a barebones implementation. Thus, we had to both optimize the code to work on our limited computational resources and build an infrastructure around it.
+#### Reference Corpus Selection and Indexing
+An important component of DJ-Search is the quality and size of the reference corpus. A sufficiently large corpus is necessary to ensure meaningful uniqueness evaluations, but its size also increases the time required for querying relevant documents. To manage this trade-off, we deployed our custom index in **Elastic Cloud**, leveraging its free tier, which provides 180 GB of storage across two load-bearing servers. We utilized **Kibana** for monitoring and deployed custom Python scripts for indexing and retrieval, ensuring an efficient workflow for querying documents as needed. 
+
+For the reference corpus, we selected a 180 GB subset of RedPajama, a high-quality dataset that aligns with our primary model of interest, Llama 3.2 3B. RedPajama was chosen for two key reasons:
+- Preprocessing and Structure – Unlike raw web data, it is already cleaned and structured, significantly reducing preprocessing overhead.
+- Temporal Cutoff Alignment – We selected a subset with a 2023 cutoff date, allowing us to test the algorithm with 2024 data without the need to manually withhold and deduplicate results
+
+#### Computational Optimizations
 The DJ-Search algorithm heavily relies on precomputing cosine similarity scores between word embeddings, a process that originally required storing a massive 30+ GB similarity table in memory. To optimize this step, we made several key improvements:
 Batching Independent Computations – We modified the logic to group independent computations, reducing redundant operations and improving overall efficiency.
 GPU Acceleration – By leveraging normalized inner products instead of direct cosine similarity calculations, we optimized performance for GPU-based computation.
