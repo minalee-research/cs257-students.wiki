@@ -32,9 +32,11 @@ For the reference corpus, we selected a 180 GB subset of RedPajama, a high-quali
 
 #### Computational Optimizations
 The DJ-Search algorithm heavily relies on precomputing cosine similarity scores between word embeddings, a process that originally required storing a massive 30+ GB similarity table in memory. To optimize this step, we made several key improvements:
-Batching Independent Computations – We modified the logic to group independent computations, reducing redundant operations and improving overall efficiency.
-GPU Acceleration – By leveraging normalized inner products instead of direct cosine similarity calculations, we optimized performance for GPU-based computation.
-Memory Mapping for Large Similarity Tables – Instead of loading the entire similarity table into RAM, we implemented a memory-mapped (mmap) NumPy structure, enabling us to store the table on disk and load only the relevant subsets needed for intermediate computations. This significantly reduced memory overhead while maintaining computational efficiency.
+
+- Batching Independent Computations – We modified the logic to group independent computations, reducing redundant operations and improving overall efficiency.
+- GPU Acceleration – By leveraging normalized inner products instead of direct cosine similarity calculations, we optimized performance for laptop GPU-based computation.
+- Memory Mapping for Large Similarity Tables – Instead of loading the entire similarity table into RAM, we implemented a memory-mapped (mmap) NumPy structure, enabling us to store the table on disk and load only the relevant subsets needed for intermediate computations. This significantly reduced memory overhead from crashing Google Colab to using less than 30% of RAM.
+
 These optimizations allowed us to run DJ-Search effectively on our available hardware, making it feasible to test and refine prompting techniques without requiring large-scale cloud computing resources.
 
 
