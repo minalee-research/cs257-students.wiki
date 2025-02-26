@@ -6,7 +6,7 @@ Mentor: Karen Zhou
 
 # Abstract
 
-The debate over whether large language models (LLMs) can truly exhibit creativity or merely reproduce information from their training data has significant implications for the creative industry. We evaluate LLM creativity across two key dimensions: novelty — the ability to generate unique concept combinations beyond model’s training data — and effectiveness — its capacity to express ideas clearly and meaningfully. Using DJ-Search and LLM-based evaluation algorithms, we quantify these aspects to establish benchmarks. Then, we apply prompting techniques to enhance creativity across both dimensions
+The debate over whether large language models (LLMs) can truly exhibit creativity or merely reproduce information from their training data has significant implications for the creative industry. We evaluate LLM creativity across two key dimensions: novelty — the ability to generate unique concept combinations beyond model’s training data — and effectiveness — its capacity to express ideas clearly and meaningfully. Using DJ-Search and LLM-based evaluation algorithms, we quantify these aspects to establish benchmarks. Then, we apply prompting techniques to enhance creativity across both dimensions. In both methods, we have found that there is not a large difference between the AI generated responses and human written text. In DJ-Search, AI had slightly higher scores on average compared to humans with the opposite occurring in the LLM-based evaluation. As we moved into preliminary prompting, we also did not find there to be a significant change in the results of our creativity metrics.
 
 # What this project is about
 
