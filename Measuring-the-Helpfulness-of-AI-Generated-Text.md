@@ -187,12 +187,12 @@ The primary objective of this experiment is to assess whether AI-generated text 
 
 ## Remaining tasks
 
-Over the next two weeks, our goal is to integrate the various metrics we have analyzed (creativity, coherence, stylistic fit, and factuality) into a single, overarching measure of helpfulness. This creates a more holistic review of the helpfulness of the ai-generated suggestions.  
+Over the next two weeks, our goal is to integrate the various metrics we have analyzed (creativity, coherence, stylistic fit, and factuality) into a single, overarching measure of helpfulness. This will provide a more holistic evaluation of AI-generated suggestions.
 
-We plan to develop a weighted sum model that combines these metrics. This includes determining the relative importance of each metric by analyzing user interactions. Specifically, we will assess whether users accept or reject AI-generated suggestions, using this behavior as a way to represent the usefulness of the text. This will help us identify which aspects of helpfulness are most influential in user decision-making.
+Since the FactScore repository is currently broken due to pysqlite issues, we have temporarily excluded it from our experiments. Once the necessary fixes are complete, we expect to incorporate FactScore as a key component of our factuality baseline, closing the gap for nonfiction or fact-heavy uses.
 
-Since the “factscore” repository is currently broken because of `pysqlite` reasons, we have temporarily excluded it from our experiments. Once the fixes are complete, we expect to incorporate factscore as an integral part of our overall factuality baseline, thus closing the gap for nonfiction or fact-heavy use cases.
+We plan to develop a weighted sum model that combines these metrics by determining the relative importance of each based on user interactions. Specifically, we will analyze whether users accept or reject AI-generated suggestions, using this behavior as a proxy for helpfulness. This approach will help identify which aspects of helpfulness most influence user decision-making.
 
-Further, we plan to look into specific users' writing sessions to see if there is variation between user's perceived helpfulness. To do this, we will compare the metrics calculated for helpfulness and find the importance of each metric for the specific user. We know that users may accept or reject different suggestions based on their needs, and we will be able to look at whether users find different suggestions helpful for their writing sessions.
+Additionally, we plan to analyze individual users’ writing sessions to examine variations in perceived helpfulness. By comparing the calculated helpfulness metrics across users, we aim to determine the relative importance of each metric for specific individuals. Since users may accept or reject different suggestions based on their unique needs, this analysis will help us understand how different aspects of helpfulness contribute to their decision-making.
 
-These tasks will be used for our final presentation and report, as they will provide a clearer picture of how AI-generated suggestions align with user needs and expectations and determine the most useful metrics of helpfulness when determining whether a use will accept suggestions.
+These tasks will support our final presentation and report by providing a clearer picture of how AI-generated suggestions align with user needs and expectations. They will also help determine the most relevant metrics for predicting whether a user will accept a suggestion.
