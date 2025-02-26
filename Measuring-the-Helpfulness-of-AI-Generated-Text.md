@@ -7,10 +7,10 @@ Esther Goldberg, Yuzhou Wang, Sophia North
 Our project aims to explore whether it is possible to develop automatic metrics for helpfulness in ai-generated writing contexts. Existing methods rely heavily on human annotations, which are subjective, resource-intensive, and difficult to scale. We aim to design metrics that capture linguistic features of helpfulness.
 
 
-For creative writing, AI models can assist with generating characters, world-building, brainstorming, and providing stylistic suggestions. In this context, helpfulness may involve coherence, creativity, and stylistic fit. We aim to use models built around these characteristics to develop metrics that capture helpfulness in creative writing. Our goal is to create a standardized metric or score that can measure helpfulness without relying solely on human evaluations.
+For creative writing, AI models can assist with generating characters, world-building, brainstorming, and providing stylistic suggestions. In this context, helpfulness may involve coherence, creativity, and stylistic fit (tone and part-of-speech analysis). We aim to use pre-existing models built around these characteristics to develop metrics that capture helpfulness in creative writing. Our goal is to create a standardized metric or score that can measure helpfulness without relying solely on human evaluations.
 
 
-The results indicate that syntactic complexity influences acceptance, with simpler suggestions being preferred. While tone similarity does not significantly impact acceptance (p = 0.4448), part-of-speech similarity does (p = 0.0100), suggesting that users are more likely to accept AI-generated text when its lexical structure closely matches their own writing.
+We then looked into how these helpfulness metrics could affect whether users accepted or rejected the ai-generated suggestions. The results indicate that syntactic complexity influences users' acceptance of ai-generated text, with simpler suggestions being preferred. While tone similarity does not significantly impact acceptance (p = 0.4448), part-of-speech similarity does (p = 0.0100), suggesting that users are more likely to accept AI-generated text when its lexical structure closely matches their own writing.
 
 # What this project is about
 
@@ -180,7 +180,7 @@ The primary objective of this experiment is to assess whether AI-generated text 
 | **POS Similarity** | 2.5967 | 0.0100 | POS similarity significantly influences acceptance. |
 
 ##### **Interpretation**  
-- Tone similarity (JSD) does not significantly impact whether a suggestion is accepted or rejected. This suggests that users might not strongly consider emotional alignment when accepting AI-generated suggestions.  
+- Tone similarity does not significantly impact whether a suggestion is accepted or rejected. This suggests that users might not strongly consider emotional alignment when accepting AI-generated suggestions.  
 - POS similarity significantly affects acceptance, indicating that users prefer AI-generated suggestions that structurally align with their own writing style.  
 
 
@@ -189,5 +189,7 @@ The primary objective of this experiment is to assess whether AI-generated text 
 Over the next two weeks, our goal is to integrate the various metrics we have analyzed (creativity, coherence, stylistic fit, and factuality) into a single, overarching measure of helpfulness. This creates a more holistic review of the helpfulness of the ai-generated suggestions.  
 
 We plan to develop a weighted sum model that combines these metrics. This includes determining the relative importance of each metric by analyzing user interactions. Specifically, we will assess whether users accept or reject AI-generated suggestions, using this behavior as a way to represent the usefulness of the text. This will help us identify which aspects of helpfulness are most influential in user decision-making.
+
+Further, we plan to look into specific users' writing sessions to see if there is variation between user's perceived helpfulness. To do this, we will compare the metrics calculated for helpfulness and find the importance of each metric for the specific user. We know that users may accept or reject different suggestions based on their needs, and we will be able to look at whether users find different suggestions helpful for their writing sessions.
 
 These tasks will be used for our final presentation and report, as they will provide a clearer picture of how AI-generated suggestions align with user needs and expectations and determine the most useful metrics of helpfulness when determining whether a use will accept suggestions.
