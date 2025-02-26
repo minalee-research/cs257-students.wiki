@@ -1,6 +1,7 @@
 `#Creativity`
 
 Authors: Illia Voloshyn, Miles Brown
+
 Mentor: Karen Zhou
 
 # Abstract
