@@ -109,13 +109,13 @@ To measure creativity, our evaluation framework relies on two complementary comp
 
    The final Stylescore is computed as the average of the normalized syntactic features, yielding a score in the range [0,1]—with higher scores corresponding to more stylistically elaborate (and potentially creative) language.
 
-**2. Experimental Details**
+**Experimental Details**
 
 - **Data.** We used CoAuthor v1.0 sessions where authors wrote text with optional AI assistance.
 - **Approach.** For each AI suggestion, we computed its DJ_search_exact score and StyleScore. We then analyzed whether suggestions were accepted or rejected by users.
 - **Setup.** All computations ran under Python and spaCy for parsing. AI suggestions came from a large language model with top-kk sampling (k=40k=40) and temperature 0.7.
 
-**3. Results**
+**Results**
 
 - **Corpus Overlap.** Most suggestions had low overlap (average ~0.15), indicating moderate novelty.
 - **Syntactic Complexity.** Accepted suggestions tended to have higher StyleScores, suggesting users preferred more complex or varied expressions.
