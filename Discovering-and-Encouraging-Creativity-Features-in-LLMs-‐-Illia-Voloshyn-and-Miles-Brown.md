@@ -43,10 +43,20 @@ The DJ-Search algorithm heavily relies on precomputing cosine similarity scores 
 
 These optimizations allowed us to run DJ-Search effectively on our available hardware, making it feasible to test and refine prompting techniques without requiring large-scale cloud computing resources.
 
+Our second approach, the LLM-based evaluation, aims to address the effectiveness and sensibility of the output. This metric was introduced in Art or Artifice? Large Language Models and the False Promise of Creativity. This metric is designed based off of the Torrance Test for Creative Thinking (TTCT) which is a widely used creativity metric for human writing. The questions asked in the TTCT are focused on four different regions of creativity: Fluency, Flexibility, Elaboration and Originality. For each of these categories, we have created 7 questions that aim to reach every aspect of the category. We have taken some questions directly from the paper and added additional questions to reach every aspect.
 
-Our second approach employs an LLM-based evaluation inspired by the TTCT. We evaluate creativity by querying Deepseek v3 with the Torrance Test questions, providing it with stories without revealing the authors. Attached below are all 28 of the questions that we ask:
+![Fluency + Flexibility](https://github.com/user-attachments/assets/f748104d-8ea9-4c44-a9a8-d3ce3a089949)
 
-For the first 20 stories, Deepseek will provide brief reasoning combined with a Yes/No answer, and for the remaining stories, it simply answers with a Yes/No without the reasoning to reduce the resource cost of this prompting. For all the questions, a “yes” indicates higher creativity, so we can get the total score to be the sum of the “yes” responses across all the questions. Given established research showing AI text is less creative than human text, we pair human and AI responses to the same prompts to verify if our results align with this trend and thus distinguishes creativity successfully. 
+![Elaboration + Originality](https://github.com/user-attachments/assets/f6ca9e17-4d50-40c6-8dd1-abf6789d77da)
+
+
+Then, we take these questions from the four categories with a text and prompt the LLM, in this case Deepseek v3,  to answer each of these questions. As you can see from the questions, all of them are asked in a way such that a positive response or a ‘yes’ constitutes a story being more creative. For the first 20 stories that we provide Deepseek, we ask for it to provide us with the reasoning as well as a yes/no answer. The model will then give us something along these lines:
+
+![Good Example](https://github.com/user-attachments/assets/96138346-f059-4499-8795-a412d338df2e)
+
+From this, we can see the reasoning that it is using in order to get to their final answer of yes or no to then confirm whether it is working logically towards the answer that it gives. However, due to the computational costs of including the reasoning, we decided to drop the reasoning for the remaining stories. This drastically decreased the cost as the model was then only producing yes or no answers, but it means that the model no longer needs to fully reason to get to an answer. Since we had cultivated the questions to have a “yes” be a higher measure of creativity, our total score for a text was then simply the sum of the “yes” responses across all 28 of the questions. 
+
+In order to check that our results were reasonable, we relied on existing literature. Plenty of established research has shown that AI text is generally less creative than human text, so we paired human and AI responses to the same prompts in order to verify our results. This way, we could use these pairs and our scores for each of the texts in this pair to compare and ensure that the human texts were typically receiving higher scores than the AI texts. Although there was the possibility that some human texts were simply not that creative, this should work as a baseline as long as a majority of human texts outperform the AI texts.
 
 While both methods draw from established practices in the literature albeit with variations in questions and dataset, the novelty of our approach lies in the designing of prompts and the synergistic combination of metrics. We craft prompts specifically tailored to address weaknesses identified in both evaluation methods ensuring a more robust and comprehensive assessment. This then captures a more holistic and nuanced understanding of creativity that bridges gaps that exist when relying on just one metric.
 
