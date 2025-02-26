@@ -24,7 +24,7 @@ As introduced in the project overview, we use DJ-Search to assess novelty. This 
 
 ![DJ_Search_Vizpng_cropepd](https://github.com/user-attachments/assets/5749122f-08df-4e1d-93fb-47da69b3c10a)
 
-Here, for specific $5$-gram in model's output, we show most similar $n$-grams from reference corpus. Their scores and length are stored and aggregated to produce the coverage (how well reference corpus explains model's output), and thus creativity $=1-$coverage
+Here, for specific $5$-gram in model's output, we show most similar $n$-grams from reference corpus. Their scores and length are stored and aggregated to produce the coverage (how well reference corpus explains model's output). Then, creativity is computed by noting that it is the opposite of coverage
 
 The original DJ-Search algorithm, as released by its authors, assumes access to large-scale computational resources and provides a barebones implementation. Thus, we had to both optimize the code to work on our limited computational resources and build an infrastructure around it.
 #### Reference Corpus Selection and Indexing
