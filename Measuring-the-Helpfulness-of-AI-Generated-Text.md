@@ -190,6 +190,8 @@ Over the next two weeks, our goal is to integrate the various metrics we have an
 
 We plan to develop a weighted sum model that combines these metrics. This includes determining the relative importance of each metric by analyzing user interactions. Specifically, we will assess whether users accept or reject AI-generated suggestions, using this behavior as a way to represent the usefulness of the text. This will help us identify which aspects of helpfulness are most influential in user decision-making.
 
+Since the “factscore” repository is currently broken because of `pysqlite` reasons, we have temporarily excluded it from our experiments. Once the fixes are complete, we expect to incorporate factscore as an integral part of our overall factuality baseline, thus closing the gap for nonfiction or fact-heavy use cases.
+
 Further, we plan to look into specific users' writing sessions to see if there is variation between user's perceived helpfulness. To do this, we will compare the metrics calculated for helpfulness and find the importance of each metric for the specific user. We know that users may accept or reject different suggestions based on their needs, and we will be able to look at whether users find different suggestions helpful for their writing sessions.
 
 These tasks will be used for our final presentation and report, as they will provide a clearer picture of how AI-generated suggestions align with user needs and expectations and determine the most useful metrics of helpfulness when determining whether a use will accept suggestions.
