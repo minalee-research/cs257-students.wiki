@@ -48,10 +48,6 @@ Text is segmented with SpaCy, and models are trained contrastively using margin 
 
 The fixed CI with α=β=γ=0.3 serves as the baseline, compared to neural model scores, with GPT-4 judgments as the training gold standard.
 
-## Novelty
-
-Unlike static metrics (e.g., BLEU) or text-only approaches (e.g., BERTScore), hybrid models and dynamic weighting (`TextBasedCreativityPredictor`) integrate statistical and textual features, offering a holistic creativity measure.
-
 ---
 
 # Experiments
