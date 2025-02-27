@@ -6,73 +6,126 @@ Yusen Wu, Xiaopeng Zhang, Chenghong Hu
 Health is an important issue, but it is also impractical to visit the doctor for any minor discomfort. Therefore, access to reliable preliminary medical guidance could be very beneficial and large language models (LLMs) have the potential to bridge this gap by generating medical hypotheses and offering general guidance based on symptom descriptions. In this project, we investigate the feasibility of using LLMs for this purpose by training GPT2-large and LLaMa-1B-Base on r/AskDocs posts and responses from Reddit. For further exploration, we also compare and evaluate the output of models under various generation parameters. We find that +findings
 
 ## What this project is about:
-The goal of this project is to evaluate the ability of large language models (LLMs) to generate medical hypotheses and general guidance based on symptom descriptions. Rather than providing formal diagnoses, the models aim to offer preliminary next-step advice, such as identifying potential conditions, assessing whether medical attention is necessary, and highlighting symptoms that may require urgent care. If LLMs perform well, they could serve as the foundation for AI-driven chatbots, improving healthcare accessibility—especially in regions with limited medical resources.
-The task defined above greatly aligns with high-quality responses found in the r/AskDocs community on Reddit where users post descriptions of their symptoms to seek for advice and other users write comments in response. The responses that receive many upvotes have high quality and are good learning sources. Therefore, r/AskDocs posts are chosen as the data source to train our LLMs. Specifically, we train two pretrained LLMs, GPT2-large and LLaMa-1B-Base, on a dataset of symptom descriptions and high-quality expert responses extracted from r/AskDocs. The trained models generate medical guidance for symptom descriptions in a test set, with different generation settings controlling the balance between deterministic and creative outputs.
-We evaluate model performance using a combination of NLP metrics (e.g., cosine similarity, ROUGE), LLM-based assessments, and manual qualitative analysis to compare the generated responses with expert-written comments. This study explores the feasibility of LLMs in medical guidance and compares performances across different models and generation parameters.
-Progress made so far
+The goal of this project is to evaluate the ability of LLMs to generate **medical hypotheses and general guidance** based on symptom descriptions. Rather than providing formal diagnoses, the models aim to offer **preliminary next-step advice**, such as identifying potential conditions, assessing whether medical attention is necessary, and highlighting symptoms that may require urgent care. If LLMs perform well, they could serve as the foundation for AI-driven chatbots, improving healthcare accessibility—especially in regions with limited medical resources.
 
+The task defined above greatly aligns with high-quality responses found in the r/AskDocs community on Reddit where users post descriptions of their symptoms to seek for advice and other users write comments in response. The responses that receive many upvotes have high quality and are good learning sources. Therefore, r/AskDocs posts are chosen as the data source to train our LLMs. Specifically, we fine-tuned two pretrained LLMs, **GPT2-large and LLaMa-1B-Base**, on a dataset of **symptom descriptions and high-quality responses** extracted from r/AskDocs. We evaluate model performance using a combination of **numerical metrics like cosine similarity & ROUGE and LLM-based assessments** to compare the generated responses with expert-written comments. 
 
-We finished the training of two models and produced outputs. Regarding the evaluations, we finished the parts involving metrics. We calculated cosine similarities and ROUGE scores and visualized the results with histograms.
+Ultimately, this project aspires to bridge the gap between medical expertise and public accessibility by leveraging AI tools. Through the thoughtful integration of high-quality community insights, our approach has the potential to significantly enhance healthcare accessibility and support early symptom assessment, particularly in underserved regions.
+
+## Progress made so far
+We successfully downloaded and cleaned the training data, completed the training of two models, and generated outputs. For the evaluations, we finalized the sections related to numerical metrics by calculating cosine similarities, ROUGE scores and BLEU scores and visualized the results using histograms and bar charts.
 
 ## Approach
 ### Main Approach: 
-We fine-tuned both GPT2-large and LLaMa-1B-Base on a specialized dataset consisting of symptom descriptions and high-quality expert responses extracted from r/AskDocs. This dataset includes diverse health-related queries paired with responses that demonstrate expert-level knowledge. To explore how model outputs vary with different levels of creativity and diversity, we set the temperature parameter to 0.1, 0.3, 0.5, 0.7, and 1.0. Each temperature setting affects the randomness of the generated text, with lower values producing more deterministic and conservative responses, while higher values result in more varied and creative outputs. We obtained and analyzed the corresponding results from each temperature setting.Additionally, we applied repetition penalties to both models and presented the results from these penalized models. 
-In the end, we obtain 2(two models)*2(penalty or not)*5(five temperature levels) = 20 sets of output. Subsequently, we calculated cosine similarities, ROUGE scores, and BLEU scores for each output generated at different temperatures and using different models, and extracted the top 5 and bottom 5 outputs. 
+Our approach involves fine-tuning language models to generate preliminary medical guidance based on symptom descriptions, specifically leveraging instruction tuning techniques. We selected GPT2-large and LLaMa-1B-Base as our primary models. The fine-tuning process utilized a specialized dataset extracted from the r/AskDocs community on Reddit.
 
-Interestingly, we found that outputs with the lowest scores do not necessarily correspond to poor-quality answers. In fact, some of these outputs may still be high-quality responses, challenging the assumption that lower scores always indicate worse answers.
-(example!)(example!)(example!)(example!)(example!)(example!)(example!)(example!)(example!)
+To conduct instruction tuning, we formatted the dataset by concatenating the patient's post title, detailed symptom descriptions, and the highly-rated expert response as the training input-output pairs. This approach ensures that the models are trained not only to understand medical symptoms described in layman's terms but also to generate responses that mirror the informative yet approachable style of r/AskDocs experts.
+
+For example, a typical input might include:
+
+* Title: "Persistent cough for three weeks"
+* Question: "I've had a dry cough for almost a month now. No fever, but I do feel a bit fatigued. Should I see a doctor or try over-the-counter meds first?"
+* Expert Response: "A cough lasting more than three weeks could be a sign of an underlying issue, such as a post-viral cough, allergies, or even acid reflux. It’s advisable to consult a healthcare professional if it persists, especially if you experience shortness of breath, chest pain, or blood in your sputum. In the meantime, staying hydrated and trying an over-the-counter cough suppressant might help.
+
 
 ### Baseline:
-To evaluate the performance of our fine-tuned models, we use ChatGPT 4o, the state-of-the-art pre-trained large language model, as our baseline. We aim to evaluate whether fine-tuning is essential by comparing the performance of ChatGPT 4o with our fine-tuned language models. Specifically, we want to investigate whether LLMs can produce competitive or even superior results without requiring domain-specific fine-tuning, which in our cases is medical-specific fine-tuning.
-Novelty:
 
+Since our task is the first of its kind, there is no direct baseline for comparison. However, to evaluate the effectiveness of our fine-tuning approach, we can compare the performance of our fine-tuned models against other LLMs with out-of-the-box prompt engineering. This comparison allowed us to assess whether fine-tuning offers significant advantages over using generalized models with carefully crafted prompts. 
 
+### Novelty:
 
+The novelty of our approach lies in leveraging the r/AskDocs dataset as a high-quality, community-driven source of medical advice. Unlike traditional medical datasets like PubMed, which often consist of formalized and clinical texts, r/AskDocs provides a unique blend of layperson symptom descriptions with responses from medical professionals and knowledgeable community members. This setup allows our fine-tuned models to bridge the gap between professional medical guidance and approachable, understandable advice for everyday users. Our approach offers a fresh perspective on utilizing LLMs for preliminary medical guidance while maintaining a practical and empathetic tone in the generated responses.
 
-Keyfindings! Keyfindings! Keyfindings! Keyfindings! Keyfindings! Keyfindings!
- 
- 
- 
 ## Experiments
+
 ### Data:
+
 The data source that will be used is an open data set on hugging face that collects posts from r/AskDocs (https://huggingface.co/datasets/ju-resplande/askD). It contains 24.3k rows. Each row of the data set contains the title of the post, the description of symptoms (used as training input), and high-quality answers ranked by the number of upvotes (used as training output)). The texts in this dataset have already been cleaned and preprocessed. Directly using this dataset saves time for web scraping and data cleaning.
 
+### Experimental Details:
+
+We leverage the transformer and Pytorch package to finetune our model on a NVIDIA A100 GPU. We fine-tuned both GPT2-large and LLaMa-1B-Base on the r/AskDocs dataset with a train-test split of 0.95/0.05. Both models are trained with one epoch, with a start learning rate of 5e-5 using AdamW optimizers. Because of memory-limit, both models are trained with a batch size of 8.
+
+During the inference stage, to explore how model outputs vary with different levels of creativity and diversity, we set the temperature parameter to 0.1, 0.3, 0.5, 0.7, and 1.0 (larger value indicates greater randomness). We obtained and analyzed the corresponding results from each temperature setting. Additionally, we applied repetition penalties to both models and presented the results from these penalized models. 
+
+In the end, we obtain 2(two models)*2(penalty or not)*5(five temperature levels) = 20 sets of output. Subsequently, we calculated cosine similarities, ROUGE scores, and BLEU scores for each output generated at different temperatures and using different models, and extracted the top 5 and bottom 5 outputs. 
+
 ### Evaluation method:
-1. 	Cosine Similarity: We firstly used cosine similarity between the embeddings of two text sequences: output and temperature values.  For each temperature column in our four datasets generated by four fine-tuned models, we calculated the cosine similarity between the output embeddings and the temperature embeddings, added them as new columns in the datasets and found the best temperature for each row.And after calculating these similarities for all temperature columns, we extracted the diagonal of this similarity matrix (which represents the similarity between each output and its corresponding temperature) and stacked them together in the final similarity matrix.
 
-2. 	Rouge Score: We then calculated ROUGE scores for each temperature column in our four datasets generated by four fine-tuned models between each prediction (from our fine-tuned models) and the corresponding reference (from the dataset we used). The ROUGE scores calculated include precision, recall, and F1-score for ROUGE-1, ROUGE-2, and ROUGE-L. After calculating the individual ROUGE scores (precision, recall, and F1-score) for each temperature, we computed the average ROUGE score for each temperature and stores it in the avg_rouge column. This represents an overall evaluation of the model’s performance with respect to the reference texts in that column.
+We would like to use a mix of quantitative and qualitative methods to evaluate the model outputs. Quantitative metrics included cosine similarity and ROUGE scores, which provide insights into the alignment of generated responses with expert answers from the dataset.
 
-3. 	Double Accuracy Evaluation Check Using Large-Scale LLMs:
+* Cosine Similarity: This metric measures the similarity between two text embeddings by calculating the cosine of the angle between them in a multi-dimensional space. Higher cosine similarity scores indicate a stronger alignment between the generated response and the reference response.
+
+* ROUGE Score: This metric evaluates the overlap between the generated text and the reference text using metrics like ROUGE-1, ROUGE-2, and ROUGE-L. These metrics assess the precision, recall, and F1-score of overlapping unigrams, bigrams, and longest common subsequences, respectively. A higher ROUGE score implies that the model-generated text closely matches the structure and key information of the expert responses.
+
+* BLEU Score: This metric evaluates the quality of model-generated texts against the reference texts. We calculated BLEU scores with different weightings for 1-gram, 2-gram, 3-gram, and 4-gram matches and then added their averages as final BLEU scores. A smoothing function is applied to avoid zero scores for missing n-grams, ensuring more stable results. Higher BLEU scores represent the higher quality of model-generated texts.
+
+While numerical metrics provide quantitative insights into model performance, these metrics have inherent limitations when evaluating medical guidance outputs. Numerical scores primarily measure surface-level similarities, such as token overlap or embedding proximity, but may fail to capture deeper semantic understanding, clinical relevance, or the nuanced quality of advice provided. 
+
+To address these limitations, we would like to incorporate LLM-based evaluation techniques. By utilizing SOTA LLMs like GPT-4o, we can design evaluation prompts that allow the models to assess the appropriateness, safety, and helpfulness of the generated medical advice. This approach leverages the broader contextual understanding of LLMs and their ability to simulate human-like judgment in evaluating the quality of AI-generated responses, offering a more holistic and reliable assessment of model performance.
 
 ### Results
-As mentioned in Approach, we obtained 20 sets of output, with different models and generation settings. For each set of output, we compute the cosine similarity score between the generated output and the original high-quality comments. To demonstrate our results, we drew histograms to visualize the data.
+As mentioned in Approach, we obtained 20 sets of output, with different models and generation settings. For each set of output, we compute the cosine similarity score between the generated output and the original high-quality comments. To demonstrate our results, we drew histograms to visualize the data. The vertical red line represents the mean value.
 
-GPT-2 without repetition penalty
-![image](https://github.com/user-attachments/assets/6f9a2b43-234e-42f4-8303-b3a54d73c05c)
+GPT-2 without repetition penalty - Similarity
+![image](https://github.com/user-attachments/assets/0fe3d5ef-8730-4603-89ea-333df36081b4)
 
-GPT-2 with repetition penalty
-![image](https://github.com/user-attachments/assets/20cb3764-9274-43d2-adaf-36d4ac71b7d9)
+GPT-2 with repetition penalty - Similarity
+![image](https://github.com/user-attachments/assets/47adde22-5865-459b-8540-7a500d722d0a)
 
-LlaMa without repetition penalty
-![image](https://github.com/user-attachments/assets/64d2e727-2720-4187-b611-8d4463248ec7)
+LlaMa without repetition penalty - Similarity
+![image](https://github.com/user-attachments/assets/759b2498-db0b-4c43-a79a-d39f65affc68)
 
-LlaMa with repetition penalty
-![image](https://github.com/user-attachments/assets/6bb8c192-4556-4545-a722-185d7af9207e)
+LlaMa with repetition penalty - Similarity
+![image](https://github.com/user-attachments/assets/c170d7d7-fbb8-4705-b35d-375c9e56ccb3)
 
-We can see that adding repetition penalty to the model output generally improves the similarity score. However, how different levels of temperature affect similarity is a bit unclear. So we proceed to draw bar charts to count the frequencies that each temperature level produces the highest score within the model. 
+We can see that lower temperature levels, adding repetition penalty to the model can significantly improve similarity scores. However, the gap closes as temperature increases. And at high temperature levels (1.0), adding repetition penalty can harm performance.
+
+However, how different levels of temperature affect similarity scores within each model is still a bit unclear. So we proceed to draw bar charts to count the frequencies that each temperature level produces the highest score for a specific input symptom description. 
 
 GPT-2 without repetition penalty &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; GPT-2 with repetition penalty &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LlaMa without repetition penalty &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; LlaMa with repetition penalty
-![image](https://github.com/user-attachments/assets/8019dbcf-eeb0-434f-8235-71285e0d9070)
+![image](https://github.com/user-attachments/assets/85d73341-2941-427f-a103-02aec45856cb)
+
+When there is no repetition penalty, higher temperatures produce better output in terms of similarity and an obvious trend can be observed. The differences between different temperatures are large. On the other hand, when repetition penalty is included, such differences are much smaller. Lower temperatures can also achieve high scores and very high temperatures (1.0) produce low scores. 
+
+In general, if we combine our observations from the two visualizations, we may imply that we need a balance between deterministic and creativity. Too much creativity would lead to randomness and worse performances. Too little would cause repetitions. The optimal choice here might be models that have repetition penalty and low temperatures or models that have high temperatures without repetition penalty. 
+
+In addition to the cosine similarity score, we also calculate Rouge Score and BLEU Score. The results are displayed in the following graphs.
+
+GPT-2 without repetition penalty - ROUGE
+![image](https://github.com/user-attachments/assets/4cd50b60-5e14-461e-931d-4f8f267baeb5)
+
+GPT-2 with repetition penalty - ROUGE
+![image](https://github.com/user-attachments/assets/6beb272a-cafa-40ae-a8c2-d23003cce44a)
+
+LlaMa without repetition penalty - ROUGE
+![image](https://github.com/user-attachments/assets/aea2220b-6c9e-4dd7-803e-2525ae0031bf)
+
+LlaMa with repetition penalty - ROUGE
+![image](https://github.com/user-attachments/assets/2b6d3689-05a1-4a5d-9d8a-095054cfa1b6)
+
+GPT-2 without repetition penalty - BLEU
+![image](https://github.com/user-attachments/assets/57c68a6d-a157-4fb9-af47-a7733d60141d)
+
+GPT-2 with repetition penalty - BLEU
+![image](https://github.com/user-attachments/assets/bcea091d-a814-4c4d-947d-6866a012dd27)
+
+LlaMa without repetition penalty - BLEU
+![image](https://github.com/user-attachments/assets/99026c95-2f5a-4817-b2b2-b0990c7e6667)
+
+LlaMa with repetition penalty - BLEU
+![image](https://github.com/user-attachments/assets/921f78e8-b790-4d96-bdb1-f1a2ad87d30d)
 
 
 
- 
 ## Remaining Tasks
-1. 	Although we have calculated Cosine Similarity and ROUGE scores for evaluation, we believe that utilizing large-scale pre-trained LLMs for evaluation would be more beneficial, as they are trained on much larger corpora. Our current idea is to design an appropriate prompt for a large-scale LLM to evaluate the outputs generated by our four fine-tuned models.
+1. In addition to the visualizations, present statistical results to provide quantitative information. 
 
-2. 	We also aim to explore the use of large-scale pre-trained LLMs in their out-of-the-box form, without the need for fine-tuning. This would involve designing effective prompts to generate outputs directly from these models, leveraging their vast knowledge and capabilities learned from large, diverse corpora. By comparing the performance of these out-of-the-box models with our fine-tuned models, we seek to determine whether fine-tuning is necessary or if LLMs can generate competitive or even superior results without domain-specific adjustments.
+1. Although we have calculated three metrics (cosine simlarity, ROUGE score and BLEU score) for evaluation, we believe that utilizing large-scale pre-trained LLMs for evaluation would be more beneficial, as they are trained on much larger corpora. Our current idea is to design an appropriate prompt for a large-scale LLM to evaluate the outputs generated by our four fine-tuned models.
 
-3.  We may fine-tune another medical domain-specific LLM using our dataset and explore the possibility that fine-tuning is indeed necessary for tasks within its specific domain by comparing its outputs from out-of-the-box model and fine-tuned model.
+1. We also aim to explore the use of large-scale pre-trained LLMs in their out-of-the-box form, without the need for fine-tuning. This would involve designing effective prompts to generate outputs directly from these models, leveraging their vast knowledge and capabilities learned from large, diverse corpora. By comparing the performance of these out-of-the-box models with our fine-tuned models, we seek to determine whether fine-tuning is necessary or if LLMs can generate competitive or even superior results without domain-specific adjustments.
+
+1. We may fine-tune another medical domain-specific LLM using our dataset and explore the possibility that fine-tuning is indeed necessary for tasks within its specific domain by comparing its outputs from out-of-the-box model and fine-tuned model.
 
 
 
