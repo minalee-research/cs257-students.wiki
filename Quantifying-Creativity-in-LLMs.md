@@ -12,7 +12,7 @@ The quantification of creativity in large language models (LLMs) is essential gi
 
 Large language models (LLMs), such as GPT-4 and Together AI’s Llama-3.3-70B, generate outputs ranging from sonnets to technical abstracts and narratives steeped in magical realism, yet a standardized metric for assessing creativity has been lacking. I aim to address this gap by pursuing two primary objectives: first, to develop a quantitative metric for assessing creativity in LLM-generated text, and second, to determine whether the metrics used in constructing the CI are also inherent to LLMs’ own conceptualization of creativity.
 
-To achieve these objectives, I segmented generated text using SpaCy and evaluate it against human baseline corpora—Project Gutenberg for literary texts and arXiv abstracts for technical content. I employed a fixed-weight Creativity Index (CI) that combines measures of novelty, semantic coherence, and contextual appropriateness. Additionally, I developed four neural models that integrate these metrics with raw text and train them on 1,000 contrastive pairs judged by GPT-4 based on its understanding of creativity. This evaluation serves to probe whether the statistical and semantic components that define the CI are also reflected in LLMs’ creative processes. Through tests on diverse prompts such as “Describe encryption poetically,” I try to dissect creativity into its fundamental components—novelty, coherence, and relevance—offering a comprehensive investigation into the creative capacities and self-perception of LLMs.
+To achieve these objectives, I segmented generated text using SpaCy and evaluated it against human baseline corpora—Project Gutenberg for literary texts and arXiv abstracts for technical content. I employed a fixed-weight Creativity Index (CI) that combines measures of novelty, semantic coherence, and contextual appropriateness. Additionally, I developed four neural models that integrate these metrics with raw text and train them on 1,000 contrastive pairs judged by GPT-4 based on its understanding of creativity. This evaluation serves to probe whether the statistical and semantic components that define the CI are also reflected in LLMs’ creative processes. Through tests on diverse prompts such as “Describe encryption poetically,” I try to dissect creativity into its fundamental components—novelty, coherence, and relevance—offering a comprehensive investigation into the creative capacities and self-perception of LLMs.
 
 ---
 
@@ -46,8 +46,7 @@ Text is segmented with SpaCy, and models are trained contrastively using margin 
 
 ## Baselines
 
-The fixed CI with α=β=γ=0.3 serves as the baseline, compared to neural model scores, with GPT-4 judgments as the training gold standard.
-
+The fixed CI with α=β=γ=0.3 serves as the baseline, compared to neural model scores.
 ---
 
 # Experiments
