@@ -3,7 +3,7 @@
 Yusen Wu, Xiaopeng Zhang, Chenghong Hu
 
 ## Abstract:
-Health is an important issue, but it is also impractical to visit the doctor for any minor discomfort. Therefore, access to reliable preliminary medical guidance could be very beneficial and large language models (LLMs) have the potential to bridge this gap by generating medical hypotheses and offering general guidance based on symptom descriptions. In this project, we investigate the feasibility of using LLMs for this purpose by training GPT2-large and LLaMa-1B-Base on r/AskDocs posts and responses from Reddit. For further exploration, we also compare and evaluate the output of models under various generation parameters. We find that +findings
+Health is an important issue, but it is also impractical to visit the doctor for any minor discomfort. Therefore, access to reliable preliminary medical guidance could be very beneficial and large language models (LLMs) have the potential to bridge this gap by generating medical hypotheses and offering general guidance based on symptom descriptions. In this project, we investigate the feasibility of using LLMs for this purpose by training GPT2-large and LLaMa-1B-Base on r/AskDocs posts and responses from Reddit. For further exploration, we also compare and evaluate the output of models under various generation parameters. We find that while LLMs can generate decent output, we still need to find a balance between deterministic and creativity in order to achieve optimal results and setting repetition penalty and temperature can be helpful. 
 
 ## What this project is about:
 The goal of this project is to evaluate the ability of LLMs to generate **medical hypotheses and general guidance** based on symptom descriptions. Rather than providing formal diagnoses, the models aim to offer **preliminary next-step advice**, such as identifying potential conditions, assessing whether medical attention is necessary, and highlighting symptoms that may require urgent care. If LLMs perform well, they could serve as the foundation for AI-driven chatbots, improving healthcare accessibility—especially in regions with limited medical resources.
@@ -116,7 +116,7 @@ LlaMa without repetition penalty - BLEU
 LlaMa with repetition penalty - BLEU
 ![image](https://github.com/user-attachments/assets/921f78e8-b790-4d96-bdb1-f1a2ad87d30d)
 
-
+The examination of sampled output is in accordance with our findings from the metrics. Repetition is a serious problem when there is no repetition penalty and low temperature. So increasing the temperature or adding a penalty is essential. However, some output receives low scores when compared to the original responses from the dataset because the original responses actually do not have ‘high-quality’ (e.g. very short responses, asking questions instead of providing suggestions). This might suggest that we should filter the data source for real “high-quality” comments (e.g. minimum upvotes threshold). The output that receive high scores generally do decent jobs.
 
 ## Remaining Tasks
 1. In addition to the visualizations, we still need to present statistical results to provide quantitative information. 
