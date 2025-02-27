@@ -93,19 +93,17 @@ To measure creativity, our evaluation framework relies on two complementary comp
    - **0** indicates that no text spans were found in the corpus (i.e. high novelty), and
    - **1** indicates that all tokens, up to the last relevant index, are direct matches (i.e. low novelty).
 
-2. **Stylistic Creativity via Stylescore**
+   We modified the script to match our use case. 
+2. **Stylistic Creativity via Syntactical Complexity**
 
-    In parallel, we introduce our self-made **Stylescore** to quantify the stylistic creativity of the text. This metric captures elements of:
+    In parallel, we are measuring **syntactic complexity** by calculating the average parse tree depth (normalized by a maximum depth, *d_max*), the number of subordinate clauses per sentence, and the prevalence of passive constructions.
 
-   - **Syntactic Complexity:**  - Measured by calculating the average parse tree depth (normalized by a maximum depth, *d_max*), the number of subordinate clauses per sentence, and the prevalence of passive constructions.
-   - **Figurative Language Use:** - We incorporate signals from descriptive and figurative language patterns.
-
-   The final Stylescore is computed as the average of the normalized syntactic features, yielding a score in the range [0,1]—with higher scores corresponding to more stylistically elaborate (and potentially creative) language.
+   The final score is computed as the average of the normalized syntactic features, yielding a score in the range [0,1]—with higher scores corresponding to more stylistically elaborate (and potentially creative) language.
 
 **Experimental Details**
 
 - **Data.** We used CoAuthor v1.0 sessions where authors wrote text with optional AI assistance.
-- **Approach.** For each AI suggestion, we computed its DJ_search_exact score and StyleScore. We then analyzed whether suggestions were accepted or rejected by users.
+- **Approach.** For each AI suggestion, we computed its `DJ_search_exact` score and syntactical complexity. We then analyzed whether suggestions were accepted or rejected by users.
 - **Setup.** All computations ran under Python and spaCy for parsing.
 
 **Results**
@@ -113,11 +111,13 @@ To measure creativity, our evaluation framework relies on two complementary comp
 - **Syntactic Complexity.** Accepted suggestions tend to have lower syntactic complexity, suggesting users prefer simpler expression to work on them later. 
 ![download](https://github.com/user-attachments/assets/f8452dde-2065-4403-be21-f46b3b239a4f)
 
-
+- **Coverage.** 
+![download (1)](https://github.com/user-attachments/assets/f9b37936-d881-4f61-9262-79780707cc59
 - **Summary.** 
 ### Experiment 3 - Stylistic Fit  
 
 #### Evaluation Method  
+)
 
 ##### **RoBERTa GoEmotions (Tone Analysis)**  
 - RoBERTa GoEmotions is used to analyze the emotional tone of human-authored prompts and AI-generated responses.  
@@ -189,7 +189,7 @@ The primary objective of this experiment is to assess whether AI-generated text 
 
 Over the next two weeks, our goal is to integrate the various metrics we have analyzed (creativity, coherence, stylistic fit, and factuality) into a single, overarching measure of helpfulness. This will provide a more holistic evaluation of AI-generated suggestions.
 
-Since the FactScore repository is currently broken due to pysqlite issues, we have temporarily excluded it from our experiments. Once the necessary fixes are complete, we expect to incorporate FactScore as a key component of our factuality baseline, closing the gap for nonfiction or fact-heavy uses.
+Since the FactScore repository is currently broken due to `pysqlite` issues, we have temporarily excluded it from our experiments. Once the necessary fixes are complete, we expect to incorporate FactScore as a key component of our factuality baseline, closing the gap for nonfiction or fact-heavy uses.
 
 We plan to develop a weighted sum model that combines these metrics by determining the relative importance of each based on user interactions. Specifically, we will analyze whether users accept or reject AI-generated suggestions, using this behavior as a proxy for helpfulness. This approach will help identify which aspects of helpfulness most influence user decision-making.
 
