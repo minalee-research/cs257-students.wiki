@@ -46,13 +46,18 @@ The data source that will be used is an open data set on hugging face that colle
 
 ### Results
 As mentioned in Approach, we obtained 20 sets of output, with different models and generation settings. For each set of output, we compute the cosine similarity score between the generated output and the original high-quality comments. To demonstrate our results, we drew histograms to visualize the data.
+
 GPT-2 without repetition penalty
+![image](https://github.com/user-attachments/assets/6f9a2b43-234e-42f4-8303-b3a54d73c05c)
 
 GPT-2 with repetition penalty
+![image](https://github.com/user-attachments/assets/20cb3764-9274-43d2-adaf-36d4ac71b7d9)
 
 LlaMa without repetition penalty
+![image](https://github.com/user-attachments/assets/64d2e727-2720-4187-b611-8d4463248ec7)
 
 LlaMa with repetition penalty
+![image](https://github.com/user-attachments/assets/6bb8c192-4556-4545-a722-185d7af9207e)
 
 We can see that adding repetition penalty to the model output generally improves the similarity score. 
 
