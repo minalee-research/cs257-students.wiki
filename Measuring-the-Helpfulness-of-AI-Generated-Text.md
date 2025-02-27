@@ -217,3 +217,7 @@ We plan to develop a weighted sum model that combines these metrics by determini
 Additionally, we plan to analyze individual users’ writing sessions to examine variations in perceived helpfulness. By comparing the calculated helpfulness metrics across users, we aim to determine the relative importance of each metric for specific individuals. Since users may accept or reject different suggestions based on their unique needs, this analysis will help us understand how different aspects of helpfulness contribute to their decision-making.
 
 These tasks will support our final presentation and report by providing a clearer picture of how AI-generated suggestions align with user needs and expectations. They will also help determine the most relevant metrics for predicting whether a user will accept a suggestion.
+
+### Works Cited 
+
+Lu, Ximing, et al. “AI as Humanity’s Salieri: Quantifying Linguistic Creativity of Language Models via Systematic Attribution of Machine Text against Web Text.” arXiv, 2025, https://arxiv.org/abs/2410.04265.
