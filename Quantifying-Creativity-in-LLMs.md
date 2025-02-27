@@ -118,7 +118,7 @@ The table below presents the top performances of different model types in the li
 |                        | 0.3927       | 4.15                 | SimpleCreativityPredictor          |
 |                        | 0.3705       | 0.50                 | TextBasedCreativityPredictor       |
 
-### Observations:
+### Observations (Preliminary):
 - **CompositeRegressor**:
   - Achieved the highest score (9.92) for "Quantum Sonnet," excelling in structured literary tasks.
   - Consistently strong across all prompts, with scores ranging from 5.33 to 9.92.
@@ -155,7 +155,7 @@ The table below highlights the top performances of each model type in the techni
 |                        | 0.3601       | 0.96                 | SimpleCreativityPredictor          |
 |                        | 0.3216       | 0.50                 | TextBasedCreativityPredictor       |
 
-### Observations:
+### Observations (Preliminary):
 - **TransformerCreativityAggregator**:
   - Topped the charts with 8.33 on "Encryption Abstract," excelling in innovative technical tasks.
   - Strong across all prompts, with scores from 6.40 to 8.33.
@@ -202,5 +202,4 @@ The table below highlights the top performances of each model type in the techni
 # Remaining Tasks
 
 1. **Model Enhancement**: Hidden dimensions are to be increased (64 to 128), and dropout (0.1–0.3) is to be tested.
-2. Ablation studies (e.g., removing novelty or coherence) & Correlation Analysis between the outputs of different models and also, between different evaluation metrics (eg. BLEU) 
-3. Complete Analysis based on data, and understand whether the metric correctly identifies creativity, and if it is consistent with what a LLM perceives as being creative
+2. Ablation studies (e.g., removing novelty or coherence) & Correlation Analysis between the outputs of different models and also, between different evaluation metrics (eg. BLEU) - to analyze whether the metric correctly identifies creativity, and if it is consistent with what a LLM perceives as being creative
