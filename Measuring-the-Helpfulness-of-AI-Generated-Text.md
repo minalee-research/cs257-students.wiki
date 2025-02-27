@@ -88,7 +88,7 @@ To measure creativity, our evaluation framework relies on two complementary comp
 
 1. **Exact-Match Analysis via DJ_search_exact**
 
-    We use the DJ_search_exact algorithm (Lu et al. 2024) to identify spans in the AI-suggested text that exactly match segments in a large reference corpus. This approach yields a score between 0 and 1, where:
+    We use the DJ_search_exact algorithm (Lu et al. 2025) to identify spans in the AI-suggested text that exactly match segments in a large reference corpus. This approach yields a score between 0 and 1, where:
 
    - **0** indicates that no text spans were found in the corpus (i.e. high novelty), and
    - **1** indicates that all tokens, up to the last relevant index, are direct matches (i.e. low novelty).
