@@ -6,7 +6,7 @@ Mentor: Karen Zhao
 
 
 ---
-
+#analysis #task
 # Introduction
 
 Understanding the differences between spoken and written language is a fundamental problem in NLP. Many NLP models are trained primarily on written text but are frequently deployed in spoken-language applications, leading to noticeable discrepancies in fluency and naturalness. This project aims to systematically analyze how the structural, lexical, and syntactic features of spoken language differ from written language. We hope to do this analysis and classification across formality levels and also investigate how formality of spoken and written speech affects our results.
