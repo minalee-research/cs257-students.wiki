@@ -111,13 +111,22 @@ To measure creativity, our evaluation framework relies on two complementary comp
 - **Syntactic Complexity.** Accepted suggestions tend to have lower syntactic complexity, suggesting users prefer simpler expression to work on them later. 
 ![download](https://github.com/user-attachments/assets/f8452dde-2065-4403-be21-f46b3b239a4f)
 
-- **Coverage.** 
-![download (1)](https://github.com/user-attachments/assets/f9b37936-d881-4f61-9262-79780707cc59
+- **Coverage.** In a 6-gram use case, 
+<html><head></head><body><p><strong>Coverage by Acceptance Status</strong></p>
+
+acceptance_status | count | mean | std | min | 25% | 50% | 75% | max
+-- | -- | -- | -- | -- | -- | -- | -- | --
+accepted | 544.0 | 0.716087 | 0.304044 | 0.0 | 0.587010 | 0.8 | 1.0 | 1.0
+rejected | 124.0 | 0.726199 | 0.301852 | 0.0 | 0.595833 | 0.8 | 1.0 | 1.0
+
+</body></html>
+
+![download (1)](https://github.com/user-attachments/assets/f9b37936-d881-4f61-9262-79780707cc59)
+
 - **Summary.** 
 ### Experiment 3 - Stylistic Fit  
 
 #### Evaluation Method  
-)
 
 ##### **RoBERTa GoEmotions (Tone Analysis)**  
 - RoBERTa GoEmotions is used to analyze the emotional tone of human-authored prompts and AI-generated responses.  
