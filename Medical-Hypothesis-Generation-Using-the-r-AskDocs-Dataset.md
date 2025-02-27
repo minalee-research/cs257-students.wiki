@@ -83,7 +83,6 @@ We can see that lower temperature levels, adding repetition penalty to the model
 
 However, how different levels of temperature affect similarity scores within each model is still a bit unclear. So we proceed to draw bar charts to count the frequencies that each temperature level produces the highest score for a specific input symptom description. 
 
-GPT-2 without repetition penalty &nbsp;&nbsp; GPT-2 with repetition penalty &nbsp;&nbsp;LlaMa without repetition penalty &nbsp;&nbsp; LlaMa with repetition penalty
 ![image](https://github.com/user-attachments/assets/85d73341-2941-427f-a103-02aec45856cb)
 
 When there is no repetition penalty, higher temperatures produce better output in terms of similarity and an obvious trend can be observed. The differences between different temperatures are large. On the other hand, when repetition penalty is included, such differences are much smaller. Lower temperatures can also achieve high scores and very high temperatures (1.0) produce low scores. 
