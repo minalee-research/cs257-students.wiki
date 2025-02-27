@@ -96,7 +96,7 @@ To measure creativity, our evaluation framework relies on two complementary comp
    We modified the script to match our use case. 
 2. **Stylistic Creativity via Syntactical Complexity**
 
-    In parallel, we are measuring **syntactic complexity** by calculating the average parse tree depth (normalized by a maximum depth, *d_max*), the number of subordinate clauses per sentence, and the prevalence of passive constructions.
+    In parallel, we are measuring syntactic complexity by calculating the average parse tree depth (normalized by a maximum depth, *d_max*), the number of subordinate clauses per sentence, and the prevalence of passive constructions.
 
    The final score is computed as the average of the normalized syntactic features, yielding a score in the range [0,1]—with higher scores corresponding to more stylistically elaborate (and potentially creative) language.
 
