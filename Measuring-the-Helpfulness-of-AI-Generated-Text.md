@@ -136,7 +136,6 @@ rejected | 75.0 | 0.554352 | 0.274353 | 0.0 | 0.400000 | 0.625000
 
 ![filtered](https://github.com/user-attachments/assets/c9d7ab4e-6465-4346-8447-340493eb0e90)
 
-- **Summary.** 
 ### Experiment 3 - Stylistic Fit  
 
 #### Evaluation Method  
