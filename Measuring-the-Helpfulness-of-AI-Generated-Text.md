@@ -22,10 +22,10 @@ Our goal is to develop automatic, scalable metrics for evaluating helpfulness th
 
 
 The task involves measuring the helpfulness of AI-generated suggestions in both fiction and nonfiction writing. We will assess key aspects of helpfulness, such as:
-* Factuality: Ensuring the suggestion is factually accurate
-* Coherence: Measuring how well the suggestion fits within the broader context
-* Creativity: Evaluating the originality of the suggestion
-* Stylistic fit: Assessing whether the suggestion aligns with the tone and style of the existing text
+* Factuality: Ensuring the suggestion is factually accurate (_This is tentative as the code for FACTSCORE is broken_)
+* Coherence: Measuring how well the suggestion fits within the broader context (Using a sentence embedding model and cosine similarity)
+* Creativity: Evaluating the originality of the suggestion (Using metrics such as Exact-Match Analysis and Syntactical Complexity)
+* Stylistic fit: Assessing whether the suggestion aligns with the tone and style of the existing text (Using Tone Analysis, JSD, and POS Analysis)
 We will develop a composite helpfulness score that combines these factors to provide a standardized metric for evaluating AI-generated text.
 
 
@@ -46,8 +46,8 @@ Baselines:
 - We will compare our scores of helpfulness to the human judgements in the CoAuthor dataset by assessing whether the helpfulness score aligns with suggestions that were accepted. 
 
 Novelty: 
-- Unlike traditional coherence metrics that focus on surface-level features (e.g., lexical overlap), our metric leverages semantic embeddings to capture deeper semantic relationships. This allows us to evaluate helpfulness in a more nuanced and context-sensitive manner.
-- While helpfulness metrics have been widely studied in NLP, their application to human-AI collaborative writing is less explored. Our work builds metrics to evaluate AI-generated suggestions in real-world writing scenarios. 
+- Unlike the metrics that focus on surface-level features (e.g., lexical overlap), our weighted helpfulness metric leverages semantic embeddings to capture deeper semantic relationships. This allows us to evaluate helpfulness in a more nuanced and context-sensitive manner.
+- While metrics like tone, coherence, etc. have been widely studied in NLP, their application to human-AI collaborative writing is less explored. Our work builds an overall metric that combines multiple different features to evaluate AI-generated suggestions in real-world writing scenarios. 
 
 
 ## Experiments
