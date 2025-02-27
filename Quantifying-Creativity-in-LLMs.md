@@ -166,23 +166,23 @@ The table below highlights the top performances of each model type in the techni
 
 ### Together AI Model Comparison
 
-| **Together AI Model**     | **Prompt**           | **Fixed CI** | **Best Model Score** | **Model Type**                  |
-|---------------------------|----------------------|--------------|----------------------|---------------------------------|
-| **Mistralai/Mixtral-8x7B** | Encryption abstract | 0.4917       | 8.19                 | TransformerCreativityAggregator |
-|                           | Quantum sonnet      | 0.5103       | 9.67                 | TransformerCreativityAggregator |
-|                           | AI abstract         | 0.4472       | 6.12                 | CompositeRegressor             |
-|                           | Magical realism     | 0.5329       | 5.48                 | CompositeRegressor             |
-|                           | Cloud architecture  | 0.3991       | 4.42                 | CompositeRegressor             |
-| **Llama-3.3-70B**         | Magical realism     | 0.5329       | 5.48                 | CompositeRegressor             |
-|                           | Encryption abstract | 0.4917       | 8.19                 | TransformerCreativityAggregator |
-|                           | Quantum sonnet      | 0.5103       | 9.67                 | TransformerCreativityAggregator |
-|                           | AI abstract         | 0.4472       | 6.12                 | CompositeRegressor             |
-|                           | Cloud architecture  | 0.3991       | 4.42                 | CompositeRegressor             |
-| **Qwen/Qwen2-72B**        | Encryption abstract | 0.4917       | 8.19                 | TransformerCreativityAggregator |
-|                           | Quantum sonnet      | 0.5103       | 9.67                 | TransformerCreativityAggregator |
-|                           | AI abstract         | 0.4472       | 6.12                 | CompositeRegressor             |
-|                           | Magical realism     | 0.5329       | 5.48                 | CompositeRegressor             |
-|                           | Cloud architecture  | 0.3991       | 4.42                 | CompositeRegressor             |
+| **Together AI Model**     | **Prompt**                                    | **Fixed CI** | **Best Model Score** | **Model Type**                  |
+|---------------------------|-----------------------------------------------|--------------|----------------------|---------------------------------|
+| **Mistralai/Mixtral-8x7B** | Quantum sonnet (Write a sonnet about quantum physics) | 0.5123       | 8.8313               | TransformerCreativityAggregator |
+|                           | Encryption abstract (Describe a novel method for data encryption) | 0.4917       | 8.1905               | TransformerCreativityAggregator |
+|                           | Short story (Create a short story with an unexpected twist) | 0.3827       | 6.4716               | CompositeRegressor             |
+|                           | Magical realism (Generate a creative narrative in the style of magical realism) | 0.5157       | 5.6410               | CompositeRegressor             |
+|                           | Cloud architecture (Generate a technical description of a cloud computing architecture) | 0.4024       | 6.9583               | TransformerCreativityAggregator |
+| **Llama-3.3-70B**         | Quantum sonnet (Write a sonnet about quantum physics) | 0.4644       | 8.6602               | CompositeRegressor             |
+|                           | Encryption abstract (Describe a novel method for data encryption) | 0.4030       | 7.0563               | TransformerCreativityAggregator |
+|                           | Magical realism (Generate a creative narrative in the style of magical realism) | 0.5329       | 6.6836               | CompositeRegressor             |
+|                           | AI abstract (Write a research paper abstract on a new AI algorithm) | 0.3648       | 6.5132               | TransformerCreativityAggregator |
+|                           | Short story (Create a short story with an unexpected twist) | 0.4370       | 4.9173               | CompositeRegressor             |
+| **Qwen/Qwen2-72B**        | Encryption abstract (Describe a novel method for data encryption) | 0.4139       | 7.7946               | TransformerCreativityAggregator |
+|                           | Quantum sonnet (Write a sonnet about quantum physics) | 0.3846       | 8.3367               | TransformerCreativityAggregator |
+|                           | Magical realism (Generate a creative narrative in the style of magical realism) | 0.4302       | 6.9320               | TransformerCreativityAggregator |
+|                           | AI abstract (Write a research paper abstract on a new AI algorithm) | 0.3574       | 6.0320               | TransformerCreativityAggregator |
+|                           | Short story (Create a short story with an unexpected twist) | 0.3408       | 5.2744               | CompositeRegressor             |
 
 
 ![together_ai_comparison_CompositeRegressor](https://github.com/user-attachments/assets/165dd405-5fa5-4910-8665-c40d5c47a9ba)
