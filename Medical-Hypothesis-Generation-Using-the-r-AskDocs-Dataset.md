@@ -59,7 +59,12 @@ LlaMa without repetition penalty
 LlaMa with repetition penalty
 ![image](https://github.com/user-attachments/assets/6bb8c192-4556-4545-a722-185d7af9207e)
 
-We can see that adding repetition penalty to the model output generally improves the similarity score. 
+We can see that adding repetition penalty to the model output generally improves the similarity score. However, how different levels of temperature affect similarity is a bit unclear. So we proceed to draw bar charts to count the frequencies that each temperature level produces the highest score within the model. 
+
+GPT-2 without repetition penalty &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; GPT-2 with repetition penalty &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LlaMa without repetition penalty &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; LlaMa with repetition penalty
+![image](https://github.com/user-attachments/assets/8019dbcf-eeb0-434f-8235-71285e0d9070)
+
+
 
  
 ## Remaining Tasks
