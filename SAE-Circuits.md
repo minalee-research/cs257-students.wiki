@@ -1,12 +1,8 @@
-**PLEASE DO NOT MODIFY THIS PAGE!**
-
 `#Interpretability`
 
 Aditya Singh
 
 # Abstract
-
-_(~3–5 sentences, max 150 words)_
 
 Sparse autoencoder (SAE) circuits have emerged as a promising tool for understanding language model behavior. These are circuits where the components (called latents) correspond to human-interpretable features (ideally) and hence offer an improvement over traditional circuit analysis units such as neurons or attention heads, which can be difficult to interpret. The goal of this project is to better understand the basic science of SAE circuits -- how do different nodes in an SAE circuit relate to each other? In particular, there are three kinds of relationships in a circuit: latent-to-latent, latent-to-token, and latent-to-logit. Initial findings show that latent-to-latent and latent-to-token relationships are extremely sparse, while latent-to-logit relationships are substantially less sparse. We have also found that the plurality of significant latent-to-latent relationships occur when the latents share the same token position, followed by pairs of bigram latents (token positions differ by 1), and only in exceedingly rare cases do the token positions differ by more than 1.
 
