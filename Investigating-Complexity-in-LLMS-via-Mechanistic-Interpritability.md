@@ -31,18 +31,38 @@ To explore this, we analyze GPT-2’s internal activations to determine how ling
 We fine-tune a pre-trained GPT-2 model (114M parameters) to explicitly control linguistic complexity. Following the controlled text generation approach used in the CTRL model (Keskar et al., 2019), we introduce two control tokens—[BABY] for simpler text and [ADULT] for more complex text. Each sentence from the BabyLM dataset is prepended with the [BABY] token, while sentences from the Wikipedia corpus are prepended with the [ADULT] token. This enables the model to adjust its output complexity based on the control token - allowing us to directly manipulate language complexity through prompting.
 To ensure balanced training, we use approximately 1.5 million tokens from each dataset and structure fine-tuning in two sequential phases—first training on the [BABY] sentences, followed by the [ADULT] sentences. We fine-tune the model for 3 epochs with a batch size of 8 on Google Colab using A100 GPUs. 
 
-## **Experimental Methodology:**
+### **Experimental Methodology:**
 
-## Experiment 1: Activation Patching 
+### Experiment 1: Activation Patching 
 
 In Experiment 1, we perform activation patching by systematically swapping activations across different layers within GPT-2’s transformer architecture using TransformerLens, a state-of-the-art library for mechanistic interpretability.
 Our goal is to evaluate how injecting activations from a forward pass of our fine-tuned model on an "adult" prompt(e.g., "[ADULT] Dogs like to play!") affects the per-token prediction complexity of an equivalent "baby" prompt(e.g., "[BABY] Dogs like to play!")—and vice versa.
 
+**How does activation patching work?**
+
+Activation patching (also known as causal tracing) is a technique for analyzing which parts of a model contribute to specific behaviors. Instead of modifying the model’s weights, we intervene at inference time by replacing activations (intermediate representations) from one input with activations from another and observing the effect on the output.
+
+The diagram below illustrates how activation patching works and how we apply it in our experiment:
+
+<img width="464" alt="image" src="https://github.com/user-attachments/assets/1d56ad30-6db1-4e46-832f-8adab47431c5" />
+
 To ensure a fair comparison, the prompts remain identical except for the control token at the beginning of the sentence. This allows us to isolate the effect of activation patching and determine whether it truly influences the complexity of the output.
 
-It is important to note that activation patching is purely an inference-time process—we are not modifying the model’s weights in any way. Instead, we first store activations from separate forward passes of the model, and then conduct a new forward pass while injecting activations from one stored pass into another.
+Baseline Forward Passes:
+1. We first run two inputs (e.g., "[ADULT] Dogs like to" and "[BABY] Dogs like to") through the model separately.
+> We store all activations (which are the outputs of each of the many individual layers in the model) from these runs without modifying the model. 
+> This gives us baseline complexity scores:
+> AC = Complexity score for the adult prompt.
+> BC = Complexity score for the baby prompt.
+2. Activation Patching:
+> We select a specific activation (e.g., from a particular layer and component - say for example the out of MLP in the 5th transformer block) from the adult prompt.
+> We inject this stored activation into the forward pass of the baby prompt.
+> The model then completes inference with this modified activation and gives us a new, modified Complexity score PC.
+3. Measure the Effect:
+> We compute the impact of the patched activation using the formula: $ \text{Impact Score} = \frac{PC - BC}{AC - BC} $
+> This score helps us assess the impact of the patching. It's rescaled so that the adult baseline is 1 and baby baseline is 0. That means say that for example the score is 1.2, patching increased the complexity of the output compared to the adult baseline.
 
-Using TransformerLens, we can systematically patch individual activations while keeping all other activations unchanged. This enables us to obtain a precise estimate of how each activation contributes to the model’s encoding of linguistic complexity. By analyzing these effects across different layers and components, we aim to pinpoint where and how GPT-2 encodes lexical and syntactic complexity.
+Now, we essentially repeat this process many times, patching the output for each layer, for each token in the transformer model. Luckily, transformer lens lets us handle that automatically. 
 
 **How do we measure shifts in complexity?**
 
