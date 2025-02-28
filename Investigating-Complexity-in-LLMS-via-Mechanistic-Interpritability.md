@@ -59,7 +59,7 @@ Baseline Forward Passes:
 > We inject this stored activation into the forward pass of the baby prompt.
 > The model then completes inference with this modified activation and gives us a new, modified Complexity score PC.
 3. Measure the Effect:
-> We compute the impact of the patched activation using the formula: $ \text{Impact Score} = \frac{PC - BC}{AC - BC} $
+> We compute the impact of the patched activation using the formula: $\text{Impact Score} = \frac{PC - BC}{AC - BC}$
 > This score helps us assess the impact of the patching. It's rescaled so that the adult baseline is 1 and baby baseline is 0. That means say that for example the score is 1.2, patching increased the complexity of the output compared to the adult baseline.
 
 Now, we essentially repeat this process many times, patching the output for each layer, for each token in the transformer model. Luckily, transformer lens lets us handle that automatically. 
