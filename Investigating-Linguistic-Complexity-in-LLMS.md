@@ -38,16 +38,14 @@ Our goal is to evaluate how injecting activations from a forward pass of our fin
 
 **How does activation patching work?**
 
-Activation patching (also known as causal tracing) is a technique for analyzing which parts of a model contribute to specific behaviors. Instead of modifying the model’s weights, we intervene at inference time by replacing activations (intermediate representations) from one input with activations from another and observing the effect on the output.
+Activation patching (also known as causal tracing) is a technique for analyzing which parts of a model contribute to specific behaviors. Instead of modifying the model’s weights, we intervene at inference time by replacing activations (intermediate representations) from one input with activations from another and observing the effect on the output. To ensure a fair comparison, the prompts remain identical except for the control token at the beginning of the sentence. This allows us to isolate the effect of activation patching and determine whether it truly influences the complexity of the output.
 
 The diagram below illustrates how activation patching works and how we apply it in our experiment:
 
 <img width="464" alt="image" src="https://github.com/user-attachments/assets/1d56ad30-6db1-4e46-832f-8adab47431c5" />
 
-To ensure a fair comparison, the prompts remain identical except for the control token at the beginning of the sentence. This allows us to isolate the effect of activation patching and determine whether it truly influences the complexity of the output.
-
-Baseline Forward Passes:
-1. We first run two inputs (e.g., "[ADULT] Dogs like to" and "[BABY] Dogs like to") through the model separately.
+1.Baseline Forward Passes:
+> We first run two inputs (e.g., "[ADULT] Dogs like to" and "[BABY] Dogs like to") through the model separately.
 > We store all activations (which are the outputs of each of the many individual layers in the model) from these runs without modifying the model. 
 > This gives us baseline complexity scores:
 > AC = Complexity score for the adult prompt.
@@ -60,7 +58,8 @@ Baseline Forward Passes:
 > We compute the impact of the patched activation using the formula: $\text{Impact Score} = \frac{PC - BC}{AC - BC}$
 > This score helps us assess the impact of the patching. It's rescaled so that the adult baseline is 1 and baby baseline is 0. That means say that for example the score is 1.2, patching increased the complexity of the baby output _even more_ than the adult baseline.
 
-Now, we essentially repeat this process many times, patching the output for each layer, for each token in the transformer model.
+Now, we essentially repeat this process many times, patching the output for each layer and token output in the transformer model.
+
 The diagram and explanation above explain how we take the activations of an [ADULT] forward-pass and patch them into a [BABY] forward-pass and measure the difference in complexity. We call this the [ADULT] → [BABY] Patch. 
 
 We also need to do the opposite: [BABY] → [ADULT] Patch. The procedure of patching activations of a [BABY] forward pass into a [ADULT] forward pass is essentially the same, except we change how we we compute the impact of the patched activation. For the [BABY] → [ADULT] Patch, we use the formula: $\text{Impact Score} = \frac{PC - AC}{AC - BC}$. Now, the score is rescaled so that the adult baseline is 0 and baby baseline is -1. 
