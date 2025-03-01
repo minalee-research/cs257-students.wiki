@@ -47,13 +47,13 @@ The diagram below illustrates how activation patching works and how we apply it 
 1.Baseline Forward Passes:
 > We first run two inputs (e.g., "[ADULT] Dogs like to" and "[BABY] Dogs like to") through the model separately.
 > We store all activations (which are the outputs of each of the many individual layers in the model) from these runs without modifying the model. 
-> This gives us baseline complexity scores:
+> We use the output of the runs to calculate our baseline complexity scores:
 > AC = Complexity score for the adult prompt.
 > BC = Complexity score for the baby prompt.
 2. Activation Patching:
 > We select a specific activation (e.g., from a particular layer and component - say for example the out of MLP in the 5th transformer block) from the adult prompt.
 > We inject this stored activation into the forward pass of the baby prompt.
-> The model then completes inference with this modified activation and gives us a new, modified Complexity score PC.
+> The model then completes inference with this modified activation and gives us a new output from which we calculate a modified Complexity score PC.
 3. Measure the Effect:
 > We compute the impact of the patched activation using the formula: $\text{Impact Score} = \frac{PC - BC}{AC - BC}$
 > This score helps us assess the impact of the patching. It's rescaled so that the adult baseline is 1 and baby baseline is 0. That means say that for example the score is 1.2, patching increased the complexity of the baby output _even more_ than the adult baseline.
