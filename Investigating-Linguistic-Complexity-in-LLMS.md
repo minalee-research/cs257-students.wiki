@@ -31,6 +31,10 @@ To ensure balanced training, we use approximately 1.5 million tokens from each d
 
 ## **Experimental Methodology:**
 
+To the best of our knowledge, our specific experimental methodology for investigating where complexity originates in LLMs is novel. 
+
+However, we build upon substantial research and work of others to accomplish this project. We heavily utilize the [TransformerLens library](https://transformerlensorg.github.io/TransformerLens/) (Nanda et al., 2022) to perform our activation observation and patching tasks. We decide to prefix simple and complex language examples with corresponding [Baby] and [Adult] tokens with guidance from the CTRL model (Keskar et al., 2019). Our vector patching experiment takes inspiration from a (Arditi et al., 2024), which utilizes vector patching to bypass model refusal “filters” for ill-willed requests. Additionally, we draw from key mechanistic interpretability studies. The ROME paper (Meng et al., 2022) explores patching mid-layer MLPs to alter model knowledge while preserving coherence, and the IOI paper (Wang et al., 2022) analyzes how GPT-2 identifies indirect objects. We also take insights from Dumas et al. (2025), which examines how transformers process language-agnostic concepts via activation patching. Finally, we structure our approach in accordance with best practices from Neel Nanda’s research on the best practices for Mechanistic Interpretability (Nanda et. al 2023).
+
 ### Experiment 1: Activation Patching 
 
 In Experiment 1, we perform activation patching by systematically swapping activations across different layers within GPT-2’s transformer architecture using TransformerLens, a state-of-the-art library for mechanistic interpretability.
@@ -111,11 +115,6 @@ In **Experiment 2**, we test the hypothesis that activations for simple language
 Specifically, we first take a random sample of 1000 Baby training examples, and 1000 Adult training examples, performing forward passes for each prompt. During the forward pass, we used TransformerLens to track the activations of each neuron across each layer. We then compute the average difference between neuron activations across Baby- and Adult-labeled prompts, for each layer of our model. We hypothesize that this “vector” may capture some data relevant to lexical richness of output.
 
 To patch, we randomly choose 40 [Baby] prompts from our dataset, which we run forward passes on. During these forward passes, we utilize TransformerLens to edit the activations, “adding back” the previously calculated vector, before letting the model finish the forward pass and generate 50 tokens of text. We repeat this process with patching across all 12 layers of our GPT-2 model’s “residual stream post-attention” segment, which is located after self-attention, but before the MLP. (In the future, we plan to experiment with patching other locations as well). We then estimate lexical richness of the generations, using metrics such as TTR (type-token ratio) and MTLD (measure of textual lexical diversity) from the LexicalRichness library. We finally compute these metrics using the same prompts run on a completely un-patched model as a basis for comparison.
-
-**Novelty**
-
-As mentioned above, our project is quite novel. However, we build upon substantial research and work of others to accomplish this project. We heavily utilize the [TransformerLens library](https://transformerlensorg.github.io/TransformerLens/) (Nanda et al., 2022) to perform our activation observation and patching tasks. We decide to prefix simple and complex language examples with corresponding [Baby] and [Adult] tokens with guidance from the CTRL model (Keskar et al., 2019). Our vector patching experiment takes inspiration from a (Arditi et al., 2024), which utilizes vector patching to bypass model refusal “filters” for ill-willed requests. Finally, we take large inspiration from other Mechanistic Interpretation works such as the ROME paper (Meng et al., 2022), which aimed to patch mid-layer MLPs to alter model knowledge, while retaining fluency and coherence.
-
 
 # Results
 
