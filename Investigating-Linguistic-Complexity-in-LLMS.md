@@ -102,12 +102,7 @@ To compare the complexity difference between two prompts (e.g., "[ADULT] Dogs li
 4. We average this score across the candidate words for each token 
 5. We then aggregate these scores the prompt  and take its average to get a final complexity value  
 
-We find that including the [ADULT] tag consistently increases the complexity value as compared to the [BABY] tag for the same prompt. 
-
-With this, we get a quantitative way to compare the complexity of two identical prompts with different control tokens!
-
-
-We will explain what layers we patched in the Experiments section. 
+We find that including the [ADULT] tag consistently increases the complexity value as compared to the [BABY] tag for the same prompt. With this, we get a quantitative way to compare the complexity of two identical prompts with different control tokens.  
 
 ### Experiment 2: Vector Patching 
 
