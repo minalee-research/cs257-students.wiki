@@ -117,7 +117,7 @@ To patch, we randomly choose 40 [Baby] prompts from our dataset, which we run fo
 As mentioned above, our project is quite novel. However, we build upon substantial research and work of others to accomplish this project. We heavily utilize the [TransformerLens library](https://transformerlensorg.github.io/TransformerLens/) (Nanda et al., 2022) to perform our activation observation and patching tasks. We decide to prefix simple and complex language examples with corresponding [Baby] and [Adult] tokens with guidance from the CTRL model (Keskar et al., 2019). Our vector patching experiment takes inspiration from a (Arditi et al., 2024), which utilizes vector patching to bypass model refusal “filters” for ill-willed requests. Finally, we take large inspiration from other Mechanistic Interpretation works such as the ROME paper (Meng et al., 2022), which aimed to patch mid-layer MLPs to alter model knowledge, while retaining fluency and coherence.
 
 
-## Experimental Results
+# Results
 
 Experiment 1:
 
