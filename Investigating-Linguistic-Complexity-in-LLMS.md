@@ -65,12 +65,17 @@ The diagram and explanation above explain how we take the activations of an [ADU
 We also need to do the opposite: [BABY] → [ADULT] Patch. The procedure of patching activations of a [BABY] forward pass into a [ADULT] forward pass is essentially the same, except we change how we we compute the impact of the patched activation. For the [BABY] → [ADULT] Patch, we use the formula: $\text{Impact Score} = \frac{PC - AC}{AC - BC}$. Now, the score is rescaled so that the adult baseline is 0 and baby baseline is -1. 
 
 To summarize:
+
 1) [ADULT] → [BABY] Patch
+
 The [BABY] baseline = 0 (simpler language).
+
 The [ADULT] baseline = 1 (higher complexity).
 
 2) [BABY] → [ADULT] Patch
+
 The [BABY] baseline = -1 (simpler language).
+
 The [ADULT] baseline = 0 (higher complexity).
 
 
