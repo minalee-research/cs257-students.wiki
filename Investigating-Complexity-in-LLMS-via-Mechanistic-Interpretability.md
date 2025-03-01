@@ -1,4 +1,4 @@
-# Investigating Lexical and Syntactic Complexity in Language Models via Activation Patching 
+# Investigating Lexical and Syntactic Complexity in Language Models via Mechanistic Interpretability 
 
 `#Mechanistic Interpretability`, `#LLMs`
 
@@ -6,15 +6,15 @@ Smayan Khanna, Ian Zhang
 
 # Abstract
 
-Large Language Models have become increasingly prevalent in the modern world, but little is actually understood about how individual layers and blocks interact with each other and contribute to the generated outputs. The goal of our project is to shine some light on this black box, and attempt to understand where lexical richness and semantic complexity develop within a GPT-2 model. We also examine whether certain “vectors” may encode complexity: can we add a series of values to activations which output simple text and consequently increase output complexity (and vice versa)? Preliminary results suggest that linguistic complexity is influenced by specific activation layers, though the effects vary greatly depending on prompt structure and topic.
+Large Language Models have become increasingly prevalent in the modern world, but little is actually understood about how individual layers and blocks interact with each other and contribute to the generated outputs. The goal of our project is to shine some light on this black box, and attempt to understand where lexical richness and complexity develop within a GPT-2 model. We also examine whether certain “vectors” may encode complexity: can we add a series of values to activations which output simple text and consequently increase output complexity (and vice versa)? Preliminary results suggest that linguistic complexity is influenced by specific activation layers, though the effects vary greatly depending on prompt structure and topic.
 
 # What this project is about
 
-The internal mechanisms that give rise to linguistic richness remain poorly understood in Large Language Models. In particular, it is unclear how different layers of a transformer encode and manipulate lexical richness (word variety and complexity) and syntactic complexity (sentence structure). Our project aims to shed light on these internal processes using **mechanistic interpretability (MI)** techniques, specifically **activation patching** - a method where we swap intermediate activations between different inputs to identify which layers or neurons contribute to specific model behaviors.
+The internal mechanisms that give rise to linguistic richness and complexity remain poorly understood in Large Language Models. In particular, it is unclear how different layers of a transformer encode and manipulate lexical richness (word variety and complexity) and syntactic complexity (sentence structure). Our project aims to shed light on these internal processes using **mechanistic interpretability (MI)** techniques, specifically **activation patching** - a method where we swap intermediate activations between different inputs to identify which layers or neurons contribute to specific model behaviors.
 
-While existing work in interpretability has identified circuits responsible for individual tasks (e.g., factual recall, syntax parsing), little attention has been given to how models encode **linguistic complexity** itself. Do deeper layers contribute more to complex sentence formation? Can we intervene in a model's processing to deliberately make its outputs simpler or more sophisticated? 
+While existing work in interpretability has identified circuits responsible for individual tasks (e.g., factual recall, syntax parsing), little attention has been given to how models encode **linguistic complexity** itself. Do deeper layers contribute more to complex language formation? Can we intervene in a model's processing to deliberately make its outputs simpler or more sophisticated? 
 
-To explore this, we analyze GPT-2’s internal activations to determine how linguistic complexity develops across layers. We use two datasets: **BabyLM**, which consists of child-directed speech, and **Wikipedia**, which represents formal adult text. Both are sourced from HuggingFace and were chosen because they naturally provide a clear contrast in complexity.
+To explore this, we analyze GPT-2’s internal activations to determine how "complexity" develops across layers. We use two datasets: **BabyLM**, which consists of child-directed speech, and **Wikipedia**, which represents formal adult text. Both are sourced from HuggingFace and were chosen because they naturally provide a clear contrast in complexity.
 
 **Broadly, our methodology consists of two key experiments:**
 
