@@ -92,28 +92,10 @@ To compare the complexity difference between two prompts (e.g., "[ADULT] Dogs li
 4. We average this score across the candidate words for each token 
 5. We then aggregate these scores the prompt  and take its average to get a final complexity value  
 
-We find that including the [ADULT] tag consistently increases the complexity value as compared to the [BABY] tag for the same prompt.
+We find that including the [ADULT] tag consistently increases the complexity value as compared to the [BABY] tag for the same prompt. 
 
 With this, we get a quantitative way to compare the complexity of two identical prompts with different control tokens!
 
-At a high-level, we perform two types of patching sub-experiments (for experiment 1):
-
-**1) [ADULT] → [BABY] Patch**
-The first is where we take the activations of an [ADULT] forward-pass and patch them into a [BABY] forward-pass and measure the difference in complexity, using the score above, between the unpatched and patched outputs. 
-
-**2) [BABY] → [ADULT] Patch**
-
-The second is exactly the same except we take the activations of an [BABY]  forward-pass and patch them into a [ADULT] forward-pass.
-Importantly, for both experiments, we need a pre-patching baseline: we compute the complexity score for both prompts as the first step in both experiments. For each experiment, we rescale the baseline scores as follows:
-
-1) [ADULT] → [BABY] Patch
-The [BABY] baseline = 0 (simpler language).
-The [ADULT] baseline = 1 (higher complexity).
-Thus, if we patch the baby prompt and the score for one layer is higher than 0 it means the predictions are more complex. If it is less than 0 then the complexity decreased.
-
-2) [BABY] → [ADULT] Patch
-The [BABY] baseline = -1 (simpler language).
-The [ADULT] baseline = 0 (higher complexity).
 
 We will explain what layers we patched in the Experiments section. 
 
