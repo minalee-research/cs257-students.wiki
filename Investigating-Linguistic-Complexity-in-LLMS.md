@@ -22,9 +22,7 @@ To explore this, we analyze GPT-2’s internal activations to determine how "com
 
 2. **Vector Addition Experiment:** We test whether a "complexity vector" can be identified and used to artificially modify text complexity. By adding or subtracting learned activation patterns, we investigate whether complexity is encoded in a structured, manipulable way.
 
-# Progress made so far
-
-## Approach
+# Approach
 
 **Fine-tuning & Complexity Controlling**
 
