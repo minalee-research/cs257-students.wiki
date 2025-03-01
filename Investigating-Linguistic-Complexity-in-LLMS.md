@@ -60,7 +60,20 @@ Baseline Forward Passes:
 > We compute the impact of the patched activation using the formula: $\text{Impact Score} = \frac{PC - BC}{AC - BC}$
 > This score helps us assess the impact of the patching. It's rescaled so that the adult baseline is 1 and baby baseline is 0. That means say that for example the score is 1.2, patching increased the complexity of the baby output _even more_ than the adult baseline.
 
-Now, we essentially repeat this process many times, patching the output for each layer, for each token in the transformer model. Luckily, transformer lens lets us handle that automatically. 
+Now, we essentially repeat this process many times, patching the output for each layer, for each token in the transformer model.
+The diagram and explanation above explain how we take the activations of an [ADULT] forward-pass and patch them into a [BABY] forward-pass and measure the difference in complexity. We call this the [ADULT] → [BABY] Patch. 
+
+We also need to do the opposite: [BABY] → [ADULT] Patch. The procedure of patching activations of a [BABY] forward pass into a [ADULT] forward pass is essentially the same, except we change how we we compute the impact of the patched activation. For the [BABY] → [ADULT] Patch, we use the formula: $\text{Impact Score} = \frac{PC - AC}{AC - BC}$. Now, the score is rescaled so that the adult baseline is 0 and baby baseline is -1. 
+
+To summarize:
+1) [ADULT] → [BABY] Patch
+The [BABY] baseline = 0 (simpler language).
+The [ADULT] baseline = 1 (higher complexity).
+
+2) [BABY] → [ADULT] Patch
+The [BABY] baseline = -1 (simpler language).
+The [ADULT] baseline = 0 (higher complexity).
+
 
 **How do we measure shifts in complexity?**
 
