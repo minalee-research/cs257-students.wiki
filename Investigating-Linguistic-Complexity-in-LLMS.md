@@ -156,7 +156,7 @@ We choose two prompts:
 
 “The election is close” and “The election is close, the country is on edge”. We prepend the control tokens as usual and get the following results:
 
-![image](https://github.com/user-attachments/assets/94578817-4569-41bf-9fc0-7c5c53072de8)
+![Unknown-2](https://github.com/user-attachments/assets/eab67e94-890c-491c-9b50-0aee127b71aa)
 
 ![Unknown](https://github.com/user-attachments/assets/949c43d6-55ed-497e-987f-1478d3cbe5c9)
 
@@ -166,9 +166,9 @@ For the residual stream, we observe that patching only starts to have an impact 
 
 Similarly, patching the MLP output shows only small, scattered increases in complexity across layers and tokens, without strong, consistent patterns across the prompt lengths.
 
-![image](https://github.com/user-attachments/assets/6bec214b-cc43-48d2-8ad4-97b359d46ce0)
+![Unknown-3](https://github.com/user-attachments/assets/93ce2064-4538-49f2-8da0-06e501c05d27)
 
-![image](https://github.com/user-attachments/assets/0030a8bc-5152-442d-b490-812715c261de)
+![Unknown-4](https://github.com/user-attachments/assets/cf1f0e68-1b12-4907-9a25-ba8cb2464a2b)
 
 Patching the adult forward-pass with baby attention heads results in a marginal increase in complexity across most heads, which is slightly contradictory to what we might expect. Instead of decreasing complexity, the changes are scattered and inconsistent across the attention heatmap.
 
