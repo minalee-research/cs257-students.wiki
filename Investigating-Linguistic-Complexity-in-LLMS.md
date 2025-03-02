@@ -168,9 +168,10 @@ Similarly, patching the MLP output shows only small, scattered increases in comp
 
 Patching the adult forward-pass with baby attention heads results in a marginal increase in complexity across most heads, which is slightly contradictory to what we might expect. Instead of decreasing complexity, the changes are scattered and inconsistent across the attention heatmap.
 
-We see a similar pattern for the longer prompt. Weirdly, patching the adult forward-pass with baby activations actually increases the complexity for several attention heads. For both the residual stream and MLP outputs, certain tokens—like election—show a noticeable spike in complexity.
+We see a similar pattern for the longer prompt. For both the residual stream and MLP outputs, certain tokens—like election—show a noticeable spike in complexity.
 
 As with the previous cases, patching the residual stream mainly has an effect in the later layers, suggesting that complexity is being built up deeper in the model. However, even there, the effects are mixed, with some layers and tokens increasing in complexity and others decreasing.
+
 **Topic 2: Simple sentences**
 
 We choose two prompts: 
@@ -178,19 +179,15 @@ We choose two prompts:
 
 ![image](https://github.com/user-attachments/assets/25124cd0-6404-4245-b822-f6251af4b5e6)
 
-This result is strange - the dogs token sees a massive decrease in complexity when we inject adult activations for both the residual stream and MLP output. However patching attention heads has a net increase in complexity. 
-
 ![image](https://github.com/user-attachments/assets/10ad1bb8-ad4a-40ac-a9aa-a1ac7aa216f7)
 
-Again, this result is strange - injecting baby activation increases the complexity score for certain words and many attention heads. It's hard to ascertain any clear pattern from these heatmaps. 
+These results are strange - the "dogs" token sees a massive decrease in complexity when we inject adult activations for both the residual stream and MLP output for both prompts. However patching attention heads has a net increase in complexity for the shorter prompt. For the longer prompt, injecting baby activation increases the complexity score for certain words and many attention heads. It's hard to ascertain any clear pattern from these heatmaps. 
 
 ![image](https://github.com/user-attachments/assets/bce1336a-1f0d-40d8-b65a-930877b51817)
 
-This result is very similar to what we see for the shorter prompt. Patching attention heads has a variable effect on complexity. However we do see that patching later layers generally has a stronger effect - this suggests that complexity is encoded deeper in the model. 
-
 ![image](https://github.com/user-attachments/assets/8c107419-545a-400a-9b55-b96d27e34f99)
 
-This result is very similar to what we see for the shorter prompt. Patching attention heads has a variable effect on complexity. Again, we would expect that patching baby activations would decrease activations across the board but we see the opposite.
+Patching attention heads has a variable effect on complexity, with no clear, consistent pattern. We also see that patching later layers generally has a stronger effect, once again suggesting that complexity is encoded deeper in the model. As we see, when patching baby activations into the adult forward-pass, complexity sometimes increases instead of decreasing.
 
 **Topic 3: Science**
 
@@ -199,15 +196,15 @@ We choose two prompts:
 
 ![image](https://github.com/user-attachments/assets/5f10f01a-2663-48ce-9245-791d946434a2)
 
-We see a net increase in complexity when patching baby activations with adult activations.
+We see a net increase in complexity when patching baby activations with adult activations which is in line with expectations. 
 
 ![image](https://github.com/user-attachments/assets/d4a9196b-0337-48f0-b3aa-f6452250aeb2)
 
-We see a variable change in complexity when patching adult activations with baby activations - for the most part patching attention heads seems to strongly decrease complexity. 
+We see a variable change in complexity when patching adult activations with baby activations - for the most part patching attention heads seems to strongly decrease complexity for the longer prompt. This is quite odd because only adding a few words drastically changes how activations affect the complexity score.
 
 ![image](https://github.com/user-attachments/assets/b57583df-5a8d-412b-8765-c3d0dd602821)
 
-We see a general decrease in complexity when patching baby activations with adult activations for the longer prompt. This is the opposite of what we expect. 
+We see a general decrease in complexity when patching baby activations with adult activations for the longer prompt. Again, this is the opposite of what we expect. 
 
 ![image](https://github.com/user-attachments/assets/cbe23244-a2f4-42c1-a7f0-499ef624e187)
 
