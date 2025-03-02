@@ -106,7 +106,7 @@ To compare the complexity difference between two prompts (e.g., "[ADULT] Dogs li
 
 We find that including the [ADULT] tag consistently increases the complexity value as compared to the [BABY] tag for the same prompt. With this, we get a quantitative way to compare the complexity of two identical prompts with different control tokens.
 
-Word frequency has been widely used as a proxy for text complexity in educational research and NLP applications [[1]](#references). It should be mentioned that this method gives us an approximate heuristic for modeling the complexity of the logits for all input tokens. We **are not** decoding output sentences in this experiment: activation patching is a method that can be used to sensitively probe the internals of the model, but the complexity score calculated in experiment 1 is not a definitive measure for linguistic complexity.
+Word frequency has been widely used as a proxy for text complexity in educational research and NLP applications [[1]](#references). However, it should be mentioned that this method gives us an approximate heuristic for modeling the complexity of the logits for all input tokens. We **are not** decoding output sentences in this experiment: activation patching is a method that can be used to sensitively probe the internals of the model, but the complexity score calculated in experiment 1 is not a definitive measure for linguistic complexity.
 
 In fact, decoding coherent long-form outputs while applying activation patching remains a highly technical, open problem in mechanistic interpretability research—well beyond the scope of this project.
 
