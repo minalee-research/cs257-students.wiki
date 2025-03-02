@@ -248,23 +248,21 @@ However overall, our results are not as distinctive as our results from the Baby
 
 ## Discussion
 
-**Experiment 1: **
-The results of Experiment 1 reveal several insights. First, complexity appears to be encoded more strongly in deeper layers, particularly within the residual stream and MLP outputs. Generally, patching early layers has little effect while later layers have a stronger effect.
+**Experiment 1:**
 
-Second, complexity encoding is highly prompt-dependent. Given that our model was fine-tuned on a **_very_** small and hence biased dataset, the way complexity actually manifests  may change significantly depending on the structure of the input prompt.
+The results of Experiment 1 reveal several insights. First, complexity appears to be encoded more strongly in deeper layers, particularly within the residual stream and MLP outputs. Patching early layers tends to have little effect, while later layers produce more noticeable changes.
 
-Third, changes in early token complexity do not always reflect overall sentence complexity. This is relevant for longer, more structured sentences, where complexity might emerge gradually as the model builds up. The adult prompt, for example, may result in sentences which are written in a more deliberate, structured way, whereas baby prompts may introduce simpler relationships between words earlier on.
+Second, complexity encoding is highly prompt-dependent. Given that our model was fine-tuned on a very small (and biased) dataset, the way complexity manifests can vary significantly depending on the structure of the input prompt.
 
-Finally, Experiment 1 highlights the challenge of defining complexity itself. Since we are not analyzing full decoded outputs, but rather computing complexity scores based on top-10 logits for each token, our results provide a glimpse into the model’s internal representations rather than a direct measure of sentence complexity.
+Third, changes in early token complexity do not always reflect overall sentence complexity. This is especially relevant for longer, more structured sentences, where complexity may build gradually across the sequence. Adult prompts, for example, tend to produce more deliberate, structured outputs, whereas baby prompts introduce simpler relationships between words earlier on.
 
-Future direction:
+Finally, complexity is **directional**: patching baby activations with adult activations tends to increase complexity, while patching adult activations with baby activations decreases it. However, these effects are not always symmetric or uniform—depending on the prompt length and structure, the impact of patching can vary widely. This suggests that linguistic complexity isn't just a static property of individual layers or tokens, but something that builds and shifts across the model's computation in a way that depends on both context and direction of intervention.
 
-There are a few remaining tasks that we would like to accomplish for this project. Most of our code has already been implemented, but we would like to perform further experiments and gather more data.
+Experiment 1 highlights the challenge of defining complexity itself. Since we are not analyzing full decoded outputs, but instead computing complexity scores from the top-10 logits of each token, our results offer a glimpse into the model’s internal representations rather than a direct measure of sentence complexity. We addressed these shortcomings in an earlier section. 
 
-For Experiment 1, we plan to:
-Test further patching strategies, sentence lengths and topics. We will also try to potentially improve our logit-wise complexity metric by adjusting how we aggregate token-level complexity scores.
+**Future directions:**
 
-For Experiment 2 we would like to perform further experimentation with different length of input prompts, as well as prompts that vary by topic. We think it may be interesting to see how these factors affect the magnitude of difference that patching vectors will make upon the lexical richness and complexity of generated outputs of GPT2.
+There are many 
 
 (The content is based on Stanford CS224N’s Custom Final Project.)
 
