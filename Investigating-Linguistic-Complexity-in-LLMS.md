@@ -158,9 +158,7 @@ We choose two prompts:
 
 ![image](https://github.com/user-attachments/assets/94578817-4569-41bf-9fc0-7c5c53072de8)
 
-![image](https://github.com/user-attachments/assets/0343add6-282c-452e-a20f-642099b21ba3)
-
-![image](https://github.com/user-attachments/assets/4c395a16-e381-4248-a77b-6e5e453e200b)
+![image](https://github.com/user-attachments/assets/ed23411f-6a03-4a7a-a56c-6389864a706c)
 
 Patching the baby forward-pass with adult activations results in a marginal increase in complexity across most attention heads for both the short and long versions of the prompt. The changes are relatively scattered, with no single head or layer dominating the effect.
 
