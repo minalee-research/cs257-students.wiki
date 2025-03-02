@@ -234,6 +234,26 @@ The results for Baby-to-Adult patching are shown below. Each row denotes the lay
 
 <img width="467" alt="image" src="https://github.com/user-attachments/assets/c00dd9df-99c6-47a9-94da-36018b361f9e" />
 
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-bbc80305-7fff-58c3-a8c1-4091df3e6580">
+Layer Patched | TTL | MTLD
+-- | -- | --
+Baseline | 0.2907 | 10.6866
+0 | 0.3039 | 11.4099
+1 | 0.3006 | 11.3766
+2 | 0.2766 | 11.2115
+3 | 0.2865 | 11.4406
+4 | 0.2882 | 9.7863
+5 | 0.3121 | 11.6086
+6 | 0.3101 | 11.8045
+7 | 0.3157 | 11.5300
+8 | 0.2928 | 11.3082
+9 | 0.3049 | 11.5821
+10 | 0.3334 | 13.7128
+11 | 0.3141 | 11.7736
+
+</b>
+
+
 In the chart below, we can see that the lexical richness measures of the unpatched baseline baby prompts (orange) are usually lower than our patched outputs (blue). We can also see that patching in the first few layers has relatively little impact upon the lexical richness of output generated. Patching in layers 4-6 began to have a noticeable effect upon the output richness, but the largest differences were noticed in the latest layers, of 10-12. 
 
 <img width="475" alt="image" src="https://github.com/user-attachments/assets/a82e81f8-5fec-45eb-aa22-eb9611b3773c" />
