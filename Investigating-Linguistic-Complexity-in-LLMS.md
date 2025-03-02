@@ -198,21 +198,37 @@ Patching attention heads has a variable effect on complexity, with no clear, con
 We choose two prompts: 
 “Photosynthesis occurs when” and “Photosynthesis is a highly complex process that occurs when”. 
 
-![image](https://github.com/user-attachments/assets/5f10f01a-2663-48ce-9245-791d946434a2)
+![Unknown-9](https://github.com/user-attachments/assets/4c3f1f8a-e823-4406-bb9d-1de023b88b15)
 
-We see a net increase in complexity when patching baby activations with adult activations which is in line with expectations. 
+![Unknown-10](https://github.com/user-attachments/assets/f7c85f3f-5b00-4fb4-a599-eef6ed9e653a)
 
-![image](https://github.com/user-attachments/assets/d4a9196b-0337-48f0-b3aa-f6452250aeb2)
+This finding is particularly strange. For the shorter prompt, patching baby activations with adult activations leads to a net increase in complexity, which is exactly what we would expect. However, for the longer prompt, we see the opposite: patching baby activations with adult activations actually decreases the complexity score. This is unexpected and suggests that the length or structure of the prompt itself might be interacting with the patched activations in unpredictable ways.
 
-We see a variable change in complexity when patching adult activations with baby activations - for the most part patching attention heads seems to strongly decrease complexity for the longer prompt. This is quite odd because only adding a few words drastically changes how activations affect the complexity score.
+One possible explanation is that in longer prompts, the model may distribute complexity differently across tokens, and the added context may shift how much influence the patched activations have.
 
-![image](https://github.com/user-attachments/assets/b57583df-5a8d-412b-8765-c3d0dd602821)
+![Unknown-11](https://github.com/user-attachments/assets/e297c6da-02b8-458e-91e3-87e6120993d2)
 
-We see a general decrease in complexity when patching baby activations with adult activations for the longer prompt. Again, this is the opposite of what we expect. 
+![Unknown-12](https://github.com/user-attachments/assets/de6fbea3-8bc1-4f27-85c9-96976ebf770a)
 
-![image](https://github.com/user-attachments/assets/cbe23244-a2f4-42c1-a7f0-499ef624e187)
+We see a general increase in complexity when patching adult activations with baby activations for the longer prompt. This is, again, the opposite of what we expect. The shorter prompt behaves more in-line with expectations, with a decrease in complexity observed for many attention heads. 
 
-We see a general increase in complexity when patching adult activations with baby activations for the longer prompt. This is, again, the opposite of what we expect. 
+**Test: Sentences of varying complexity that encode the same meaning**
+
+"The dog is happy." is our simple, common sentence, while "The seraphic hound exudes euphoria." uses rarer vocabulary and more elaborate phrasing to say the same thing. Like usual, we prepend the control adult and baby tokens. 
+
+![Unknown-13](https://github.com/user-attachments/assets/027e9a68-7a3a-42d9-91c6-963294e2b707)
+
+For the simple prompt, patching baby activations with adult activations leads to a net increase in complexity, which is exactly what we would expect. We also clearly see how patching activations deeper in the model has a stronger effect in changing the complexity. 
+
+![Unknown-14](https://github.com/user-attachments/assets/165e183e-9cc4-4b31-ad2e-cc949cd1a7d7)
+
+For the complex prompt, patching baby activations with adult activations leads to a varied change in complexity. Based on the results we've seen so far, it seems like our complexity metric is much more sensitive to the length of the input prompt rather than the specific topic of the prompt. That's okay, because our goal isn’t necessarily to capture topic-level complexity, but rather to probe how structural differences—like prompt length or token-level composition—affect internal model behavior.
+
+![Unknown-15](https://github.com/user-attachments/assets/fee6b237-1626-4285-b166-40f9d30ed35a)
+
+![Unknown-16](https://github.com/user-attachments/assets/153d9e53-8455-46b7-af81-aefaec0c16b6)
+
+When we do the opposite—patching adult activations with baby activations—we get exactly what we expected: a net decrease in complexity across all layers for both prompts. This highlights the fundamental asymmetry of activation patching—complexity is likely **directional**.
 
 **Experiment 2: Vector Addition Patching**
 
