@@ -230,7 +230,7 @@ When we do the opposite—patching adult activations with baby activations—we 
 
 **Experiment 2: Vector Addition Patching**
 
-The results for Baby-to-Adult patching are shown below. Each row denotes the layer being patched. The first column denotes TTR (Type-Token Ratio), and the second column denotes MTLD (Measure of Textual Lexical Diversity). The upper chart shows the unpatched baseline, and the lower chart shows the patched experimental results.
+The results for Baby-to-Adult patching are shown below. Each row denotes the layer being patched. The first column denotes TTR (Type-Token Ratio), and the second column denotes MTLD (Measure of Textual Lexical Diversity). The chart shows our unpatched baseline, compared to our patched experimental results.
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-bbc80305-7fff-58c3-a8c1-4091df3e6580">
 Layer Patched | TTL | MTLD
