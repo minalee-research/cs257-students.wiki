@@ -235,7 +235,7 @@ The results for Baby-to-Adult patching are shown below. Each row denotes the lay
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-bbc80305-7fff-58c3-a8c1-4091df3e6580">
 Layer Patched | TTL | MTLD
 -- | -- | --
-Baseline | 0.2907 | 10.6866
+**Baseline** | **0.2907** | **10.6866**
 0 | 0.3039 | 11.4099
 1 | 0.3006 | 11.3766
 2 | 0.2766 | 11.2115
@@ -260,7 +260,7 @@ We then do the same thing, patching prompts starting with [Adult], and attemptin
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-50da332c-7fff-d65b-8d8e-75e7a3b55f75">
 Layer Patched | TTL | MTLD  
 -- | -- | --  
-Baseline | 0.3851 | 14.8550
+**Baseline** | **0.3851** | **14.8550**
 0 | 0.3849 | 15.4358  
 1 | 0.4000 | 14.2381  
 2 | 0.3926 | 16.2939  
@@ -280,12 +280,12 @@ However overall, our results are not as distinctive as our results from the Baby
 <img width="481" alt="image" src="https://github.com/user-attachments/assets/65ab0e62-e2e7-4951-a01d-91b30b1b31b9" />
 
 
-ATTN HEAD (Baby -> Adult)
+ATTN HEAD (BABY -> ADULT)
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-50da332c-7fff-d65b-8d8e-75e7a3b55f75">
 Layer Patched | TTL | MTLD
 -- | -- | --
-Baseline | 0.3125 | 11.4140
+**Baseline** | **0.3125** | **11.4140**
 0 | 0.3117 | 11.8888
 1 | 0.3379 | 12.5244
 2 | 0.3114 | 11.4846
@@ -300,12 +300,32 @@ Baseline | 0.3125 | 11.4140
 11 | 0.3088 | 12.6770
 </b>
 
-MLP OUTPUT (ADULT -> BABY)
+ATTN HEAD (ADULT -> BABY)
+
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-50da332c-7fff-d65b-8d8e-75e7a3b55f75">
+Layer Patched | TTL | MTLD  
+-- | -- | --  
+**Baseline** | **0.4811** | **17.5728**
+0 | 0.4795 | 16.1952  
+1 | 0.4589 | 15.8409  
+2 | 0.4303 | 15.2643  
+3 | 0.4662 | 16.1960  
+4 | 0.4302 | 15.2831  
+5 | 0.4651 | 16.8884  
+6 | 0.4233 | 18.7312  
+7 | 0.4600 | 19.2714  
+8 | 0.4539 | 16.9073  
+9 | 0.4659 | 18.1911  
+10 | 0.4451 | 14.9747  
+11 | 0.4505 | 14.4340  
+</b>
+
+MLP OUTPUT (BABY -> ADULT)
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-4ea6b2e6-7fff-4ef3-47fb-49299b6508a5">
 Layer Patched | TTL | MTLD
 -- | -- | --
-Baseline | 0.3288 | 13.2616
+**Baseline** | **0.3288** | **13.2616**
 0 | 0.3252 | 13.1580
 1 | 0.2985 | 11.9611
 2 | 0.3195 | 12.1673
@@ -319,6 +339,27 @@ Baseline | 0.3288 | 13.2616
 10 | 0.3089 | 12.1896
 11 | 0.3276 | 11.7283
 </b>
+
+MLP OUTPUT (ADULT -> BABY)
+
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-50da332c-7fff-d65b-8d8e-75e7a3b55f75">
+Layer Patched | TTL | MTLD  
+-- | -- | --  
+**Baselin** | **0.4692** | **17.3938**
+0 | 0.4777 | 16.8227  
+1 | 0.5148 | 18.1991  
+2 | 0.4766 | 17.5105  
+3 | 0.4820 | 16.1629  
+4 | 0.4810 | 16.3332  
+5 | 0.4540 | 14.7675  
+6 | 0.4949 | 16.5400  
+7 | 0.4960 | 17.4675  
+8 | 0.4766 | 16.1052  
+9 | 0.4842 | 16.7660  
+10 | 0.4962 | 17.7004  
+11 | 0.5095 | 20.7556  
+</b>
+
 
 ## Discussion
 
