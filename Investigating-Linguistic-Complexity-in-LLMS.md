@@ -154,20 +154,23 @@ We choose two prompts:
 
 ![image](https://github.com/user-attachments/assets/0343add6-282c-452e-a20f-642099b21ba3)
 
-Patching the baby forward-pass with adult attention heads results in a marginal increase in complexity across most heads. The increase in complexity is scattered. The same holds true for patching the MLP output. Interestingly, patching the residual stream only yields results after the first few layers. 
-
 ![image](https://github.com/user-attachments/assets/4c395a16-e381-4248-a77b-6e5e453e200b)
 
-Patching the baby forward-pass with adult attention heads results in a marginal increase in complexity across most heads for the longer prompt. We only see a very marginal increase in complexity for some tokens and a very marginal decrease for others. 
+Patching the baby forward-pass with adult activations results in a marginal increase in complexity across most attention heads for both the short and long versions of the prompt. The changes are relatively scattered, with no single head or layer dominating the effect.
+
+For the residual stream, we observe that patching only starts to have an impact after the first few layers, suggesting that complexity-related information may accumulate later in the model. However, the overall effect remains subtle, with some tokens showing slight increases and others slight decreases in complexity.
+
+Similarly, patching the MLP output shows only small, scattered increases in complexity across layers and tokens, without strong, consistent patterns across the prompt lengths.
 
 ![image](https://github.com/user-attachments/assets/6bec214b-cc43-48d2-8ad4-97b359d46ce0)
 
-Patching the adult forward-pass with baby attention heads results in a marginal increase in complexity across most heads. This is slightly contradictory to what we expect. Once again, the change in complexity is scattered across the attention heatmap. Patching the residual stream increases the complexity for some layers and tokens while also decreasing the complexity for certain layers. Once again, patching the residual stream only yields results after the first few layers which suggests that complexity could be encoded in later layers in the model.
-
 ![image](https://github.com/user-attachments/assets/0030a8bc-5152-442d-b490-812715c261de)
 
-This result is strange - patching the adult forward-pass with baby activations increases the complexity for the attention heads. Weirdly, for both the residual stream and MLP outputs certain tokens (like election) see a large increase in complexity.
+Patching the adult forward-pass with baby attention heads results in a marginal increase in complexity across most heads, which is slightly contradictory to what we might expect. Instead of decreasing complexity, the changes are scattered and inconsistent across the attention heatmap.
 
+We see a similar pattern for the longer prompt. Weirdly, patching the adult forward-pass with baby activations actually increases the complexity for several attention heads. For both the residual stream and MLP outputs, certain tokens—like election—show a noticeable spike in complexity.
+
+As with the previous cases, patching the residual stream mainly has an effect in the later layers, suggesting that complexity is being built up deeper in the model. However, even there, the effects are mixed, with some layers and tokens increasing in complexity and others decreasing.
 **Topic 2: Simple sentences**
 
 We choose two prompts: 
