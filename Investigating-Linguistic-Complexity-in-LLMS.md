@@ -130,8 +130,6 @@ We patch three types of activations:
 2. Attention Head Output – Each attention head across all layers.
 3. MLP Output – The output of the feed-forward network in each transformer block.
 
-In addition, we perform a smaller test on two prompts where we patch entire transformer blocks at once, replacing the full set of activations for each block.
-
 **How to interpret plots?**
 
 If the reader is unfamiliar with Mechanistic Interpretability studies, these plots might be confusing at first. Here's a quick breakdown of how to interpret them (feel free to skip this section if familiar):
