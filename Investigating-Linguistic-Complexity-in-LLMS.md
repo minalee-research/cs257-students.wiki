@@ -230,7 +230,9 @@ When we do the opposite—patching adult activations with baby activations—we 
 
 **Experiment 2: Vector Addition Patching**
 
-The results for Baby-to-Adult patching are shown below. Each row denotes the layer being patched. The first column denotes TTR (Type-Token Ratio), and the second column denotes MTLD (Measure of Textual Lexical Diversity). The chart shows our unpatched baseline, compared to our patched experimental results.
+**Patching Residual Stream (BABY -> ADULT)**
+
+The results for Baby-to-Adult patching on the residual stream outputs are shown below. Each row denotes the layer being patched. The first column denotes TTR (Type-Token Ratio), and the second column denotes MTLD (Measure of Textual Lexical Diversity). The chart shows our unpatched baseline, compared to our patched experimental results.
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-bbc80305-7fff-58c3-a8c1-4091df3e6580">
 Layer Patched | TTL | MTLD
@@ -254,6 +256,8 @@ Layer Patched | TTL | MTLD
 In the chart below, we can see that the lexical richness measures of the unpatched baseline baby prompts (orange) are usually lower than our patched outputs (blue). We can also see that patching in the first few layers has relatively little impact upon the lexical richness of output generated. Patching in layers 4-6 began to have a noticeable effect upon the output richness, but the largest differences were noticed in the latest layers, of 10-12. 
 
 <img width="475" alt="image" src="https://github.com/user-attachments/assets/a82e81f8-5fec-45eb-aa22-eb9611b3773c" />
+
+**Patching Residual Stream (ADULT -> BABY)**
 
 We then do the same thing, patching prompts starting with [Adult], and attempting to lower lexical richness of generation by subtracting the calculated vector during each forward pass. The results of Adult-to-Baby patching are shown below. Across our relatively small sample set (of 40 prompts), our TTL of patched generations is overall lower than the TTL of unpatched generations, showing that our “backwards” patching likely had some effect in decreasing the complexity of output.
 
@@ -279,8 +283,6 @@ However overall, our results are not as distinctive as our results from the Baby
 
 <img width="481" alt="image" src="https://github.com/user-attachments/assets/65ab0e62-e2e7-4951-a01d-91b30b1b31b9" />
 
-**Here are the data charts obtained from running the same experiment, but on different parts of the GPT-2 Transformer. Results will be discussed below.**
-
 **Patching Attention Head (BABY -> ADULT)**
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-50da332c-7fff-d65b-8d8e-75e7a3b55f75">
@@ -302,6 +304,8 @@ Layer Patched | TTL | MTLD
 </b>
 
 <img width="657" alt="image" src="https://github.com/user-attachments/assets/d05640db-4de5-496d-941b-1dfec1b8bd63" />
+
+We repeat the above experiment, except with the attention head outputs. The results we observe show that on average, adding the Baby-to-Adult vector to our [Baby] activations increased the lexical complexity, regardless of the layer in which we performed the addition. However, we do observe some "spikiness" in the results, such that the output lexical complexity varied significantly, depending on which layer was patched. This resulted in the observation that on certain attention heads, adding the Baby-to-Adult vector actually decreased the generated output's TTL and MTLD measures by a small margin.
 
 **Patching Attention Head (ADULT -> BABY)**
 
@@ -368,6 +372,10 @@ Layer Patched | TTL | MTLD
 </b>
 
 <img width="680" alt="image" src="https://github.com/user-attachments/assets/0209dfc4-7180-424a-9daf-ada8f78d0aae" />
+
+** Summary of Results for Experiment 2**
+
+
 
 ## Discussion
 
