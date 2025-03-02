@@ -232,8 +232,6 @@ When we do the opposite—patching adult activations with baby activations—we 
 
 The results for Baby-to-Adult patching are shown below. Each row denotes the layer being patched. The first column denotes TTR (Type-Token Ratio), and the second column denotes MTLD (Measure of Textual Lexical Diversity). The upper chart shows the unpatched baseline, and the lower chart shows the patched experimental results.
 
-<img width="467" alt="image" src="https://github.com/user-attachments/assets/c00dd9df-99c6-47a9-94da-36018b361f9e" />
-
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-bbc80305-7fff-58c3-a8c1-4091df3e6580">
 Layer Patched | TTL | MTLD
 -- | -- | --
@@ -253,18 +251,74 @@ Baseline | 0.2907 | 10.6866
 
 </b>
 
-
 In the chart below, we can see that the lexical richness measures of the unpatched baseline baby prompts (orange) are usually lower than our patched outputs (blue). We can also see that patching in the first few layers has relatively little impact upon the lexical richness of output generated. Patching in layers 4-6 began to have a noticeable effect upon the output richness, but the largest differences were noticed in the latest layers, of 10-12. 
 
 <img width="475" alt="image" src="https://github.com/user-attachments/assets/a82e81f8-5fec-45eb-aa22-eb9611b3773c" />
 
 We then do the same thing, patching prompts starting with [Adult], and attempting to lower lexical richness of generation by subtracting the calculated vector during each forward pass. The results of Adult-to-Baby patching are shown below. Across our relatively small sample set (of 40 prompts), our TTL of patched generations is overall lower than the TTL of unpatched generations, showing that our “backwards” patching likely had some effect in decreasing the complexity of output.
 
-<img width="380" alt="image" src="https://github.com/user-attachments/assets/88268587-8335-414f-8674-2b514d7a7e77" />
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-50da332c-7fff-d65b-8d8e-75e7a3b55f75">
+Layer Patched | TTL | MTLD  
+-- | -- | --  
+Baseline | 0.3851 | 14.8550
+0 | 0.3849 | 15.4358  
+1 | 0.4000 | 14.2381  
+2 | 0.3926 | 16.2939  
+3 | 0.3736 | 13.7233  
+4 | 0.3610 | 14.2379  
+5 | 0.3370 | 12.3633  
+6 | 0.3408 | 13.7735  
+7 | 0.4069 | 16.8544  
+8 | 0.3874 | 13.7172  
+9 | 0.4033 | 13.7560  
+10 | 0.3806 | 11.5472  
+11 | 0.3955 | 11.9291  
+</b>
 
 However overall, our results are not as distinctive as our results from the Baby-to-Adult patching. Although on average, TTR and MTLD decreased, there are certain layers in which the TTR and MTLD of generated output actually increased after patching. This might be because of our relatively small number of prompts, along with the random choice of prompts to begin with. Patching the central layers (3-6) with the Adult-to-Baby vector resulted in significantly lower TTR and MTLD. Patching earlier layers did not have much of an effect on either TTR or MTLD, and in some cases even increased these measures. Finally, patching later layers had a mixed effect: TTR slightly increased, whereas MTLD decreased with the addition of the Adult-to-Baby vector.
 
 <img width="481" alt="image" src="https://github.com/user-attachments/assets/65ab0e62-e2e7-4951-a01d-91b30b1b31b9" />
+
+
+ATTN HEAD (Baby -> Adult)
+
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-50da332c-7fff-d65b-8d8e-75e7a3b55f75">
+Layer Patched | TTL | MTLD
+-- | -- | --
+Baseline | 0.3125 | 11.4140
+0 | 0.3117 | 11.8888
+1 | 0.3379 | 12.5244
+2 | 0.3114 | 11.4846
+3 | 0.3479 | 11.8850
+4 | 0.3347 | 13.3861
+5 | 0.3071 | 12.5175
+6 | 0.3044 | 11.9072
+7 | 0.3163 | 11.1162
+8 | 0.3262 | 13.5206
+9 | 0.3152 | 13.1585
+10 | 0.3312 | 11.6986
+11 | 0.3088 | 12.6770
+</b>
+
+MLP OUTPUT (ADULT -> BABY)
+
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-4ea6b2e6-7fff-4ef3-47fb-49299b6508a5">
+Layer Patched | TTL | MTLD
+-- | -- | --
+Baseline | 0.3288 | 13.2616
+0 | 0.3252 | 13.1580
+1 | 0.2985 | 11.9611
+2 | 0.3195 | 12.1673
+3 | 0.3201 | 11.7551
+4 | 0.3286 | 12.8736
+5 | 0.3216 | 12.0752
+6 | 0.3229 | 13.4047
+7 | 0.3257 | 12.5235
+8 | 0.3228 | 13.0052
+9 | 0.3317 | 12.8009
+10 | 0.3089 | 12.1896
+11 | 0.3276 | 11.7283
+</b>
 
 ## Discussion
 
