@@ -115,7 +115,7 @@ To patch, we randomly choose 40 [Baby] prompts from our dataset, which we run fo
 
 # Results
 
-Experiment 1:
+**Experiment 1:**
 
 As we explained earlier, we both patch a [BABY] forward pass with adult activations and patch and vice versa. We conduct a series of tests based on the methodology explained above. First, we test this on three different topics, selecting two prompts of different lengths for each topic to check whether sentence length affects the results. Then, we select two prompts of similar length which encode the same meaning but are written with vastly different levels of language and vocabulary.
 
@@ -132,7 +132,17 @@ In addition, we perform a smaller test on two prompts where we patch entire tran
 
 If the reader is unfamiliar with Mechanistic Interpretability studies, these plots might be confusing at first. Here's a quick breakdown of how to interpret them (feel free to skip this section if familiar):
 
+![image](https://github.com/user-attachments/assets/b23dd171-b5f4-420c-8be6-2f3f2278051a)
 
+The heatmaps show how much replacing baby activations with adult activations changes the model's behavior, measured by our complexity score.
+
+Red values = the patch at layer _X_ increased the complexity score for token _Y_. If the value is above 1, it's more complex than the adult baseline.
+Blue values = the patch at layer _X_ decreased the complexity score for token _Y_. If the value is below 0, it's more less complex than the baby baseline.
+Gray/white areas = little to no change.
+
+For components like the residual stream and MLP outputs, activations exist separately for each token in the prompt at each layer. This means we can patch the activations for just one token at a specific layer. For attention head outputs, patching works differently. Here, we replace the activations for entire attention heads at specific layers. 
+
+Keep in mind that if we measure replacing adult activations with baby activations, the baselines change and we explained this earlier.
 
 **Topic 1: Politics**
 
