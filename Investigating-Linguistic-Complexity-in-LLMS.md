@@ -181,17 +181,17 @@ As with the previous cases, patching the residual stream mainly has an effect in
 We choose two prompts: 
 “Dogs like to play” and “Dogs like to play! They are very friendly”. 
 
-![image](https://github.com/user-attachments/assets/25124cd0-6404-4245-b822-f6251af4b5e6)
+![Unknown-5](https://github.com/user-attachments/assets/31d98bb0-0d46-4c39-9bd2-77d35457a4f8)
 
-![image](https://github.com/user-attachments/assets/10ad1bb8-ad4a-40ac-a9aa-a1ac7aa216f7)
+![Unknown-6](https://github.com/user-attachments/assets/42edc73c-39a2-4dc8-95f8-ab31dc41bcfd)
 
-These results are strange - the "dogs" token sees a massive decrease in complexity when we inject adult activations for both the residual stream and MLP output for both prompts. However patching attention heads has a net increase in complexity for the shorter prompt. For the longer prompt, injecting baby activation increases the complexity score for certain words and many attention heads. It's hard to ascertain any clear pattern from these heatmaps. 
+These results are strange - the "dogs" token sees a massive decrease in complexity when we inject adult activations for both the residual stream and MLP output for both prompts. However patching attention heads has a net increase in complexity for the shorter prompt. For the longer prompt, injecting baby activation increases the complexity score for certain words and many attention heads. It's hard to ascertain any clear pattern from these heatmaps except that complexity shifts for the MLP and residual stream outputs typically happen deeper in the model. 
 
-![image](https://github.com/user-attachments/assets/bce1336a-1f0d-40d8-b65a-930877b51817)
+![Unknown-7](https://github.com/user-attachments/assets/98068eba-670b-4965-92ce-22584924410e)
 
-![image](https://github.com/user-attachments/assets/8c107419-545a-400a-9b55-b96d27e34f99)
+![Unknown-8](https://github.com/user-attachments/assets/e74bbc71-de8c-4958-9d77-6b6f00eb5efc)
 
-Patching attention heads has a variable effect on complexity, with no clear, consistent pattern. We also see that patching later layers generally has a stronger effect, once again suggesting that complexity is encoded deeper in the model. As we see, when patching baby activations into the adult forward-pass, complexity sometimes increases instead of decreasing.
+Patching attention heads has a variable effect on complexity, with no clear, consistent pattern. We also see that patching later layers generally has a stronger effect, once again suggesting that complexity is encoded deeper in the model. As we see, when patching baby activations into the adult forward-pass, complexity sometimes increases instead of decreasing which is an unexpected result
 
 **Topic 3: Science**
 
