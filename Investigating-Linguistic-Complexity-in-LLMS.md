@@ -248,7 +248,7 @@ However overall, our results are not as distinctive as our results from the Baby
 
 <img width="481" alt="image" src="https://github.com/user-attachments/assets/65ab0e62-e2e7-4951-a01d-91b30b1b31b9" />
 
-## Discusion
+## Discussion
 
 **Experiment 1: **
 The results of Experiment 1 reveal several insights. First, complexity appears to be encoded more strongly in deeper layers, particularly within the residual stream and MLP outputs. Generally, patching early layers has little effect while later layers have a stronger effect.
