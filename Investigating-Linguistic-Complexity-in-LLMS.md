@@ -117,12 +117,16 @@ To patch, we randomly choose 40 [Baby] prompts from our dataset, which we run fo
 
 Experiment 1:
 
-As we explained earlier, we both patch a [BABY] forward pass with adult activations and patch and vice versa. We test this on three different topics, selecting two prompts of different lengths for each topic to check whether sentence length affects the results. For the final report we will conduct more tests. Recall GPT-2 has a total of 12 transformer blocks.
+As we explained earlier, we both patch a [BABY] forward pass with adult activations and patch and vice versa. We conduct a series of tests based on the methodology explained above. First, we test this on three different topics, selecting two prompts of different lengths for each topic to check whether sentence length affects the results. Then, we select two prompts of similar length which encode the same meaning but are written with vastly different levels of language and vocabulary.
+
+We assume the reader is familiar with how transformer blocks and multi-headed attention work. GPT-2’s architecture  is composed of 12 stacked transformer blocks. Each layer consists of multi-head self-attention layer followed by an MLP, with residual connections and layer normalization applied throughout.
 
 We patch three types of activations:
 1. Pre-Residual Stream – The residual stream before each transformer block.
 2. Attention Head Output – Each attention head across all layers.
 3. MLP Output – The output of the feed-forward network in each transformer block.
+
+In addition, we perform a smaller test on two prompts where we patch entire transformer blocks at once, replacing the full set of activations for each block.
 
 **Topic 1: Politics**
 
