@@ -83,6 +83,8 @@ The [BABY] baseline = -1 (simpler language).
 
 The [ADULT] baseline = 0 (higher complexity).
 
+We hypothesized that patching baby activations with adult activations would increase the complexity score predicted by this metric while the opposite would happen if we patched the reverse. 
+
 
 **How do we measure shifts in complexity?**
 
