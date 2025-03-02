@@ -122,7 +122,7 @@ Specifically, we first take a random sample of 1000 Baby training examples, and 
 
 To patch, we randomly choose 40 [Baby] prompts from our dataset, which we run forward passes on. During these forward passes, we utilize TransformerLens to edit the activations, “adding back” the previously calculated vector, before letting the model finish the forward pass and generate 50 tokens of text. We repeat this process with patching across all 12 layers of our GPT-2 model’s “residual stream post-attention” segment, which is located after self-attention, but before the MLP. (In the future, we plan to experiment with patching other locations as well). We then estimate lexical richness of the generations, using metrics such as TTR (type-token ratio) and MTLD (measure of textual lexical diversity) from the LexicalRichness library. We finally compute these metrics using the same prompts run on a completely un-patched model as a basis for comparison.
 
-<img width="653" alt="image" src="https://github.com/user-attachments/assets/286dde6d-a3e3-4513-872f-b658d484dbda" />
+<img width="653" alt="image" src="https://github.com/user-attachments/assets/50c18fc4-1863-4e55-9a28-4c95e661521a" />
 
 [Image Source](https://medium.com/@vipul.koti333/from-theory-to-code-step-by-step-implementation-and-code-breakdown-of-gpt-2-model-7bde8d5cecda)
 
