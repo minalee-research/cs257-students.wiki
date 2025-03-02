@@ -383,7 +383,7 @@ Layer Patched | TTR | MTLD
 
 <img width="680" alt="image" src="https://github.com/user-attachments/assets/0209dfc4-7180-424a-9daf-ada8f78d0aae" />
 
-Again, counterintuitively, when we patched activations from prompts labeled [Adult] by adding the Adult-to-Baby vector, we actually observed an _increase_ in complexity, whereas we would expect a decrease: TTR was quite high across the board, while MTLD varied a bit more. We are not exactly sure why this phenomenon occurred, but we hypothesize that modifying the MLP Outputs causes interference with the residual flow component of the GPT2 transformer when the two sources are added and normalized, which may jumble the results or modify them in unpredictable ways. However, future work will need to be done to replicate these results, and to explain the reasoning behind this phenomenon 
+Again, counterintuitively, when we patched activations from prompts labeled [Adult] by adding the Adult-to-Baby vector, we actually observed an _increase_ in complexity, whereas we would expect a decrease: TTR was quite high across the board, while MTLD varied a bit more. We are not exactly sure why this phenomenon occurred, but we hypothesize that modifying the MLP Outputs causes interference with the residual flow component of the GPT2 transformer when the two sources are added and normalized, which may jumble the results or modify them in unpredictable ways. However, future work will need to be done to replicate these results, and to explain the reasoning behind this phenomenon.
 
 
 ## Discussion
@@ -399,6 +399,16 @@ Third, changes in early token complexity do not always reflect overall sentence 
 Finally, complexity is **directional**: patching baby activations with adult activations tends to increase complexity, while patching adult activations with baby activations decreases it. However, these effects are not always symmetric or uniform—depending on the prompt length and structure, the impact of patching can vary widely. This suggests that linguistic complexity isn't just a static property of individual layers or tokens, but something that builds and shifts across the model's computation in a way that depends on both context and direction of intervention.
 
 Experiment 1 highlights the challenge of defining complexity itself. Since we are not analyzing full decoded outputs, but instead computing complexity scores from the top-10 logits of each token, our results offer a glimpse into the model’s internal representations rather than a direct measure of sentence complexity. We addressed these shortcomings in an earlier section. 
+
+**Experiment 2:**
+
+The results of Experiment 2 are also quite insightful:
+
+First, we can see from our preliminary results that GPT2 neuron activations that generate text with lower lexical richness are indeed different from GPT2 neuron activations that generate text with higher lexical richness. And by computing the average difference in activations, we are able to "hack" GPT2 into generating more-or less-complex text than in its original state by adding or subtracting a previously calculated "complexity vector", containing the difference in activations from simple prompts and complex prompts.
+
+Second, the lexical richness and complexity of output, along with the effectiveness of patching activations by adding or subtracting the "complexity vector" is very highly prompt- and layer-dependent. As a result of randomly sampling prompts as inputs to our experiments, we observed outputs that are visually very "spiky", and slightly changing the layer of GPT2 that we patched often resulted in large differences in output complexity.
+
+Finally, we observed that while our results are relatively consistent for the GPT2 model's residual flow and attention heads, the MLP outputs seem special, especially since we observed an _opposite_ effect as expected: Adding the Baby-to-Adult vector to [Baby] activations actually decreased output complexity, and adding the Adult-to-Baby vector to [Adult] activation increased complexity. Again as stated above, we hypothesize this may be because of interference between the MLP and residual flow, but more work will be needed to investigate this phenomenon.
 
 **Future directions:**
 
