@@ -104,7 +104,9 @@ To compare the complexity difference between two prompts (e.g., "[ADULT] Dogs li
 4. We average this score across the candidate words for each token 
 5. We then aggregate these scores the prompt  and take its average to get a final complexity value  
 
-We find that including the [ADULT] tag consistently increases the complexity value as compared to the [BABY] tag for the same prompt. With this, we get a quantitative way to compare the complexity of two identical prompts with different control tokens. It should be mentioned that this method gives us an approximate heuristic for modeling the complexity of the logits for all input tokens. We **are not** decoding output sentences in this experiment: activation patching is a method that can be used to sensitively probe the internals of the model, but the complexity score calculated in experiment 1 is not a definitive measure for linguistic complexity.
+We find that including the [ADULT] tag consistently increases the complexity value as compared to the [BABY] tag for the same prompt. With this, we get a quantitative way to compare the complexity of two identical prompts with different control tokens.
+
+Word frequency has been widely used as a proxy for text complexity in educational research and NLP applications [[1]](#references). It should be mentioned that this method gives us an approximate heuristic for modeling the complexity of the logits for all input tokens. We **are not** decoding output sentences in this experiment: activation patching is a method that can be used to sensitively probe the internals of the model, but the complexity score calculated in experiment 1 is not a definitive measure for linguistic complexity.
 
 In fact, decoding coherent long-form outputs while applying activation patching remains a highly technical, open problem in mechanistic interpretability research—well beyond the scope of this project.
 
@@ -253,3 +255,4 @@ For Experiment 2 we would like to perform further experimentation with different
 (The content is based on Stanford CS224N’s Custom Final Project.)
 
 ## References
+1. TextProject. *Teaching Complex Text: Why Look at Word Frequency?* [https://textproject.org/teaching-complex-text-why-look-at-word-frequency-d35/](https://textproject.org/teaching-complex-text-why-look-at-word-frequency-d35/)
