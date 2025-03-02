@@ -228,14 +228,14 @@ For the complex prompt, patching baby activations with adult activations leads t
 
 When we do the opposite—patching adult activations with baby activations—we get exactly what we expected: a net decrease in complexity across all layers for both prompts. This highlights the fundamental asymmetry of activation patching—complexity is likely **directional**.
 
-**Experiment 2: Vector Addition Patching**
+## Experiment 2: Vector Addition Patching
 
-**Patching Residual Stream (BABY -> ADULT)**
+### Patching Residual Stream (BABY -> ADULT)
 
 The results for Baby-to-Adult patching on the residual stream outputs are shown below. Each row denotes the layer being patched. The first column denotes TTR (Type-Token Ratio), and the second column denotes MTLD (Measure of Textual Lexical Diversity). The chart shows our unpatched baseline, compared to our patched experimental results.
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-bbc80305-7fff-58c3-a8c1-4091df3e6580">
-Layer Patched | TTL | MTLD
+Layer Patched | TTR | MTLD
 -- | -- | --
 **Baseline** | **0.2907** | **10.6866**
 0 | 0.3039 | 11.4099
@@ -257,12 +257,12 @@ In the chart below, we can see that the lexical richness measures of the unpatch
 
 <img width="475" alt="image" src="https://github.com/user-attachments/assets/a82e81f8-5fec-45eb-aa22-eb9611b3773c" />
 
-**Patching Residual Stream (ADULT -> BABY)**
+### Patching Residual Stream (ADULT -> BABY)
 
-We then do the same thing, patching prompts starting with [Adult], and attempting to lower lexical richness of generation by subtracting the calculated vector during each forward pass. The results of Adult-to-Baby patching are shown below. Across our relatively small sample set (of 40 prompts), our TTL of patched generations is overall lower than the TTL of unpatched generations, showing that our “backwards” patching likely had some effect in decreasing the complexity of output.
+We then do the same thing, patching prompts starting with [Adult], and attempting to lower lexical richness of generation by subtracting the calculated vector during each forward pass. The results of Adult-to-Baby patching are shown below. Across our relatively small sample set (of 40 prompts), our TTR of patched generations is overall lower than the TTR of unpatched generations, showing that our “backwards” patching likely had some effect in decreasing the complexity of output.
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-50da332c-7fff-d65b-8d8e-75e7a3b55f75">
-Layer Patched | TTL | MTLD  
+Layer Patched | TTR | MTLD  
 -- | -- | --  
 **Baseline** | **0.3851** | **14.8550**
 0 | 0.3849 | 15.4358  
@@ -285,10 +285,10 @@ However overall, our results are not as distinctive as our results from the Baby
 
 
 
-**Patching Attention Head (BABY -> ADULT)**
+### Patching Attention Head (BABY -> ADULT)
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-50da332c-7fff-d65b-8d8e-75e7a3b55f75">
-Layer Patched | TTL | MTLD
+Layer Patched | TTR | MTLD
 -- | -- | --
 **Baseline** | **0.3125** | **11.4140**
 0 | 0.3117 | 11.8888
@@ -307,14 +307,14 @@ Layer Patched | TTL | MTLD
 
 <img width="657" alt="image" src="https://github.com/user-attachments/assets/d05640db-4de5-496d-941b-1dfec1b8bd63" />
 
-We repeat the above experiment, except with the attention head outputs. The results we observe show that on average, adding the Baby-to-Adult vector to our [Baby] activations increased the lexical complexity, regardless of the layer in which we performed the addition. However, we do observe some "spikiness" in the results, such that the output lexical complexity varied significantly, depending on which layer was patched. This resulted in the observation that on certain attention heads, adding the Baby-to-Adult vector actually decreased the generated output's TTL and MTLD measures by a small margin. We believe this is because of our small number (30) of random starting [Baby] prompts, and thus a larger sample of starting prompts may smooth out these numbers.
+We repeat the above experiment, except with the attention head outputs. The results we observe show that on average, adding the Baby-to-Adult vector to our [Baby] activations increased the lexical complexity, regardless of the layer in which we performed the addition. However, we do observe some "spikiness" in the results, such that the output lexical complexity varied significantly, depending on which layer was patched. This resulted in the observation that on certain attention heads, adding the Baby-to-Adult vector actually decreased the generated output's TTR and MTLD measures by a small margin. We believe this is because of our small number (30) of random starting [Baby] prompts, and thus a larger sample of starting prompts may smooth out these numbers.
 
 
 
-**Patching Attention Head (ADULT -> BABY)**
+### Patching Attention Head (ADULT -> BABY)
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-50da332c-7fff-d65b-8d8e-75e7a3b55f75">
-Layer Patched | TTL | MTLD  
+Layer Patched | TTR | MTLD  
 -- | -- | --  
 **Baseline** | **0.4811** | **17.5728**
 0 | 0.4795 | 16.1952  
@@ -333,14 +333,14 @@ Layer Patched | TTL | MTLD
 
 <img width="687" alt="image" src="https://github.com/user-attachments/assets/f6c267c2-cc07-4403-a4a1-2beace683676" />
 
-Starting with [Adult] prompts and performing patching in the opposite direction, we observe similar results: There is still "spikiness" in the data, but we can see clearly that TTL has decreased across the board. MTLD also decreased on average, although not without the observation that in layers 6-8, MTLD actually increased after patching.
+Starting with [Adult] prompts and performing patching in the opposite direction, we observe similar results: There is still "spikiness" in the data, but we can see clearly that TTR has decreased across the board. MTLD also decreased on average, although not without the observation that in layers 6-8, MTLD actually increased after patching.
 
 
 
-**Patching MLP Output (BABY -> ADULT)**
+### Patching MLP Output (BABY -> ADULT)
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-4ea6b2e6-7fff-4ef3-47fb-49299b6508a5">
-Layer Patched | TTL | MTLD
+Layer Patched | TTR | MTLD
 -- | -- | --
 **Baseline** | **0.3288** | **13.2616**
 0 | 0.3252 | 13.1580
@@ -359,14 +359,12 @@ Layer Patched | TTL | MTLD
 
 <img width="698" alt="image" src="https://github.com/user-attachments/assets/ffd1574f-a3f1-4d18-a757-503d622ba30b" />
 
-We finally repeat the experiments on the MLP Output of the transformer. Here, our results are quite striking: Despite patching the [Baby] prompts by adding the MLP Baby-to-Adult vector, we actually see a decrease in lexical richness and MTLD, pretty much across the board. This is very surprising to see such a significant, counterintuitive trend. Consistently, as seen below in the Adult-to-Baby patching experiment, we also see an _increase_ in complexity there:
+We finally repeat the experiments on the MLP Output of the transformer. Here, our results are quite striking: Despite patching the [Baby] prompts by adding the MLP Baby-to-Adult vector, we actually see a decrease in lexical richness and MTLD, pretty much across the board. This is very surprising to see such a significant, counterintuitive trend. And this trend actually continues into the Adult-to-Baby patching experiment:
 
-
-
-**Patching MLP Output (ADULT -> BABY)**
+### Patching MLP Output (ADULT -> BABY)
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-50da332c-7fff-d65b-8d8e-75e7a3b55f75">
-Layer Patched | TTL | MTLD  
+Layer Patched | TTR | MTLD  
 -- | -- | --  
 **Baselin** | **0.4692** | **17.3938**
 0 | 0.4777 | 16.8227  
@@ -385,8 +383,7 @@ Layer Patched | TTL | MTLD
 
 <img width="680" alt="image" src="https://github.com/user-attachments/assets/0209dfc4-7180-424a-9daf-ada8f78d0aae" />
 
-** Summary of Results for Experiment 2**
-
+Again, counterintuitively, when we patched activations from prompts labeled [Adult] by adding the Adult-to-Baby vector, we actually observed an _increase_ in complexity, whereas we would expect a decrease: TTR was quite high across the board, while MTLD varied a bit more. We are not exactly sure why this phenomenon occurred, but we hypothesize that modifying the MLP Outputs causes interference with the residual flow component of the GPT2 transformer when the two sources are added and normalized, which may jumble the results or modify them in unpredictable ways. However, future work will need to be done to replicate these results, and to explain the reasoning behind this phenomenon 
 
 
 ## Discussion
