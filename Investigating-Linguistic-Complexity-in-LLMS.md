@@ -113,9 +113,18 @@ In fact, decoding coherent long-form outputs while applying activation patching 
 ### Experiment 2: Vector Patching 
 
 In **Experiment 2**, we test the hypothesis that activations for simple language are consistently and distinctively different from those for complex language. We first estimate a "complexity difference vector" by computing the activation difference between complex ([ADULT]) and simple ([BABY]) prompts. We then add this vector to activations from simple prompts to see if it systematically increases the complexity of the generated outputs.
-Specifically, we first take a random sample of 1000 Baby training examples, and 1000 Adult training examples, performing forward passes for each prompt. During the forward pass, we used TransformerLens to track the activations of each neuron across each layer. We then compute the average difference between neuron activations across Baby- and Adult-labeled prompts, for each layer of our model. We hypothesize that this “vector” may capture some data relevant to lexical richness of output.
+
+<img width="408" alt="image" src="https://github.com/user-attachments/assets/e7c43c09-6dfa-4365-bfd1-eea663a32950" />
+
+Specifically, we first take a random sample of 1000 Baby training examples, and 1000 Adult training examples, performing forward passes for each prompt. During the forward pass, we used TransformerLens to track the activations of every neuron across each layer. We then compute the average difference between neuron activations across Baby- and Adult-labeled prompts, for each layer of our model. We hypothesize that this “vector” may capture some data relevant to lexical richness of output. Specifically for this project, we are interested in the Residual Flow, Attention Head Output, and MLP Outputs, but similar methodology can be applied to other parts of the GPT2 model.
+
+<img width="733" alt="image" src="https://github.com/user-attachments/assets/a8178da2-fe8f-4015-ad1b-df293b93c7eb" />
 
 To patch, we randomly choose 40 [Baby] prompts from our dataset, which we run forward passes on. During these forward passes, we utilize TransformerLens to edit the activations, “adding back” the previously calculated vector, before letting the model finish the forward pass and generate 50 tokens of text. We repeat this process with patching across all 12 layers of our GPT-2 model’s “residual stream post-attention” segment, which is located after self-attention, but before the MLP. (In the future, we plan to experiment with patching other locations as well). We then estimate lexical richness of the generations, using metrics such as TTR (type-token ratio) and MTLD (measure of textual lexical diversity) from the LexicalRichness library. We finally compute these metrics using the same prompts run on a completely un-patched model as a basis for comparison.
+
+<img width="653" alt="image" src="https://github.com/user-attachments/assets/286dde6d-a3e3-4513-872f-b658d484dbda" />
+
+[Image Source](https://medium.com/@vipul.koti333/from-theory-to-code-step-by-step-implementation-and-code-breakdown-of-gpt-2-model-7bde8d5cecda)
 
 # Results
 
