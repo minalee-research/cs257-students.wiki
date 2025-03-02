@@ -268,3 +268,5 @@ There are many
 
 ## References
 1. TextProject. *Teaching Complex Text: Why Look at Word Frequency?* [https://textproject.org/teaching-complex-text-why-look-at-word-frequency-d35/](https://textproject.org/teaching-complex-text-why-look-at-word-frequency-d35/)
+2. *Interpretability in the Wild: A Circuit for Indirect Object Identification in GPT-2 Small* [https://arxiv.org/pdf/2211.00593] (https://arxiv.org/pdf/2211.00593)
+3. *Locating and Editing Factual Associations in GPT*
