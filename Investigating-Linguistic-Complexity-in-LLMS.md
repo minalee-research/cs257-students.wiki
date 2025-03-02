@@ -279,10 +279,9 @@ However overall, our results are not as distinctive as our results from the Baby
 
 <img width="481" alt="image" src="https://github.com/user-attachments/assets/65ab0e62-e2e7-4951-a01d-91b30b1b31b9" />
 
-
 **Here are the data charts obtained from running the same experiment, but on different parts of the GPT-2 Transformer. Results will be discussed below.**
 
-Patching Attention Head (BABY -> ADULT)
+**Patching Attention Head (BABY -> ADULT)**
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-50da332c-7fff-d65b-8d8e-75e7a3b55f75">
 Layer Patched | TTL | MTLD
@@ -302,7 +301,9 @@ Layer Patched | TTL | MTLD
 11 | 0.3088 | 12.6770
 </b>
 
-Patching Attention Head (ADULT -> BABY)
+<img width="657" alt="image" src="https://github.com/user-attachments/assets/d05640db-4de5-496d-941b-1dfec1b8bd63" />
+
+**Patching Attention Head (ADULT -> BABY)**
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-50da332c-7fff-d65b-8d8e-75e7a3b55f75">
 Layer Patched | TTL | MTLD  
@@ -322,7 +323,9 @@ Layer Patched | TTL | MTLD
 11 | 0.4505 | 14.4340  
 </b>
 
-Patching MLP Output (BABY -> ADULT)
+<img width="687" alt="image" src="https://github.com/user-attachments/assets/f6c267c2-cc07-4403-a4a1-2beace683676" />
+
+**Patching MLP Output (BABY -> ADULT)**
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-4ea6b2e6-7fff-4ef3-47fb-49299b6508a5">
 Layer Patched | TTL | MTLD
@@ -342,7 +345,9 @@ Layer Patched | TTL | MTLD
 11 | 0.3276 | 11.7283
 </b>
 
-Patching MLP Output (ADULT -> BABY)
+<img width="698" alt="image" src="https://github.com/user-attachments/assets/ffd1574f-a3f1-4d18-a757-503d622ba30b" />
+
+**Patching MLP Output (ADULT -> BABY)**
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-50da332c-7fff-d65b-8d8e-75e7a3b55f75">
 Layer Patched | TTL | MTLD  
@@ -362,6 +367,7 @@ Layer Patched | TTL | MTLD
 11 | 0.5095 | 20.7556  
 </b>
 
+<img width="680" alt="image" src="https://github.com/user-attachments/assets/0209dfc4-7180-424a-9daf-ada8f78d0aae" />
 
 ## Discussion
 
