@@ -156,6 +156,8 @@ We choose two prompts:
 
 “The election is close” and “The election is close, the country is on edge”. We prepend the control tokens as usual and get the following results:
 
+![image](https://github.com/user-attachments/assets/94578817-4569-41bf-9fc0-7c5c53072de8)
+
 ![image](https://github.com/user-attachments/assets/0343add6-282c-452e-a20f-642099b21ba3)
 
 ![image](https://github.com/user-attachments/assets/4c395a16-e381-4248-a77b-6e5e453e200b)
