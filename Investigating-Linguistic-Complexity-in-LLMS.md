@@ -283,6 +283,8 @@ However overall, our results are not as distinctive as our results from the Baby
 
 <img width="481" alt="image" src="https://github.com/user-attachments/assets/65ab0e62-e2e7-4951-a01d-91b30b1b31b9" />
 
+
+
 **Patching Attention Head (BABY -> ADULT)**
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-50da332c-7fff-d65b-8d8e-75e7a3b55f75">
@@ -305,7 +307,9 @@ Layer Patched | TTL | MTLD
 
 <img width="657" alt="image" src="https://github.com/user-attachments/assets/d05640db-4de5-496d-941b-1dfec1b8bd63" />
 
-We repeat the above experiment, except with the attention head outputs. The results we observe show that on average, adding the Baby-to-Adult vector to our [Baby] activations increased the lexical complexity, regardless of the layer in which we performed the addition. However, we do observe some "spikiness" in the results, such that the output lexical complexity varied significantly, depending on which layer was patched. This resulted in the observation that on certain attention heads, adding the Baby-to-Adult vector actually decreased the generated output's TTL and MTLD measures by a small margin.
+We repeat the above experiment, except with the attention head outputs. The results we observe show that on average, adding the Baby-to-Adult vector to our [Baby] activations increased the lexical complexity, regardless of the layer in which we performed the addition. However, we do observe some "spikiness" in the results, such that the output lexical complexity varied significantly, depending on which layer was patched. This resulted in the observation that on certain attention heads, adding the Baby-to-Adult vector actually decreased the generated output's TTL and MTLD measures by a small margin. We believe this is because of our small number (30) of random starting [Baby] prompts, and thus a larger sample of starting prompts may smooth out these numbers.
+
+
 
 **Patching Attention Head (ADULT -> BABY)**
 
@@ -329,6 +333,10 @@ Layer Patched | TTL | MTLD
 
 <img width="687" alt="image" src="https://github.com/user-attachments/assets/f6c267c2-cc07-4403-a4a1-2beace683676" />
 
+Starting with [Adult] prompts and performing patching in the opposite direction, we observe similar results: There is still "spikiness" in the data, but we can see clearly that TTL has decreased across the board. MTLD also decreased on average, although not without the observation that in layers 6-8, MTLD actually increased after patching.
+
+
+
 **Patching MLP Output (BABY -> ADULT)**
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-4ea6b2e6-7fff-4ef3-47fb-49299b6508a5">
@@ -350,6 +358,10 @@ Layer Patched | TTL | MTLD
 </b>
 
 <img width="698" alt="image" src="https://github.com/user-attachments/assets/ffd1574f-a3f1-4d18-a757-503d622ba30b" />
+
+We finally repeat the experiments on the MLP Output of the transformer. Here, our results are quite striking: Despite patching the [Baby] prompts by adding the MLP Baby-to-Adult vector, we actually see a decrease in lexical richness and MTLD, pretty much across the board. This is very surprising to see such a significant, counterintuitive trend. Consistently, as seen below in the Adult-to-Baby patching experiment, we also see an _increase_ in complexity there:
+
+
 
 **Patching MLP Output (ADULT -> BABY)**
 
