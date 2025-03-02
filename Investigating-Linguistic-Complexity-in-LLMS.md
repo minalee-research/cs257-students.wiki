@@ -267,9 +267,10 @@ There are many
 (The content is based on Stanford CS224N’s Custom Final Project.)
 
 ## References
-1. 
+1. **Neel Nanda (2023).** *Mechanistic Interpretability* (https://www.neelnanda.io/mechanistic-interpretability)
 2. TextProject. *Teaching Complex Text: Why Look at Word Frequency?* (https://textproject.org/teaching-complex-text-why-look-at-word-frequency-d35/)
 3. **Wang et al.** *Interpretability in the Wild: A Circuit for Indirect Object Identification in GPT-2 Small* (https://arxiv.org/pdf/2211.00593)
 4. **Meng et al.** *Locating and Editing Factual Associations in GPT* (https://arxiv.org/pdf/2202.05262)
 5. **Fred Zhang, Neel Nanda** *Towards Best Practices of Activation Patching in Language Models: Metrics and Methods* (https://arxiv.org/pdf/2309.16042)
 6. **Keshar et al.** *CTRL: A Conditional Transfomer Language Model for Controllable Generation* (https://arxiv.org/pdf/1909.05858)
+7. **Arditi et al.** *Refusal in Language Models Is Mediated by a Single Direction* (https://arxiv.org/abs/2406.11717)
