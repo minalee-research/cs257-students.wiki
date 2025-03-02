@@ -128,6 +128,12 @@ We patch three types of activations:
 
 In addition, we perform a smaller test on two prompts where we patch entire transformer blocks at once, replacing the full set of activations for each block.
 
+**How to interpret plots?**
+
+If the reader is unfamiliar with Mechanistic Interpretability studies, these plots might be confusing at first. Here's a quick breakdown of how to interpret them (feel free to skip this section if familiar):
+
+
+
 **Topic 1: Politics**
 
 We choose two prompts: 
