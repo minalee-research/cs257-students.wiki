@@ -237,8 +237,7 @@ However overall, our results are not as distinctive as our results from the Baby
 
 <img width="481" alt="image" src="https://github.com/user-attachments/assets/65ab0e62-e2e7-4951-a01d-91b30b1b31b9" />
 
-
-## Remaining tasks
+## Discusion
 
 There are a few remaining tasks that we would like to accomplish for this project. Most of our code has already been implemented, but we would like to perform further experiments and gather more data.
 
@@ -248,3 +247,5 @@ Test further patching strategies, sentence lengths and topics. We will also try 
 For Experiment 2 we would like to perform further experimentation with different length of input prompts, as well as prompts that vary by topic. We think it may be interesting to see how these factors affect the magnitude of difference that patching vectors will make upon the lexical richness and complexity of generated outputs of GPT2.
 
 (The content is based on Stanford CS224N’s Custom Final Project.)
+
+## References
