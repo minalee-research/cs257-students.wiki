@@ -137,7 +137,9 @@ If the reader is unfamiliar with Mechanistic Interpretability studies, these plo
 The heatmaps show how much replacing baby activations with adult activations changes the model's behavior, measured by our complexity score.
 
 Red values = the patch at layer _X_ increased the complexity score for token _Y_. If the value is above 1, it's more complex than the adult baseline.
+
 Blue values = the patch at layer _X_ decreased the complexity score for token _Y_. If the value is below 0, it's more less complex than the baby baseline.
+
 Gray/white areas = little to no change.
 
 For components like the residual stream and MLP outputs, activations exist separately for each token in the prompt at each layer. This means we can patch the activations for just one token at a specific layer. For attention head outputs, patching works differently. Here, we replace the activations for entire attention heads at specific layers. 
