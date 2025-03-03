@@ -268,7 +268,7 @@ In the chart below, we can see that the lexical richness measures of the unpatch
 
 ### Patching Residual Stream (ADULT -> BABY)
 
-We then do the same thing, patching prompts starting with [Adult], and attempting to lower lexical richness of generation by subtracting the calculated vector during each forward pass. The results of Adult-to-Baby patching are shown below. Across our relatively small sample set (of 40 prompts), our TTR of patched generations is overall lower than the TTR of unpatched generations, showing that our “backwards” patching likely had some effect in decreasing the complexity of output.
+We then do the same thing, patching prompts starting with [Adult], and attempting to lower lexical richness of generation by subtracting the calculated vector during each forward pass. The results of Adult-to-Baby patching are shown below. Across our relatively small sample set (of 30 prompts), our TTR of patched generations is overall lower than the TTR of unpatched generations, showing that our “backwards” patching likely had some effect in decreasing the complexity of output.
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-50da332c-7fff-d65b-8d8e-75e7a3b55f75">
 Layer Patched | TTR | MTLD  
@@ -392,7 +392,7 @@ Layer Patched | TTR | MTLD
 
 <img width="680" alt="image" src="https://github.com/user-attachments/assets/0209dfc4-7180-424a-9daf-ada8f78d0aae" />
 
-Again, counterintuitively, when we patched activations from prompts labeled [Adult] by adding the Adult-to-Baby vector, we actually observed an _increase_ in complexity, whereas we would expect a decrease: TTR was quite high across the board, while MTLD varied a bit more. We are not exactly sure why this phenomenon occurred, but we hypothesize that modifying the MLP Outputs causes interference with the residual flow component of the GPT2 transformer when the two sources are added and normalized, which may jumble the results or modify them in unpredictable ways. However, future work will need to be done to replicate these results, and to explain the reasoning behind this phenomenon.
+Again, counterintuitively, when we patched activations from prompts labeled [Adult] by adding the Adult-to-Baby vector, we actually observed an _increase_ in complexity, whereas we would expect a decrease: TTR was quite high across the board, while MTLD varied a bit more. We are not exactly sure why this phenomenon occurred, but we hypothesize that modifying the MLP Outputs causes interference with the residual flow component of the GPT2 transformer when the two sources are added and normalized, which may jumble the results or modify them in unpredictable ways. This may also be a simple consequence of a very unlucky random choice of starting prompts. However, future work will need to be done to replicate these results, and to explain the reasoning behind this phenomenon.
 
 
 ## Discussion
