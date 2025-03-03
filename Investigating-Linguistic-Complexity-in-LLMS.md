@@ -241,7 +241,7 @@ When we do the opposite—patching adult activations with baby activations—we 
 
 ### Patching Residual Stream (BABY -> ADULT)
 
-The results for Baby-to-Adult patching on the residual stream outputs are shown below. Each row denotes the layer being patched. The first column denotes TTR (Type-Token Ratio), and the second column denotes MTLD (Measure of Textual Lexical Diversity). The chart shows our unpatched baseline, compared to our patched experimental results.
+The results for Baby-to-Adult patching on the residual stream outputs are shown below. Each row shows lexical richness measures of a 50-token generation after the shown layer is patched. The first column denotes TTR (Type-Token Ratio), and the second column denotes MTLD (Measure of Textual Lexical Diversity). The chart also shows our unpatched baseline, compared to our patched experimental results.
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-bbc80305-7fff-58c3-a8c1-4091df3e6580">
 Layer Patched | TTR | MTLD
