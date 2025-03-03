@@ -128,7 +128,7 @@ To patch, we randomly choose 30 [Baby] prompts from our dataset, which we run fo
 
 # Results
 
-**Experiment 1:**
+## **Experiment 1:**
 
 As we explained earlier, we both patch a [BABY] forward pass with adult activations and patch and vice versa. We conduct a series of tests based on the methodology explained above. First, we test this on three different topics, selecting two prompts of different lengths for each topic to check whether sentence length affects the results. Then, we select two prompts of similar length which encode the same meaning but are written with vastly different levels of language and vocabulary.
 
