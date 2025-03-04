@@ -80,8 +80,8 @@ The fixed CI with α=β=γ=0.3 serves as the baseline, compared to neural model 
 
 | **Model**                   | **Best Val Loss** | **Epochs** | **Train Loss** | **Notes**                     |
 |-----------------------------|-------------------|------------|----------------|-------------------------------|
-| CompositeRegressor          | 0.7204            | 11         | 0.6921         | Stabilized early             |
 | SimpleCreativityPredictor   | 0.7894            | 11         | 0.7543         | Higher variance              |
+| CompositeRegressor          | 0.7204            | 11         | 0.6921         | Stabilized early             |
 | TransformerCreativityAggregator | 0.7144        | 14         | 0.6809         | Best performer               |
 | TextBasedCreativityPredictor| 0.8291            | 20         | 0.8012         | Slower convergence           |
 
