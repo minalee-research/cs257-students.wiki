@@ -37,5 +37,10 @@ The tf-idf model and the Labeled Latent Dirichlet Allocation (L-LDA) model will 
 | L-LDA | 0.508 | 0.545 | 0.526 |
 | BERTopic | 0.694 | 0.682 | 0.688 |
 
-## Remaining Tasks
+
+
+## Conclusion
+
+
+## Future Work
 In the remaining few weeks, I intend to further investigate the differences between the motifs identified by the models and those identified by humans in the ATU index.  This will likely include visualizations related to cluster similarity, and additional literature related to differences in human topic identification and machine topic identification.  I also hope to gain a better understanding of how motifs from different cultures are represented in the model.  For example, I intend to look into whether cultural aspects of a tale, including region-specific names or other proper nouns, affect the ways in which the model identifies motifs (i.e. assigning tales with German names to motifs more common in German folklore).  It would also be interesting to investigate if the model performs better on motifs from certain cultures.
