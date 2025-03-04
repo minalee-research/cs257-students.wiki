@@ -421,7 +421,11 @@ Finally, we observed that while our results are relatively consistent for the GP
 
 **Future directions:**
 
-There are many 
+Together, Experiment 1 and Experiment 2 give us both a fine and coarse-grained view of how LLMs like GPT-2 encode complexity in language. We hope that our dual approach allowed us to identify significant patterns in layer representation.
+
+To improve our project, and for future study we believe we can do the following:
+1. Firstly, we think that extrapolating these techniques to larger models like GPT-2 large or potentially Qwen or even Llama 3.1 by Meta would be insightful. Perhaps more complex models encode these representations differently or more clearly. Currently, we were not able to do that due to compute limitations.
+2. 
 
 (The content is based on Stanford CS224N’s Custom Final Project.)
 
