@@ -425,7 +425,8 @@ Together, Experiment 1 and Experiment 2 give us both a fine and coarse-grained v
 
 To improve our project, and for future study we believe we can do the following:
 1. Firstly, we think that extrapolating these techniques to larger models like GPT-2 large or potentially Qwen or even Llama 3.1 by Meta would be insightful. Perhaps more complex models encode these representations differently or more clearly. Currently, we were not able to do that due to compute limitations.
-2. 
+2. For the fine-grained experiment (Experiment 1), we would like to develop a more robust complexity metric for the results of activation patching. Decoding entire sentence generations after patching individual activations remains a challenging open problem; however, we feel that it would make our experimentation more robust and concrete.
+3. For the coarse-grained experiment (Experiment 2), we would like to perform further investigation into the results from patching the MLP Output, as it seems to give us unintuitive results: we would like to examine exactly why we achieved the results we did. Further, we would also like to experiment with different decoding methods, and see if that affects our results at all.
 
 (The content is based on Stanford CS224N’s Custom Final Project.)
 
