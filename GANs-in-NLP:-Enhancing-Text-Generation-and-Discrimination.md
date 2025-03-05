@@ -114,24 +114,7 @@ A silhouette score of 0.3 weak clustering, but interpreted alongside the graph, 
      + Average lexical richness: 0.9245. This comes very close to the human rows’ average score of 0.9880, indicating that our generator retains good vocabulary diversity.<br />
      + Average discrimination rate: 1. We attribute the discriminator’s 100% success rate to the fact that the TripAdvisor dataset’s human rows contain too many grammar errors, so it’s too easy for the discriminator to identify anything grammatically correct as AI-generated. We explored training the discriminator and GAN on other datasets with grammatically correct human and AI sentences such as paraAMR [https://github.com/amazon-science/ParaAMR] which contains rows of human text and AI paraphrasing, but we could only train that discriminator to get a 0.69 evaluation loss.<br />
 Codebook loss function distributions:
-`    "0": [​`
-        `0.0,​`
-        `80.0,​`
-        `225.0,​`
-        `259.2,​`
-        `120.0,​`
-        `405.0,​`
-        `150.0,​`
-        `270.0,​`
-        `120.0,​`
-        `64.0,​`
-        `3844.3359375,​`
-        `162.0,​`
-        `911.25,​`
-        `1000000.0,​`
-        `100.0,​`
-        `150.0​`
-         `]`
+`    "0": [0.0,​80.0,​225.0,​259.2,120.0,​405.0,​150.0,​270.0,​120.0,64.0,3844.3359375,​162.0,​911.25,1000000.0,100.0,150.0​]`
 <br /> We examined the codebook's learned distributions to see that the GAN training helped the codebook learn meaningful pairings between clusters. For example the above distribution for cluster/sentence structure 0 shows that it pairs strongest with sentence structure 13.
   * We have a completed generator (quantizer + generator) trained with the GAN. The quantizer takes in a sentence s, quantizes it, and samples the codebook’s probability distribution for a corresponding sentence structure to paraphrase s with. The generator generates a new sentence based on that sentence structure, and returns its information loss score compared to s and the discriminator’s result. Below is an example:
 We feed this sentence into the quantizer: “Hospitals have systems of clinics around the Midwest.”
