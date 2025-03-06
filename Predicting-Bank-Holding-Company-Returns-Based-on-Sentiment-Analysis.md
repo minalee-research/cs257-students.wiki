@@ -146,8 +146,9 @@ Ultimately, I implemented an ARMA(2,0,1) model with the following ACFs:
 
 Both ACFs resemble random noise, with a slight autocorrelation observed at lag 11. The resulting coefficients are shown below:
 <p align="center">
-<img width="1200" alt="Screenshot 2025-02-25 at 1 19 07 AM" src="https://github.com/user-attachments/assets/19f58530-4be1-4cd4-b187-872885259e94" />
+<img width="1185" alt="Screenshot 2025-03-05 at 10 10 47 PM" src="https://github.com/user-attachments/assets/10cdfd98-b36d-4d73-b0f6-7f0dcd18b462" />
 </p>
+
 
 While these results are preliminary, the significantly higher log-likelihood and the lower sum of squared residuals suggest that sentence-level semantics serve as a stronger predictor in predictive models. However, both models indicate a lack of statistical significance for these sentiment values. While I believe these values hold meaningful predictive power (as discussed below), the current models may not be effectively capturing the full extent of their influence. It is important to note, one key critique I had of the previous paper was the authors' lack of a proper training/testing split, as they focused solely on coefficient significance. I intend to avoid this issue; however, before implementing larger training/testing splits, I plan to further explore whether a better-fitting model can be identified for this dataset. This current model serves as an initial indicator of the value of these sentiment scoring methods in predictive models.
 
