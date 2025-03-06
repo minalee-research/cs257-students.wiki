@@ -72,6 +72,7 @@ X_t = c + \phi_1 X_{t-1} + \phi_2 X_{t-2} + \theta_1 \epsilon_{t-1} + \epsilon_t
 $$
 
 where:
+- $y_t$ = Company return at time t
 - $X_t$ = Matrix of {MD&A Net Sentiment at time $t$, MD&A Negative Sentiment at time $t$, Risk Negative Sentiment Score at time $t$, Risk Net Sentiment Score at time $t$, Disclosures About Market Risk Negative Sentiment Score at time $t$, Disclosures About Market Risk Net Sentiment Score at time $t$}.
 - $R_{t-1}, R_{t-2}$ = Lagged returns
 - $\epsilon_t$ = Error term
