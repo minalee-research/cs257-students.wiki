@@ -1,4 +1,4 @@
-#Application
+#Application #Method #Analysis
 
 Cayde Bruce
 
@@ -52,6 +52,7 @@ This project applies sentiment analysis and LLMs to quantify emotional tone diff
 #### Baselines
 * Standard sentiment analysis models (VADER, SentiWordNet) as baselines for lexicon-based methods.
 * Unsupervised embeddings (word2vec) to track semantic drift in theological terms.
+* Results from "Sermon on the mount sentiment analysis" Paper.
 
 #### Novelty
 While sentiment analysis has been applied to the Bible in previous studies, I want to focus on the general semantic drift of certain theologically relevant words to see if there is any sort of trend in sentiment over time.
