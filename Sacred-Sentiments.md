@@ -24,15 +24,14 @@ Early results suggest that modern translations tend to soften negative sentiment
 * Data procurement: I gathered a great dataset from kaggle with 6 different translation of the Bible that are all covered under free use.
 * Sentiment Exploration with Lexicon Based Methods: I have successfully utilize multiple lexicon based methods to explore the dataset and show general trends throughout the years on the sentiment of various parts of the bible. I focused on three distinct lists of books within each translation—Old Testament, New Testament, and theologically relevant books excluding the gospels ("Genesis", "Psalms", "Isaiah", "John", "Romans", "Revelation") as these make up the majority of theologically relevant teachings throughout various faiths that rely on the Bible.
 * Sentiment Analysis with Pre-Trained Models: Using pretrained word2vec embeddings, I waas able to track the semantic drift of a few key biblical terms across the years of translation. Interestingly, the 'path' that the words take seems to be nearly identical regardless of the word in question. This is expected because all translations share a common theological and linguistic structure, meaning that word relationships are adjusted in a globally consistent manner rather than in isolated shifts. Since t-SNE preserves local structures, it captures this uniform transformation, reinforcing that translations maintain a cohesive semantic framework rather than diverging unpredictably. It shows a consistent translation methodology which, while unsurprising, I find extremely interesting.
-* Few-Shot sentiment Analysis: The differences between zero-shot and few-shot learning became increasingly clear. Initially, it seemed that zero-shot classification might be sufficient for sentiment analysis, but as more ambiguous verses were tested, its limitations—such as incomplete responses and misinterpretations—became evident. With the introduction of few-shot examples, the model's accuracy and consistency improved significantly, demonstrating the value of providing context when analyzing nuanced religious texts.
-
-* Predicting translation based on a single verse: I have trained a model to predict the translation that a single verse comes from. Currently, it has an accuracy of 66%. While this is low, it is not totally unsurprising. Many verses are identical or nearly identical across translations. This would leads to many false positives and false negatives.
+* Few-Shot sentiment Analysis: The differences between zero-shot and few-shot learning became increasingly clear. Initially, it seemed that zero-shot classification might be sufficient for sentiment analysis, but as more ambiguous verses were tested, its limitations—such as incomplete responses and misinterpretations—became evident. With the introduction of few-shot examples, the model's accuracy and consistency improved significantly. This led to a full analysis of the sentiment of the key theological books.
+* Translation Classification: To gain additional insights, I developed an LSTM classifier to distinguish between different Bible translations. Through experimentation, I discovered that t_kjv accounted for the majority of classification errors, primarily being misclassified as t_wbt or t_asv. Removing t_kjv improved the classifier’s performance by 17%, revealing an unexpected but intriguing insight: these three translations follow strikingly similar linguistic patterns. Further refinement (removing t_wbt) led to another 9% improvement, reinforcing the idea that these translations have undergone minimal change over time. While this wasn’t my original goal, it’s fascinating that these experiments still uncovered strong linguistic patterns across translations.
 
 # Approach
 This project applies sentiment analysis and LLMs to quantify emotional tone differences across Bible translations. I use lexicon-based models, fine-tuned transformer models, and foundation LLMs to analyze sentiment polarity (positive, negative, neutral) and emotional intensity. The approach consists of the following steps:
 
 #### Data Collection & Preprocessing
-* I compile multiple Bible translations from Project Gutenberg, Open Bible APIs, and other sources.
+* I compile multiple Bible translations from Project Gutenberg and a Kaggle data set: https://www.kaggle.com/datasets/oswinrh/bible.
 * Verses are aligned across translations to ensure direct comparisons.
 * The text is tokenized, lemmatized, and preprocessed to remove punctuation and special characters (replacing archaic language in some cases).
 
@@ -55,7 +54,7 @@ This project applies sentiment analysis and LLMs to quantify emotional tone diff
 * Results from "Sermon on the mount sentiment analysis" Paper.
 
 #### Novelty
-While sentiment analysis has been applied to the Bible in previous studies, I want to focus on the general semantic drift of certain theologically relevant words to see if there is any sort of trend in sentiment over time.
+While sentiment analysis has been applied to the Bible in previous studies (specifically the sermon on the mount passages), I want to focus on the general semantic drift of certain theologically relevant words to see if there is any sort of trend in sentiment over time.
 
 # Experiments
 
@@ -328,7 +327,7 @@ Verse:
 Verse: 
 **"Consider it pure joy, my brothers and sisters, whenever you face trials of many kinds."**  
 - **Zero-Shot Prediction:** `James 1:2 Neutral`  
-- **Few-Shot Prediction:** `Positive`  
+- **Few-Shot Prediction:** `Positive`
 
 #### Insights
 
@@ -338,6 +337,13 @@ Ambiguous verses were particularly challenging, with some classifications varyin
 
 Ultimately, few-shot learning proved far more reliable, particularly for complex or nuanced religious texts. The additional context helped the model avoid misinterpretations and focus on classification rather than text completion. While zero-shot learning still worked for clearer statements, it often stumbled on verses that required deeper contextual understanding. A logical next step would be testing across different Bible translations or even fine-tuning a model specifically for religious texts to see if accuracy can be further improved.
 
+#### Semantic analysis using Few-Shot
+
+Due to time/compute constraints, I limited the analysis to 200 random verses per book (keeping the indices the same across translations)​, calculating their mean, then plotting again on the X-axis by year. Here are the results:
+
+![image](https://github.com/user-attachments/assets/43183202-36dd-41bf-b067-f6d90bf270e4)
+
+Although t_ylt seems to be more negative that the other older translations, the overall trend is still positive. This aligns with the rest of the results so far. 
 
 ### Predictive Model Experiment: Part 1
 I wanted to see if it was possible to predict which translation a particular verse was from by using a trained neural network. Due to the similarity in semantics between versions. However, I think this is still worth pursuing.
@@ -402,7 +408,7 @@ Example: Each translation has around 6,220 examples, meaning we have a balanced 
 
 
 ### Predictive Model Experiment: Part 2
-Taking what I had learned from part 1, I wanted to see how high the accuracy could get between different Bible translations. Thinking that there might have been problems I was unaware of with keras, I went ahead and defined an LSTMClassifier that was similar to the ones we saw in the homework. I also thought about they way I was handling the data. Since the Bible is made up of many small verses, the odds of some verses being identical or nearly identical is pretty high. This would result in the model simply guessing between translations when there would be multiple correct answers. To mitigate this, I added two steps to preprocessing.
+Taking what I had learned from part 1, I wanted to see how high the accuracy could get between different Bible translations. Thinking that there might have been problems I was unaware of with keras, I went ahead and defined an LSTMClassifier that was similar to the ones we saw in the homework. I also thought about they way I was handling the data. Since the Bible is made up of many small verses, the odds of some verses being identical or nearly identical is pretty high. This would result in the model simply guessing between translations when there would be multiple correct answers. To mitigate this, I added two steps to preprocessing. I also decided to focus on confusion matrices in order to better understand where the model might be making mistakes.
 * 1. Remove perfect duplicates of verses if they are shared between two or more translations.
 * 2. Created a function that takes an $n$ and if the number of words in a verse is $< n$ I append the next verse to the previous until the verse is $> n$ words long.
 
@@ -420,11 +426,11 @@ For the next 3 experiements I used an LSTM with the following hyperparameters:
 | `enforce_sorted`| Whether sequences need to be sorted by length         | `False`              |
 
 
-#### 5 training epochs no extra data cleanup:
+#### 5 training epochs - no extra data cleanup:
 
 ![image](https://github.com/user-attachments/assets/e657cb39-764f-40df-9991-a2ddb22fe148)
 
-#### 10 epochs generous cleanup:
+#### 10 epochs - removing duplicate verses - merging verses if number of tokens $> 20$:
 
 ![image](https://github.com/user-attachments/assets/c20b2e94-6ce4-43b2-9a0f-fbb77c447af4)
 
@@ -432,7 +438,7 @@ Test loss: 0.8480, Test accuracy: 0.6438
 
 After analyzing the results, I noticed a clear pattern: the t_kjv translation was causing significant issues for the classifier, accounting for most of the errors. The model frequently misclassified t_kjv as either t_wbt or t_asv nearly two-thirds of the time. Given this, I decided to remove t_kjv from the experiment to better evaluate the classifier's performance under optimized conditions. This decision was made to push the model's capabilities and observe its potential without the confounding factor of t_kjv.
 
-#### Removing KJV with 10 epochs:
+#### Removing KJV with 10 epochs - removing duplicate verses - merging verses if number of tokens $> 20$:
 
 ![image](https://github.com/user-attachments/assets/d56cf7af-e88e-455c-9e7b-f7e8798bbe81)
 
@@ -440,10 +446,32 @@ Test loss: 0.8480, Test accuracy: 0.8194
 
 This led to an impressive 17% improvement! As shown in the confusion matrix, t_wbt was responsible for the next largest set of errors, primarily due to misclassification as t_asv. To maintain a consistent methodology, I proceeded with the next experiment by removing t_wbt as well.
 
-#### Removing KJV and WBT with 10 epochs:
+#### Removing KJV and WBT with 10 epochs - removing duplicate verses - merging verses if number of tokens $> 20$:
 
 ![image](https://github.com/user-attachments/assets/d34b1a59-e07d-457c-8cb3-9038e9efcd2f)
 
 Test loss: 0.5215, Test accuracy: 0.9002
 
 Another 9% improvement! What’s particularly interesting is that, across this entire analysis, t_kjv, t_wbt, and t_asv consistently follow similar trends, regardless of the method used. This, combined with the classifier experiment, suggests that these translations are the most similar to each other and have undergone the least change over the centuries. And while this wasn’t my original goal, it’s fascinating that these experiments still revealed such strong patterns in the data.
+
+# Final Takeaways
+
+This project set out to quantify sentiment differences across Bible translations but ended up uncovering deeper patterns in linguistic consistency and semantic drift.  
+
+1. Sentiment Trends Reflect Linguistic and Cultural Shifts:
+Modern translations tend to soften emotionally intense language, showing a shift toward more positive sentiment. This suggests that translation choices reflect broader cultural and theological trends while maintaining core messages.  
+
+2. Semantic Drift is Structured, Not Random:
+Key theological terms shift in meaning across translations, but they do so in a systematic way. Instead of independent changes, translations maintain a globally consistent structure, reinforcing linguistic continuity even as language evolves.  
+
+3. Few-Shot Learning Improves Sentiment Classification:
+Zero-shot sentiment classification struggled with theological nuance, often producing incomplete or ambiguous results. Few-shot learning significantly improved accuracy, suggesting that structured guidance is crucial for NLP models in religious contexts.  
+
+4. Some Translations Are Nearly Indistinguishable:
+The LSTM classifier revealed that **t_kjv, t_wbt, and t_asv** followed strikingly similar trends, making them difficult to differentiate. Removing them improved classification accuracy by **17%** and then **9%**, suggesting minimal linguistic change over time.  
+
+5. NLP Faces Challenges in Religious Texts:
+While sentiment analysis and classification models are powerful, they struggle with theological nuance. Some translations are more semantically similar than expected, highlighting the difficulty of defining linguistic "difference" in sacred texts.  
+
+Conclusion:
+While not the original goal, this study revealed strong patterns in translation stability and linguistic evolution. The findings suggest that even sacred texts, often seen as unchanging, subtly adapt over time. Future work could explore fine-tuning models for religious texts, analyzing additional translations, or expanding to multilingual comparisons.
