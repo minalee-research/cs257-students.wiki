@@ -15,14 +15,13 @@ In our project, helpfulness is defined by whether users accept or reject AI-gene
 
 # What this project is about
 
-In this project, we aim to measure the “helpfulness” of AI-generated text in collaborative writing scenarios, focusing on both fiction and nonfiction writing. As AI language models like GPT-3 and GPT-4 become increasingly integrated into writing tools, it is crucial to evaluate how helpful their suggestions are to human writers. However, assessing helpfulness is challenging because it is a subjective and multifaceted concept that varies depending on the context. For example, in nonfiction writing, factual accuracy is critical, while in creative writing, coherence, creativity, and stylistic fit are more important.
+In this project, we aim to measure the “helpfulness” of AI-generated text in collaborative writing scenarios, focusing on both fiction and nonfiction writing. As AI language models like GPT-3 and GPT-4 become increasingly integrated into writing tools, it is crucial to evaluate how helpful their suggestions are to human writers. However, assessing helpfulness is challenging because it is a subjective and multifaceted concept that varies depending on the context. For example, in creative writing, coherence, creativity, and stylistic fit are more important factors when considering helpfulness.
 
 
 Our goal is to develop automatic, scalable metrics for evaluating helpfulness that align with human judgements. Current methods rely heavily on human annotations, which are time-consuming and difficult to scale. By designing metrics that capture key linguistic features of helpfulness, we aim to reduce that reliance on human evaluators and make AI writing assistants more practical for real-world applications. Automating the evaluation of helpfulness will help to improve the accuracy and consistency of AI-generated suggestions.
 
 
 The task involves measuring the helpfulness of AI-generated suggestions in both fiction and nonfiction writing. We will assess key aspects of helpfulness, such as:
-* Factuality: Ensuring the suggestion is factually accurate (_This is tentative as the code for FACTSCORE is broken_)
 * Coherence: Measuring how well the suggestion fits within the broader context (Using a sentence embedding model and cosine similarity)
 * Creativity: Evaluating the originality of the suggestion (Using metrics such as Exact-Match Analysis and Syntactical Complexity)
 * Stylistic fit: Assessing whether the suggestion aligns with the tone and style of the existing text (Using Tone Analysis, JSD, and POS Analysis)
@@ -40,7 +39,7 @@ Our methodology involves extracting linguistic features (e.g., lexical cohesion,
 ## Approach
 
 Main approach: 
-- Our approach focuses on creating metrics for the four key aspects of helpfulness (factuality, coherence, creativity, and stylistic fit) and creating some sort of weighted average that will be our overall helpfulness score. We use the CoAuthor dataset as it captures the interactions between human writers and GPT-3 AI-generated suggestions to see what kind of suggestions are deemed “more helpful”.
+- Our approach focuses on creating metrics for the four key aspects of helpfulness (coherence, creativity, and stylistic fit) and creating some sort of weighted average that will be our overall helpfulness score. We use the CoAuthor dataset as it captures the interactions between human writers and GPT-3 AI-generated suggestions to see what kind of suggestions are deemed “more helpful”.
 
 Baselines: 
 - We will compare our scores of helpfulness to the human judgements in the CoAuthor dataset by assessing whether the helpfulness score aligns with suggestions that were accepted. 
@@ -208,9 +207,7 @@ The primary objective of this experiment is to assess whether AI-generated text 
 
 ## Remaining tasks
 
-Over the next two weeks, our goal is to integrate the various metrics we have analyzed (creativity, coherence, stylistic fit, and factuality) into a single, overarching measure of helpfulness. This will provide a more holistic evaluation of AI-generated suggestions.
-
-Since the FactScore repository is currently broken due to `pysqlite` issues, we have temporarily excluded it from our experiments. Once the necessary fixes are complete, we expect to incorporate FactScore as a key component of our factuality baseline, closing the gap for nonfiction or fact-heavy uses.
+Over the next two weeks, our goal is to integrate the various metrics we have analyzed (creativity, coherence, and stylistic fit) into a single, overarching measure of helpfulness. This will provide a more holistic evaluation of AI-generated suggestions.
 
 We plan to develop a weighted sum model that combines these metrics by determining the relative importance of each based on user interactions. Specifically, we will analyze whether users accept or reject AI-generated suggestions, using this behavior as a proxy for helpfulness. This approach will help identify which aspects of helpfulness most influence user decision-making.
 
