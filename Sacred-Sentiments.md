@@ -350,7 +350,9 @@ Although t_ylt seems to be more negative that the other older translations, the 
 ### Predictive Model Experiment: Part 1
 I wanted to see if it was possible to predict which translation a particular verse was from by using a trained neural network. Due to the similarity in semantics between versions. However, I think this is still worth pursuing.
 
-I chose to use tensorflow's keras for creating a model to classify Bible verses by translation due to it's ease of use and performance on CPUs (I didn't want to pay for Google Colab compute credits). It provides built-in tools for text tokenization, word embeddings, and deep learning architectures, making it well-suited for text classification.
+I chose to use tensorflow's keras for creating a model to classify Bible verses by translation due to it's ease of use and performance on CPUs (I didn't want to pay for Google Colab compute credits). It provides built-in tools for text tokenization, word embeddings, and deep learning architectures, making it well-suited for text classification. Here is a table of the hyperparameters:
+
+<img width="733" alt="Screenshot 2025-03-07 at 4 56 42 PM" src="https://github.com/user-attachments/assets/aba8d2fb-ba59-455c-9389-26aa23fc11ea" />
 
 ### Results
 <img width="471" alt="Screenshot 2025-02-24 at 1 17 09 PM" src="https://github.com/user-attachments/assets/1a9ae935-c040-4e33-a768-4c066e039678" />
