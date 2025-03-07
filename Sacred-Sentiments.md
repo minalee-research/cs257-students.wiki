@@ -338,7 +338,7 @@ Ambiguous verses were particularly challenging, with some classifications varyin
 Ultimately, few-shot learning proved far more reliable, particularly for complex or nuanced religious texts. The additional context helped the model avoid misinterpretations and focus on classification rather than text completion. While zero-shot learning still worked for clearer statements, it often stumbled on verses that required deeper contextual understanding. A logical next step would be testing across different Bible translations or even fine-tuning a model specifically for religious texts to see if accuracy can be further improved.
 
 
-### Predictive Model Experiment
+### Predictive Model Experiment: Part 1
 I wanted to see if it was possible to predict which translation a particular verse was from by using a trained neural network. Due to the similarity in semantics between versions. However, I think this is still worth pursuing.
 
 I chose to use tensorflow's keras for creating a model to classify Bible verses by translation due to it's ease of use and performance on CPUs (I didn't want to pay for Google Colab compute credits). It provides built-in tools for text tokenization, word embeddings, and deep learning architectures, making it well-suited for text classification.
@@ -391,8 +391,6 @@ Example: Each translation has around 6,220 examples, meaning we have a balanced 
 | **t_bbe**  | 0.94 | 0.95 | 0.95 | 6221 |
 | **t_kjv**  | 0.44 | 0.46 | 0.45 | 6221 |
 
-#### Confusion Matrix
-![image](https://github.com/user-attachments/assets/223b6aab-bd47-42f5-8b09-1f8f3034ceb8)
 
 
 #### Takeaways
@@ -401,6 +399,50 @@ Example: Each translation has around 6,220 examples, meaning we have a balanced 
 - t_kjv (King James Version) and t_asv (American Standard Version) perform the worst, with low precision, recall, and F1-scores (~0.45-0.46). This suggests the model struggles to distinguish these translations.
 - Overall Accuracy is 66%, meaning the model classifies about two-thirds of verses correctly. Again, underwhelming, but not totally surprising. This failure to correctly distinguish Bible verses from certain translations could be seen as evidence that they are good at keeping with the original meaning of the text and resisting semantic drift.
 
-# Remaining tasks
-* A more systematic way to do zero-shot and few-shot analysis.
-* Testing out different hyper-parameters to create a better translation classifier.
+
+### Predictive Model Experiment: Part 2
+Taking what I had learned from part 1, I wanted to see how high the accuracy could get between different Bible translations. Thinking that there might have been problems I was unaware of with keras, I went ahead and defined an LSTMClassifier that was similar to the ones we saw in the homework. I also thought about they way I was handling the data. Since the Bible is made up of many small verses, the odds of some verses being identical or nearly identical is pretty high. This would result in the model simply guessing between translations when there would be multiple correct answers. To mitigate this, I added two steps to preprocessing.
+* 1. Remove perfect duplicates of verses if they are shared between two or more translations.
+* 2. Created a function that takes an $n$ and if the number of words in a verse is $< n$ I append the next verse to the previous until the verse is $> n$ words long.
+
+For the next 3 experiements I used an LSTM with the following hyperparameters:
+
+| Hyperparameter  | Description                                           | Value                |
+|-----------------|-------------------------------------------------------|----------------------|
+| `vocab_size`    | Size of the vocabulary (number of unique tokens)      | 55163                |
+| `num_classes`   | Number of output classes (books)                      | 6                    |
+| `padding_idx`   | Index used for padding in the embedding layer         | `0`                  |
+| `input_size`    | Dimensionality of input features to LSTM              | 128                  |
+| `hidden_size`   | Number of features in the hidden state of LSTM        | 256                  |
+| `num_layers`    | Number of LSTM layers                                 | `1` (default)        |
+| `batch_first`   | Whether batch is the first dimension in input tensor  | `True`               |
+| `enforce_sorted`| Whether sequences need to be sorted by length         | `False`              |
+
+
+#### 5 training epochs no extra data cleanup:
+
+![image](https://github.com/user-attachments/assets/e657cb39-764f-40df-9991-a2ddb22fe148)
+
+#### 10 epochs generous cleanup:
+
+![image](https://github.com/user-attachments/assets/c20b2e94-6ce4-43b2-9a0f-fbb77c447af4)
+
+Test loss: 0.8480, Test accuracy: 0.6438
+
+After analyzing the results, I noticed a clear pattern: the t_kjv translation was causing significant issues for the classifier, accounting for most of the errors. The model frequently misclassified t_kjv as either t_wbt or t_asv nearly two-thirds of the time. Given this, I decided to remove t_kjv from the experiment to better evaluate the classifier's performance under optimized conditions. This decision was made to push the model's capabilities and observe its potential without the confounding factor of t_kjv.
+
+#### Removing KJV with 10 epochs:
+
+![image](https://github.com/user-attachments/assets/d56cf7af-e88e-455c-9e7b-f7e8798bbe81)
+
+Test loss: 0.8480, Test accuracy: 0.8194
+
+This led to an impressive 17% improvement! As shown in the confusion matrix, t_wbt was responsible for the next largest set of errors, primarily due to misclassification as t_asv. To maintain a consistent methodology, I proceeded with the next experiment by removing t_wbt as well.
+
+#### Removing KJV and WBT with 10 epochs:
+
+![image](https://github.com/user-attachments/assets/d34b1a59-e07d-457c-8cb3-9038e9efcd2f)
+
+Test loss: 0.5215, Test accuracy: 0.9002
+
+Another 9% improvement! What’s particularly interesting is that, across this entire analysis, t_kjv, t_wbt, and t_asv consistently follow similar trends, regardless of the method used. This, combined with the classifier experiment, suggests that these translations are the most similar to each other and have undergone the least change over the centuries. And while this wasn’t my original goal, it’s fascinating that these experiments still revealed such strong patterns in the data.
