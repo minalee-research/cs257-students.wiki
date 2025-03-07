@@ -176,7 +176,7 @@ The primary objective of this experiment is to assess whether AI-generated text 
 ##### **Tone Similarity (Distribution Analysis)**  
 - The distribution of JSD scores between human and AI-generated text is plotted separately for accepted and rejected AI suggestions.  
 - Both distributions appear uniform, indicating a lack of normality in the data.
-<img width="300" alt="Screenshot 2025-02-25 at 1 03 15 PM" src="https://github.com/user-attachments/assets/c39c8f21-e928-401d-b9dc-db93abed6b1a" />
+<img width="600" alt="Screenshot 2025-02-25 at 1 03 15 PM" src="https://github.com/user-attachments/assets/c39c8f21-e928-401d-b9dc-db93abed6b1a" />
 
 
 ##### **POS Similarity (Distribution Analysis)**  
