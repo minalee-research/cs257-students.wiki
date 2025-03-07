@@ -354,7 +354,7 @@ I chose to use tensorflow's keras for creating a model to classify Bible verses 
 
 <img width="733" alt="Screenshot 2025-03-07 at 4 56 42 PM" src="https://github.com/user-attachments/assets/aba8d2fb-ba59-455c-9389-26aa23fc11ea" />
 
-### Results
+### Results of best performer (simplest model)
 <img width="471" alt="Screenshot 2025-02-24 at 1 17 09 PM" src="https://github.com/user-attachments/assets/1a9ae935-c040-4e33-a768-4c066e039678" />
 
 Consistent with the lexicon based analysis, t_bbe (Bible in Basic English) is the easiest to predict and t_kjv (King James Version) is the hardest for the model to predict. Due to the archaic language in the t_kjv, I would have anticipated the accuracy to be a lot higher. I think this warrant further exploration.
