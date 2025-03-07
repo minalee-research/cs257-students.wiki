@@ -182,7 +182,7 @@ The primary objective of this experiment is to assess whether AI-generated text 
 ##### **POS Similarity (Distribution Analysis)**  
 - The distribution of POS similarity scores between human and AI-generated text is plotted separately for accepted and rejected AI suggestions.  
 - Both distributions appear left-skewed, indicating that the model is generally good at matching the lexical structure of human writing.
-<img width="300" alt="Screenshot 2025-02-25 at 1 03 49 PM" src="https://github.com/user-attachments/assets/faf6814a-2081-4e66-88d1-3480aa5cc739" />
+<img width="600" alt="Screenshot 2025-02-25 at 1 03 49 PM" src="https://github.com/user-attachments/assets/faf6814a-2081-4e66-88d1-3480aa5cc739" />
 
 
 ##### **Scatter Plot Analysis**  
@@ -190,7 +190,7 @@ The primary objective of this experiment is to assess whether AI-generated text 
 - **Green points** represent accepted AI-generated suggestions, while **red points** represent rejected suggestions.  
 - The distribution suggests that AI-generated text generally aligns well with human lexical structures, regardless of whether the suggestions are accepted.  
 - There is no clear relationship between the two similarity scores.  
-<img width="300" alt="Screenshot 2025-02-25 at 1 04 09 PM" src="https://github.com/user-attachments/assets/64305ca0-591a-4c52-aff5-b6e95c602ee3" />
+<img width="600" alt="Screenshot 2025-02-25 at 1 04 09 PM" src="https://github.com/user-attachments/assets/64305ca0-591a-4c52-aff5-b6e95c602ee3" />
 
 
 #### **T-Test Results**  
