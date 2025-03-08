@@ -1,6 +1,6 @@
 `#helpfulness`, `#ai-generated-text`, `#CoAuthor`
 
-Esther Goldberg, Yuzhou Wang, Sophia North
+Authors: Esther Goldberg, Yuzhou Wang, Sophia North
 
 # Abstract
 
