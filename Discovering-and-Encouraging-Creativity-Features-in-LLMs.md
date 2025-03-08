@@ -106,5 +106,8 @@ For the LLM-based evaluation, we generated the stories based on the prompts usin
 
 
 ## Remaining tasks
+![Graphic_for_final_3](https://github.com/user-attachments/assets/3040ce24-5e25-4096-8c3a-130fc1866f3a)
+
+
 
 In the initial phase of our project, our efforts have been primarily dedicated to building and fine-tuning the models. As we transition into the final stage, our focus will shift towards refining prompts to explore whether we can enhance the creativity of the generated text as measured by our metrics. This process will involve testing multiple prompts, identifying the most effective elements, and combining their strengths to create optimized versions. As we collect more data on the performance of the LLMs with the prompting, we will integrate additional statistical tests to assess the extent to which these prompts affect the creativity scores. Building on these insights, we plan to develop more comprehensive visualizations to effectively communicate our findings.
