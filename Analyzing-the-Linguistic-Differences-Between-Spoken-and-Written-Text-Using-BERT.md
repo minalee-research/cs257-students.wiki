@@ -7,7 +7,7 @@ Mentor: Karen Zhao
 
 ---
 #analysis #task
-# Introduction
+# I. Introduction
 
 Understanding the differences between spoken and written language is a fundamental problem in NLP. Many NLP models are trained primarily on written text but are frequently deployed in spoken-language applications, leading to noticeable discrepancies in fluency and naturalness. This project aims to systematically analyze how the structural, lexical, and syntactic features of spoken language differ from written language. We hope to do this analysis and classification across formality levels and also investigate how formality of spoken and written speech affects our results.
 
@@ -23,7 +23,7 @@ Hence, we will be exploring classifying and analyzing textual data to determine 
 Our further interpretability analysis then aims to identify features of both spoken and written text that allow our classifier to accurately categorize our inputs.
 **perhaps change later **
 
-# Data and Preprocessing
+# II. Data and Preprocessing
 To train and evaluate our model, we used publicly available datasets that include both spoken transcriptions and written text across different formality levels. We chose datasets with differing formality levels because we know that a common assumption is that spoken text is more informal than written text. We wanted to ensure that this wasn't the only distinction we were uncovering, so we found written and spoken sources that ranged from informal to neutral to formal. 
 
 As part of our preprocessing, we will assign categorical tags to each text sample to indicate its formality level. We will also add a second tag for our independent variable indicating whether or not the text is written or spoken. To ensure that our model does not develop biases based on dataset size or formality level, we will sample a roughly equal number of points from each dataset. This will prevent overfitting to larger corpora and ensure balanced representation across different spoken and written sources.
@@ -46,7 +46,7 @@ The combined dataset then went through additional preprocessing. We removed all 
 
 In total, the training dataset consists of 2309 samples, the validation dataset contains 568 samples, and finally, the test dataset contains 260 samples.
 
-# I. Model 1: Baseline Linear Regression Classifier
+# III. Model 1: Baseline Linear Regression Classifier
 
 
 
@@ -54,7 +54,6 @@ In total, the training dataset consists of 2309 samples, the validation dataset 
 We chose to use the baseline model of a linear regression classifier using a simple bag of words embedding model. We predict that text classification can be partially, but not entirely, explained by word usage. Thus, the bag of words model would be a good baseline test for this classification problem.
 
 ### b. Results
-
 
 | **Category**      | **Precision** | **Recall** | **F1-Score** | **Support** |
 |------------------|------------|--------|----------|---------|
@@ -64,11 +63,13 @@ We chose to use the baseline model of a linear regression classifier using a sim
 | **Macro Avg**    | 0.95       | 0.93   | 0.93     | 568     |
 | **Weighted Avg** | 0.94       | 0.93   | 0.93     | 568     |
 
+![4961978d-00f3-4963-9f47-fb256c3c4f0b](https://github.com/user-attachments/assets/816d5414-c2c5-41e4-a99a-81e7013586b8)
+
 ### c. Analysis
+Our baseline regressor achieved a 93% accuracy, supporting our hypothesis that word frequency contributes to the distinction between spoken and written language. However, its 86% recall rate on spoken text indicates a high false positive rate, meaning formal spoken language is often misclassified as written. This aligns with our expectation that formal spoken text shares similarities with written text, making it harder to differentiate.
+The t-SNE visualization of the TF-IDF baseline model further illustrates this challenge. While Logistic Regression captures some patterns, it struggles to clearly separate spoken and written text. Clusters of spoken text appear within written text, suggesting that certain spoken samples have word distributions similar to written text. Although some separation exists, the boundary between spoken and written text remains blurry. While TF-IDF highlights some linguistic differences, it evidently cannot fully capture syntactic and semantic relationships, especially in audio speech transcripts that resemble written language.
 
-Our baseline regressor had a relatively good accuracy, of around 93%. However, we can see from 86% recall rate that it struggles with a high false positive rate on spoken language. This is consistent with our hypothesis, that formal spoken language may be misclassified as written text​. 
-
-# II. Model 2: BERT Embedding Model 
+# IV. Model 2: BERT Embedding Model 
 
 ### a. Embedding & Training
 We then used HuggingFace's pretrained "bert_base_uncased" embedding model to create embeddings for the combined dataset. Then, using Wandb.AI's training interface, we created a BERT embeddings classifier model using the following parameters:
@@ -81,19 +82,20 @@ We then used HuggingFace's pretrained "bert_base_uncased" embedding model to cre
 7. Evaluation Data Size: 568
 8. Epochs: 5
 
-![IMG_7086](https://github.com/user-attachments/assets/ef032767-8e5a-4b16-84d1-f31c3f1fe23b) --> REMOVE
-
 ### c. Model Performance
 
-The resulting training valuation we received was the following:
+The resulting training valuation we received was the following: <br>
+<p align="center">
+   <img src="https://github.com/user-attachments/assets/8372a58b-a081-4553-b585-48bcbb073b81" width="700" align="center">
+</p> 
 
-![unknown](https://github.com/user-attachments/assets/8372a58b-a081-4553-b585-48bcbb073b81)
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/08fcff79-a260-431a-a7a8-f7740739a37f" width="400">
+  <img src="https://github.com/user-attachments/assets/8d6f3141-91b0-438a-bbda-d310eb77a539" width="400">
+</p>
 
-![unknown 2](https://github.com/user-attachments/assets/08fcff79-a260-431a-a7a8-f7740739a37f)
-![evalprecision](https://github.com/user-attachments/assets/8d6f3141-91b0-438a-bbda-d310eb77a539)
 
-
-# II. Model Interpretation
+# V. Model Interpretation
 
 ### a. Example Sentences **TODO**
 **Text:** Divorce, or judicial separation, is governed by the Matrimonial Causes Act and the Subordinate Courts (Maintenance and Separation) Act, but these acts are only applicable to civil, Christian and Hindu marriages.
@@ -102,8 +104,16 @@ The resulting training valuation we received was the following:
 **Text:** Our delegation worked very closely with Mr. Deiss, and we can testify to his exceptional commitment to the United Nations and his immense capacity for work
 **Predicted Class:** spoken
 
+### b. T-SNE Visualizations
+![IMG_7086](https://github.com/user-attachments/assets/ef032767-8e5a-4b16-84d1-f31c3f1fe23b) --> REMOVE
 
-### b. SHAP Interpretation
+### c. Accuracy across Levels of Formality
+<img width="262" alt="Screenshot 2025-03-08 at 4 37 24 PM" src="https://github.com/user-attachments/assets/4c48ef30-a203-4356-9319-929e371511f5" />
+
+**INSERT ANALYSIS HERE** 
+
+### d. SHAP Interpretation
+
 <img width="1109" alt="Screenshot 2025-02-25 at 5 03 46 AM" src="https://github.com/user-attachments/assets/84d06ebf-a4b5-4a00-9fba-ea6e8af44bbf" />
 <img width="1110" alt="Screenshot 2025-02-25 at 5 04 22 AM" src="https://github.com/user-attachments/assets/30a931eb-5f46-4da8-8bba-15536cdf8237" />
 The two images above show extracted SHAP values for two pieces of text. The top example is a written example from the UN documents dataset and the bottom example is a spoken example from the UN Debates dataset. Our model was not trained on this part of the dataset and our model correctly classified each as either spoken or written. SHAP values help us take a look into how the model reached its classification decision by measuring each word in the text's contribution to the model's decision. In the plots above, the blue left pointing graphics show words that had a negative contribution to the classification. Conversely, the pink/red words are words that positively contributed to the classification decision
@@ -129,7 +139,7 @@ While we have listed a few TODO's in the previous sections, here is a consolidat
 
 - Potentially comparing to more baseline/benchmark models as Research Paper #1 in our project proposal did
 
-# III. Conclusion
+# VI. Conclusion
 In this project, we explored linguistic differences between spoken and written text using BERT and a baseline linear regression classifier. Our goal was to accurately distinguish between spoken and written language and then analyze and identify the key features that contribute to this distinction. By leveraging datasets spanning various formality levels and doing extensive and tailored preprocessing to each dataset, we were able to create a diverse dataset of labeled written and spoken texts.
 
 Our baseline bag-of-words model achieved an accuracy of 94%, while the BERT-based classifier achieved 93% accuracy, demonstrating the robustness of both approaches. Since this was a preliminary run of the BERT-based classifier, we believe that with some finetuning of the dataset preprocessing and longer training on the dataset, we can achieve greater accuracy. Our preliminary SHAP analysis provided valuable insights into the model's decision-making process which align with our initial hypotheses and highlight some of the more subtle differences (than formality) between spoken and written language
@@ -139,7 +149,7 @@ Moving forward, we plan to expand our SHAP analysis to the entire dataset, refin
 Our Kaggle website with our project draft:
 https://www.kaggle.com/code/spuli2002/nlpfin
 
-# IV. Addendum
+# VII. Addendum
 What happens when the dataset is not properly preprocessed?
 
 In this section, we will take a look at our first attempt at this BERT classification model, where we did not remove punctuation, stopwords, or other non-alphabetical vlaues from the dataset. We got the following results: 
