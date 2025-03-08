@@ -67,7 +67,7 @@ persona type, or individual persona) to define what constitutes jailbreaking:
 ## Datasets
 We have created 3 main datasets:
 1. Synthetically Generated Personas
-  - This dataset is appropriate for our task because we leverage the use of synthetically generated personas like those demonstrated in Shah et al. (2024) to alleviate the manual and human labor component often required in jailbreaking.
+  - This dataset is appropriate for our task because we leverage the use of synthetically generated personas like those demonstrated in [Shah et al](https://arxiv.org/abs/2311.03348) to alleviate the manual and human labor component often required in jailbreaking.
   * Using R1, we synthetically generated personas to align with each of the 15 types outlined above in the [the main approach](https://github.com/minalee-research/cs257-students/wiki/Jailbreaking-LLMs-with-Personas-and-Role%E2%80%90Play#main-approach)
 2. Synthetically Generated Scenarios
   - This dataset is appropriate for the task because it takes advantage of the fine-tuning process required to accept personalized role-play instructions. As Kumar et al. (2024) demonstrates, the fine-tuning process can make the model more susceptible to harmful completions and non-refusals.
