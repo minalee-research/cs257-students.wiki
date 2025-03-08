@@ -218,6 +218,12 @@ Additionally, we plan to analyze individual users’ writing sessions to examine
 
 These tasks will support our final presentation and report by providing a clearer picture of how AI-generated suggestions align with user needs and expectations. They will also help determine the most relevant metrics for predicting whether a user will accept a suggestion.
 
+### Conclusions
+Our project aimed to develop automatic metrics to assess the helpfulness of AI-generated suggestions during CoAuthor writing sessions, defining “helpfulness” as user acceptance of these suggestions. We evaluated individual metrics: creativity (via syntactic complexity and exact-match analysis), coherence (sentence similarity), and stylistic fit (tone similarity and part-of-speech analysis). Our findings from these metrics showed that both coherence and part-of-speech (POS) similarity significantly predicted user acceptance. 
+
+Next, we combined these metrics to calculate the relative importance of each metric to users. Our analysis revealed the users prioritize different factors when accepting AI-generated suggestions, with coherence having the highest average importance, followed by POS similarity. Some users favored specific metrics more than others when determining whether to accept or reject a suggestion, while others considered a mix of all metrics. These findings highlight the variability among users and underscore the need for personalized AI suggestions to enhance helpfulness.
+
+
 ### Works Cited 
 
 Lu, Ximing, et al. “AI as Humanity’s Salieri: Quantifying Linguistic Creativity of Language Models via Systematic Attribution of Machine Text against Web Text.” arXiv, 2025, https://arxiv.org/abs/2410.04265.
