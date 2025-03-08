@@ -71,7 +71,7 @@ Our baseline regressor had a relatively good accuracy, of around 93%. However, w
 # II. Model 2: BERT Embedding Model 
 
 ### a. Embedding & Training
-We then used Together AI's m2-bert-80M-32k-retrieval pretrained embedding model to create embeddings for the combined dataset. Then, using Wandb.AI's training interface, we created a bert embeddings classifier model using the following parameters:
+We then used HuggingFace's pretrained "bert_base_uncased" embedding model to create embeddings for the combined dataset. Then, using Wandb.AI's training interface, we created a BERT embeddings classifier model using the following parameters:
 1. Learning Rate: 5e-5
 2. Weight Decay: 0.01
 3. Batch Size: 16
@@ -81,7 +81,7 @@ We then used Together AI's m2-bert-80M-32k-retrieval pretrained embedding model 
 7. Evaluation Data Size: 568
 8. Epochs: 5
 
-![IMG_7086](https://github.com/user-attachments/assets/ef032767-8e5a-4b16-84d1-f31c3f1fe23b)
+![IMG_7086](https://github.com/user-attachments/assets/ef032767-8e5a-4b16-84d1-f31c3f1fe23b) --> REMOVE
 
 ### c. Model Performance
 
@@ -95,14 +95,13 @@ The resulting training valuation we received was the following:
 
 # II. Model Interpretation
 
-### a. Example Sentences
+### a. Example Sentences **TODO**
 **Text:** Divorce, or judicial separation, is governed by the Matrimonial Causes Act and the Subordinate Courts (Maintenance and Separation) Act, but these acts are only applicable to civil, Christian and Hindu marriages.
 **Predicted Class:** written
 
 **Text:** Our delegation worked very closely with Mr. Deiss, and we can testify to his exceptional commitment to the United Nations and his immense capacity for work
 **Predicted Class:** spoken
 
-Potential TODO: Continue to tweak our preprocessing/possibly run a comparison of preprocessing out all punctuation and stopwords even for the BERT model. 
 
 ### b. SHAP Interpretation
 <img width="1109" alt="Screenshot 2025-02-25 at 5 03 46 AM" src="https://github.com/user-attachments/assets/84d06ebf-a4b5-4a00-9fba-ea6e8af44bbf" />
@@ -157,4 +156,4 @@ Here are visual representations of these results:
 </p>
 
 
-We can see that accuracy reaches it peak of around 93%, suggesting that these extra punctuation and words were likely irrelevant features that created noise in the model. This led us to redo our classification model with more rigorous preprocessing, which led us to an accuracy of 98%! (add more here?)
+We can see that accuracy reaches it peak of around 93%, suggesting that these extra punctuation and words were likely irrelevant features that created noise in the model. This led us to redo our classification model with more rigorous preprocessing, which led us to an accuracy of 98%! **(add more here?)**
