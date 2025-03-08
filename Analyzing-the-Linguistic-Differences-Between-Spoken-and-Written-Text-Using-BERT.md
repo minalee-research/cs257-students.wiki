@@ -18,12 +18,13 @@ Hence, we will be exploring classifying and analyzing textual data to determine 
 **Examples:** <br>
 **Input text:** Climate change is a significant global issue that has progressively worsened over the years, as evidenced by rising temperatures and extreme weather events. <br>
 **Classification Output:** Written <br>
-**Input Text:** So, climate change is, like, this really big problem, and we’ve seen it getting worse over the years. <br>
+**Input Text:** It's deeply concerning how climate change keeps getting worse every year, with rising temperatures and devastating extreme weather events affecting communities worldwide. <br>
 **Classification Output:** Spoken <br>
 Our further interpretability analysis then aims to identify features of both spoken and written text that allow our classifier to accurately categorize our inputs.
+**perhaps change later **
 
 # Data and Preprocessing
-To train and evaluate our model, we used publicly available datasets that include both spoken transcriptions and written text across different formality levels. We chose datasets with differing formality levels because we know that a common assumption is that spoken text is more informal than written text. We wanted to ensure that this wasn't the only distinction we were uncovering, so we found written AND spoken sources that ranged from informal to formal, with some being labeled as "educational". These educational sources are usually more neutral in tone as their aim is less to convey a certain tone, but more to objectively teach a topic.
+To train and evaluate our model, we used publicly available datasets that include both spoken transcriptions and written text across different formality levels. We chose datasets with differing formality levels because we know that a common assumption is that spoken text is more informal than written text. We wanted to ensure that this wasn't the only distinction we were uncovering, so we found written and spoken sources that ranged from informal to neutral to formal. 
 
 As part of our preprocessing, we will assign categorical tags to each text sample to indicate its formality level. We will also add a second tag for our independent variable indicating whether or not the text is written or spoken. To ensure that our model does not develop biases based on dataset size or formality level, we will sample a roughly equal number of points from each dataset. This will prevent overfitting to larger corpora and ensure balanced representation across different spoken and written sources.
 
@@ -35,34 +36,37 @@ As part of our preprocessing, we will assign categorical tags to each text sampl
 | **Conversational Speech vs. Informal Text** | Switchboard Dialog Corpus (122k utterances)              | SMS + Chat Dataset (5700 chats)                     |
 | **Academic Lectures vs. Educational Writing** | Khan Academy Transcripts (7.73k transcripts)          | Educational Webpages/Textbooks (5.52m entries)     |
 
-To create a balanced dataset, we selected a subset of data from each of these 10 datasets. Specifically, 300 samples are drawn from ds_un_docs, ds_edu, ds_medium, ds_enron, ds_khan_edu, ds_business_meetings,  ds_un_debates, and ds_telephone_convos . Since SMS messages are typically shorter, 400 samples are taken from ds_sms to ensure sufficient text volume. Conversely, only 100 samples are taken from ds_podcast_news because podcast transcripts are generally longer/contain an entire episodes worth of utterances.
+To create a balanced dataset, we selected a subset of data from each of these 10 datasets. Specifically, 300 samples are drawn from ds_un_docs, ds_edu, ds_medium, ds_enron, ds_khan_edu, ds_business_meetings,  ds_un_debates, and ds_telephone_convos . Since SMS messages are typically shorter, 400 samples are taken from ds_sms to ensure sufficient text volume. Conversely, only 100 samples are taken from ds_podcast_news because podcast transcripts are generally longer/contain an entire episodes worth of utterances. Similarly, for our test dataset, we selected 30 samples from each of these categories, and 20 from the podcasts dataset. 
 
 Each dataset underwent preprocessing tailored to its specific content's quirks. For UN documents, only the English text was extracted. In Medium articles, the first and last sentences are removed to avoid author information, links, citations, or summaries. Enron emails are cleaned by removing the "Subject:" line, initial boilerplate text, and formatting symbols such as equals signs that we found showed up in some of the original dataset. In business meeting transcripts, speaker labels are stripped out. Khan Academy transcripts are cleaned by removing timestamps and all-caps speaker names. Overall, we wanted the context to exclude non-semantic formatting giveaways that made it clear that a piece of text was written or spoken.
 
 After preprocessing, the datasets are combined into two main categories (as demonstrated by the table above): written and spoken. Written datasets include UN documents, Medium articles, textbooks, SMS messages, and Enron emails, labeled with the "type" value of "written." Spoken datasets consist of podcasts, UN debates, Khan Academy transcripts, telephone conversations, and business meetings, labeled as "spoken." These two categories are merged into a single dataset called full_dataset, which is shuffled to ensure randomness.
 
-The combined dataset undergoes additional general preprocessing steps which removes empty rows that resulted from preprocessing, eliminating HTML tags, removing filler words (like "umm" and "oh"), converting text to lowercase, stripping out URLs, retaining only basic punctuation, and reducing multiple spaces to a single space. We decided to keep in basic punctuation because it seems as like it has become standard practice to preprocess as little as possible when it comes to training context dependent models. We also thought that formality and written vs. spoken classification may be aided by punctuation patterns or, but we didn't want unique punctuation (that may only show up in a written context) to make classifying an example as written too easy for our model. Similarly, we didn't want some of the most common filler words to be a dead giveaway for spoken text. Essentially, we wanted to see whether or not there were more interesting differences between spoken and written text than punctuation that is only noticeable visually or filler words that are less likely to be typed out. Thus, we kept in punctuation that you could possibly "hear" -- question marks, exclamation marks, parentheses for side comments... etc, and removed filler words like "umm". 
+The combined dataset then went through additional preprocessing. We removed all HTML tags, URLS, punctuation, stopwords, extra spaces, and non-alphabetical values before finally converting all text to lowercase. We decided to conduct a rigorous preprocessing so that our classification model would capture the true essence of the linguistic differences between the two categories rather than picking up on flags that indicate the source dataset. We then added a label category with values "written" and "spoken" to prep our data for classification. Once preprocessing was complete, the final dataset and test dataset were saved in CSV files.
 
-Once preprocessing was complete, the final dataset was saved as a CSV file.
-
-Overall, these preprocessing steps were designed to standardize the text for consistency of volume across datasets, remove noise such as HTML tags and filler words, and prepare the data for baseline and BERT modeling. In total, the combined dataset consists of 2886 samples, organized into written and spoken categories to facilitate effective training and analysis.
+In total, the training dataset consists of 2309 samples, the validation dataset contains 568 samples, and finally, the test dataset contains 260 samples.
 
 # I. Model 1: Baseline Linear Regression Classifier
 
-We first created a baseline linear regression classifier using a simple bag of words embedding model. 
 
-### a. Additional Preprocessing
-For this bag of words model, we conducted additional preprocessing, including removing all punctuation and stopwords using NLTK's stopwords list. We chose to follow more standard preprocessing techniques, like removing stopwords and all punctuation, in the baseline model context to make sure that our baseline model served as a strong comparison benchmark. In our class assignments, it was common practice to only rely on semantic meaning of words rather than features like punctuation. Furthermore, in a bag of words embedding model, embeddings are created by counting the frequency of a word in the context. Because frequency mattered in these embeddings, removing stopwords and decreasing the amount of stopwords in the dataset from around 44% to around 5% was crucial to making sure the classifier didn't focus on stopwords. 
+
+### a. Baseline model
+We chose to use the baseline model of a linear regression classifier using a simple bag of words embedding model. We predict that text classification can be partially, but not entirely, explained by word usage. Thus, the bag of words model would be a good baseline test for this classification problem.
+
 ### b. Results
 
 
 | **Category**      | **Precision** | **Recall** | **F1-Score** | **Support** |
 |------------------|------------|--------|----------|---------|
-| **Spoken**       | 0.98       | 0.87   | 0.92     | 254     |
-| **Written**      | 0.91       | 0.99   | 0.95     | 325     |
-| **Accuracy**     |            |        | 0.94 | 579     |
-| **Macro Avg**    | 0.94       | 0.93   | 0.93     | 579     |
-| **Weighted Avg** | 0.94       | 0.94   | 0.94     | 579     |
+| **Spoken**       | 0.90       | 0.99   | 0.95     | 320     |
+| **Written**      | 0.99       | 0.86   | 0.92     | 248     |
+| **Accuracy**     |            |        | 0.93 | 568     |
+| **Macro Avg**    | 0.95       | 0.93   | 0.93     | 568     |
+| **Weighted Avg** | 0.94       | 0.93   | 0.93     | 568     |
+
+### c. Analysis
+
+Our baseline regressor had a relatively good accuracy, of around 93%. However, we can see from 86% recall rate that it struggles with a high false positive rate on spoken language. This is consistent with our hypothesis, that formal spoken language may be misclassified as written text​. 
 
 # II. Model 2: BERT Embedding Model 
 
@@ -73,9 +77,9 @@ We then used Together AI's m2-bert-80M-32k-retrieval pretrained embedding model 
 3. Batch Size: 16
 4. Embedding Size: 128
 5. Hidden Layer Size: 768
-6. Training Data Size: 400
-7. Evaluation Data Size: 100
-8. Epochs: 3
+6. Training Data Size: 2309
+7. Evaluation Data Size: 568
+8. Epochs: 5
 
 ![IMG_7086](https://github.com/user-attachments/assets/ef032767-8e5a-4b16-84d1-f31c3f1fe23b)
 
@@ -83,14 +87,10 @@ We then used Together AI's m2-bert-80M-32k-retrieval pretrained embedding model 
 
 The resulting training valuation we received was the following:
 
-| **Loss** | **Accuracy** | **Precision** | **F1-Score** |
-|--------|--------|--------|--------|
-| 0.293    | 0.93    | 0.938     | 0.929     |
+![unknown](https://github.com/user-attachments/assets/8372a58b-a081-4553-b585-48bcbb073b81)
 
-Here are visual representations of these results:
-![W B Chart 2_25_2025, 4_16_36 AM](https://github.com/user-attachments/assets/7a9a9caa-f9d0-4280-8d91-cc711e836087)
-![W B Chart 2_25_2025, 4_16_46 AM](https://github.com/user-attachments/assets/bc4488b4-2edc-44e0-ab0e-71214e68b321)
-![W B Chart 2_25_2025, 4_16_54 AM](https://github.com/user-attachments/assets/6875d1d2-0f11-45df-aa0b-e0269dfe98b0)
+![unknown 2](https://github.com/user-attachments/assets/08fcff79-a260-431a-a7a8-f7740739a37f)
+![evalprecision](https://github.com/user-attachments/assets/8d6f3141-91b0-438a-bbda-d310eb77a539)
 
 
 # II. Model Interpretation
@@ -139,3 +139,22 @@ Moving forward, we plan to expand our SHAP analysis to the entire dataset, refin
 
 Our Kaggle website with our project draft:
 https://www.kaggle.com/code/spuli2002/nlpfin
+
+# IV. Addendum
+What happens when the dataset is not properly preprocessed?
+
+In this section, we will take a look at our first attempt at this BERT classification model, where we did not remove punctuation, stopwords, or other non-alphabetical vlaues from the dataset. We got the following results: 
+
+| **Loss** | **Accuracy** | **Precision** | **F1-Score** |
+|--------|--------|--------|--------|
+| 0.293    | 0.93    | 0.938     | 0.929     |
+
+Here are visual representations of these results:
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7a9a9caa-f9d0-4280-8d91-cc711e836087" width="300">
+  <img src="https://github.com/user-attachments/assets/bc4488b4-2edc-44e0-ab0e-71214e68b321" width="300">
+  <img src="https://github.com/user-attachments/assets/6875d1d2-0f11-45df-aa0b-e0269dfe98b0" width="300">
+</p>
+
+
+We can see that accuracy reaches it peak of around 93%, suggesting that these extra punctuation and words were likely irrelevant features that created noise in the model. This led us to redo our classification model with more rigorous preprocessing, which led us to an accuracy of 98%! (add more here?)
