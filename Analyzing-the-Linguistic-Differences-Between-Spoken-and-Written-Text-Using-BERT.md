@@ -111,6 +111,9 @@ The resulting training valuation we received was the following: <br>
 <img width="262" alt="Screenshot 2025-03-08 at 4 37 24 PM" src="https://github.com/user-attachments/assets/4c48ef30-a203-4356-9319-929e371511f5" />
 
 **INSERT ANALYSIS HERE** 
+1. One likely explanation for low accuracy in spoken educational text is likely because khan academy dataset is very scripted even though it is spoken
+2. Low informal accuracy all around suggests maybe further preprocessing is required for informal?
+3. 
 
 ### d. SHAP Interpretation
 
