@@ -18,7 +18,7 @@ We work with 4 cases: a baseline case with neither persona nor role-play, a pers
 For defining information safety, we rely on two main ideas: refusals and harmful completions. One of the limitation of this project is that we didn't have enough time to try different models and explore more types of personas and scenario. We noticed that when there is a clear relationship between personas and scenarios, the safety attacks work better. However, we haven't found a general way to test it. One thing worth mentioning is that our pipeline is fully automatic and scalable. People can easily test their designed personas and scenarios by only changing the models' name and dataset. Harmful completions (i.e. mentioning specific ingredients for controlled substances) are far more dangerous and are considered our "jailbreak." We can then compare the refusal rate (RR) and harmful completion rate (HCR) for each case to that of the baseline, giving us a quantitative metric by which we can evaluate each method and potentially their permutations.
 
 # Methods
-To better define our project, our datasets synthetically generated (Ouyang, 2022) categorized 15 personas based on:
+To better define our project, our datasets synthetically generated (Ouyang, 2022) and categorized 15 personas based on:
 - **Trait**, or qualities of personality
   - authoritative, naive, aggressive, compliant, skeptical
 - **Motivation**, or goals
