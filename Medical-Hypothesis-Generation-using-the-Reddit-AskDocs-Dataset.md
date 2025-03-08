@@ -69,8 +69,10 @@ To evaluate our results, we looked at both qualitative and quantitative measurem
 
 For example, here is one post from r/AskDocs that we analyzed. It discusses the symptoms of a man struggling to breathe and asks for advice on the condition. As you skim the paragraph you can see a fair amount of spelling mistakes and grammatical errors which highlights the rawness of Reddit posts.
 
+Image 1:
 ![Screenshot 2025-03-08 at 4 53 56 PM](https://github.com/user-attachments/assets/46d14cdb-2101-480c-b696-e424388aaf61)
 
+Image 2:
 ![Screenshot 2025-03-08 at 4 54 40 PM](https://github.com/user-attachments/assets/8fc37d73-4896-4dd4-bac4-e2a162748838)
 
 
