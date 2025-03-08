@@ -179,13 +179,15 @@ The primary objective of this experiment is to assess whether AI-generated text 
 ##### **Tone Similarity (Distribution Analysis)**  
 - The distribution of JSD scores between human and AI-generated text is plotted separately for accepted and rejected AI suggestions.  
 - Both distributions appear uniform, indicating a lack of normality in the data.
-<img width="600" alt="Screenshot 2025-02-25 at 1 03 15 PM" src="https://github.com/user-attachments/assets/c39c8f21-e928-401d-b9dc-db93abed6b1a" />
+<img width="700" alt="Screenshot 2025-03-08 at 11 56 38 AM" src="https://github.com/user-attachments/assets/fbd0e568-a82f-4938-9d59-3f8657560c7d" />
+
 
 
 ##### **POS Similarity (Distribution Analysis)**  
 - The distribution of POS similarity scores between human and AI-generated text is plotted separately for accepted and rejected AI suggestions.  
 - Both distributions appear left-skewed, indicating that the model is generally good at matching the lexical structure of human writing.
-<img width="600" alt="Screenshot 2025-02-25 at 1 03 49 PM" src="https://github.com/user-attachments/assets/faf6814a-2081-4e66-88d1-3480aa5cc739" />
+<img width="700" alt="Screenshot 2025-03-08 at 11 56 12 AM" src="https://github.com/user-attachments/assets/e7f17083-5751-4392-a877-d89aa990e460" />
+
 
 
 ##### **Scatter Plot Analysis**  
@@ -193,7 +195,8 @@ The primary objective of this experiment is to assess whether AI-generated text 
 - **Green points** represent accepted AI-generated suggestions, while **red points** represent rejected suggestions.  
 - The distribution suggests that AI-generated text generally aligns well with human lexical structures, regardless of whether the suggestions are accepted.  
 - There is no clear relationship between the two similarity scores.  
-<img width="600" alt="Screenshot 2025-02-25 at 1 04 09 PM" src="https://github.com/user-attachments/assets/64305ca0-591a-4c52-aff5-b6e95c602ee3" />
+<img width="700" alt="Screenshot 2025-03-08 at 11 55 49 AM" src="https://github.com/user-attachments/assets/89631e07-90d9-4d52-b973-dc4a5c4d6503" />
+
 
 
 #### **T-Test Results**  
