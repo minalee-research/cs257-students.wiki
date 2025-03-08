@@ -129,3 +129,5 @@ Secondly, the project will advance the application of semantic analysis techniqu
 Lastly, recognizing the critical role of user-centric design, we will establish a robust feedback loop with real users, including healthcare professionals and patients. This continuous feedback mechanism will allow us to refine our system iteratively, making adjustments based on direct usage insights and feedback. This process will ensure that our solutions are not only effective but also tailored to meet the real-world demands of healthcare applications.
 
 Through these focused efforts, we anticipate our systems will become more adept at handling the complexities of medical consultations, thereby supporting healthcare providers and enhancing patient care.
+
+### All code can be found in this [Github repo](https://github.com/anikabansal21/NLP-Final-project).
