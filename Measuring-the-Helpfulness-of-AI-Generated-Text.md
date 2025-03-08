@@ -2,6 +2,8 @@
 
 Authors: Esther Goldberg, Yuzhou Wang, Sophia North
 
+Repository: [Helpfulness Repo](https://github.com/northofsophia/Helpfulness/blob/main/README.md)
+
 # Abstract
 
 Our project aims to explore whether it is possible to develop automatic metrics for helpfulness in ai-generated writing contexts. Existing methods rely heavily on human annotations, which are subjective, resource-intensive, and difficult to scale. We aim to design metrics that capture linguistic features of helpfulness.
