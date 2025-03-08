@@ -49,9 +49,10 @@ For evaluation, several metrics were utilized:
 - **Jaccard Similarity**: Evaluates the similarity between finite sample sets, defined as the size of the intersection divided by the size of the union of the sample sets.
 - **BLEU Score**: Assesses the quality of text which has been machine-translated from one natural language to another, basing on the precision of matched n-grams to the reference text.
 - **ROUGE-L Score**: Focuses on the longest common subsequence between a candidate translation and a reference translation, useful for evaluating the fluency and intent preservation in generated text.
+
+After reading through the peer feedback we received, we decided to include BLEURT as a second measure of semantic similarity.
+
 - **BLEURT Score**: Fine-tuned on human judgment data, it captures semantic similarity by leveraging contextual embeddings and provides human-like judgments on fluency and adequacy.
-
-
 
 These metrics collectively help in comprehensively understanding the text similarity and quality from different aspects, providing a rounded evaluation of the response systems.
 
