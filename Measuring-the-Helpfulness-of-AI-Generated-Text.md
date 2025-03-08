@@ -80,6 +80,7 @@ This dataset is well-suited for evaluating helpfulness metrics, including cohere
 - The average coherence of accepted suggestions were about 0.41 while rejected suggestions were about 0.31. So there seems to be correlation of higher coherence leading to an accepted suggestion.
 - I want to create some graphs where I compare the coherence scores of suggestions that were actually accepted by the user vs suggestions that were rejected.
 - I still need to do further analysis of if a higher coherence is correlated with a "better" suggestion.
+![Coherence scores vs frequency](https://github.com/northofsophia/Helpfulness/blob/main/Visualizations/Coherence%20graph.png?raw=true)
 
 ### Experiment 2 - Creativity
 
