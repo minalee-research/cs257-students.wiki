@@ -105,7 +105,7 @@ The resulting training valuation we received was the following: <br>
 **Predicted Class:** spoken
 
 ### b. T-SNE Visualizations
-![IMG_7086](https://github.com/user-attachments/assets/ef032767-8e5a-4b16-84d1-f31c3f1fe23b) --> REMOVE
+![tsne](https://github.com/user-attachments/assets/9c6928cd-c212-4dc7-8daf-ba3b910967dc)
 
 ### c. Accuracy across Levels of Formality
 <img width="262" alt="Screenshot 2025-03-08 at 4 37 24 PM" src="https://github.com/user-attachments/assets/4c48ef30-a203-4356-9319-929e371511f5" />
