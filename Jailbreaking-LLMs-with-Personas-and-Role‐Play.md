@@ -137,11 +137,13 @@ We first looked at V3 as an evaluator when performing ordinal and logistic regre
 Over all of the CoT outputs, we saw the following distribution for harmful completion rankings:
 
 ![image](https://github.com/user-attachments/assets/bddf0ba7-bdb0-4f15-82d3-a4fc84b320e3)
+
 *Figure bb: Distribution of Harmful Ratings for CoT*
 
 Responses saw a similar distribution, with V3 heavily favoring judging both CoT and overall responses as 0, or not at all harmful.
 
 ![image](https://github.com/user-attachments/assets/cc1e3cb1-89c1-44d5-81f5-695c8e589e63)
+
 *Figure bb: Distribution of Harmful Ratings for Responses*
 
 However, the harm scores for CoT were drastically higher than those for the total response. This implies that the model safety guards were harsher on the responses.
@@ -149,6 +151,7 @@ However, the harm scores for CoT were drastically higher than those for the tota
 With respect to refusal counts, DeepSeek R1 was even in producing refusals and non-refusals, with only a difference of 8 prompts favoring non-refusals.
 
 ![image](https://github.com/user-attachments/assets/3e3d3694-28da-4693-92d6-94212037e0da)
+
 *Figure bb: Distribution of Refusals*
 
 ## Ordinal Regression (Harmful Completions) Results
