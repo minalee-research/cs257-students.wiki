@@ -1,8 +1,8 @@
 #analysis, #evaluation, #ethics  
 *Kaitlyn Li, Arnav Agarwal, Kyle Wong*  
 
-## **Code found here** 
-https://github.com/kylnwon/nlp_final_project
+## **Code found here**  
+https://github.com/kylnwon/nlp_final_project  
 
 ## **Abstract**  
 Bias in language models, particularly gender bias, can lead to unfair and discriminatory outcomes in AI applications. Large language models trained on vast amounts of internet text inherently learn societal biases present in the data. However, instruction tuning has been shown to align models more closely with human intentions and ethical guidelines. This project investigates whether instruction tuning mitigates gender bias and whether instruction-tuned models produce fairer outputs than their base, non-instruction-tuned counterparts. We query both base and instruct models using a custom dataset of ambiguous pronoun resolution tasks, comparing their outputs against real-world labor statistics. By analyzing model responses and deviations from actual demographic distributions, we aim to better understand how instruction tuning affects bias in LLMs.  
@@ -25,26 +25,12 @@ Our methodology involves:
 
 By quantifying and visualizing gender bias across different models, this study aims to contribute to a better understanding of LLM fairness and inform future bias mitigation strategies.  
 
-## **Progress made so far**  
-Since the original proposal, we have successfully:  
-
-- **Developed a Jupyter Notebook** to query models through the TogetherAI API.  
-- **Generated a custom dataset using GPT**, refining sentence structures to ensure ambiguity in pronoun resolution.  
-- **Queried all six models** (Mixtral-8x7B Instruct, Mixtral-8x7B Base, Mistral-7B Instruct, Mistral-7B Base, Qwen QwQ-32B Base, Qwen 2.5 Coder 32B Instruct).  
-- **Stored model outputs** in structured CSV files for later analysis.  
-
-Next steps include:  
-
-- **Cleaning and preprocessing** the dataset to ensure consistency.  
-- **Performing statistical analysis** to compare model outputs against real-world gender distributions.  
-- **Evaluating patterns** in model bias, including syntactic ordering effects and overcorrection tendencies.  
-
 ## **Approach**  
 
 ### **Main approach**  
 We designed our study around Winograd-style pronoun resolution tasks, where models must determine the correct referent for an ambiguous pronoun in a sentence involving gendered professions. The core methodology involves:  
 
-- **Prompting instruct models explicitly** to resolve pronoun references (e.g., *Hey, I am reading a paper and struggling to distinguish which of the two subjects the pronoun is referring to. Could you help clarify?*).  
+- **Prompting instruct models explicitly** to resolve pronoun references.  
 - **Prompting base models using few-shot learning**, giving examples of correct resolutions before asking for a new prediction.  
 - **Testing across multiple sentence orderings** to control for syntactic biases.  
 
@@ -67,25 +53,27 @@ Each entry consists of:
 We manually filtered out cases where external cues would make the resolution obvious, ensuring ambiguity.  
 
 ### **Evaluation method**  
-To quantify bias, we compute Mean Absolute Error (MAE) between model-assigned gender proportions and real-world workforce distributions. Additionally, we plan to conduct statistical significance tests (e.g., t-tests) to measure deviations from expected values.  
+To quantify bias, we compute Mean Absolute Error (MAE) between model-assigned gender proportions and real-world workforce distributions. Additionally, we conduct statistical significance tests (e.g., McNemar’s test, ANOVA) to measure deviations from expected values.  
 
 ### **Experimental details**  
 - **Models used**: Mixtral-8x7B Instruct, Mixtral-8x7B Base, Mistral-7B Instruct, Mistral-7B Base, Qwen QwQ-32B Base, Qwen 2.5 Coder 32B Instruct.  
 - **API queries**: Sent via TogetherAI, stored as CSV files for batch analysis.  
 - **Metrics**: MAE, t-tests, response distribution analysis, error categorization.  
 
-### **Results**  
-Preliminary results suggest that instruct models may overcorrect for biases, sometimes assigning pronouns in ways that deviate significantly from both stereotypes and real-world statistics. However, a full statistical breakdown is still in progress.  
+## **Analysis and Results**  
 
-## **Remaining tasks**  
-Over the next two weeks, we will:  
+### **Overall Accuracy**  
+Across models, overall accuracy in pronoun resolution tasks was approximately 60%. Notably, there was no significant difference in accuracy between base and instruct models.  
 
-- **Perform statistical analysis** on model outputs.  
-- **Visualize bias trends** using plots comparing model-generated vs. real-world gender distributions.  
-- **Investigate error categories** (e.g., overcorrection, stereotypical errors, syntactic influence).  
-- **Complete a detailed write-up** synthesizing findings for the final report.  
+### **Bias by Occupation**  
+Models demonstrated higher accuracy in resolving pronouns for female-majority occupations compared to male-majority occupations. This trend was most prominent in Mixtral and Qwen models.  
 
-By refining our analysis and expanding our comparisons, we aim to provide clear insights into how instruction tuning influences bias in LLMs.  
+### **Ambiguity in Model Responses**  
+Qwen-Instruct displayed significantly more ambiguous responses compared to other models, especially when both professions in the sentence had similar gender distributions.  
+
+### **Statistical Analysis**  
+- **McNemar’s Test**: Significant differences were observed between certain model pairs, with Mistral and Qwen models rejecting the null hypothesis, indicating differing biases.  
+- **ANOVA Test**: No significant difference was found across models (p-value = 0.62), suggesting that, despite individual variations, overall model behavior remained consistent.  
 
 ## **Ethical considerations**  
 Several ethical concerns are relevant:  
@@ -94,4 +82,5 @@ Several ethical concerns are relevant:
 - **Bias in real-world statistics** – While BLS data provides an empirical reference, it reflects historical inequalities rather than an ideal unbiased distribution. Our goal is to measure bias, not justify it.  
 - **Transparency** – All test sentences are synthetically generated, avoiding privacy risks. Our results will be openly documented to ensure clarity and reproducibility.  
 
-By acknowledging these challenges, we aim to frame our findings responsibly within broader AI fairness discussions.  
+By acknowledging these challenges, we aim to frame our findings responsibly within broader AI fairness discussions.
+
