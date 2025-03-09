@@ -1,7 +1,7 @@
 #analysis, #evaluation, #ethics  
 *Kaitlyn Li, Arnav Agarwal, Kyle Wong*  
 
-## **Code found here**  
+**Code found here**  
 https://github.com/kylnwon/nlp_final_project  
 
 ---
