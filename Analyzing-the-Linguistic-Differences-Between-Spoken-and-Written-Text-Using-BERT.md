@@ -46,8 +46,22 @@ The combined dataset then went through additional preprocessing. We removed all 
 
 In total, the training dataset consists of 2309 samples, the validation dataset contains 568 samples, and finally, the test dataset contains 260 samples.
 
-# III. Model 1: Baseline Linear Regression Classifier
+### Processed Dataset Visualization
 
+![983774c2-2067-4ab8-95e1-5c57df41a068](https://github.com/user-attachments/assets/eeb28c6a-db6d-4124-a0ee-520edc1191d3)
+![ed7ea06c-c353-47de-b3cc-43c6b6150e92](https://github.com/user-attachments/assets/ccc775a4-299b-4973-9707-9169976cf54d)
+
+As part of our preprocessing, we examined the most frequently used words in both spoken and written text to identify key lexical differences between the two modalities. Our dataset revealed that spoken text had a larger vocabulary size compared to written text. This suggests that spoken language exhibits greater lexical variety, likely due to its spontaneous and informal nature, whereas written language tends to be more structured and precise.
+
+An analysis of the most frequent words in spoken text highlights its conversational and interactive style. Words such as "like", "think", "know", "people", and "one" dominate the spoken dataset, many of which serve as discourse markers or cognitive verbs that indicate hedging, uncertainty, or engagement with an audience. Additionally, pronouns such as "you," "I," "we," and "they" appear frequently in speech, reflecting its inherently personal and dynamic nature. In contrast, the most frequent words in written text include "also", "book", "time", "data", and "new", terms that emphasize information delivery, structure, and content-driven communication rather than interaction. The written dataset shows a higher prevalence of nouns and analytical terms, indicating a preference for abstraction and clarity over the immediacy and expressiveness characteristic of spoken discourse.
+
+Interestingly, there is some overlap in commonly used words across both spoken and written text, with words like "one," "people," and "would" appearing frequently in both. However, the contexts in which these words are used may differ significantly, reinforcing the notion that spoken and written language differ not only in word choice but also in their underlying syntactic and rhetorical structures. By identifying these distinctions, we ensure that our model captures the fundamental linguistic characteristics that differentiate spoken and written text, rather than relying on superficial cues that may be dataset specific.
+
+![piecharts](https://github.com/user-attachments/assets/a2cf9e72-45cc-4061-b9b7-db0e17326e2a)
+
+** WRITE ANALYSIS HERE ** 
+
+# III. Model 1: Baseline Linear Regression Classifier
 
 
 ### a. Baseline model
@@ -129,19 +143,6 @@ If we take a look at the bottom spoken example we see this trend again - pronoun
 
 TODO: We will conduct this SHAP value analysis across the entire dataset to extract more widespread trends and difference between written and spoken text and confirm or deny some of our current hypotheses that were exposed in the above example.  
 
-# Remaining Tasks
-While we have listed a few TODO's in the previous sections, here is a consolidated list of remaining tasks that we plan or hope to finish for this final project. 
-
-- Expanding SHAP analysis to the entire dataset to validate preliminary hypotheses and create new hypotheses
-
-- Experimenting with additional preprocessing techniques and how it effects our results
-
-- Conducting a more detailed error analysis to understand misclassifications.
-
-- In preparation for the final submission we hope to create more visualizations that can summarize our key findings in an easily digestible way! For example, there are a few different ways to visualize SHAP values (waterfall plots, dependence plots, force plots etc). We will experiment with different visualizations to see which one is the most interpretable.
-
-- Potentially comparing to more baseline/benchmark models as Research Paper #1 in our project proposal did
-
 # VI. Conclusion
 In this project, we explored linguistic differences between spoken and written text using BERT and a baseline linear regression classifier. Our goal was to accurately distinguish between spoken and written language and then analyze and identify the key features that contribute to this distinction. By leveraging datasets spanning various formality levels and doing extensive and tailored preprocessing to each dataset, we were able to create a diverse dataset of labeled written and spoken texts.
 
@@ -169,4 +170,6 @@ Here are visual representations of these results:
 </p>
 
 
-We can see that accuracy reaches it peak of around 93%, suggesting that these extra punctuation and words were likely irrelevant features that created noise in the model. This led us to redo our classification model with more rigorous preprocessing, which led us to an accuracy of 98%! **(add more here?)**
+We can see that accuracy reaches it peak of around 93%, suggesting that these extra punctuation and words were likely irrelevant features that created noise in the model. This led us to redo our classification model with more rigorous preprocessing, which led us to an accuracy of 98%!
+
+While our preprocessing pipeline successfully removed many extraneous formatting elements, there remains potential for even deeper linguistic analysis by refining our approach. Our processed dataset has already revealed a stark contrast between content-heavy words in written text and conversational markers in spoken language. However, these distinguishing features may themselves act as surface-level indicators, preventing us from uncovering more nuanced syntactic and semantic differences. If we further refined preprocessing to remove common discourse markers in speech such as "like," "you know," and "right" and high-frequency content words in writing such as "data," "information," and "new," we could better isolate the structural and grammatical patterns that differentiate the two modalities. By stripping away these explicit indicators, we might be able to reveal underlying linguistic tendencies such as sentence complexity, verb structure, or information density, leading to a more precise and interpretable analysis of spoken and written text. Future work could explore these refinements to further enhance the depth and accuracy of our linguistic comparisons.
