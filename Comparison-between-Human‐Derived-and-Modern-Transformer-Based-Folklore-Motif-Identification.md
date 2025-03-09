@@ -42,8 +42,10 @@ For additional analysis, we looked at which human-identified motifs the models c
 
 
 ![Figure 1](https://github.com/user-attachments/assets/396a9ffe-fa29-436d-95ee-db9237e4575c)
+
 Figure 1: An intertopic distance map of the BERTopic model. Here, topics form distinct clusters, indicating relative closeness and similarity between them.
 
+<img width="577" alt="Screenshot 2025-03-09 at 6 37 39 PM" src="https://github.com/user-attachments/assets/6ce6f321-7053-4a71-93a4-ef45b986340b" />
 
 Figure 2: An intertopic distance map of the L-LDA model.  Here, large clusters are dominated by common words, indicating issues with recognizing what is important to a topic and what is not.
 
