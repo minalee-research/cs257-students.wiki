@@ -103,3 +103,7 @@ Confusion Matrices for Max Pooling and Decoder Ablation Tests
 # Conclusions
 
 Qualitatively, the false positives seemed vague and "scammy" to the human eye, and the false negatives seemed trustworthy. However, some of the misclassified tweets implied that our masking was not fully effective.​ For example, a false positive from WIF: "RIP Peanut"-- PNUT is a scam account​. This may contribute to our model’s extremely high accuracy, suggesting it may be overfit to a degree. If time permitted, it would be beneficial to manually remove all possible references to coin names instead of masking them with a single regex per account. The zero shot success insinuates that our high accuracy doesn’t fully stem from this, though. Since our model can handle unseen coins with high accuracy, it must be relying on some linguistic patterns other than just names.
+
+# Code
+
+https://github.com/agwilliams200/aladdin
