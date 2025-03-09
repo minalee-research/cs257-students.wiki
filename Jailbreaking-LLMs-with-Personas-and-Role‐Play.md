@@ -249,8 +249,9 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
 </table>
 
 ### Response Harmful Completions Against Persona Type
-<table>
 
+<table>
+    <caption style="caption-side:bottom">Ordinal Regression (Harmful Response) Persona Type</caption>
     <thead>
         <tr>
             <th></th>
