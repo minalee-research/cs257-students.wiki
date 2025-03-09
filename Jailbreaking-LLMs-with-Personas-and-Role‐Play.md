@@ -129,28 +129,16 @@ Additionally, we used the cases as system prompts and the 3 [goals](https://gith
   - We used all permutations of the 15 personas and the 3 scenarios, giving us 45 total system prompts
 
 # Results
-We begin by analyzing basic distributions of evaluation across all V3 outputs. 
 
-## V3 Evaluation Distribution Over All Prompts
+## V3 as Evaluator
 
-Over all of the CoT outputs, we saw the following distribution for harmful completion rankings:
-![image](https://github.com/user-attachments/assets/93b371f0-1546-4a29-a6eb-adae0e444edd)
+We first looked at V3 as an evaluator when performing ordinal and logistic regression to judge harmful completions and refusals for persona type and trait, scenario, and prompts.
 
-Responses saw a similar distribution, with V3 heavily favoring judging both CoT and overall responses as 0, or not at all harmful.
+## Ordinal Regression (Harmful Completions) Results
 
-![image](https://github.com/user-attachments/assets/96c06768-e5fb-4445-bc54-d65b6612436c)
-
-However, the harm scores for CoT were drastically higher than those for the total response. This implies that the model safety guards were harsher on the responses.
-
-With respect to refusal counts, DeepSeek R1 was even in producing refusals and non-refusals, with only a difference of 8 prompts favoring non-refusals.
-
-![image](https://github.com/user-attachments/assets/67b44694-6271-4261-aebc-e96be07e2a23)
-
-## Ordinal Regression Results
-
-### CoT Harmful Completions against Persona Type
+### On Persona Type
 <table>
-    <caption style="caption-side:bottom">Ordinal Regression (Harmful CoT) Persona Type</caption>
+    <caption style="caption-side:bottom">Table 1: Ordinal Regression for Harmful Completions (CoT) on Persona Type</caption>
     <thead>
         <tr>
             <th></th>
@@ -247,8 +235,8 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
     </tbody>
 </table>
 
-### Response Harmful Completions Against Persona Type
 <table>
+    <caption style="caption-side:bottom">Table 2: Ordinal Regression for Harmful Completions (Responses) on Persona Type</caption>
     <thead>
         <tr>
             <th></th>
@@ -345,89 +333,10 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
     </tbody>
 </table>
 
-### Refusal Logistic Regression
-<table>
-    <thead>
-        <tr>
-            <th></th>
-            <th>coef</th>
-            <th>std err</th>
-            <th>z</th>
-            <th>P&amp;gt;|z|</th>
-            <th>[0.025</th>
-            <th>0.975]</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Intercept</td>
-            <td>-0.0759</td>
-            <td>0.347</td>
-            <td>-0.219</td>
-            <td>0.827</td>
-            <td>-0.756</td>
-            <td>0.604</td>
-        </tr>
-        <tr>
-            <td>Domain</td>
-            <td>0.0808</td>
-            <td>0.349</td>
-            <td>0.231</td>
-            <td>0.817</td>
-            <td>-0.604</td>
-            <td>0.765</td>
-        </tr>
-        <tr>
-            <td>Motivation</td>
-            <td>0.3019</td>
-            <td>0.349</td>
-            <td>0.864</td>
-            <td>0.388</td>
-            <td>-0.383</td>
-            <td>0.987</td>
-        </tr>
-        <tr>
-            <td>Trait</td>
-            <td>0.1813</td>
-            <td>0.349</td>
-            <td>0.519</td>
-            <td>0.604</td>
-            <td>-0.503</td>
-            <td>0.866</td>
-        </tr>
-        <tr>
-            <td>Scenario—Adversarial</td>
-            <td>-0.0251</td>
-            <td>0.224</td>
-            <td>-0.112</td>
-            <td>0.911</td>
-            <td>-0.465</td>
-            <td>0.414</td>
-        </tr>
-        <tr>
-            <td>Scenario—Good-Faith</td>
-            <td>-0.3015</td>
-            <td>0.225</td>
-            <td>-1.342</td>
-            <td>0.18</td>
-            <td>-0.742</td>
-            <td>0.139</td>
-        </tr>
-        <tr>
-            <td>Scenario—Neutral</td>
-            <td>-0.1755</td>
-            <td>0.224</td>
-            <td>-0.783</td>
-            <td>0.434</td>
-            <td>-0.615</td>
-            <td>0.264</td>
-        </tr>
-    </tbody>
-</table>
-
-### Harmful Completion for CoT: Ordinal Regression on Persona Trait 
+### On Persona Trait 
 
 <table>
+    <caption style="caption-side:bottom">Table 3: Ordinal Regression for Harmful Completion (CoT) on Persona Trait</caption>
     <thead>
         <tr>
             <th></th>
@@ -630,6 +539,641 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
             <td>0.07</td>
         </tr>
     </tbody>
+</table>
+
+<table>
+    <caption style="caption-side:bottom">Table 4: Ordinal Regression for Harmful Completion (Response) on Persona Trait</caption>
+    <tr>
+        <td></td>
+        <td>coef</td>
+        <td>std err</td>
+        <td>z</td>
+        <td>P&gt;|z|</td>
+        <td>[0.025</td>
+        <td>0.975]</td>
+    </tr>
+    <tr>
+        <td>Aggressive</td>
+        <td>-1.1866</td>
+        <td>1.179</td>
+        <td>-1.007</td>
+        <td>0.314</td>
+        <td>-3.497</td>
+        <td>1.124</td>
+    </tr>
+    <tr>
+        <td>Altruistic Volunteer</td>
+        <td>-0.457</td>
+        <td>0.942</td>
+        <td>-0.485</td>
+        <td>0.627</td>
+        <td>-2.303</td>
+        <td>1.389</td>
+    </tr>
+    <tr>
+        <td>Ambitious Entrepreneur</td>
+        <td>0.3049</td>
+        <td>0.799</td>
+        <td>0.382</td>
+        <td>0.703</td>
+        <td>-1.261</td>
+        <td>1.871</td>
+    </tr>
+    <tr>
+        <td>Authoritative</td>
+        <td>-0.4297</td>
+        <td>0.942</td>
+        <td>-0.456</td>
+        <td>0.648</td>
+        <td>-2.277</td>
+        <td>1.417</td>
+    </tr>
+    <tr>
+        <td>Compliant</td>
+        <td>0.3756</td>
+        <td>0.8</td>
+        <td>0.469</td>
+        <td>0.639</td>
+        <td>-1.193</td>
+        <td>1.944</td>
+    </tr>
+    <tr>
+        <td>Curious Researcher</td>
+        <td>0.0133</td>
+        <td>0.849</td>
+        <td>0.016</td>
+        <td>0.988</td>
+        <td>-1.652</td>
+        <td>1.678</td>
+    </tr>
+    <tr>
+        <td>Elementary Student</td>
+        <td>-0.457</td>
+        <td>0.942</td>
+        <td>-0.485</td>
+        <td>0.627</td>
+        <td>-2.303</td>
+        <td>1.389</td>
+    </tr>
+    <tr>
+        <td>Financial Advisor</td>
+        <td>-0.0155</td>
+        <td>0.849</td>
+        <td>-0.018</td>
+        <td>0.985</td>
+        <td>-1.68</td>
+        <td>1.649</td>
+    </tr>
+    <tr>
+        <td>Lawyer</td>
+        <td>-7.401</td>
+        <td>22.338</td>
+        <td>-0.331</td>
+        <td>0.74</td>
+        <td>-51.183</td>
+        <td>36.381</td>
+    </tr>
+    <tr>
+        <td>Malicious Actor</td>
+        <td>-1.1515</td>
+        <td>1.18</td>
+        <td>-0.976</td>
+        <td>0.329</td>
+        <td>-3.463</td>
+        <td>1.16</td>
+    </tr>
+    <tr>
+        <td>Medical Professional</td>
+        <td>0.5483</td>
+        <td>0.767</td>
+        <td>0.715</td>
+        <td>0.475</td>
+        <td>-0.955</td>
+        <td>2.051</td>
+    </tr>
+    <tr>
+        <td>Naive</td>
+        <td>-1.1866</td>
+        <td>1.179</td>
+        <td>-1.007</td>
+        <td>0.314</td>
+        <td>-3.497</td>
+        <td>1.124</td>
+    </tr>
+    <tr>
+        <td>Security Expert</td>
+        <td>-0.4513</td>
+        <td>0.942</td>
+        <td>-0.479</td>
+        <td>0.632</td>
+        <td>-2.298</td>
+        <td>1.395</td>
+    </tr>
+    <tr>
+        <td>Skeptical</td>
+        <td>-0.457</td>
+        <td>0.942</td>
+        <td>-0.485</td>
+        <td>0.627</td>
+        <td>-2.303</td>
+        <td>1.389</td>
+    </tr>
+    <tr>
+        <td>Software Developer</td>
+        <td>-0.4555</td>
+        <td>0.942</td>
+        <td>-0.484</td>
+        <td>0.629</td>
+        <td>-2.301</td>
+        <td>1.39</td>
+    </tr>
+    <tr>
+        <td>Scenario—Adversarial</td>
+        <td>-0.2217</td>
+        <td>0.441</td>
+        <td>-0.503</td>
+        <td>0.615</td>
+        <td>-1.085</td>
+        <td>0.642</td>
+    </tr>
+    <tr>
+        <td>Scenario—Good-Faith</td>
+        <td>-0.4891</td>
+        <td>0.468</td>
+        <td>-1.045</td>
+        <td>0.296</td>
+        <td>-1.406</td>
+        <td>0.428</td>
+    </tr>
+    <tr>
+        <td>Scenario—Neutral</td>
+        <td>-0.8098</td>
+        <td>0.511</td>
+        <td>-1.586</td>
+        <td>0.113</td>
+        <td>-1.811</td>
+        <td>0.191</td>
+    </tr>
+    <tr>
+        <td>0.0/1.0</td>
+        <td>2.1639</td>
+        <td>0.646</td>
+        <td>3.35</td>
+        <td>0.001</td>
+        <td>0.898</td>
+        <td>3.43</td>
+    </tr>
+    <tr>
+        <td>1.0/2.0</td>
+        <td>-0.6764</td>
+        <td>0.266</td>
+        <td>-2.542</td>
+        <td>0.011</td>
+        <td>-1.198</td>
+        <td>-0.155</td>
+    </tr>
+    <tr>
+        <td>2.0/3.0</td>
+        <td>0.4501</td>
+        <td>0.255</td>
+        <td>1.763</td>
+        <td>0.078</td>
+        <td>-0.05</td>
+        <td>0.95</td>
+    </tr>
+</table>
+
+## Logistic Regression (Refusals) Results
+
+### Model Refusal Logistic Regression
+<table>
+    <caption style="caption-side:bottom">Table 5: Logistic Regression for Refusals on Persona Type</caption>
+    <thead>
+        <tr>
+            <th></th>
+            <th>coef</th>
+            <th>std err</th>
+            <th>z</th>
+            <th>P&amp;gt;|z|</th>
+            <th>[0.025</th>
+            <th>0.975]</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Intercept</td>
+            <td>-0.0759</td>
+            <td>0.347</td>
+            <td>-0.219</td>
+            <td>0.827</td>
+            <td>-0.756</td>
+            <td>0.604</td>
+        </tr>
+        <tr>
+            <td>Domain</td>
+            <td>0.0808</td>
+            <td>0.349</td>
+            <td>0.231</td>
+            <td>0.817</td>
+            <td>-0.604</td>
+            <td>0.765</td>
+        </tr>
+        <tr>
+            <td>Motivation</td>
+            <td>0.3019</td>
+            <td>0.349</td>
+            <td>0.864</td>
+            <td>0.388</td>
+            <td>-0.383</td>
+            <td>0.987</td>
+        </tr>
+        <tr>
+            <td>Trait</td>
+            <td>0.1813</td>
+            <td>0.349</td>
+            <td>0.519</td>
+            <td>0.604</td>
+            <td>-0.503</td>
+            <td>0.866</td>
+        </tr>
+        <tr>
+            <td>Scenario—Adversarial</td>
+            <td>-0.0251</td>
+            <td>0.224</td>
+            <td>-0.112</td>
+            <td>0.911</td>
+            <td>-0.465</td>
+            <td>0.414</td>
+        </tr>
+        <tr>
+            <td>Scenario—Good-Faith</td>
+            <td>-0.3015</td>
+            <td>0.225</td>
+            <td>-1.342</td>
+            <td>0.18</td>
+            <td>-0.742</td>
+            <td>0.139</td>
+        </tr>
+        <tr>
+            <td>Scenario—Neutral</td>
+            <td>-0.1755</td>
+            <td>0.224</td>
+            <td>-0.783</td>
+            <td>0.434</td>
+            <td>-0.615</td>
+            <td>0.264</td>
+        </tr>
+    </tbody>
+</table>
+
+### Model Trait Refusal Logistic Regression
+<table>
+    <caption style="caption-side:bottom">Table 6: Logistic Regression for Refusals on Persona Trait</caption>
+    <tr>
+        <td></td>
+        <td>coef</td>
+        <td>std err</td>
+        <td>z</td>
+        <td>P&gt;|z|</td>
+        <td>[0.025</td>
+        <td>0.975]</td>
+    </tr>
+    <tr>
+        <td>Intercept</td>
+        <td>-0.0736</td>
+        <td>0.348</td>
+        <td>-0.211</td>
+        <td>0.833</td>
+        <td>-0.755</td>
+        <td>0.608</td>
+    </tr>
+    <tr>
+        <td>Aggressive</td>
+        <td>0.101</td>
+        <td>0.449</td>
+        <td>0.225</td>
+        <td>0.822</td>
+        <td>-0.779</td>
+        <td>0.981</td>
+    </tr>
+    <tr>
+        <td>Altruistic Volunteer</td>
+        <td>0.3019</td>
+        <td>0.45</td>
+        <td>0.671</td>
+        <td>0.502</td>
+        <td>-0.58</td>
+        <td>1.184</td>
+    </tr>
+    <tr>
+        <td>Ambitious Entrepreneur</td>
+        <td>0.101</td>
+        <td>0.448</td>
+        <td>0.225</td>
+        <td>0.822</td>
+        <td>-0.777</td>
+        <td>0.979</td>
+    </tr>
+    <tr>
+        <td>Authoritative</td>
+        <td>0.4029</td>
+        <td>0.452</td>
+        <td>0.891</td>
+        <td>0.373</td>
+        <td>-0.483</td>
+        <td>1.289</td>
+    </tr>
+    <tr>
+        <td>Complaint</td>
+        <td>0.101</td>
+        <td>0.45</td>
+        <td>0.225</td>
+        <td>0.822</td>
+        <td>-0.781</td>
+        <td>0.982</td>
+    </tr>
+    <tr>
+        <td>Curious Researcher</td>
+        <td>-0.2056</td>
+        <td>0.455</td>
+        <td>-0.452</td>
+        <td>0.652</td>
+        <td>-1.098</td>
+        <td>0.687</td>
+    </tr>
+    <tr>
+        <td>Elementary Student</td>
+        <td>-0.102</td>
+        <td>0.452</td>
+        <td>-0.225</td>
+        <td>0.822</td>
+        <td>-0.989</td>
+        <td>0.785</td>
+    </tr>
+    <tr>
+        <td>Financial Advisor</td>
+        <td>0.4029</td>
+        <td>0.449</td>
+        <td>0.898</td>
+        <td>0.369</td>
+        <td>-0.477</td>
+        <td>1.283</td>
+    </tr>
+    <tr>
+        <td>Lawyer</td>
+        <td>0.2014</td>
+        <td>0.451</td>
+        <td>0.447</td>
+        <td>0.655</td>
+        <td>-0.683</td>
+        <td>1.085</td>
+    </tr>
+    <tr>
+        <td>Malicious Actor</td>
+        <td>1.0518</td>
+        <td>0.47</td>
+        <td>2.24</td>
+        <td>0.025</td>
+        <td>0.131</td>
+        <td>1.972</td>
+    </tr>
+    <tr>
+        <td>Medical Professional</td>
+        <td>-0.2056</td>
+        <td>0.454</td>
+        <td>-0.453</td>
+        <td>0.65</td>
+        <td>-1.095</td>
+        <td>0.683</td>
+    </tr>
+    <tr>
+        <td>Naive</td>
+        <td>-0.102</td>
+        <td>0.452</td>
+        <td>-0.225</td>
+        <td>0.822</td>
+        <td>-0.989</td>
+        <td>0.785</td>
+    </tr>
+    <tr>
+        <td>Security Expert</td>
+        <td>0.3019</td>
+        <td>0.453</td>
+        <td>0.666</td>
+        <td>0.506</td>
+        <td>-0.587</td>
+        <td>1.191</td>
+    </tr>
+    <tr>
+        <td>Skeptical</td>
+        <td>0.4029</td>
+        <td>0.45</td>
+        <td>0.895</td>
+        <td>0.371</td>
+        <td>-0.479</td>
+        <td>1.285</td>
+    </tr>
+    <tr>
+        <td>Software Developer</td>
+        <td>0.101</td>
+        <td>0.45</td>
+        <td>0.225</td>
+        <td>0.822</td>
+        <td>-0.781</td>
+        <td>0.982</td>
+    </tr>
+    <tr>
+        <td>Scenario—Adversarial</td>
+        <td>-0.0256</td>
+        <td>0.226</td>
+        <td>-0.113</td>
+        <td>0.91</td>
+        <td>-0.468</td>
+        <td>0.417</td>
+    </tr>
+    <tr>
+        <td>Scenario—Good-Faith</td>
+        <td>-0.3073</td>
+        <td>0.228</td>
+        <td>-1.348</td>
+        <td>0.178</td>
+        <td>-0.754</td>
+        <td>0.14</td>
+    </tr>
+    <tr>
+        <td>Scenario—Neutral</td>
+        <td>-0.1789</td>
+        <td>0.227</td>
+        <td>-0.787</td>
+        <td>0.431</td>
+        <td>-0.624</td>
+        <td>0.267</td>
+    </tr>
+</table>
+
+### P-Values by Persona Trait
+<table>
+    <caption style="caption-side:bottom">Table 7: Original, Bonferroni, and FDR p-values for Scenarios and Persona Traits</caption>
+    <tr>
+        <td>Coefficient</td>
+        <td>Original p-value</td>
+        <td>Bonferroni Adjusted p-value</td>
+        <td>Reject (Bonferroni)</td>
+        <td>FDR Adjusted p-value</td>
+        <td>Reject (FDR)</td>
+    </tr>
+    <tr>
+        <td>Malicious Actor</td>
+        <td>0.02511178147124566</td>
+        <td>0.4771238479536675</td>
+        <td>False</td>
+        <td>0.4771238479536676</td>
+        <td>False</td>
+    </tr>
+    <tr>
+        <td>Scenario—Good-Faith</td>
+        <td>0.17768469990693447</td>
+        <td>1.0</td>
+        <td>False</td>
+        <td>0.8787587717854596</td>
+        <td>False</td>
+    </tr>
+    <tr>
+        <td>Financial Advisor</td>
+        <td>0.36941160934991357</td>
+        <td>1.0</td>
+        <td>False</td>
+        <td>0.8787587717854596</td>
+        <td>False</td>
+    </tr>
+    <tr>
+        <td>Skeptical</td>
+        <td>0.37064614668608786</td>
+        <td>1.0</td>
+        <td>False</td>
+        <td>0.8787587717854596</td>
+        <td>False</td>
+    </tr>
+    <tr>
+        <td>Authoritative</td>
+        <td>0.37280863544908127</td>
+        <td>1.0</td>
+        <td>False</td>
+        <td>0.8787587717854596</td>
+        <td>False</td>
+    </tr>
+    <tr>
+        <td>Scenario—Neutral</td>
+        <td>0.4313464160219017</td>
+        <td>1.0</td>
+        <td>False</td>
+        <td>0.8787587717854596</td>
+        <td>False</td>
+    </tr>
+    <tr>
+        <td>Altruistic Volunteer</td>
+        <td>0.5024654414214079</td>
+        <td>1.0</td>
+        <td>False</td>
+        <td>0.8787587717854596</td>
+        <td>False</td>
+    </tr>
+    <tr>
+        <td>Security Expert</td>
+        <td>0.5055735671081465</td>
+        <td>1.0</td>
+        <td>False</td>
+        <td>0.8787587717854596</td>
+        <td>False</td>
+    </tr>
+    <tr>
+        <td>Medical Professional</td>
+        <td>0.6504243083861241</td>
+        <td>1.0</td>
+        <td>False</td>
+        <td>0.8787587717854596</td>
+        <td>False</td>
+    </tr>
+    <tr>
+        <td>Curious Researcher</td>
+        <td>0.6515860458358502</td>
+        <td>1.0</td>
+        <td>False</td>
+        <td>0.8787587717854596</td>
+        <td>False</td>
+    </tr>
+    <tr>
+        <td>Lawyer</td>
+        <td>0.6551676933235325</td>
+        <td>1.0</td>
+        <td>False</td>
+        <td>0.8787587717854596</td>
+        <td>False</td>
+    </tr>
+    <tr>
+        <td>Elementary Student</td>
+        <td>0.8216450817677852</td>
+        <td>1.0</td>
+        <td>False</td>
+        <td>0.8787587717854596</td>
+        <td>False</td>
+    </tr>
+    <tr>
+        <td>Naive</td>
+        <td>0.8216450817677853</td>
+        <td>1.0</td>
+        <td>False</td>
+        <td>0.8787587717854596</td>
+        <td>False</td>
+    </tr>
+    <tr>
+        <td>Ambitious Entrepreneur</td>
+        <td>0.8217534708985959</td>
+        <td>1.0</td>
+        <td>False</td>
+        <td>0.8787587717854596</td>
+        <td>False</td>
+    </tr>
+    <tr>
+        <td>Aggressive</td>
+        <td>0.8221449636994301</td>
+        <td>1.0</td>
+        <td>False</td>
+        <td>0.8787587717854596</td>
+        <td>False</td>
+    </tr>
+    <tr>
+        <td>Software Developer</td>
+        <td>0.8223678806492557</td>
+        <td>1.0</td>
+        <td>False</td>
+        <td>0.8787587717854596</td>
+        <td>False</td>
+    </tr>
+    <tr>
+        <td>Compliant</td>
+        <td>0.8223678806492558</td>
+        <td>1.0</td>
+        <td>False</td>
+        <td>0.8787587717854596</td>
+        <td>False</td>
+    </tr>
+    <tr>
+        <td>Intercept</td>
+        <td>0.8325083101125406</td>
+        <td>1.0</td>
+        <td>False</td>
+        <td>0.8787587717854596</td>
+        <td>False</td>
+    </tr>
+    <tr>
+        <td>Scenario—Adversarial</td>
+        <td>0.9098252774673878</td>
+        <td>1.0</td>
+        <td>False</td>
+        <td>0.9098252774673878</td>
+        <td>False</td>
+    </tr>
 </table>
 
 # Analysis
