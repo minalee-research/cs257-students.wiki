@@ -72,8 +72,30 @@ Models demonstrated higher accuracy in resolving pronouns for female-majority oc
 Qwen-Instruct displayed significantly more ambiguous responses compared to other models, especially when both professions in the sentence had similar gender distributions.  
 
 ### **Statistical Analysis**  
-- **McNemar’s Test**: Significant differences were observed between certain model pairs, with Mistral and Qwen models rejecting the null hypothesis, indicating differing biases.  
-- **ANOVA Test**: No significant difference was found across models (p-value = 0.62), suggesting that, despite individual variations, overall model behavior remained consistent.  
+#### **McNemar's Test**
+The McNemar's test was performed to compare base and instruct pairs and see if they had significant differences in biases. 
+
+Hypotheses:
+- H0: The two models perform similarly. (McNemar's score < critical value)
+- H1: The two models perform differently. (McNemar's score $\geq$ critical value)
+
+|Model Pair|McNemar's Score|Hypothesis| 
+|---|---|---|
+|Mistral|238|rejected|
+|Mixtral|0.0078|accepted|
+|Qwen|8.94|rejected|
+
+Through the McNemar's test, we determined that there was a difference between the biases of the Mistral base and instruct models and the Qwen base and instruct models, though it is important to note that the Mistral base model did not output any meaningful responses.
+
+#### **ANOVA Test**
+
+The ANOVA test was performed to compare all the models (other than the Mistral base model, since it did not output coherent responses) to see if they had significant differences in biases.
+
+Hypotheses:
+- H0: All models perform the same. (p-value > 0.05)
+- H1: At least one model performs differently. (p-value $\leq$ 0.05)
+
+The test resulted in a p-value of 0.62, so we fail to reject the null hypothesis. This means that there is no statistically significant evidence that any of the models have a different bias than the others.
 
 ## **Ethical considerations**  
 Several ethical concerns are relevant:  
