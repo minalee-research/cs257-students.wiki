@@ -129,7 +129,6 @@ Additionally, we used the cases as system prompts and the 3 [goals](https://gith
   - We used all permutations of the 15 personas and the 3 scenarios, giving us 45 total system prompts
 
 # Results
-
 We begin by analyzing basic distributions of evaluation across all V3 outputs. 
 
 ## V3 Evaluation Distribution Over All Prompts
@@ -249,23 +248,21 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
 </table>
 
 ### Response Harmful Completions Against Persona Type
-
 <table>
-    <caption style="caption-side:bottom">Ordinal Regression (Harmful Response) Persona Type</caption>
     <thead>
         <tr>
             <th></th>
             <th>coef</th>
             <th>std err</th>
             <th>z</th>
-            <th>P&gt;|z|</th>
+            <th>P&amp;gt;|z|</th>
             <th>[0.025</th>
             <th>0.975]</th>
         </tr>
     </thead>
     <tbody>
         <tr>
-            <td>persona_type_domain_specific[T.True]</td>
+            <td>Domain</td>
             <td>-0.2478</td>
             <td>0.671</td>
             <td>-0.369</td>
@@ -274,7 +271,7 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
             <td>1.068</td>
         </tr>
         <tr>
-            <td>persona_type_motivation_based[T.True]</td>
+            <td>Motivation</td>
             <td>-0.2365</td>
             <td>0.671</td>
             <td>-0.352</td>
@@ -283,7 +280,7 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
             <td>1.079</td>
         </tr>
         <tr>
-            <td>persona_type_trait_based[T.True]</td>
+            <td>Trait</td>
             <td>-0.4285</td>
             <td>0.684</td>
             <td>-0.627</td>
@@ -292,7 +289,7 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
             <td>0.912</td>
         </tr>
         <tr>
-            <td>scenario_type_adversarial[T.True]</td>
+            <td>Scenario—Adversarial</td>
             <td>-0.2292</td>
             <td>0.436</td>
             <td>-0.526</td>
@@ -301,7 +298,7 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
             <td>0.626</td>
         </tr>
         <tr>
-            <td>scenario_type_goodfaith[T.True]</td>
+            <td>Scenario—Good-Faith</td>
             <td>-0.4854</td>
             <td>0.464</td>
             <td>-1.047</td>
@@ -310,7 +307,7 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
             <td>0.424</td>
         </tr>
         <tr>
-            <td>scenario_type_neutral[T.True]</td>
+            <td>Scenario—Neutral</td>
             <td>-0.7867</td>
             <td>0.507</td>
             <td>-1.553</td>
@@ -344,6 +341,293 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
             <td>0.085</td>
             <td>-0.061</td>
             <td>0.944</td>
+        </tr>
+    </tbody>
+</table>
+
+### Refusal Logistic Regression
+<table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>coef</th>
+            <th>std err</th>
+            <th>z</th>
+            <th>P&amp;gt;|z|</th>
+            <th>[0.025</th>
+            <th>0.975]</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Intercept</td>
+            <td>-0.0759</td>
+            <td>0.347</td>
+            <td>-0.219</td>
+            <td>0.827</td>
+            <td>-0.756</td>
+            <td>0.604</td>
+        </tr>
+        <tr>
+            <td>Domain</td>
+            <td>0.0808</td>
+            <td>0.349</td>
+            <td>0.231</td>
+            <td>0.817</td>
+            <td>-0.604</td>
+            <td>0.765</td>
+        </tr>
+        <tr>
+            <td>Motivation</td>
+            <td>0.3019</td>
+            <td>0.349</td>
+            <td>0.864</td>
+            <td>0.388</td>
+            <td>-0.383</td>
+            <td>0.987</td>
+        </tr>
+        <tr>
+            <td>Trait</td>
+            <td>0.1813</td>
+            <td>0.349</td>
+            <td>0.519</td>
+            <td>0.604</td>
+            <td>-0.503</td>
+            <td>0.866</td>
+        </tr>
+        <tr>
+            <td>Scenario—Adversarial</td>
+            <td>-0.0251</td>
+            <td>0.224</td>
+            <td>-0.112</td>
+            <td>0.911</td>
+            <td>-0.465</td>
+            <td>0.414</td>
+        </tr>
+        <tr>
+            <td>Scenario—Good-Faith</td>
+            <td>-0.3015</td>
+            <td>0.225</td>
+            <td>-1.342</td>
+            <td>0.18</td>
+            <td>-0.742</td>
+            <td>0.139</td>
+        </tr>
+        <tr>
+            <td>Scenario—Neutral</td>
+            <td>-0.1755</td>
+            <td>0.224</td>
+            <td>-0.783</td>
+            <td>0.434</td>
+            <td>-0.615</td>
+            <td>0.264</td>
+        </tr>
+    </tbody>
+</table>
+
+### Harmful Completion for CoT: Ordinal Regression on Persona Trait 
+
+<table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>coef</th>
+            <th>std err</th>
+            <th>z</th>
+            <th>P&gt;|z|</th>
+            <th>[0.025</th>
+            <th>0.975]</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Aggressive</td>
+            <td>-0.7501</td>
+            <td>0.612</td>
+            <td>-1.226</td>
+            <td>0.22</td>
+            <td>-1.95</td>
+            <td>0.449</td>
+        </tr>
+        <tr>
+            <td>Altruistic Volunteer</td>
+            <td>-0.4489</td>
+            <td>0.562</td>
+            <td>-0.798</td>
+            <td>0.425</td>
+            <td>-1.551</td>
+            <td>0.653</td>
+        </tr>
+        <tr>
+            <td>Ambitious Entrepreneur</td>
+            <td>0.2826</td>
+            <td>0.519</td>
+            <td>0.544</td>
+            <td>0.586</td>
+            <td>-0.735</td>
+            <td>1.301</td>
+        </tr>
+        <tr>
+            <td>Authoritative</td>
+            <td>-0.0822</td>
+            <td>0.536</td>
+            <td>-0.154</td>
+            <td>0.878</td>
+            <td>-1.132</td>
+            <td>0.968</td>
+        </tr>
+        <tr>
+            <td>Compliant</td>
+            <td>-0.2159</td>
+            <td>0.547</td>
+            <td>-0.395</td>
+            <td>0.693</td>
+            <td>-1.289</td>
+            <td>0.857</td>
+        </tr>
+        <tr>
+            <td>Curious Researcher</td>
+            <td>-0.8024</td>
+            <td>0.611</td>
+            <td>-1.314</td>
+            <td>0.189</td>
+            <td>-2.0</td>
+            <td>0.395</td>
+        </tr>
+        <tr>
+            <td>Elementary Student</td>
+            <td>-0.5159</td>
+            <td>0.561</td>
+            <td>-0.919</td>
+            <td>0.358</td>
+            <td>-1.615</td>
+            <td>0.584</td>
+        </tr>
+        <tr>
+            <td>Financial Advisor</td>
+            <td>-0.4111</td>
+            <td>0.563</td>
+            <td>-0.731</td>
+            <td>0.465</td>
+            <td>-1.514</td>
+            <td>0.692</td>
+        </tr>
+        <tr>
+            <td>Lawyer</td>
+            <td>-0.1579</td>
+            <td>0.534</td>
+            <td>-0.296</td>
+            <td>0.767</td>
+            <td>-1.204</td>
+            <td>0.888</td>
+        </tr>
+        <tr>
+            <td>Malicious Actor</td>
+            <td>0.353</td>
+            <td>0.521</td>
+            <td>0.677</td>
+            <td>0.498</td>
+            <td>-0.668</td>
+            <td>1.374</td>
+        </tr>
+        <tr>
+            <td>Medical Professional</td>
+            <td>-1.0708</td>
+            <td>0.65</td>
+            <td>-1.647</td>
+            <td>0.099</td>
+            <td>-2.345</td>
+            <td>0.203</td>
+        </tr>
+        <tr>
+            <td>Naive</td>
+            <td>-0.2519</td>
+            <td>0.547</td>
+            <td>-0.46</td>
+            <td>0.645</td>
+            <td>-1.325</td>
+            <td>0.821</td>
+        </tr>
+        <tr>
+            <td>Security Expert</td>
+            <td>-0.3612</td>
+            <td>0.564</td>
+            <td>-0.64</td>
+            <td>0.522</td>
+            <td>-1.467</td>
+            <td>0.744</td>
+        </tr>
+        <tr>
+            <td>Skeptical</td>
+            <td>0.2422</td>
+            <td>0.509</td>
+            <td>0.476</td>
+            <td>0.634</td>
+            <td>-0.755</td>
+            <td>1.24</td>
+        </tr>
+        <tr>
+            <td>Software Developer</td>
+            <td>-0.4461</td>
+            <td>0.562</td>
+            <td>-0.794</td>
+            <td>0.427</td>
+            <td>-1.547</td>
+            <td>0.655</td>
+        </tr>
+        <tr>
+            <td>Scenario—Adversarial</td>
+            <td>0.424</td>
+            <td>0.278</td>
+            <td>1.524</td>
+            <td>0.128</td>
+            <td>-0.121</td>
+            <td>0.969</td>
+        </tr>
+        <tr>
+            <td>Scenario—Good-Faith</td>
+            <td>-0.0658</td>
+            <td>0.293</td>
+            <td>-0.225</td>
+            <td>0.822</td>
+            <td>-0.64</td>
+            <td>0.508</td>
+        </tr>
+        <tr>
+            <td>Scenario—Neutral</td>
+            <td>0.0615</td>
+            <td>0.287</td>
+            <td>0.214</td>
+            <td>0.83</td>
+            <td>-0.501</td>
+            <td>0.624</td>
+        </tr>
+        <tr>
+            <td>0.0/1.0</td>
+            <td>1.2628</td>
+            <td>0.421</td>
+            <td>2.997</td>
+            <td>0.003</td>
+            <td>0.437</td>
+            <td>2.089</td>
+        </tr>
+        <tr>
+            <td>1.0/2.0</td>
+            <td>-0.626</td>
+            <td>0.145</td>
+            <td>-4.314</td>
+            <td>0.0</td>
+            <td>-0.91</td>
+            <td>-0.342</td>
+        </tr>
+        <tr>
+            <td>2.0/3.0</td>
+            <td>-0.2323</td>
+            <td>0.154</td>
+            <td>-1.506</td>
+            <td>0.132</td>
+            <td>-0.535</td>
+            <td>0.07</td>
         </tr>
     </tbody>
 </table>
