@@ -164,7 +164,7 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
     </thead>
     <tbody>
         <tr>
-            <td>persona_type_domain_specific[T.True]</td>
+            <td>Domain</td>
             <td>-0.4873</td>
             <td>0.424</td>
             <td>-1.149</td>
@@ -173,7 +173,7 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
             <td>0.344</td>
         </tr>
         <tr>
-            <td>Persona Motivation-based[T.True]</td>
+            <td>Motivation</td>
             <td>-0.158</td>
             <td>0.419</td>
             <td>-0.377</td>
@@ -182,7 +182,7 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
             <td>0.663</td>
         </tr>
         <tr>
-            <td>Persona Trait-based[T.True]</td>
+            <td>Trait</td>
             <td>-0.1731</td>
             <td>0.418</td>
             <td>-0.414</td>
@@ -191,7 +191,7 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
             <td>0.646</td>
         </tr>
         <tr>
-            <td>Scenario Adversarial Scenario[T.True]</td>
+            <td>Scenario—Adversarial</td>
             <td>0.3991</td>
             <td>0.276</td>
             <td>1.447</td>
@@ -200,7 +200,7 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
             <td>0.94</td>
         </tr>
         <tr>
-            <td>scenario_type_goodfaith[T.True]</td>
+            <td>Scenario—Good-Faith</td>
             <td>-0.0658</td>
             <td>0.291</td>
             <td>-0.226</td>
@@ -209,7 +209,7 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
             <td>0.504</td>
         </tr>
         <tr>
-            <td>scenario_type_neutral[T.True]</td>
+            <td>Scenario—Neutral</td>
             <td>0.0582</td>
             <td>0.285</td>
             <td>0.204</td>
