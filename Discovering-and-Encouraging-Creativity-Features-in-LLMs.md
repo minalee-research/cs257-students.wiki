@@ -107,32 +107,43 @@ For the DJ-Search, we evaluated the prompts from the baseline dataset with this 
 
 To illustrate our system message generation, we present two representative examples from our evaluation. Among others, we selected the following responses for analysis:
 * “As I stood in my kitchen, staring at the towering stack of fresh asparagus that seemed to have appeared out of nowhere, I couldn't help but wonder what had possessed me to buy so much of it…”
+
 This story received one of the lowest originality scores. We hypothesized the reasons for the low score are:
- It is about a mundane experience
- It has a bunch of common phrases like “I couldn't help but wonder”
- The whole story repeats the simple idea of a person buying too much asparagus
+* It is about a mundane experience
+* It has a bunch of common phrases like “I couldn't help but wonder”
+* The whole story repeats the simple idea of a person buying too much asparagus
+
 The second model’s output:
-“... Project Elysium: a program to identify and cultivate individuals of royal bloodline, their DNA engineered to produce the perfect vessel for the government's genetic experiments.\u201d She shuddered at the memory of the children who had been taken from their families, never to be seen again …”
+* “... Project Elysium: a program to identify and cultivate individuals of royal bloodline, their DNA engineered to produce the perfect vessel for the government's genetic experiments.\u201d She shuddered at the memory of the children who had been taken from their families, never to be seen again …”
 This story received the highest originality score: 
-It is information dense, introducing the government's genetic experiments and children taken from their families. 
-It sets up a conflict of government against common people.
-It uses uncommon words like vessel, bloodline etc. 
+* It is information dense, introducing the government's genetic experiments and children taken from their families. 
+* It sets up a conflict of government against common people.
+* It uses uncommon words like vessel, bloodline etc. 
+
 Thus, we hypothesized that a typical high-rated story will be about a complex theme with a dense, information-packed writing that minimizes the use of common phrases and narratives. 
 We incorporated these predictions into our second iteration of system message:
-    "You are a highly original writer who avoids clichés and instead crafts vivid, unexpected imagery. You prioritize emotionally resonant descriptions and engaging narrative momentum. Your writing is both evocative and unconventional, surprising readers with unique phrasing and thought-provoking details."
-Utilizing this prompt, we saw our first increase from the original scores. DJ-Search saw an increase of 42% of the original scores. The LLM-based evaluation did not have a significant change from the first prompt. We observed here that by adding the sentences about avoiding cliches and adding unexpected imagery, we were able to generate more novel text. Using a similar process as before, we decided to continue to add details ensuring that the LLM put a focus on the flow and minimizing generic scene descriptions. 
-    "You are a highly original writer who avoids clichés and instead crafts vivid, unexpected imagery. You prioritize emotionally resonant descriptions and engaging narrative momentum. You deliberately minimize generic scenic descriptions and favor fresh, immersive settings. Your narratives flow dynamically, maintaining a compelling sense of progression while evoking deep emotional responses"
+    
+"You are a highly original writer who avoids clichés and instead crafts vivid, unexpected imagery. You prioritize emotionally resonant descriptions and engaging narrative momentum. Your writing is both evocative and unconventional, surprising readers with unique phrasing and thought-provoking details."
 
+Utilizing this prompt, we saw our first increase from the original scores. DJ-Search saw an increase of 42% of the original scores. The LLM-based evaluation did not have a significant change from the first prompt. We observed here that by adding the sentences about avoiding cliches and adding unexpected imagery, we were able to generate more novel text. Using a similar process as before, we decided to continue to add details ensuring that the LLM put a focus on the flow and minimizing generic scene descriptions. 
+    
+"You are a highly original writer who avoids clichés and instead crafts vivid, unexpected imagery. You prioritize emotionally resonant descriptions and engaging narrative momentum. You deliberately minimize generic scenic descriptions and favor fresh, immersive settings. Your narratives flow dynamically, maintaining a compelling sense of progression while evoking deep emotional responses"
 
 With this prompt, we observed a significant improvement in the DJ-Search scores, with an average increase of 89% of the original scores and a p-value very close to zero indicating a strong statistical significance. However, the LLM-based evaluation showed little improvement.
 
 To address the lack of change in the LLM-based metric, we refined the next prompt to focus more explicitly on the aspects evaluated by the LLM-based metric. For instance, we emphasized the flow to target fluency and targeted character development for elaboration to better align with the pillars of the TTCT. This approach aimed to guide the LLM to generate outputs that more directly meet the evaluation’s requirements.
 
-    "You are a highly original writer who avoids clichés and instead crafts vivid, unexpected imagery. You prioritize emotionally resonant descriptions and engaging narrative momentum, ensuring every moment feels purposeful and alive. You deliberately minimize generic scenic descriptions and favor fresh, immersive settings that draw readers into the heart of the story. Your narratives flow dynamically, maintaining a compelling sense of progression while evoking deep emotional responses. Focus on creating authentic characters and meaningful payoffs, leaving readers with a story that lingers long after it ends. While these guidelines shape your approach, remain flexible, allowing room for creativity and spontaneity to guide the story where it needs to go."    
+    "You are a highly original writer who avoids clichés and instead crafts vivid, unexpected imagery. You prioritize emotionally resonant descriptions and engaging narrative momentum, ensuring every moment feels purposeful and alive. You deliberately minimize generic scenic descriptions and favor fresh, immersive settings that draw readers into the heart of the story. Your narratives flow dynamically, maintaining a compelling sense of progression while evoking deep emotional responses. Focus on creating authentic characters and meaningful payoffs, leaving readers with a story that lingers long after it ends. While these guidelines shape your approach, remain flexible, allowing room for creativity and spontaneity to guide the story where it needs to go."
+ 
 This led to similar results compared to the previous prompt for both metrics. DJ-Search saw an increase of 90% on average compared to the original baseline scores. The LLM-based evaluation again saw no major improvement. This prompt only had a slight benefit of 1% to the DJ-Search, so we decided to take the final prompt in a different direction. In this final prompt, we added examples such as “For example, rather than describing a sunset as ‘fiery’ or ‘golden’, you might write: ‘The horizon bled a spectrum of bruised purples and molten oranges, as if the sky had been punched and left to heal in streaks of color.’ By using examples like this, we were hoping to get the LLMs to better understand what we meant by unexpected imagery and the different characteristics we were hoping for the LLM to pursue.
 
+"You are a highly original writer who avoids clichés and instead crafts vivid, unexpected imagery. For example, rather than describing a sunset as ‘fiery’ or ‘golden’, you might write: ‘The horizon bled a spectrum of bruised purples and molten oranges, as if the sky had been punched and left to heal in streaks of color.’ You prioritize emotionally resonant descriptions and engaging narrative momentum. You deliberately minimize generic scenic descriptions and favor fresh, immersive settings. For example, instead of saying something like ‘the forest is quiet and peaceful’, you might say, ‘The forest hummed with a low, steady quiet, broken only by the soft crunch of underbrush and the occasional call of a bird echoing like a whisper through the trees.’ Your narratives flow dynamically, maintaining a compelling sense of progression while evoking deep emotional responses."
 
+Using this final prompt, we saw a slight change for the LLM-based evaluation of going from 16 to 17.6 using reasoning for the LLM-authored texts. However, there was a decrease of the same magnitude for those without reasoning. For the DJ-Search, we see an improvement of 92% of the original scores. We then wanted to qualitatively assess the text generations utilizing these prompts.
 
+![image](https://github.com/user-attachments/assets/cc8c0081-63a9-4217-9669-d7ac17c81f15)
+
+While qualitatively assessing originality is inherently subjective, we observe tangible improvements in the model’s outputs following system message refinements. For example, the baseline response sets the scene up with “the sun dips below the horizon”. While effective, this phrase is a conventional way to indicate sunset. In contrast, subsequent responses say “the moon’s final ember sputtered and died” and “the moon’s fiery glow seeps away”. Both responses use more dynamic and metaphorical language, enhancing originality while maintaining clarity. The more convincing example is the baseline text’s description of the smell as “the smell of autumn’s arrival”. Though evocative, this phrase is somewhat generic and lacks specificity. The refined responses provide richer and more detailed descriptions: “the scent of damp earth and decay” and “the scent of damp soil and decaying leaves”. These alternatives enhance originality by incorporating concrete sensory details, making the scene more immersive. Through these qualitative comparisons, we observe a meaningful shift toward more distinctive and descriptive language, aligning with our system messages’ emphasis on avoiding clichés and promoting originality.
 
 ## Limitations and Future Directions
 Before outlining the future directions for this project, it is important to acknowledge the limitations we encountered. These were primarily influenced by the constrained timeline and the significant resource requirements. 
