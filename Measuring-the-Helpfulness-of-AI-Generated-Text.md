@@ -81,8 +81,7 @@ This dataset is well-suited for evaluating helpfulness metrics, including cohere
 - I found that the average coherence score tended to be about 0.392, where scores ranged from -0.089 to 0.998.
 - The average coherence of accepted suggestions were about 0.402 while rejected suggestions were about 0.354. So there seems to be correlation of higher coherence leading to an accepted suggestion.
 ![Coherence scores vs frequency](https://github.com/northofsophia/Helpfulness/blob/7a09cef65851f3f8685e92ce8e31b6f630b0124e/Visualizations/Coherence%20Graph.png)
-|:--:| 
-| *Figure 1: The distribution of coherence scores for both accepted AI suggestions (green) and rejected AI suggestions (red).* |
+*Figure 1: The distribution of coherence scores for both accepted AI suggestions (green) and rejected AI suggestions (red).*
 
 ### Experiment 2 - Creativity
 
@@ -112,8 +111,7 @@ To measure creativity, our evaluation framework relies on two complementary comp
 
 - **Syntactic Complexity.** Accepted suggestions tend to have lower syntactic complexity, suggesting users prefer simpler expression to work on them later. 
 ![download](https://github.com/user-attachments/assets/f8452dde-2065-4403-be21-f46b3b239a4f)
-|:--:| 
-| *Figure 2: The distribution of syntactical complexity scores for both accepted AI suggestions (green) and rejected AI suggestions (red).* |
+*Figure 2: The distribution of syntactical complexity scores for both accepted AI suggestions (green) and rejected AI suggestions (red).*
 
 - **Coverage.** In a 6-gram use case, there isn't a correlation between acceptance status and coverage.
 <html><head></head><body><p><strong>Coverage by Acceptance Status</strong></p>
@@ -126,8 +124,7 @@ rejected | 124.0 | 0.726199 | 0.301852 | 0.0 | 0.595833 | 0.8 | 1.0 | 1.0
 </body></html>
 
 ![unfiltered](https://github.com/user-attachments/assets/67b0eace-c0a1-4f1b-887e-098bf1f66464)
-|:--:| 
-| *Figure 3: The distribution of coverage scores for both accepted AI suggestions (green) and rejected AI suggestions (red).* |
+*Figure 3: The distribution of coverage scores for both accepted AI suggestions (green) and rejected AI suggestions (red).*
 
 
 There is a minor correlation between acceptance staus and coverage when we filter out coverage that are larger than 0.9 (mostly covered in the corpus). 
@@ -141,8 +138,7 @@ rejected | 75.0 | 0.554352 | 0.274353 | 0.0 | 0.400000 | 0.625000
 </body></html>
 
 ![filtered](https://github.com/user-attachments/assets/c9d7ab4e-6465-4346-8447-340493eb0e90)
-|:--:| 
-| *Figure 4: The distribution of coverage scores when filtered out coverage that are larger than 0.9.* |
+*Figure 4: The distribution of coverage scores when filtered out coverage that are larger than 0.9.*
 
 ### Experiment 3 - Stylistic Fit  
 
@@ -186,16 +182,14 @@ The primary objective of this experiment is to assess whether AI-generated text 
 - The distribution of JSD scores between human and AI-generated text is plotted separately for accepted and rejected AI suggestions.  
 - Both distributions appear uniform, indicating a lack of normality in the data.
 <img width="700" alt="Screenshot 2025-03-08 at 11 56 38 AM" src="https://github.com/user-attachments/assets/fbd0e568-a82f-4938-9d59-3f8657560c7d" />
-|:--:| 
-| *Figure 5: The distribution of tone similarity scores for both accepted AI suggestions (green) and rejected AI suggestions (red).* |
+*Figure 5: The distribution of tone similarity scores for both accepted AI suggestions (green) and rejected AI suggestions (red).*
 
 
 ##### **POS Similarity (Distribution Analysis)**  
 - The distribution of POS similarity scores between human and AI-generated text is plotted separately for accepted and rejected AI suggestions.  
 - Both distributions appear left-skewed, indicating that the model is generally good at matching the lexical structure of human writing.
 <img width="700" alt="Screenshot 2025-03-08 at 11 56 12 AM" src="https://github.com/user-attachments/assets/e7f17083-5751-4392-a877-d89aa990e460" />
-|:--:| 
-| *Figure 6: The distribution of POS similarity scores for both accepted AI suggestions (green) and rejected AI suggestions (red).* |
+*Figure 6: The distribution of POS similarity scores for both accepted AI suggestions (green) and rejected AI suggestions (red).*
 
 
 ##### **Scatter Plot Analysis**  
@@ -204,8 +198,7 @@ The primary objective of this experiment is to assess whether AI-generated text 
 - The distribution suggests that AI-generated text generally aligns well with human lexical structures, regardless of whether the suggestions are accepted.  
 - There is no clear relationship between the two similarity scores.  
 <img width="700" alt="Screenshot 2025-03-08 at 11 55 49 AM" src="https://github.com/user-attachments/assets/89631e07-90d9-4d52-b973-dc4a5c4d6503" />
-|:--:| 
-| *Figure 7: The scatter plot of tone similarity scores vs. POS similarity scores for both accepted AI suggestions (green) and rejected AI suggestions (red).* |
+*Figure 7: The scatter plot of tone similarity scores vs. POS similarity scores for both accepted AI suggestions (green) and rejected AI suggestions (red).*
 
 
 #### **T-Test Results**  
