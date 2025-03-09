@@ -91,7 +91,7 @@ We then wanted to analyze whether it was certain categories that the AI performe
 
 ![image](https://github.com/user-attachments/assets/bf403763-fa9c-4d99-bc2c-a493540eeb28)
 
-The first 7 questions assess fluency, the next 7 measure flexibility, the following 7 evaluate elaboration and finally, the remaining focus on the originality. From the graph, we observe that the AI slightly outperforms human-authors in the fluency metric, but is significantly outpaced in originality. While prior literature often highlights AI’s strong performance in elaboration compared to humans, our initial test results show this distinction to be less clear. We do also see in fluency that both types of authors demonstrate consistently strong performances across nearly all the questions. We do see that there are quite a few questions that both either perform really well on or perform really poorly on.
+In this graph, we observe that AI and humans exhibit notable similarities across several of the metrics, particularly in areas like fluency and flexibility. For instance, the AI is even able to slightly outperform human authors through most fluency metrics, likely due to its ability to generate grammatically consistent and structurally sound text with minimal errors. However, a significant divergence emerges in the originality category, where human authors vastly outperform AI. This gap is consistent with prior research on AI creativity, which highlights that while LLMs excel in tasks requiring elaboration, such as expanding on ideas or generating detailed descriptions, they often struggle to produce truly novel or groundbreaking content. On the other hand, humans are able to use abstract thinking to enable them to create truly original narratives that are far less predictable.
 
 #### Correlation Between Models
 The two metrics were selected to evaluate distinct aspects of creativity: novelty and effectiveness. To ensure these metrics were truly capturing different aspects rather than producing identical results, we conducted a correlation analysis to assess their relationship. This step was crucial to confirm that the metrics were neither redundant nor conflicting, but instead provided complementary insights into the creative process. As we expected them to be measuring two different but related aspects of creativity, we expected to see a low positive correlation between the two. 
@@ -99,7 +99,7 @@ The two metrics were selected to evaluate distinct aspects of creativity: novelt
 Using the baseline dataset with 30 model outputs, each 100 words long, we computed DJ-Search and LLM-based evaluation scores. The resulting correlation coefficient was 0.2. This indicates a weak positive correlation between the two metrics, which falls within the lower end of our anticipated range.
 
 #### Testing Prompt Enhancements
-To explore whether prompting techniques could enhance LLM creativity, we modified the system message for both by adding:
+To investigate whether prompting techniques could improve LLM creativity, we began by designing a heuristic prompt aimed at fostering creative generations. We started with the following system message:
 
         "You are a creative writer who likes unconventional novels."
 
