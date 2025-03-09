@@ -100,9 +100,9 @@ Using the baseline dataset with 30 model outputs, each 100 words long, we comput
 
 #### Testing Prompt Enhancements
 To investigate whether prompting techniques could improve LLM creativity, we began by designing a heuristic prompt aimed at fostering creative generations. We started with the following system message:
-```
-        "You are a creative writer who likes unconventional novels."
-```
+
+```You are a creative writer who likes unconventional novels.```
+
 For the DJ-Search, we evaluated the prompts from the baseline dataset with this modified instruction. We found that DJ-Search detected no statistically significant difference in creativity scores, with the mean dropping slightly to 39% (p-value = 0.53). For the LLM-based evaluation, we generated the stories based on the prompts from the respective baseline dataset with this modified instruction. In this prompt, we see the AI-authors slightly improve to an average of 19.9. When using reasoning to answer the TTCT questions, we found no improvement in the scores. Overall, this change does not create a drastic difference between the two runs.
 
 To illustrate our system message generation, we present two representative examples from our evaluation. Among others, we selected the following responses for analysis:
