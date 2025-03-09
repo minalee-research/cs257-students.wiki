@@ -67,17 +67,20 @@ To address these limitations, we would like to incorporate LLM-based evaluation 
 ### Results
 As mentioned in Approach, we obtained 20 sets of output, with different models and generation settings. For each set of output, we compute the cosine similarity score between the generated output and the original high-quality comments. To demonstrate our results, we drew histograms to visualize the data. The vertical red line represents the mean value.
 
+**Cosine Similarity**
+
 GPT-2 without repetition penalty - Similarity
-![image](https://github.com/user-attachments/assets/0fe3d5ef-8730-4603-89ea-333df36081b4)
+![image](https://github.com/user-attachments/assets/193f111e-ddfc-4ffa-aa6f-71c0fd1dcf3e)
 
 GPT-2 with repetition penalty - Similarity
-![image](https://github.com/user-attachments/assets/47adde22-5865-459b-8540-7a500d722d0a)
+![image](https://github.com/user-attachments/assets/1210fc49-e359-4e60-a7e0-8d01a8b4e67b)
 
 LlaMa without repetition penalty - Similarity
-![image](https://github.com/user-attachments/assets/759b2498-db0b-4c43-a79a-d39f65affc68)
+![image](https://github.com/user-attachments/assets/dec3dbd3-49e4-43ab-ab9a-1d5e69ad7002)
 
 LlaMa with repetition penalty - Similarity
-![image](https://github.com/user-attachments/assets/c170d7d7-fbb8-4705-b35d-375c9e56ccb3)
+![image](https://github.com/user-attachments/assets/e93d2f8c-8c7e-4923-98c8-5a67719d982b)
+
 
 We can see that lower temperature levels, adding repetition penalty to the model can significantly improve similarity scores. However, the gap closes as temperature increases. And at high temperature levels (1.0), adding repetition penalty can harm performance.
 
@@ -91,17 +94,21 @@ In general, if we combine our observations from the two visualizations, we may i
 
 In addition to the cosine similarity score, we also calculate Rouge Score and BLEU Score. The results are displayed in the following graphs.
 
+**ROUGE SCORE**
+
 GPT-2 without repetition penalty - ROUGE
-![image](https://github.com/user-attachments/assets/4cd50b60-5e14-461e-931d-4f8f267baeb5)
+![image](https://github.com/user-attachments/assets/11574811-a913-451d-8c03-1e34854134b0)
 
 GPT-2 with repetition penalty - ROUGE
-![image](https://github.com/user-attachments/assets/6beb272a-cafa-40ae-a8c2-d23003cce44a)
+![image](https://github.com/user-attachments/assets/f1712314-0d66-419d-ac7e-9662907f240d)
 
 LlaMa without repetition penalty - ROUGE
-![image](https://github.com/user-attachments/assets/aea2220b-6c9e-4dd7-803e-2525ae0031bf)
+![image](https://github.com/user-attachments/assets/18ae8a89-b4d0-4928-94ce-20d6e6fcd507)
 
 LlaMa with repetition penalty - ROUGE
-![image](https://github.com/user-attachments/assets/2b6d3689-05a1-4a5d-9d8a-095054cfa1b6)
+![image](https://github.com/user-attachments/assets/d5b3b40c-6c38-4c75-b2ee-ad890a9fb092)
+
+**BLEU SCORE**
 
 GPT-2 without repetition penalty - BLEU
 ![image](https://github.com/user-attachments/assets/57c68a6d-a157-4fb9-af47-a7733d60141d)
