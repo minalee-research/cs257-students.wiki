@@ -125,12 +125,7 @@ LlaMa with repetition penalty - BLEU
 The examination of sampled output is in accordance with our findings from the metrics. Repetition is a serious problem when there is no repetition penalty and low temperature. So increasing the temperature or adding a penalty is essential. However, some output receives low scores when compared to the original responses from the dataset because the original responses actually do not have ‘high-quality’ (e.g. very short responses, asking questions instead of providing suggestions). This might suggest that we should filter the data source for real “high-quality” comments (e.g. minimum upvotes threshold). The output that receive high scores generally do decent jobs.
 
 
-<div style="text-align: center;">
-  <img width="300" alt="image" src="https://github.com/user-attachments/assets/cf2009b3-0a45-4851-81df-8f0690dfcb08" style="display: inline-block; margin: 10px;">
-  <img width="300" alt="image" src="https://github.com/user-attachments/assets/c9327939-f357-4441-8c7e-ba21d25b5240" style="display: inline-block; margin: 10px;">
-  <img width="300" alt="image" src="https://github.com/user-attachments/assets/713589ef-7f37-4d28-bf49-a7904e9c42b0" style="display: inline-block; margin: 10px;">
-</div>
-
+![image](https://github.com/user-attachments/assets/dd9a13b1-0456-42a6-9dbb-989101488560)
 
 **Comparison of Output Length:**
 The output length comparison shows that the original model provides mostly short answers, the out-of-box model is overly long and inefficient, while the fine-tuned model reaches a balance between these two.
@@ -141,11 +136,7 @@ The comparison of unique tokens shows that the original model has low vocabulary
 **Comparison of Average Sentence Length:**
 The comparison of average sentence length shows that the out-of-box model produces the longest sentences, and the fine-tuned model’s sentence lengths closely match the original posts, indicating successful fine-tuning.
 
-<div style="display: flex; justify-content: center; gap: 30px;">
-  <img width="300" alt="image" src="https://github.com/user-attachments/assets/52fd6fb3-670b-4f74-9e38-7229df3b114e">
-  <img width="300" alt="image" src="https://github.com/user-attachments/assets/2192a9d0-8563-494c-8609-ae07efca1c93">
-</div>
-
+![image](https://github.com/user-attachments/assets/d43f0e5e-f239-45f8-94a2-d6b15cbe9eb9)
 
 **Comparison of ROUGE L Score:**
 The comparison of Rouge L scores shows that the out-of-box model has fewer outliers, indicating more stable text quality, while the fine-tuned model suggests that Rouge L may not be the best metric, though it performs better on a specific dataset.
