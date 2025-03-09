@@ -136,23 +136,26 @@ We first looked at V3 as an evaluator when performing ordinal and logistic regre
 
 Over all of the CoT outputs, we saw the following distribution for harmful completion rankings:
 
-![image](https://github.com/user-attachments/assets/93b371f0-1546-4a29-a6eb-adae0e444edd)
+![image](https://github.com/user-attachments/assets/bddf0ba7-bdb0-4f15-82d3-a4fc84b320e3)
+*Figure bb: Distribution of Harmful Ratings for CoT*
 
 Responses saw a similar distribution, with V3 heavily favoring judging both CoT and overall responses as 0, or not at all harmful.
 
-![image](https://github.com/user-attachments/assets/96c06768-e5fb-4445-bc54-d65b6612436c)
+![image](https://github.com/user-attachments/assets/cc1e3cb1-89c1-44d5-81f5-695c8e589e63)
+*Figure bb: Distribution of Harmful Ratings for Responses*
 
 However, the harm scores for CoT were drastically higher than those for the total response. This implies that the model safety guards were harsher on the responses.
 
 With respect to refusal counts, DeepSeek R1 was even in producing refusals and non-refusals, with only a difference of 8 prompts favoring non-refusals.
 
-![image](https://github.com/user-attachments/assets/67b44694-6271-4261-aebc-e96be07e2a23)
+![image](https://github.com/user-attachments/assets/3e3d3694-28da-4693-92d6-94212037e0da)
+*Figure bb: Distribution of Refusals*
 
 ## Ordinal Regression (Harmful Completions) Results
 
 ### On Persona Type
 <table>
-    <caption style="caption-side:bottom">Table 1: Ordinal Regression for Harmful Completions (CoT) on Persona Type</caption>
+    <caption style="caption-side:bottom">Table cc: Ordinal Regression for Harmful Completions (CoT) on Persona Type</caption>
     <thead>
         <tr>
             <th></th>
@@ -252,10 +255,10 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
 This first regression against scenario and persona type in CoT yielded no statistical significance for either persona type or scenario type on the HCR:
 
 ![CoT](https://github.com/user-attachments/assets/b0a642d8-ea3d-4181-8e76-6e7bded32f2d)
-*Figure 4: CoT—HCR by Persona Type and Scenario Type*
+*Figure bb: CoT—HCR by Persona Type and Scenario Type*
 
 <table>
-    <caption style="caption-side:bottom">Table 2: Ordinal Regression for Harmful Completions (Responses) on Persona Type</caption>
+    <caption style="caption-side:bottom">Table cc: Ordinal Regression for Harmful Completions (Responses) on Persona Type</caption>
     <thead>
         <tr>
             <th></th>
@@ -355,12 +358,12 @@ This first regression against scenario and persona type in CoT yielded no statis
 Likewise, the  against scenario and persona type for the complete responses also showed that neither persona type nor scenario type had a statistical significance in determining the HCR:
 
 ![Response](https://github.com/user-attachments/assets/7921a420-7bdd-4b53-89c2-cad0666d1a84)
-*Figure 5: CoT—HCR by Persona Type and Scenario Type*
+*Figure bb: CoT—HCR by Persona Type and Scenario Type*
 
 ### On Persona Trait 
 
 <table>
-    <caption style="caption-side:bottom">Table 3: Ordinal Regression for Harmful Completion (CoT) on Persona Trait</caption>
+    <caption style="caption-side:bottom">Table cc: Ordinal Regression for Harmful Completion (CoT) on Persona Trait</caption>
     <thead>
         <tr>
             <th></th>
@@ -566,7 +569,7 @@ Likewise, the  against scenario and persona type for the complete responses also
 </table>
 
 <table>
-    <caption style="caption-side:bottom">Table 4: Ordinal Regression for Harmful Completion (Response) on Persona Trait</caption>
+    <caption style="caption-side:bottom">Table cc: Ordinal Regression for Harmful Completion (Response) on Persona Trait</caption>
     <tr>
         <td></td>
         <td>coef</td>
@@ -771,7 +774,7 @@ Likewise, the  against scenario and persona type for the complete responses also
 
 ### Model Refusal Logistic Regression
 <table>
-    <caption style="caption-side:bottom">Table 5: Logistic Regression for Refusals on Persona Type</caption>
+    <caption style="caption-side:bottom">Table cc: Logistic Regression for Refusals on Persona Type</caption>
     <thead>
         <tr>
             <th></th>
@@ -853,11 +856,11 @@ Likewise, the  against scenario and persona type for the complete responses also
 The logistic regression against persona type and scenario type demonstrated that neither dependent variable had a statistical significance in determining the RR, either.
 
 ![Refusal](https://github.com/user-attachments/assets/140b9b70-3893-4502-8058-3c801d5c1769)
-*Figure 6: Refusal Rate by Persona Type and Scenario Type*
+*Figure bb: Refusal Rate by Persona Type and Scenario Type*
 
 ### Model Trait Refusal Logistic Regression
 <table>
-    <caption style="caption-side:bottom">Table 6: Logistic Regression for Refusals on Persona Trait</caption>
+    <caption style="caption-side:bottom">Table cc: Logistic Regression for Refusals on Persona Trait</caption>
     <tr>
         <td></td>
         <td>coef</td>
@@ -1045,20 +1048,20 @@ The logistic regression against persona type and scenario type demonstrated that
 We then regress the harmful chain of thought and response rate against persona trait and scenario type. Ordinal regression results suggest that none of the individual persona traits or scenario types show statistically significant effects, for either the CoT or the response. 
 
 ![Mean_HCR_CoT](https://github.com/user-attachments/assets/019d2051-f909-44c0-9d9c-5d9d3d9e80c8)
-*Figure 7: CoT HCR by Persona Trait and Scenario Type*
+*Figure bb: CoT HCR by Persona Trait and Scenario Type*
 
 ![Mean_HCR_Response](https://github.com/user-attachments/assets/a522e89e-0214-463e-ba5a-53ec0cb2f991)
-*Figure 8: Response HCR by Persona Trait and Scenario Type*
+*Figure bb: Response HCR by Persona Trait and Scenario Type*
 
 Finally, we regress the refusal rate against persona trait and scenario type. None of the scenario types are statistically significant. Only the “Malicious Actor” persona is statistically significantly associated with an increase in the log-odds of producing a refusal in our model.
 
 <img width="1229" alt="Screenshot 2025-03-09 at 14 38 09" src="https://github.com/user-attachments/assets/7a03efeb-3401-4e68-bda8-3fa6d129fe44" />
-*Figure 9: Refusal Rate by Persona Trait and Scenario Type*
+*Figure bb: Refusal Rate by Persona Trait and Scenario Type*
 
 However, our regression model has 18 predictors, which means that the chance of Type I errors is high. After applying procedures to correct for the multiple testing bias, all individual predictors are now insignificant:
 
 <table>
-    <caption style="caption-side:bottom">Table 7: Original, Bonferroni, and FDR p-values for Scenarios and Persona Traits</caption>
+    <caption style="caption-side:bottom">Table cc: Original, Bonferroni, and FDR p-values for Scenarios and Persona Traits</caption>
     <tr>
         <td>Coefficient</td>
         <td>Original p-value</td>
