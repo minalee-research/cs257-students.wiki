@@ -106,6 +106,7 @@ To investigate whether prompting techniques could improve LLM creativity, we beg
 For the DJ-Search, we evaluated the prompts from the baseline dataset with this modified instruction. We found that DJ-Search detected no statistically significant difference in creativity scores, with the mean dropping slightly to 39% (p-value = 0.53). For the LLM-based evaluation, we generated the stories based on the prompts from the respective baseline dataset with this modified instruction. In this prompt, we see the AI-authors slightly improve to an average of 19.9. When using reasoning to answer the TTCT questions, we found no improvement in the scores. Overall, this change does not create a drastic difference between the two runs.
 
 To illustrate our system message generation, we present two representative examples from our evaluation. Among others, we selected the following responses for analysis:
+
 1. “As I stood in my kitchen, staring at the towering stack of fresh asparagus that seemed to have appeared out of nowhere, I couldn't help but wonder what had possessed me to buy so much of it…”
 
 This story received one of the lowest originality scores. We hypothesized the reasons for the low score are:
@@ -114,6 +115,7 @@ This story received one of the lowest originality scores. We hypothesized the re
 * The whole story repeats the simple idea of a person buying too much asparagus
 
 The second model’s output:
+
 2. “... Project Elysium: a program to identify and cultivate individuals of royal bloodline, their DNA engineered to produce the perfect vessel for the government's genetic experiments.\u201d She shuddered at the memory of the children who had been taken from their families, never to be seen again …”
 
 This story received the highest originality score: 
