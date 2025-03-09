@@ -12,14 +12,14 @@ Over the past few years, the number of individual traders investing in the crypt
 
 We obtained our data by web scraping Twitter accounts associated with known legitimate/scam coins using a Selenium-based webdriver. We then standardize the length of the tweets to 200 tokens by spitting long tweets and padding short tweets with zeros. Our model uses the pre-trained embeddings from BERTweet and a transformer-based architecture to classify different crypto-tweets as coming from a scam or legitimate coin. At present, we've achieved a 97% test accuracy and up to 99% f1-score on zero-shot data. We've tested our model with masked coin name data and non-masked coin name data towards similar effects. We also tested this against a control classifier using a MLP structure architecture. Additionally, we conducted ablation tests to determine which tokens most heavily correlate with "scam-ness".
 
-# Progress made so far
+# Broad Overview of Our Work
 
 Our project comes with several key steps: data collection/processing, coding the architecture, and analysis. We are currently done with the initial data collection/processing and coding of the architecture and have begun analyzing our model. 
 To briefly outline our progress with data collection/processing, we have collected a corpus of 16 distinct coins: 9 scam coins and 7 legitimate coins. In total, we have 5800 tweets. Due to the goal of having a more generalizable model, we will be continually scraping the internet for more coins to evaluate the zero-shot capabilities of our model. We project that this is sufficient as we are classifying by tweet and not by coin.
 
 With regards to our architecture, we have completed the full model architecture as well as a control model. We are using the BERTweet pre-trained embeddings as it is trained more on the common vernacular of Twitter. We originally used FinBERT, however, it did not have embeddings for emojis and special characters commonly found in Tweets. We coded our own Transformer Encoder block to implement an attention mechanism in our classifier. We then appended an MLP decoder block to turn the mean pooled output of the Transformer Encoder block into a classification. In the case that our model didn’t perform very well, we would’ve looked to add more transformer blocks. 
 Secondly, we created another model for control to test our model against a baseline model. This model is built on a MLP and is freely configurable to be either a standard neural network with multiple linear layers or one that mirrors normal logistic regression. 
-Our model has proved surprisingly strong results with a single Transformer block and a two-layer MLP. We achieved up to 99% accuracy on test data. This was initially surprising to us as this strength in classification is incredibly rare, and may suggest overfitting due to associations we don’t perceive. To combat this, we have analyzed performance across different test settings and architecture hyperparameters. This includes within zero-shot settings, across different types of coins, and through an alternative data pre-processing mode. We also tried two additional control models, those being Bag-of-Words Logistic Regression and Naive Bayes, which exhibited similar success. Out of curiosity, we also tried substituting our transformer encoder block for a decoder one, which we found was slightly worse.
+Our model has proved surprisingly strong results with a single Transformer block and a two-layer MLP. We achieved up to 99% accuracy on test data. This was initially surprising to us as this strength in classification is incredibly rare, and may suggest overfitting due to associations we don’t perceive. To combat this, we have analyzed performance across different test settings and architecture hyperparameters. This includes within zero-shot settings, across different types of coins, and through an alternative data pre-processing mode. We also tried two additional control models, those being Bag-of-Words Logistic Regression and Naive Bayes, which exhibited similar success. Out of curiosity, we also tried substituting our transformer encoder block for a decoder one, and we tried a max-pooling function after the transformer instead of a mean-pooling one, both of which we found were slightly worse.
 
 # Approach
 
@@ -29,8 +29,7 @@ Our model uses BERTweet embeddings, which it feeds to a encoder-only transformer
 
 Our baseline is a simple neural classifier, so essentially just the above classifier block by itself (without the transformer).
 
-
-<img width="733" alt="Screenshot 2025-02-24 at 9 11 27 PM" src="https://github.com/user-attachments/assets/80eb6664-b6fa-4ba5-8ad8-46d417c722bb" />
+<img width="459" alt="Screenshot 2025-03-09 at 3 00 06 PM" src="https://github.com/user-attachments/assets/7565ed99-82fa-4138-9034-19e4b31e028d" />
 
 Fig. 1: Model Architecture
 
@@ -75,7 +74,32 @@ We first started by performing an 80/20 train/test split on the entire dataset (
 
 
 
+Confusion Matrices for Unmasked Model and Control MLP
 
-# Remaining tasks
+<img width="1073" alt="Screenshot 2025-03-09 at 3 01 42 PM" src="https://github.com/user-attachments/assets/22478062-743c-492f-ad35-ccfd5e143b1d" />
 
-We would like to further investigate the control experiment mentioned above by performing ablation testing on the individual layers/activation functions of the classifier. Additionally, we would like to perform more ablation testing on the model architecture (ie, the non-control model), as most of our ablation testing thus far has focused on the data itself. We would like to try different pooling functions (eg. max pooling) in our encoder block, as well as not using a pooling function at all (just using the output from the last token per tweet). Currently, we are mean-pooling the output of the encoder per tweet (ie, mean-pooling across the output per token in the tweet). We later realized this was a mistake, as all of the information we need should be contained within the output for the last token, but we nonetheless found it interesting that our model was able to perform so well even with this setup. Finally, we still need to implement certain evaluation methods (AUC-ROC score), as well as some of the analysis strategies we intended to do (analyzing false negative/positive patterns), and we would like to try hyperparameter tuning on parameters such as batch size, tweet length, and MLP drop rate (for the classifier block).
+
+
+Confusion Matrices for Naive Bayes and BoW-LR
+
+<img width="1046" alt="Screenshot 2025-03-09 at 3 02 46 PM" src="https://github.com/user-attachments/assets/1b87af73-95ac-43be-afb7-313b6b3efc26" />
+
+
+
+Confusion Matrices for Max Pooling and Decoder Ablation Tests
+
+<img width="1060" alt="Screenshot 2025-03-09 at 3 03 21 PM" src="https://github.com/user-attachments/assets/986730be-18d6-4860-8ed5-388b6a8ff520" />
+
+
+
+**Table 2: False Negative and False Positive Examples**
+
+| Error Type      | Example                                                                                                                                      |
+|-----------------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| False Negative  | Are we running out of time?                                                                                                                  |
+| False Positive  | Decentralized, as always. Although the simple one-click yield might remind you of the old CEX days, this new feature is just as decentralized as any on-chain transactions. |
+
+
+# Conclusions
+
+Qualitatively, the false positives seemed vague and "scammy" to the human eye, and the false negatives seemed trustworthy. However, some of the misclassified tweets implied that our masking was not fully effective.​ For example, a false positive from WIF: "RIP Peanut"-- PNUT is a scam account​. This may contribute to our model’s extremely high accuracy, suggesting it may be overfit to a degree. If time permitted, it would be beneficial to manually remove all possible references to coin names instead of masking them with a single regex per account. The zero shot success insinuates that our high accuracy doesn’t fully stem from this, though. Since our model can handle unseen coins with high accuracy, it must be relying on some linguistic patterns other than just names.
