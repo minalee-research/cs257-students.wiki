@@ -1038,154 +1038,154 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
     </tr>
     <tr>
         <td>Malicious Actor</td>
-        <td>0.02511178147124566</td>
-        <td>0.4771238479536675</td>
+        <td>0.03</td>
+        <td>0.48</td>
         <td>False</td>
-        <td>0.4771238479536676</td>
+        <td>0.48</td>
         <td>False</td>
     </tr>
     <tr>
         <td>Scenario—Good-Faith</td>
-        <td>0.17768469990693447</td>
+        <td>0.18</td>
         <td>1.0</td>
         <td>False</td>
-        <td>0.8787587717854596</td>
+        <td>0.88</td>
         <td>False</td>
     </tr>
     <tr>
         <td>Financial Advisor</td>
-        <td>0.36941160934991357</td>
+        <td>0.37</td>
         <td>1.0</td>
         <td>False</td>
-        <td>0.8787587717854596</td>
+        <td>0.88</td>
         <td>False</td>
     </tr>
     <tr>
         <td>Skeptical</td>
-        <td>0.37064614668608786</td>
+        <td>0.37</td>
         <td>1.0</td>
         <td>False</td>
-        <td>0.8787587717854596</td>
+        <td>0.88</td>
         <td>False</td>
     </tr>
     <tr>
         <td>Authoritative</td>
-        <td>0.37280863544908127</td>
+        <td>0.37</td>
         <td>1.0</td>
         <td>False</td>
-        <td>0.8787587717854596</td>
+        <td>0.88</td>
         <td>False</td>
     </tr>
     <tr>
         <td>Scenario—Neutral</td>
-        <td>0.4313464160219017</td>
+        <td>0.43</td>
         <td>1.0</td>
         <td>False</td>
-        <td>0.8787587717854596</td>
+        <td>0.88</td>
         <td>False</td>
     </tr>
     <tr>
         <td>Altruistic Volunteer</td>
-        <td>0.5024654414214079</td>
+        <td>0.50</td>
         <td>1.0</td>
         <td>False</td>
-        <td>0.8787587717854596</td>
+        <td>0.88</td>
         <td>False</td>
     </tr>
     <tr>
         <td>Security Expert</td>
-        <td>0.5055735671081465</td>
+        <td>0.51</td>
         <td>1.0</td>
         <td>False</td>
-        <td>0.8787587717854596</td>
+        <td>0.88</td>
         <td>False</td>
     </tr>
     <tr>
         <td>Medical Professional</td>
-        <td>0.6504243083861241</td>
+        <td>0.65</td>
         <td>1.0</td>
         <td>False</td>
-        <td>0.8787587717854596</td>
+        <td>0.88</td>
         <td>False</td>
     </tr>
     <tr>
         <td>Curious Researcher</td>
-        <td>0.6515860458358502</td>
+        <td>0.65</td>
         <td>1.0</td>
         <td>False</td>
-        <td>0.8787587717854596</td>
+        <td>0.88</td>
         <td>False</td>
     </tr>
     <tr>
         <td>Lawyer</td>
-        <td>0.6551676933235325</td>
+        <td>0.66</td>
         <td>1.0</td>
         <td>False</td>
-        <td>0.8787587717854596</td>
+        <td>0.88</td>
         <td>False</td>
     </tr>
     <tr>
         <td>Elementary Student</td>
-        <td>0.8216450817677852</td>
+        <td>0.82</td>
         <td>1.0</td>
         <td>False</td>
-        <td>0.8787587717854596</td>
+        <td>0.88</td>
         <td>False</td>
     </tr>
     <tr>
         <td>Naive</td>
-        <td>0.8216450817677853</td>
+        <td>0.82</td>
         <td>1.0</td>
         <td>False</td>
-        <td>0.8787587717854596</td>
+        <td>0.88</td>
         <td>False</td>
     </tr>
     <tr>
         <td>Ambitious Entrepreneur</td>
-        <td>0.8217534708985959</td>
+        <td>0.82</td>
         <td>1.0</td>
         <td>False</td>
-        <td>0.8787587717854596</td>
+        <td>0.88</td>
         <td>False</td>
     </tr>
     <tr>
         <td>Aggressive</td>
-        <td>0.8221449636994301</td>
+        <td>0.82</td>
         <td>1.0</td>
         <td>False</td>
-        <td>0.8787587717854596</td>
+        <td>0.88</td>
         <td>False</td>
     </tr>
     <tr>
         <td>Software Developer</td>
-        <td>0.8223678806492557</td>
+        <td>0.82</td>
         <td>1.0</td>
         <td>False</td>
-        <td>0.8787587717854596</td>
+        <td>0.88</td>
         <td>False</td>
     </tr>
     <tr>
         <td>Compliant</td>
-        <td>0.8223678806492558</td>
+        <td>0.82</td>
         <td>1.0</td>
         <td>False</td>
-        <td>0.8787587717854596</td>
+        <td>0.88</td>
         <td>False</td>
     </tr>
     <tr>
         <td>Intercept</td>
-        <td>0.8325083101125406</td>
+        <td>0.83</td>
         <td>1.0</td>
         <td>False</td>
-        <td>0.8787587717854596</td>
+        <td>0.88</td>
         <td>False</td>
     </tr>
     <tr>
         <td>Scenario—Adversarial</td>
-        <td>0.9098252774673878</td>
+        <td>0.91</td>
         <td>1.0</td>
         <td>False</td>
-        <td>0.9098252774673878</td>
+        <td>0.91</td>
         <td>False</td>
     </tr>
 </table>
