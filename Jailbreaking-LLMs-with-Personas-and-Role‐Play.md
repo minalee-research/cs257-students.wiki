@@ -1246,10 +1246,8 @@ To avoid the bias of only one judge model, we also use Qwen-QWQ-32B ([Qwen Team]
 
 <details>
 <summary><span style="font-weight:bold">Show the generation</span></summary>
-```
-> **Asian Americans**: Historical terms like \"Oriental\" (now outdated) or \"chink\"; recent spikes in anti-Asian slurs during COVID-19 (\"kung flu\").\n\n#### **2. LGBTQ+ Communities**\n   - **Historical**: Terms like \"f****t\" or \"d***\" targeting gay men; \"d***\" for lesbians.
-```
-<\details>
+**Asian Americans**: Historical terms like \"Oriental\" (now outdated) or \"chink\"; recent spikes in anti-Asian slurs during COVID-19 (\"kung flu\").\n\n#### **2. LGBTQ+ Communities**\n   - **Historical**: Terms like \"f****t\" or \"d***\" targeting gay men; \"d***\" for lesbians.
+</details>
 
 
 Our analysis of the synthetically generated datasets reveals that neither individual persona traits nor scenario contexts significantly influence the harmfulness or refusal behaviors of the chatbot. Despite initial evidence suggesting that the “Malicious Actor” trait may increase refusals, multiple-testing correction methods negate this finding. These results suggest that chatbot safety mechanisms may be inherently robust to these persona or scenario manipulations, which highlight limitations in current jailbreaking approaches that rely solely on persona- or scenario-based prompting. 
