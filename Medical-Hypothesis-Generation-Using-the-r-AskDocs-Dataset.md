@@ -126,9 +126,9 @@ The examination of sampled output is in accordance with our findings from the me
 
 
 <div style="text-align: center;">
-  <img width="400" alt="image" src="https://github.com/user-attachments/assets/cf2009b3-0a45-4851-81df-8f0690dfcb08" style="display: inline-block; margin: 10px;">
-  <img width="400" alt="image" src="https://github.com/user-attachments/assets/c9327939-f357-4441-8c7e-ba21d25b5240" style="display: inline-block; margin: 10px;">
-  <img width="400" alt="image" src="https://github.com/user-attachments/assets/713589ef-7f37-4d28-bf49-a7904e9c42b0" style="display: inline-block; margin: 10px;">
+  <img width="300" alt="image" src="https://github.com/user-attachments/assets/cf2009b3-0a45-4851-81df-8f0690dfcb08" style="display: inline-block; margin: 10px;">
+  <img width="300" alt="image" src="https://github.com/user-attachments/assets/c9327939-f357-4441-8c7e-ba21d25b5240" style="display: inline-block; margin: 10px;">
+  <img width="300" alt="image" src="https://github.com/user-attachments/assets/713589ef-7f37-4d28-bf49-a7904e9c42b0" style="display: inline-block; margin: 10px;">
 </div>
 
 
@@ -142,8 +142,8 @@ The comparison of unique tokens shows that the original model has low vocabulary
 The comparison of average sentence length shows that the out-of-box model produces the longest sentences, and the fine-tuned model’s sentence lengths closely match the original posts, indicating successful fine-tuning.
 
 <div style="display: flex; justify-content: center; gap: 30px;">
-  <img width="500" alt="image" src="https://github.com/user-attachments/assets/52fd6fb3-670b-4f74-9e38-7229df3b114e">
-  <img width="500" alt="image" src="https://github.com/user-attachments/assets/2192a9d0-8563-494c-8609-ae07efca1c93">
+  <img width="300" alt="image" src="https://github.com/user-attachments/assets/52fd6fb3-670b-4f74-9e38-7229df3b114e">
+  <img width="300" alt="image" src="https://github.com/user-attachments/assets/2192a9d0-8563-494c-8609-ae07efca1c93">
 </div>
 
 
