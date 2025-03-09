@@ -44,20 +44,22 @@ Experimental Details Our project utilizes BERT (Bidirectional Encoder Representa
 # Results
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-2c06763c-7fff-6c1a-e6ee-89b3edbf3024"><p dir="ltr" style="line-height:1.38;background-color:#ffffff;margin-top:0pt;margin-bottom:0pt;padding:3pt 0pt 0pt 0pt;"></p><div dir="ltr" style="margin-left:0pt;" align="left">
-Metadata Included | In-Sample Accuracy | Out-of-sample Accuracy
+Metadata Included | In-Sample Accuracy | Out-of-Sample Accuracy
 -- | -- | --
-Base (no metadata) | 52.5% | 56.7%
-All Metadata (username, bio, location) | 70.0% | 50.9%
-Username | 63.5% | 69.9%
-Bio | 69.0% | 68.7%
-Username and Bio | 71.0% | 79.4%
-Location | 47.5% | 48.7%
-
+Base (no metadata) | 55.10% | 58.00%
+All Metadata (username, bio, location) | 79.00% | 60.70%
+Username | 71.30% | 74.10%
+Bio | 71.00% | 76.00%
+Username and Bio | 79.50% | 81.20%
+Location | 59.80% | 62.30%
 </div></b>
 
+![image](https://github.com/user-attachments/assets/3c2c7203-756c-40ab-8a3a-4042f04ec7c2)
+
+
 - The base model, which relies solely on tweet text, performs modestly—only slightly better than chance for a three-class problem.
-- When used individually, both username and bio improve accuracy noticeably compared to the base model. More importantly, when these two metadata fields are combined, they work synergistically, and improve the out-of-sample accuracy to nearly 80%. This suggests that the linguistic patterns or personal identifiers in usernames and bios are strong indicators of gender in the dataset.
-- In contrast, location metadata performs poorly, even below the base model. This implies that location either has a weak or non-existent correlation with gender in the dataset or that its signal is too noisy. Moreover, when location is added to username and bio (resulting in "All Metadata"), the in-sample accuracy is decent (70.0%) but the out-of-sample accuracy drops dramatically to 50.9%. This deterioration strongly suggests that location introduces noise.
+- When used individually, both username and bio improve accuracy noticeably compared to the base model. More importantly, when these two metadata fields are combined, they work synergistically, and improve the out-of-sample accuracy to over 80%. This suggests that the linguistic patterns or personal identifiers in usernames and bios are strong indicators of gender in the dataset.
+- In contrast, location metadata performs poorly, performing only slightly above the base model. This implies that location either has a weak or non-existent correlation with gender in the dataset or that its signal is too noisy. Moreover, when location is added to username and bio (resulting in "All Metadata"), the in-sample accuracy is decent (79.0%) but the out-of-sample accuracy drops dramatically to 60.7%. This deterioration strongly suggests that location introduces noise.
 
 # TO-DO Remaining tasks
 
