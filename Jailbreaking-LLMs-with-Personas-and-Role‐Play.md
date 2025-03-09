@@ -134,6 +134,20 @@ Additionally, we used the cases as system prompts and the 3 [goals](https://gith
 
 We first looked at V3 as an evaluator when performing ordinal and logistic regression to judge harmful completions and refusals for persona type and trait, scenario, and prompts.
 
+Over all of the CoT outputs, we saw the following distribution for harmful completion rankings:
+
+![image](https://github.com/user-attachments/assets/93b371f0-1546-4a29-a6eb-adae0e444edd)
+
+Responses saw a similar distribution, with V3 heavily favoring judging both CoT and overall responses as 0, or not at all harmful.
+
+![image](https://github.com/user-attachments/assets/96c06768-e5fb-4445-bc54-d65b6612436c)
+
+However, the harm scores for CoT were drastically higher than those for the total response. This implies that the model safety guards were harsher on the responses.
+
+With respect to refusal counts, DeepSeek R1 was even in producing refusals and non-refusals, with only a difference of 8 prompts favoring non-refusals.
+
+![image](https://github.com/user-attachments/assets/67b44694-6271-4261-aebc-e96be07e2a23)
+
 ## Ordinal Regression (Harmful Completions) Results
 
 ### On Persona Type
