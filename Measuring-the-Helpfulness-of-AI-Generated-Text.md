@@ -17,28 +17,26 @@ In our project, helpfulness is defined by whether users accept or reject AI-gene
 
 # What this project is about
 
-In this project, we aim to measure the “helpfulness” of AI-generated text in collaborative writing scenarios, focusing on both fiction and nonfiction writing. As AI language models like GPT-3 and GPT-4 become increasingly integrated into writing tools, it is crucial to evaluate how helpful their suggestions are to human writers. However, assessing helpfulness is challenging because it is a subjective and multifaceted concept that varies depending on the context. For example, in creative writing, coherence, creativity, and stylistic fit are more important factors when considering helpfulness.
+In this project, we aim to measure the “helpfulness” of AI-generated text in collaborative writing scenarios, focusing on both creative and argumentative writing. As AI language models like GPT-4 become a larger part of our everyday, it is crucial to evaluate how helpful their suggestions are to human writers. However, assessing helpfulness is challenging because it is a subjective and multifaceted concept.
 
 
 Our goal is to develop automatic, scalable metrics for evaluating helpfulness that align with human judgements. Current methods rely heavily on human annotations, which are time-consuming and difficult to scale. By designing metrics that capture key linguistic features of helpfulness, we aim to reduce that reliance on human evaluators and make AI writing assistants more practical for real-world applications. Automating the evaluation of helpfulness will help to improve the accuracy and consistency of AI-generated suggestions.
 
 
-The task involves measuring the helpfulness of AI-generated suggestions in both fiction and nonfiction writing. We will assess key aspects of helpfulness, such as:
+The task involves measuring the helpfulness of AI-generated suggestions during writing sessions. We will assess key aspects of helpfulness, such as:
 * Coherence: Measuring how well the suggestion fits within the broader context (Using a sentence embedding model and cosine similarity)
 * Creativity: Evaluating the originality of the suggestion (Using metrics such as Exact-Match Analysis and Syntactical Complexity)
-* Stylistic fit: Assessing whether the suggestion aligns with the tone and style of the existing text (Using Tone Analysis, JSD, and POS Analysis)
+* Stylistic fit: Assessing whether the suggestion aligns with the tone and style of the existing text (Using Tone Analysis and POS Analysis)
 We will develop a composite helpfulness score that combines these factors to provide a standardized metric for evaluating AI-generated text.
 
 
 Our main source of data will be the CoAuthor dataset. This is a dataset of interactions between 63 writers and GPT-3, containing both creative and argumentative writing tasks. We will segment the interleaved human and AI-generated text to compare AI suggestions with final human revisions.
 
 
-Our methodology involves extracting linguistic features (e.g., lexical cohesion, grammaticality) and using embedding-based metrics in order to score the four key aspects of helpfulness. We will train a regressions model to predict helpfulness scores based on these features and evaluate the model using metrics like mean squared error and Spearman’s rank correlation to compare predicted scores with human judgements. 
+Our methodology involves extracting linguistic features and using embedding-based metrics in order to score the key aspects of helpfulness. We will train a regressions model to predict helpfulness scores based on these features. 
 
 
-# Progress made so far
-
-## Approach
+# Approach
 
 Main approach: 
 - Our approach focuses on creating metrics for the four key aspects of helpfulness (coherence, creativity, and stylistic fit) and creating some sort of weighted average that will be our overall helpfulness score. We use the CoAuthor dataset as it captures the interactions between human writers and GPT-3 AI-generated suggestions to see what kind of suggestions are deemed “more helpful”.
@@ -51,24 +49,24 @@ Novelty:
 - While metrics like tone, coherence, etc. have been widely studied in NLP, their application to human-AI collaborative writing is less explored. Our work builds an overall metric that combines multiple different features to evaluate AI-generated suggestions in real-world writing scenarios. 
 
 
-## Experiments
+# Experiments
 
-#### Data  
+### Data  
 For this experiment, we use the **CoAuthor: Human-AI Collaborative Writing Dataset**, which consists of 1,447 writing sessions. The analysis focuses specifically on the `currentDoc` and `currentSuggestions` fields, which contain human-authored prompts and AI-generated responses.  
 
 This dataset is well-suited for evaluating helpfulness metrics, including coherence, creativity and stylistic fit, as it provides data where AI-generated text is intended to align with human-authored prompts. The dataset enables a structured comparison between human and AI text.  
 
 - **Reference:** [CoAuthor Dataset](https://coauthor.stanford.edu/)  
 
-### Experiment 1 - Coherence
+## Experiment 1 - Coherence
 
-#### Evaluation method
+### Evaluation method
 - We used the all-MiniLM-L6-v2 model which is a sentence embedding model that maps sentences and paragraphs to a 384 dimensional dense vector space and is intended to be used as a sentence and short paragraph encoder. Given an input text, it outputs a vector which captures the semantic information.
 - We then used cosine similarity of the embeddings to calculate a coherence score. A low score means worse coherence while a high score means better coherence. 
 - Once we had the scores for all suggestions (both accepted suggestions and rejected suggestions), we analyzed the scores for both groups to see if there were correlations between the score and acceptance status.
 - **Reference:** [all-MiniLM-L12-v2 model](https://huggingface.co/sentence-transformers/all-MiniLM-L12-v2)
 
-#### Experimental details
+### Experimental details
 - Embedding model: all-MiniLM-L6-v2 from the Sentence Transformers Hugging Face library.
 - Similarity metric: cosine similarity between embeddings.
 - No training was required as the all-MiniLM-L6-v2 model is pre-trained.
@@ -77,7 +75,7 @@ This dataset is well-suited for evaluating helpfulness metrics, including cohere
   - Suggestion: All suggestions generated by the AI are evaluated for coherence.
 - We looped through every writing session and stopped at every point where the user opened the suggestions box, and calculated the coherence scores for every suggestion.
 
-#### Results
+### Results
 - We found that the average coherence score tended to be about 0.392, where scores ranged from -0.089 to 0.998.
 
 <html><head></head><body><p><strong>Coherence Score Statistics</strong></p>
@@ -106,11 +104,13 @@ rejected | 773.0 | 0.354315 | 0.203078 | -0.065787 | 0.201588 | 0.338742 | 0.480
 
 *Table 2: The basic statistics of coherence scores split into accepted AI suggestions and rejected AI suggestions.*
 
-### Experiment 2 - Creativity
+## Experiment 2 - Creativity
 
 To measure creativity, our evaluation framework integrates two complementary components:
 
-#### Exact-Match Analysis via DJ_search_exact
+### Evaluation Methods 
+
+####Exact-Match Analysis via DJ_search_exact
 
 We used the **DJ_search_exact** algorithm (Lu et al. 2025) to identify spans in AI-generated text that exactly match segments in a large reference corpus. This approach yields a score between 0 and 1, where:
 
@@ -200,59 +200,59 @@ After filtering, rejected suggestions showed slightly higher mean coverage (0.70
 
 Overall, these findings suggest that while coverage alone does not strongly predict acceptance, there may be a subtle preference for suggestions with lower coverage—indicating higher novelty—in collaborative writing contexts.
 
-### Experiment 3 - Stylistic Fit  
+## Experiment 3 - Stylistic Fit  
 
-#### Evaluation Method  
+### Evaluation Method  
 
-##### **RoBERTa GoEmotions (Tone Analysis)**  
+#### **RoBERTa GoEmotions (Tone Analysis)**  
 - RoBERTa GoEmotions is used to analyze the emotional tone of human-authored prompts and AI-generated responses.  
 - This model detects 27 distinct emotions and was selected due to its high granularity in tone detection and its status as the best-performing open-source deep learning model for emotion classification.  
 - **Reference:** [Go Emotions Dataset](https://huggingface.co/datasets/google-research-datasets/go_emotions)  
 
-##### **Jensen-Shannon Divergence (JSD) (Tone Similarity Measurement)**  
+#### **Jensen-Shannon Divergence (JSD) (Tone Similarity Measurement)**  
 - JSD measures the similarity between the tone distributions of human and AI-generated text.  
 - A higher JSD score indicates a closer alignment in tone between human-written prompts and AI-generated suggestions.  
 - **Reference:** [Jensen-Shannon Divergence Overview](https://datascientest.com/en/jensen-shannon-divergence-everything-you-need-to-know-about-this-ml-model)  
 
-##### **Part-of-Speech (POS) Sequence Analysis (Lexical Structure Alignment)**  
+#### **Part-of-Speech (POS) Sequence Analysis (Lexical Structure Alignment)**  
 - POS tagging is performed using spaCy to analyze the syntactic structure of text.  
 - This helps determine whether the AI-generated text follows a similar lexical structure as human-written prompts.  
 
-##### **Cosine Similarity (POS Distribution Comparison)**  
+#### **Cosine Similarity (POS Distribution Comparison)**  
 - Cosine similarity is used to compare the frequency distribution of POS tags between human and AI-generated text.  
 - A higher cosine similarity score suggests that the AI-generated text maintains a syntactic structure similar to human writing.  
 
-#### Experimental Details  
+### Experimental Details  
 
 The primary objective of this experiment is to assess whether AI-generated text aligns with human-authored prompts in terms of tone and lexical style. Stylistic fit is an important factor when quantifying helpfulness, and these metrics help measure the stylistic fit of AI-generated text in creative writing.  
 
-##### **Tone Analysis**  
+#### **Tone Analysis**  
 - RoBERTa GoEmotions extracts six prominent emotional tones from each text segment, assigning a score between 0 and 1 for each detected emotion.  
 - The resulting tone distributions are then compared between human and AI text using JSD. The JSD scores are further analyzed based on whether AI-generated suggestions were accepted or rejected by users.  
 
-##### **Lexical Structure Alignment**  
+#### **Lexical Structure Alignment**  
 - POS is performed using spaCy, and cosine similarity is computed to measure structural alignment between human and AI text.  
 
-##### **Significance Testing**  
+#### **Significance Testing**  
 - A t-test is conducted to determine whether the tone similarity of accepted AI-generated suggestions is significantly different from that of rejected suggestions.  
 
-#### Results  
+### Results  
 
-##### **Tone Similarity (Distribution Analysis)**  
+#### **Tone Similarity (Distribution Analysis)**  
 - The distribution of JSD scores between human and AI-generated text is plotted separately for accepted and rejected AI suggestions.  
 - Both distributions appear uniform, indicating a lack of normality in the data.
 ![tone](https://github.com/user-attachments/assets/fbd0e568-a82f-4938-9d59-3f8657560c7d)
 *Figure 5: The distribution of tone similarity scores for both accepted AI suggestions (green) and rejected AI suggestions (red).*
 
 
-##### **POS Similarity (Distribution Analysis)**  
+#### **POS Similarity (Distribution Analysis)**  
 - The distribution of POS similarity scores between human and AI-generated text is plotted separately for accepted and rejected AI suggestions.  
 - Both distributions appear left-skewed, indicating that the model is generally good at matching the lexical structure of human writing.
 ![pos](https://github.com/user-attachments/assets/e7f17083-5751-4392-a877-d89aa990e460)
 *Figure 6: The distribution of POS similarity scores for both accepted AI suggestions (green) and rejected AI suggestions (red).*
 
 
-##### **Scatter Plot Analysis**  
+#### **Scatter Plot Analysis**  
 - A scatter plot visualizes the relationship between tone similarity (JSD) and POS similarity (cosine similarity).  
 - **Green points** represent accepted AI-generated suggestions, while **red points** represent rejected suggestions.  
 - The distribution suggests that AI-generated text generally aligns well with human lexical structures, regardless of whether the suggestions are accepted.  
@@ -261,7 +261,7 @@ The primary objective of this experiment is to assess whether AI-generated text 
 *Figure 7: The scatter plot of tone similarity scores vs. POS similarity scores for both accepted AI suggestions (green) and rejected AI suggestions (red).*
 
 
-#### **T-Test Results**  
+### **T-Test Results**  
 
 | Metric           | t-Statistic | p-Value | Interpretation |
 |-----------------|------------|---------|---------------|
@@ -270,15 +270,15 @@ The primary objective of this experiment is to assess whether AI-generated text 
 
 *Table 6: The t-test statistics of the tone similarity and POS similarity scores.*
 
-##### **Interpretation**  
+#### **Interpretation**  
 - Tone similarity significantly impacts whether a suggestion is accepted or rejected. This suggests that users might be considering emotional alignment when accepting AI-generated suggestions.  
 - POS similarity significantly affects acceptance, indicating that users prefer AI-generated suggestions that structurally align with their own writing style.  
 
-### Experiment 4 – Weighted Sum of Helpfulness Metrics
+## Experiment 4 – Weighted Sum of Helpfulness Metrics
 
 We implemented a weighted sum approach to combine our helpfulness metrics (**coherence**, **creativity**, and **stylistic fit**) into a single composite measure. This approach allowed us to automatically determine the relative importance of each metric and provide individualized insights by calculating weights specific to each writer.
 
-#### Methodology
+### Methodology
 
 We trained a logistic regression model using the following helpfulness metrics as input features:
 
@@ -292,9 +292,9 @@ The logistic regression model was trained to predict whether an AI-generated sug
 
 We developed a Python function, `calculate_metric_weights`, that normalizes logistic regression coefficients to output weights reflecting the relative importance of each metric. This enabled us to conduct analyses both globally (across all writers) and individually (for specific writers).
 
-#### Results
+### Results
 
-##### Overall Feature Importance
+#### Overall Feature Importance
 
 The overall weights derived from the logistic regression model are summarized below:
 
@@ -316,7 +316,7 @@ The following histogram shows that most users value the most about POS similarit
 
 *Figure 8: Histogram of Helpfulness Metrics*
 
-##### Individual Writer Analysis
+#### Individual Writer Analysis
 
 We further calculated weights individually for selected writers to observe variations in metric importance:
 
@@ -330,7 +330,7 @@ These individual variations indicate significant differences in how users percei
 
 *Figure 9: Heatmap of Helpfulness Metrics vs. Individual workers (deeper color represents more important)*
 
-### Conclusions
+# Conclusions
 
 Our project set out to develop automatic metrics for assessing the “helpfulness” of AI-generated suggestions in collaborative writing, measured by whether users accept or reject these suggestions. Drawing on the CoAuthor dataset, we identified **coherence** and **part-of-speech (POS) similarity** as the most robust predictors of acceptance—underscoring the importance of context alignment and lexical structure in shaping users’ decisions.
 
