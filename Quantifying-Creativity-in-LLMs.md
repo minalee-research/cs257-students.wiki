@@ -165,6 +165,7 @@ When training with only 500 pairs the models achieved significantly lower (i.e. 
 > -   *SimpleCreativityPredictor* and *TextBasedCreativityPredictor* each eventually stopped early around those epochs, with the listed Val Loss being the best they achieved (even though some logs showed epochs continuing, the final "best" was reached by the epoch noted).
 > -   The *CompositeRegressor* and *SimpleCreativityPredictor* both happened to converge best at epoch 19 (though on different runs/logs), showing the same final training loss (0.7725) but slightly different best Val Losses (0.8332 vs. 0.8390).
 > -   *TransformerCreativityAggregator* improved more gradually up through epoch 28, achieving the lowest Val Loss of the four on this larger (2002) dataset.
+> -   The above training trends was taken such that the least validation loss was reached, across 5 seeds of training
 
 **Trends (500 Pairs)**
 ------------------------------------
