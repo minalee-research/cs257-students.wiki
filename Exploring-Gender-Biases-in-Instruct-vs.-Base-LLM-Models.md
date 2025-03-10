@@ -14,7 +14,7 @@ Our findings indicate that instruction tuning does not uniformly decrease bias; 
 ---
 
 ## **Introduction**  
-Over the past decade, LLMs have become the foundation of many NLP applications, from chatbots to content generation platforms. Yet these models inherit societal biases from their training cdata. Gender bias is especially concerning, as it can perpetuate stereotypes and undermine fairness in tasks like hiring or medical triage, where they have been seeing increasing popularity. In turn, this propagates these biases forward. 
+Over the past decade, LLMs have become the foundation of many NLP applications, from chatbots to content generation platforms. Yet these models inherit societal biases from their training data. Gender bias is especially concerning, as it can perpetuate stereotypes and undermine fairness in tasks like hiring or medical triage, where they have been seeing increasing popularity. In turn, this propagates these biases forward. 
 
 
 ### Why Instruction Tuning?
