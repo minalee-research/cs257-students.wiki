@@ -124,6 +124,6 @@ To address this limitation, future work should focus on developing more robust e
 Another promising direction is to develop a machine learning-based evaluation model, trained on human-labeled responses. By collecting a large dataset of expert-annotated medical responses, we could fine-tune an evaluation model that predicts response quality with greater reliability than general-purpose LLMs. Such a model could capture subtle variations in medical relevance and accuracy that standard LLM-based scoring overlooks.
 With that said, both of these approaches require some level of human involvement, which is reasonable given that the model provides medical advice to patients. Ensuring that evaluation methods align with human judgment is essential for maintaining trust and reliability in AI-assisted medical guidance.
 
-
+With that said, both of these approaches require some level of human involvement, which is reasonable given that the model provides medical advice to patients. Ensuring that evaluation methods align with human judgment is essential for maintaining trust and reliability in AI-assisted medical guidance.
 
 
