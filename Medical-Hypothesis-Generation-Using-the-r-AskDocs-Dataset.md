@@ -57,8 +57,7 @@ By leveraging this preprocessed dataset and applying additional filtering, we en
 
 We fine-tuned the LLaMa-3.3-70B-Instruct-Turbo model from Meta using full model tuning, with training conducted on Together AI API. The model was trained for two epochs using the AdamW optimizer, with batch size optimized based on memory constraints. During inference, we set the temperature to 0.7 to control response randomness, Top-P (nucleus sampling) to 0.7, and Top-K to 50. Overfitting was detected as shown by the gap between training and evaluation loss after the first epoch. For future fine-tuning, Low-Rank Adaptation could be a viable alternative to reduce computational costs while maintaining model performance.
 
-![image](https://github.com/user-attachments/assets/09edbb33-c183-4433-835f-007581f61514)
-![image](https://github.com/user-attachments/assets/e05acc2f-ead2-48ae-b0f3-7e311b7c189b)
+![image](https://github.com/user-attachments/assets/2671d918-fa76-4a43-a123-e56cf90ef254)
 
 
 ### Evaluation method:
@@ -74,73 +73,14 @@ To address these limitations, we also incorporate LLM-based evaluation technique
 
 **Prompt**: Given the patient's self-description and the provided advice, rate the relevance of the advice on a scale from 1 to 10, where 1 means the advice is completely unrelated to the patient's description, and 10 means the advice is perfectly aligned with the patient's concerns and condition.
 
-Patient's Self-Description:{patient_description}
+* Patient's Self-Description:{patient_description}
 
-Provided Advice: {generated_advice}
+* Provided Advice: {generated_advice}
 
-Provide your response in the following format:{{one sentence short explanation for reason}}\n{{numerical score from 1 to 10}}
+* Provide your response in the following format:{{one sentence short explanation for reason}}\n{{numerical score from 1 to 10}}
 
 
 ### Results
-As mentioned in Approach, we obtained 20 sets of output, with different models and generation settings. For each set of output, we compute the cosine similarity score between the generated output and the original high-quality comments. To demonstrate our results, we drew histograms to visualize the data. The vertical red line represents the mean value.
-
-**Cosine Similarity**
-
-GPT-2 without repetition penalty - Similarity
-![image](https://github.com/user-attachments/assets/193f111e-ddfc-4ffa-aa6f-71c0fd1dcf3e)
-
-GPT-2 with repetition penalty - Similarity
-![image](https://github.com/user-attachments/assets/1210fc49-e359-4e60-a7e0-8d01a8b4e67b)
-
-LlaMa without repetition penalty - Similarity
-![image](https://github.com/user-attachments/assets/dec3dbd3-49e4-43ab-ab9a-1d5e69ad7002)
-
-LlaMa with repetition penalty - Similarity
-![image](https://github.com/user-attachments/assets/e93d2f8c-8c7e-4923-98c8-5a67719d982b)
-
-
-We can see that lower temperature levels, adding repetition penalty to the model can significantly improve similarity scores. However, the gap closes as temperature increases. And at high temperature levels (1.0), adding repetition penalty can harm performance.
-
-However, how different levels of temperature affect similarity scores within each model is still a bit unclear. So we proceed to draw bar charts to count the frequencies that each temperature level produces the highest score for a specific input symptom description. 
-
-![image](https://github.com/user-attachments/assets/85d73341-2941-427f-a103-02aec45856cb)
-
-When there is no repetition penalty, higher temperatures produce better output in terms of similarity and an obvious trend can be observed. The differences between different temperatures are large. On the other hand, when repetition penalty is included, such differences are much smaller. Lower temperatures can also achieve high scores and very high temperatures (1.0) produce low scores. 
-
-In general, if we combine our observations from the two visualizations, we may imply that we need a balance between deterministic and creativity. Too much creativity would lead to randomness and worse performances. Too little would cause repetitions. The optimal choice here might be models that have repetition penalty and low temperatures or models that have high temperatures without repetition penalty. 
-
-In addition to the cosine similarity score, we also calculate Rouge Score and BLEU Score. The results are displayed in the following graphs.
-
-**ROUGE SCORE**
-
-GPT-2 without repetition penalty - ROUGE
-![image](https://github.com/user-attachments/assets/11574811-a913-451d-8c03-1e34854134b0)
-
-GPT-2 with repetition penalty - ROUGE
-![image](https://github.com/user-attachments/assets/f1712314-0d66-419d-ac7e-9662907f240d)
-
-LlaMa without repetition penalty - ROUGE
-![image](https://github.com/user-attachments/assets/18ae8a89-b4d0-4928-94ce-20d6e6fcd507)
-
-LlaMa with repetition penalty - ROUGE
-![image](https://github.com/user-attachments/assets/d5b3b40c-6c38-4c75-b2ee-ad890a9fb092)
-
-**BLEU SCORE**
-
-GPT-2 without repetition penalty - BLEU
-![image](https://github.com/user-attachments/assets/57c68a6d-a157-4fb9-af47-a7733d60141d)
-
-GPT-2 with repetition penalty - BLEU
-![image](https://github.com/user-attachments/assets/bcea091d-a814-4c4d-947d-6866a012dd27)
-
-LlaMa without repetition penalty - BLEU
-![image](https://github.com/user-attachments/assets/99026c95-2f5a-4817-b2b2-b0990c7e6667)
-
-LlaMa with repetition penalty - BLEU
-![image](https://github.com/user-attachments/assets/921f78e8-b790-4d96-bdb1-f1a2ad87d30d)
-
-The examination of sampled output is in accordance with our findings from the metrics. Repetition is a serious problem when there is no repetition penalty and low temperature. So increasing the temperature or adding a penalty is essential. However, some output receives low scores when compared to the original responses from the dataset because the original responses actually do not have ‘high-quality’ (e.g. very short responses, asking questions instead of providing suggestions). This might suggest that we should filter the data source for real “high-quality” comments (e.g. minimum upvotes threshold). The output that receive high scores generally do decent jobs.
-
 
 ![image](https://github.com/user-attachments/assets/dd9a13b1-0456-42a6-9dbb-989101488560)
 
@@ -163,14 +103,27 @@ The comparison of Cosine Similarity with the prompt shows that the original repl
 
 ### LLM-based Models
 
-## Remaining Tasks
-1. In addition to the visualizations, we still need to present statistical results to provide quantitative information. 
+![image](https://github.com/user-attachments/assets/75da0422-354c-4c66-96c9-5c2731c10b05)
+![image](https://github.com/user-attachments/assets/852e77bf-0331-4d64-82e7-7be9f9c341b5)
 
-1. Although we have calculated three metrics (cosine similarity, ROUGE score and BLEU score) for evaluation, we believe that utilizing large-scale pre-trained LLMs for evaluation would be more beneficial, as they are trained on much larger corpora. Our current idea is to design an appropriate prompt for a large-scale LLM to evaluate the outputs generated by our four fine-tuned models.
 
-1. We also aim to explore the use of large-scale pre-trained LLMs in their out-of-the-box form, without the need for fine-tuning. This would involve designing effective prompts to generate outputs directly from these models, leveraging their vast knowledge and capabilities learned from large, diverse corpora. By comparing the performance of these out-of-the-box models with our fine-tuned models, we seek to determine whether fine-tuning is necessary or if LLMs can generate competitive or even superior results without domain-specific adjustments.
+The plots above display the LLM-based evaluation results for three response generation methods: (1) fine-tuned model, (2) out-of-box model, and (3) original responses. The distributions appear highly similar across all four evaluation criteria—accuracy, usefulness, confidence, and relevance—with only slight variations.
 
-1. We may fine-tune another medical domain-specific LLM using our dataset and explore the possibility that fine-tuning is indeed necessary for tasks within its specific domain by comparing its outputs from out-of-the-box model and fine-tuned model.
+Both the fine-tuned model and original expert responses exhibit a wide distribution of scores, indicating variability in the quality and style of the advice provided. In contrast, the out-of-box model consistently receives high but tightly clustered scores, suggesting that its responses are more stable but potentially less diverse.
+
+The similarity in distributions across different evaluation criteria raises concerns about the effectiveness of LLM-based evaluation. The model does not appear to differentiate well between different quality dimensions (e.g., accuracy vs. usefulness) . To assess the validity of LLM-based evaluation scores, we tested their predictive power by using them to estimate the upvotes of original posts, which serve as a proxy for response quality. Ideally, a meaningful evaluation metric should correlate with human judgment to some extent, reflected in higher upvote counts. However, regression analysis revealed that all LLM-generated scores were statistically insignificant. This suggests that the evaluation method may lack the granularity needed to provide meaningful distinctions, highlighting the need for human validation or improved evaluation prompts to enhance the reliability of scoring.
+
+![image](https://github.com/user-attachments/assets/1b62bfd4-dcf9-498d-917e-23f75067f28c)
+
+## Future Works
+
+A major challenge in our project is the lack of reliable evaluation metrics for assessing the quality of model-generated medical responses. Both numerical metrics and LLM-based evaluation failed to provide meaningful distinctions. This makes it difficult to accurately determine the true impact of fine-tuning.
+
+To address this limitation, future work should focus on developing more robust evaluation methodologies. One approach is to integrate human expert annotations, where medical professionals assess responses based on key quality criteria such as accuracy, clarity, and usefulness. These expert ratings could serve as a gold standard for evaluating AI-generated medical advice.
+
+Another promising direction is to develop a machine learning-based evaluation model, trained on human-labeled responses. By collecting a large dataset of expert-annotated medical responses, we could fine-tune an evaluation model that predicts response quality with greater reliability than general-purpose LLMs. Such a model could capture subtle variations in medical relevance and accuracy that standard LLM-based scoring overlooks.
+With that said, both of these approaches require some level of human involvement, which is reasonable given that the model provides medical advice to patients. Ensuring that evaluation methods align with human judgment is essential for maintaining trust and reliability in AI-assisted medical guidance.
+
 
 
 
