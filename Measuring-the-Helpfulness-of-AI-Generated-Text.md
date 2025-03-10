@@ -300,18 +300,19 @@ The overall weights derived from the logistic regression model are summarized be
 
 | Metric                         | Weight |
 |--------------------------------|--------|
-| Tone similarity                | 0.0626 |
-| POS similarity                 | 0.3539 |
-| Coherence score                | 0.4043 |
+| Tone similarity                | 0.1109 |
+| POS similarity                 | 0.3968 |
+| Coherence score                | 0.2811 |
 | Syntactical similarity.        | 0.0293 |
-| AI coverage                    | 0.1498 |
+| AI coverage                    | 0.1871 |
 
 *Table 7: The weights associated for each helpfulness metric derived from the logistic regression model.*
 
-The results indicate that **coherence score (40.4%)** and **POS similarity (35.3%)** are the strongest predictors of whether a user accepts AI-generated suggestions.
+The results indicate that **POS similarity (39.68%)** and **coherence score (28.1%)** are the strongest predictors of whether a user accepts AI-generated suggestions.
 
-The following histogram shows that most users value the most about coherence and POS similarity, followed by AI coverage, tone similarity, and syntactical similarity.
-![Screenshot 2025-03-10 at 2 07 32 PM](https://github.com/user-attachments/assets/874b490a-b26d-4e70-9454-7d72ab3e4e70)
+The following histogram shows that most users value the most about POS similarity and coherence, followed by AI coverage, tone similarity, and syntactical similarity.
+
+![HISTOGRAM](https://github.com/user-attachments/assets/b4c96507-d51c-4d83-93c4-5b1d9318046e)
 
 *Figure 8: Histogram of Helpfulness Metrics*
 
@@ -319,14 +320,13 @@ The following histogram shows that most users value the most about coherence and
 
 We further calculated weights individually for selected writers to observe variations in metric importance:
 
-- **Worker A3DUPRZSMU9W5R** emphasized **syntactic complexity similarity (67.5%)**, with very low importance on coherance (0.091%).
-- **Worker ASVRLMDNQBUD9** highly prioritized **POS similarity (63%)** and **syntactical similarity (17%)**.
-- **Worker A118BQHK3S4UDV** valued **coherence (34%),** **tone similarity (33%)**, and **syntactical similarity (21%)**, but does not prioritize **POS similarity (5%) and AI coverage (8%)**.
+- **Worker A3DUPRZSMU9W5R** emphasized **syntactic complexity similarity (55.5%)**, with very low importance on coherance (1.7%).
+- **Worker A2WGW5Y3ZFBDEC** highly prioritized **tone similarity (29%)** and **syntactical similarity (50%)**.
+- **Worker A23EWFNNOUS10B** valued **POS similarity(33%),** **tone similarity (29%)**, and **ai coverage (23%)**, but does not prioritize **coherence (8%) and syntactical similarity (7.2%)**.
 
 These individual variations indicate significant differences in how users perceive the helpfulness of AI-generated suggestions, suggesting that personalized metrics could further improve the effectiveness of AI writing support systems.
 
-
-![heatmap](https://github.com/user-attachments/assets/f9a52c27-358d-4ba2-9439-84c6bfec47bd)
+![HEATMAP](https://github.com/user-attachments/assets/44d40ea4-e45a-46ef-9d88-d589a14acced)
 
 *Figure 9: Heatmap of Helpfulness Metrics vs. Individual workers (deeper color represents more important)*
 
