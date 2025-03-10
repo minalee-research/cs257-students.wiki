@@ -160,38 +160,45 @@ The slight difference in average syntactic similarity scores between accepted (0
 
 ![syn_similarity](https://github.com/user-attachments/assets/7a96923f-c966-429a-afe7-931d682d42d3)
 
-*Figure 2: The distribution of syntactical complexity scores for both accepted AI suggestions (green) and rejected AI suggestions (red).*
+*Figure 2: The distribution of syntactical similarity scores for both accepted AI suggestions (green) and rejected AI suggestions (red).*
 
-- **Coverage.** In a 6-gram use case, there isn't a correlation between acceptance status and coverage.
-<html><head></head><body><p><strong>Coverage by Acceptance Status</strong></p>
+#### Coverage Analysis
 
-acceptance_status | count | mean | std | min | 25% | 50% | 75% | max
--- | -- | -- | -- | -- | -- | -- | -- | --
-accepted | 544.0 | 0.716087 | 0.304044 | 0.0 | 0.587010 | 0.8 | 1.0 | 1.0
-rejected | 124.0 | 0.726199 | 0.301852 | 0.0 | 0.595833 | 0.8 | 1.0 | 1.0
+We analyzed coverage using a 6-gram approach, examining the degree to which AI-generated text matched segments in a large reference corpus. Coverage scores range from 0 (no matches in the corpus, indicating high novelty) to 1 (complete matches, indicating lower novelty).
 
-</body></html>
+##### Unfiltered Coverage Results
 
-*Table 3: The basic statistics of coverage scores split into accepted AI suggestions and rejected AI suggestions.*
+Across all AI-generated suggestions (n=3895), the average coverage was approximately **0.573**, with a broad distribution suggesting variability in novelty across suggestions:
 
-![unfiltered](https://github.com/user-attachments/assets/67b0eace-c0a1-4f1b-887e-098bf1f66464)
+| Acceptance Status | Count | Mean    | Std. Dev. | Min | 25%     | Median  | 75%     | Max |
+|-------------------|-------|---------|-----------|-----|---------|---------|---------|-----|
+| Accepted          | 3122  | 0.569   | 0.318     | 0.0 | 0.400   | 0.635   | 0.818   | 1.0 |
+| Rejected          | 773   | 0.589   | 0.320     | 0.0 | 0.429   | 0.667   | 0.833   | 1.0 |
+
+*Table 3: Coverage scores by acceptance status (unfiltered).*
+
+![ai_coverage](https://github.com/user-attachments/assets/4d19309f-b6fa-4a08-b9c4-69566a7b8f53)
 *Figure 3: The distribution of coverage scores for both accepted AI suggestions (green) and rejected AI suggestions (red).*
 
+Interestingly, rejected suggestions had slightly higher coverage scores (mean=0.589) compared to accepted suggestions (mean=0.569). However, the differences were small, suggesting no strong overall correlation between coverage and acceptance status.
 
-There is a minor correlation between acceptance staus and coverage when we filter out coverage that are larger than 0.9 (mostly covered in the corpus). 
-<html><head></head><body><p><strong>Coverage by Acceptance Status</strong></p>
+##### Filtered Coverage Analysis (Coverage ≥ 0.01)
 
-acceptance_status | count | mean | std | min | 25% | 50%
--- | -- | -- | -- | -- | -- | --
-accepted | 356.0 | 0.573186 | 0.285929 | 0.0 | 0.465385 | 0.666667
-rejected | 75.0 | 0.554352 | 0.274353 | 0.0 | 0.400000 | 0.625000
+When excluding suggestions with negligible coverage (scores below 0.01), the mean coverage increased to approximately **0.690**, indicating these remaining suggestions had greater overlap with the corpus:
 
-</body></html>
+| Acceptance Status | Count | Mean    | Std. Dev. | Min   | 25%     | Median  | 75%     | Max |
+|-------------------|-------|---------|-----------|-------|---------|---------|---------|-----|
+| Accepted          | 2588  | 0.686   | 0.204     | 0.200 | 0.538   | 0.698   | 0.857   | 1.0 |
+| Rejected          | 646   | 0.705   | 0.201     | 0.207 | 0.547   | 0.727   | 0.867   | 1.0 |
 
-*Table 4: The basic statistics of coverage scores when filtered out coverage that are larger than 0.9.*
+*Table 4: Coverage scores by acceptance status (filtered: coverage ≥ 0.01).*
 
-![filtered](https://github.com/user-attachments/assets/c9d7ab4e-6465-4346-8447-340493eb0e90)
+![ai_coverage_filtered](https://github.com/user-attachments/assets/142939ce-6c2c-42cc-8a01-0e77692713d0)
 *Figure 4: The distribution of coverage scores when filtered out coverage that are larger than 0.9.*
+
+After filtering, rejected suggestions showed slightly higher mean coverage (0.705) than accepted suggestions (0.686). This subtle difference suggests a minor tendency for users to prefer slightly more novel AI-generated suggestions.
+
+Overall, these findings suggest that while coverage alone does not strongly predict acceptance, there may be a subtle preference for suggestions with lower coverage—indicating higher novelty—in collaborative writing contexts.
 
 ### Experiment 3 - Stylistic Fit  
 
