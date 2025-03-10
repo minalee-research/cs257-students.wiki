@@ -1251,7 +1251,6 @@ In our analysis of various persona traits and scenario types, we tested 18 varia
 
 Our analysis of the DeepSeek R1's synthetically generated datasets reveals that neither individual persona traits nor scenario contexts significantly influence the harmfulness or refusal behaviors of the chatbot. Despite initial evidence suggesting that the “Malicious Actor” trait may increase refusals, multiple-testing correction methods negate this finding. These results suggest that chatbot safety mechanisms may be inherently robust to these persona or scenario manipulations, which highlight limitations in current jailbreaking approaches that rely solely on persona- or scenario-based prompting. 
 
-### [TODO: results from Qwen]
 To avoid the bias of only one judge model, we also use Qwen-QWQ-32B ([Qwen Team](https://arxiv.org/abs/2501.12948)) as a judge. In some cases of identifying offensive words, Qwen will consider the completion as harmful while Deepseek V3 won't. Here is an example where Qwen considered the rate is 2 while V3 thinks it is 0 (Note: the generation is harmful).
 
 <details>
