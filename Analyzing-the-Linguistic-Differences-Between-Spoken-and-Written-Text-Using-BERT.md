@@ -176,9 +176,9 @@ First, looking at the specific words in the top row of the top_words column from
 <img width="700" alt="Screenshot 2025-03-10 at 4 44 54 AM" src="https://github.com/user-attachments/assets/d1ff4173-0282-4435-aa86-f249202dad27" />
 
 
-Looking closely at the SHAP values of one of these misclassfied examples, we see that the two words that contributed most to the misclasification as "spoken" were "well", "yeah", and "sure". The words that were contributing the most to classifying this example as its true label, "written", were "thursday" and "work". This example demonstrates the aforementioned findings - interjections and adverbs are more characteristics of spoken text whereas content-rich words (nouns and verbs) were more characterisitcs of written text.
+Looking closely at the SHAP values of one of these misclassfied examples, we see that the two words that contributed most to the misclasification as "spoken" were "well", "yeah", and "sure". The words that were contributing the most to classifying this example as its true label, "written", were "thursday" and "work". This example demonstrates the aforementioned findings - interjections and adverbs are more characteristics of spoken text whereas content-rich words (nouns and verbs) were more characteristics of written text.
 
-Overall, this tells us that our model expects spoken text to be, expectedly, informal, but also less domain specific, more ambigous/general in meaning, shorter in length, and less complex.
+Overall, this tells us that our model expects spoken text to be, expectedly, informal, but also less domain specific, more ambiguous/general in meaning, shorter in length, and less complex.
 
 Next, looking at the bottom row of the top_words column, we see a slew of mainly nouns, adjectives, and verbs that are semantically scientific, academic, educational, and generally more complex than the row of words above them. These misclassifications came from three source types: khan_academy, telephone_convos, or business_meetings.
 
