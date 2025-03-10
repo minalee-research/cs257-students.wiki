@@ -309,8 +309,9 @@ The overall weights derived from the logistic regression model are summarized be
 The results indicate that **coherence score (40.4%)** and **POS similarity (35.3%)** are the strongest predictors of whether a user accepts AI-generated suggestions.
 
 The following histogram shows that most users value the most about coherence and POS similarity, followed by AI coverage, tone similarity, and syntactical similarity.
+![Screenshot 2025-03-10 at 2 07 32 PM](https://github.com/user-attachments/assets/874b490a-b26d-4e70-9454-7d72ab3e4e70)
 
-![metric_weights_histogram](https://github.com/user-attachments/assets/e46884f0-3b41-4132-834b-b211f38b5a03)
+
 
 *Figure 8: Histogram of Helpfulness Metrics*
 
