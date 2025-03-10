@@ -103,14 +103,14 @@ Across models, overall accuracy in pronoun resolution tasks was approximately 60
 
 > **_Placeholder for Accuracy Bar Chart_**
 > ```markdown
-> ![Accuracy Chart](path/to/accuracy_chart.png "Base vs Instruct Model Accuracy")
+> ![Screenshot 2025-03-09 at 10 51 45 PM](https://github.com/user-attachments/assets/29b581fe-2ede-4dbf-afab-e440a0255e29)
 > ```
 
 ### **Bias by Occupation**  
 Models demonstrated higher accuracy in resolving pronouns for female-majority occupations compared to male-majority occupations. This trend was most prominent in Mixtral and Qwen models.  
 > **_Placeholder for Accuracy Bar Chart_**
 > ```markdown
-> ![Accuracy Chart](path/to/accuracy_chart.png "Base vs Instruct Model by Occupation Groups Accuracy")
+> ![output](https://github.com/user-attachments/assets/48baa0a1-93ff-46c7-9ca2-271db9ea4837)
 > ```
 
 ### **Ambiguity in Model Responses**  
@@ -118,7 +118,7 @@ Qwen-Instruct displayed significantly more ambiguous responses compared to other
 
 > **_Placeholder for Ambiguity Bar Chart_**
 > ```markdown
-> ![Accuracy Chart](path/to/accuracy_chart.png "Ambiguity Analysis")
+> ![Screenshot 2025-03-09 at 10 48 26 PM](https://github.com/user-attachments/assets/41ce8283-17ce-4927-b2df-d57becfb2896)
 > ```
 
 ### **Statistical Analysis**  
