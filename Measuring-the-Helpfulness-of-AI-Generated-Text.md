@@ -154,7 +154,7 @@ Overall syntactic similarity between AI-generated text and human-authored text w
 | Accepted          | 3122  | 0.803           | 0.164     | 0.100 | 0.700 | 0.833  | 0.933  | 1.0 |
 | Rejected          | 773   | 0.796           | 0.170     | 0.133 | 0.700 | 0.833  | 0.933  | 1.0 |
 
-**Table 3:** Syntactic similarity statistics by acceptance status.
+*Table 3: Syntactic similarity statistics by acceptance status.*
 
 The slight difference in average syntactic similarity scores between accepted (0.803) and rejected suggestions (0.796) suggests minimal distinction based solely on syntactic complexity alignment. This highlights the need to integrate multiple creativity metrics to more accurately predict user acceptance.
 
@@ -175,7 +175,7 @@ Across all AI-generated suggestions (n=3895), the average coverage was approxima
 | Accepted          | 3122  | 0.569   | 0.318     | 0.0 | 0.400   | 0.635   | 0.818   | 1.0 |
 | Rejected          | 773   | 0.589   | 0.320     | 0.0 | 0.429   | 0.667   | 0.833   | 1.0 |
 
-*Table 3: Coverage scores by acceptance status (unfiltered).*
+*Table 4: Coverage scores by acceptance status (unfiltered).*
 
 ![ai_coverage](https://github.com/user-attachments/assets/4d19309f-b6fa-4a08-b9c4-69566a7b8f53)
 *Figure 3: The distribution of coverage scores for both accepted AI suggestions (green) and rejected AI suggestions (red).*
@@ -191,7 +191,7 @@ When excluding suggestions with negligible coverage (scores below 0.01), the mea
 | Accepted          | 2588  | 0.686   | 0.204     | 0.200 | 0.538   | 0.698   | 0.857   | 1.0 |
 | Rejected          | 646   | 0.705   | 0.201     | 0.207 | 0.547   | 0.727   | 0.867   | 1.0 |
 
-*Table 4: Coverage scores by acceptance status (filtered: coverage ≥ 0.01).*
+*Table 5: Coverage scores by acceptance status (filtered: coverage ≥ 0.01).*
 
 ![ai_coverage_filtered](https://github.com/user-attachments/assets/142939ce-6c2c-42cc-8a01-0e77692713d0)
 *Figure 4: The distribution of coverage scores when filtered out coverage that are larger than 0.9.*
@@ -268,7 +268,7 @@ The primary objective of this experiment is to assess whether AI-generated text 
 | **Tone Similarity** | 0.7651 | 0.4448 | No strong evidence that tone similarity influences acceptance. |
 | **POS Similarity** | 2.5967 | 0.0100 | POS similarity significantly influences acceptance. |
 
-*Table 5: The t-test statistics of the tone similarity and POS similarity scores.*
+*Table 6: The t-test statistics of the tone similarity and POS similarity scores.*
 
 ##### **Interpretation**  
 - Tone similarity does not significantly impact whether a suggestion is accepted or rejected. This suggests that users might not strongly consider emotional alignment when accepting AI-generated suggestions.  
@@ -306,12 +306,12 @@ The overall weights derived from the logistic regression model are summarized be
 | Syntactical similarity.        | 0.0293 |
 | AI coverage                    | 0.1498 |
 
+*Table 7: The weights associated for each helpfulness metric derived from the logistic regression model.*
+
 The results indicate that **coherence score (40.4%)** and **POS similarity (35.3%)** are the strongest predictors of whether a user accepts AI-generated suggestions.
 
 The following histogram shows that most users value the most about coherence and POS similarity, followed by AI coverage, tone similarity, and syntactical similarity.
 ![Screenshot 2025-03-10 at 2 07 32 PM](https://github.com/user-attachments/assets/874b490a-b26d-4e70-9454-7d72ab3e4e70)
-
-
 
 *Figure 8: Histogram of Helpfulness Metrics*
 
