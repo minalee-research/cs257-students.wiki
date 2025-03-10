@@ -15,7 +15,7 @@ To achieve this, we use publicly available Twitter datasets that contain labeled
 
 The model's performance is evaluated using standard classification metrics such as accuracy, precision, recall, and F1-score. Additionally, we conduct an error analysis to identify patterns in misclassification and assess whether integrating metadata and synthetic data generation leads to meaningful improvements in prediction quality. Our findings will help determine whether language models can more effectively classify user demographics when provided with a richer set of features beyond just textual content. Ultimately, this project contributes to a better understanding of the relationship between language, online behavior, and demographic identity, with potential applications in a range of disciplines, including social science research, digital advertising, and content personalization.
 
-# Progress made so far 
+# Progress Made So Far 
 Since the original proposal, we have progressed in cleaning, training, and expanding our dataset and models. We first refined our dataset, isolating existing, complete profiles and excluding tweets in which the confidence level of gender classification fell below 100%. We then trained a BERT-based model for demographic classification. At this stage, we only used tweet texts. After establishing this baseline, we began to incorporate user metadata, including profile descriptions, names, and locations and repeated the training process on this enhanced dataset. We additionally generated synthetic tweets and profile metadata using the Meta-llama model, allowing us to create additional, diverse data for experimentation.
 
 # Approach 
@@ -83,8 +83,9 @@ Location | 64.60% | 63.30%
 
 ![IMG_4570](https://github.com/user-attachments/assets/b753c131-138e-49a1-9842-db57f06397c2)
 
+- In the base model and the model with location metadata, the model with fake tweets included performed performed a few percentage points better. However, 
 
-# TO-DO Remaining tasks
+# Future Steps
 
 The next phase of our work will concentrate on retraining the model using a significantly larger dataset. Initially, we validated our pipeline by training on 1,000 tweets; however, for the final report, we plan to expand our training set to 10,000 tweets, with an additional 3,000 tweets reserved for out-of-sample testing. This increase in data is expected to enhance the model’s generalizability and overall performance.
 
