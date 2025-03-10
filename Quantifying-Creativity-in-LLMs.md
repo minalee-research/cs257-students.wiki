@@ -43,35 +43,67 @@ _Text is segmented using SpaCy, and our models are trained contrastively using m
 - **Evaluation:**  
   Automated testing was conducted using fixed test prompts per domain. Generated texts were evaluated with our Fixed CI as well as the scores from each neural model. Additional graphical analyses (scatter plots, histograms, and heatmaps) were produced.
 
----
 
-Approach
---------
+## Approach
 
 ### Main Approach
 
 Creativity is quantified using nine normalized metrics:
 
-1.  **Novelty (N)**: KL divergence between token distributions, DKL(P∣∣Q)=∑P(t)log⁡(P(t)/Q(t)) D_{KL}(P || Q) = \sum P(t) \log(P(t)/Q(t)) DKL​(P∣∣Q)=∑P(t)log(P(t)/Q(t)).
-2.  **Coherence (C)**: Inverse GPT-2 perplexity, C=1/(eloss+10-6) C = 1 / (e^{\text{loss}} + 10^{-6}) C=1/(eloss+10-6).
-3.  **Contextual Fit (CT)**: Sentence-BERT cosine similarity, CT=(A⋅B)/(∣∣A∣∣∣∣B∣∣) CT = (A \cdot B) / (||A|| ||B||) CT=(A⋅B)/(∣∣A∣∣∣∣B∣∣).
-4.  **Syntactic Complexity (SC)**: Mean of scaled sub-metrics (sentence length, clause count, parse tree depth, POS entropy).
-5.  **Lexical Diversity (LD)**: Scaled weighted mean of n-gram diversity and inverted Self-BLEU.
-6.  **Lexical Novelty (LN)**: Proportion of unique n-grams (n ≥ 5) not in baseline corpus, using DJ Search.
-7.  **Surprise (S)**: Mean cosine distance between consecutive sentence embeddings.
-8.  **Emotional Expressiveness (EE)**: Variance of VADER sentiment scores per sentence.
-9.  **Human-Likeness (HL)**: Exponentiated GPT-2 perplexity or MAUVE score for global plausibility.
+1.  **Novelty (N)**\
+    KL divergence between token distributions:
 
-These are aggregated in two ways:
+    `D_KL(P || Q) = Σ P(t) * log( P(t) / Q(t) )`
 
-1.  **Fixed CI**: CI=∑wi⋅norm(mi) CI = \sum w_i \cdot \text{norm}(m_i) CI=∑wi​⋅norm(mi​), where ∑wi=1 \sum w_i = 1 ∑wi​=1 (default wi=0.111 w_i = 0.111 wi​=0.111).
-2.  **Neural Models**:
-    -   **CompositeRegressor**: DistilBERT + LSTM + MLP for hybrid text-metric input.
-    -   **SimpleCreativityPredictor**: DistilBERT + LSTM (text-only baseline).
-    -   **TransformerCreativityAggregator**: DistilBERT + Transformer (4 layers, 4 heads) for metric interactions.
-    -   **TextBasedCreativityPredictor**: DistilBERT + MLP to learn metric weights dynamically.
+2.  **Coherence (C)**\
+    Inverse GPT-2 perplexity:
 
-Text is segmented with SpaCy, and models are trained contrastively using margin ranking loss on GPT-4o judgments.
+    `C = 1 / ( e^(loss) + 10^-6 )`
+
+3.  **Contextual Fit (CT)**\
+    Sentence-BERT cosine similarity:
+
+    `CT = (A - B) / (||A|| * ||B||)`
+
+4.  **Syntactic Complexity (SC)**\
+    Mean of scaled sub-metrics (e.g., sentence length, clause count, parse tree depth, POS entropy).
+
+5.  **Lexical Diversity (LD)**\
+    Scaled weighted mean of n-gram diversity and inverted Self-BLEU.
+
+6.  **Lexical Novelty (LN)**\
+    Proportion of unique n-grams (n ≥ 5) not in a baseline corpus, computed via DJ Search.
+
+7.  **Surprise (S)**\
+    Mean cosine distance between consecutive sentence embeddings.
+
+8.  **Emotional Expressiveness (EE)**\
+    Variance of VADER sentiment scores per sentence.
+
+9.  **Human-Likeness (HL)**\
+    Exponentiated GPT-2 perplexity or a MAUVE score capturing overall text plausibility.
+
+* * * * *
+
+These metrics are then aggregated in two ways:
+
+1.  **Fixed CI**\
+    A simple weighted sum of normalized metrics:
+
+    `CI = Σ [w_i * norm(m_i)]    where Σ w_i = 1   (default w_i = 0.111)`
+
+2.  **Neural Models**
+
+    -   **CompositeRegressor**\
+        Uses DistilBERT + LSTM + MLP for a hybrid text-and-metrics input.
+    -   **SimpleCreativityPredictor**\
+        A text-only baseline with DistilBERT + LSTM.
+    -   **TransformerCreativityAggregator**\
+        DistilBERT + a small Transformer (4 layers, 4 heads) to learn interactions among the metrics.
+    -   **TextBasedCreativityPredictor**\
+        DistilBERT + MLP that dynamically learns metric weights.
+
+Text is segmented with SpaCy, and the four neural models are trained contrastively using margin ranking loss on GPT-4○ judgments.
 
 ### Baselines
 
@@ -88,7 +120,6 @@ The training dataset of 2,002 contrastive pairs was created as follows:
 5.  **Storage**: Judgments, text pairs, and metrics were stored in .pkl files (1,063 literary, 939 technical pairs loaded from existing files).
 
 # Experiments
------------
 
 ### Data
 
@@ -115,11 +146,11 @@ The training dataset of 2,002 contrastive pairs was created as follows:
 
 ## Results
 
-### Training Loss Trends
+## Training Loss Trends
 
 When training with only 500 pairs the models achieved significantly lower (i.e. “better”) best validation losses in fewer epochs, but when we increased the dataset size the best validation losses became worse and the convergence was more challenging. This suggests that even LLM‐based evaluators may not be completely objective when judging creativity across larger, more diverse contrastive pair sets.
 
-**Training Loss Trends (2002 Pairs)**
+**Trends (2002 Pairs)**
 -------------------------------------
 
 | **Model** | **Best Val Loss** | **Epoch** | **Train Loss** |
@@ -135,7 +166,7 @@ When training with only 500 pairs the models achieved significantly lower (i.e. 
 > -   The *CompositeRegressor* and *SimpleCreativityPredictor* both happened to converge best at epoch 19 (though on different runs/logs), showing the same final training loss (0.7725) but slightly different best Val Losses (0.8332 vs. 0.8390).
 > -   *TransformerCreativityAggregator* improved more gradually up through epoch 28, achieving the lowest Val Loss of the four on this larger (2002) dataset.
 
-**Training Loss Trends (500 Pairs)**
+**Trends (500 Pairs)**
 ------------------------------------
 
 | **Model** | **Best Val Loss** | **Epoch** | **Train Loss** |
