@@ -108,32 +108,58 @@ rejected | 773.0 | 0.354315 | 0.203078 | -0.065787 | 0.201588 | 0.338742 | 0.480
 
 ### Experiment 2 - Creativity
 
-To measure creativity, our evaluation framework relies on two complementary components:
+To measure creativity, our evaluation framework integrates two complementary components:
 
-1. **Exact-Match Analysis via DJ_search_exact**
+#### Exact-Match Analysis via DJ_search_exact
 
-    We use the DJ_search_exact algorithm (Lu et al. 2025) to identify spans in the AI-suggested text that exactly match segments in a large reference corpus. This approach yields a score between 0 and 1, where:
+We used the **DJ_search_exact** algorithm (Lu et al. 2025) to identify spans in AI-generated text that exactly match segments in a large reference corpus. This approach yields a score between 0 and 1, where:
 
-   - **0** indicates that no text spans were found in the corpus (i.e. high novelty), and
-   - **1** indicates that all tokens, up to the last relevant index, are direct matches (i.e. low novelty).
+- **0** indicates high novelty (no matching spans found in the corpus).
+- **1** indicates low novelty (text completely matches corpus segments).
 
-   We modified the script to match our use case. 
-2. **Stylistic Creativity via Syntactical Complexity**
+The script was customized for our specific use-case scenario.
 
-    In parallel, we are measuring syntactic complexity by calculating the average parse tree depth (normalized by a maximum depth, *d_max*), the number of subordinate clauses per sentence, and the prevalence of passive constructions.
+#### Stylistic Creativity via Syntactic Similarity to Human Writing
 
-   The final score is computed as the average of the normalized syntactic features, yielding a score in the range [0,1]—with higher scores corresponding to more stylistically elaborate (and potentially creative) language.
+Instead of measuring the raw syntactic complexity of AI-generated suggestions alone, we calculated how closely the syntactic complexity of AI-generated suggestions aligns with the user's own writing. The syntactic complexity was measured based on three linguistic features:
 
-**Experimental Details**
+- **Average parse tree depth** (normalized by a maximum depth, `d_max=10`),
+- **Average number of subordinate clauses per sentence** (normalized by a maximum of 2),
+- **Proportion of sentences using passive voice**.
 
-- **Data.** We used CoAuthor v1.0 sessions where authors wrote text with optional AI assistance.
-- **Approach.** For each AI suggestion, we computed its `DJ_search_exact` score and syntactical complexity. We then analyzed whether suggestions were accepted or rejected by users.
-- **Setup.** All computations ran under Python and spaCy for parsing.
+These metrics were individually normalized to a [0, 1] scale, and the final syntactic complexity score for each piece of text was computed as the average of these normalized values.
 
-**Results**
+The similarity in syntactic complexity between the user's writing and AI-generated suggestions was calculated using:
 
-- **Syntactic Complexity.** Accepted suggestions tend to have lower syntactic complexity, suggesting users prefer simpler expression to work on them later. 
-![download](https://github.com/user-attachments/assets/f8452dde-2065-4403-be21-f46b3b239a4f)
+$$
+\text{syntactic\_similarity} = 1 - |\text{user\_score} - \text{ai\_score}|
+$$
+
+This produces a similarity metric ranging from 0 (highly dissimilar complexity) to 1 (highly similar complexity).
+
+### Experimental Details
+
+- **Data:** The CoAuthor v1.0 dataset, featuring interactions between human authors and GPT-3-generated suggestions.
+- **Approach:** For each AI-generated suggestion, we computed its exact-match score and syntactic similarity relative to human-written text, analyzing the relationship between these scores and whether suggestions were accepted or rejected by users.
+- **Setup:** All parsing and linguistic feature extraction were conducted using Python and the spaCy library.
+
+### Results
+
+#### Syntactic Similarity Analysis
+
+Overall syntactic similarity between AI-generated text and human-authored text was high (mean ≈ 0.802), indicating strong alignment across all suggestions (n=3895):
+
+| Acceptance Status | Count | Mean Similarity | Std. Dev. | Min   | 25%   | Median | 75%    | Max |
+|-------------------|-------|-----------------|-----------|-------|-------|--------|--------|-----|
+| Accepted          | 3122  | 0.803           | 0.164     | 0.100 | 0.700 | 0.833  | 0.933  | 1.0 |
+| Rejected          | 773   | 0.796           | 0.170     | 0.133 | 0.700 | 0.833  | 0.933  | 1.0 |
+
+**Table 1:** Syntactic similarity statistics by acceptance status.
+
+The slight difference in average syntactic similarity scores between accepted (0.803) and rejected suggestions (0.796) suggests minimal distinction based solely on syntactic complexity alignment. This highlights the need to integrate multiple creativity metrics to more accurately predict user acceptance.
+
+![syn_similarity](https://github.com/user-attachments/assets/7a96923f-c966-429a-afe7-931d682d42d3)
+
 *Figure 2: The distribution of syntactical complexity scores for both accepted AI suggestions (green) and rejected AI suggestions (red).*
 
 - **Coverage.** In a 6-gram use case, there isn't a correlation between acceptance status and coverage.
