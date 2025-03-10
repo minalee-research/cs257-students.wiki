@@ -7,8 +7,9 @@ Mentor: Karen Zhao
 # TODO
 1. finish SHAP analysis
 2. write data analysis where missing
-3. read through everything and ensure our hypothesis is consistent w conclusion / remove any aspects of project that went untested
-4. make sure formatting is consistent (i think i use "" for words sometimes and leave it out other times, not really sure what proper formatting is here) 
+3. write more in ... prob every section
+4. read through everything and ensure our hypothesis is consistent w conclusion / remove any aspects of project that went untested
+5. make sure formatting is consistent (i think i use "" for words sometimes and leave it out other times, not really sure what proper formatting is here) 
 
 ---
 #analysis #task
