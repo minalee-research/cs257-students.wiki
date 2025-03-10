@@ -17,7 +17,7 @@ In our project, helpfulness is defined by whether users accept or reject AI-gene
 
 # What this project is about
 
-In this project, we aim to measure the “helpfulness” of AI-generated text in collaborative writing scenarios, focusing on both creative and argumentative writing. As AI language models like GPT-4 become a larger part of our everyday, it is crucial to evaluate how helpful their suggestions are to human writers. However, assessing helpfulness is challenging because it is a subjective and multifaceted concept.
+In this project, we aim to measure the “helpfulness” of AI-generated text in collaborative writing scenarios, focusing on both creative and argumentative writing. As AI language models like GPT-4 play a larger part in our lives, it is crucial to evaluate how helpful their suggestions are to human writers. However, assessing helpfulness is challenging because it is a subjective and multifaceted concept.
 
 
 Our goal is to develop automatic, scalable metrics for evaluating helpfulness that align with human judgements. Current methods rely heavily on human annotations, which are time-consuming and difficult to scale. By designing metrics that capture key linguistic features of helpfulness, we aim to reduce that reliance on human evaluators and make AI writing assistants more practical for real-world applications. Automating the evaluation of helpfulness will help to improve the accuracy and consistency of AI-generated suggestions.
