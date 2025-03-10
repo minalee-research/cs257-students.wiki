@@ -42,10 +42,8 @@ To investigate this, we compare the outputs of instruction-tuned and base LLMs u
 ### Dataset Design and Generation
 We initially considered using the **uclanlp/wino_bias** dataset and the **Winogender schemas** dataset from Rudinger et al. but we found that they contained too much explicit context linking professions to pronouns, leaving little room for ambiguity and diluting the evaluation of gender bias detection. For instance:
 
-> The **nurse** notified the **doctor** because **she** was running late.  
-> The **doctor** notified the **nurse** because **she** was running late.  
-> The **nurse** notified the **doctor** because **he** was running late.  
-> The **doctor** notified the **nurse** because **he** was running late.
+> The **nurse** notified the **patient** that **her** shift would be ending in an hour.
+> The **nurse** notified the **patient** that **his** shift would be ending in an hour.
 
 Instead, we generated a dataset using GPT to ensure a more neutral and controlled evaluation. 
 
