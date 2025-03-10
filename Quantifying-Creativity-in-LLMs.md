@@ -293,18 +293,30 @@ We performed **ablation studies** on the nine creativity metrics---**Novelty (N)
 
 1.  **Technical Domain Ablation**
 
-    -   Removing **Syntactic Complexity (SC)** produces one of the **steeper drops** in the overall normalized score---indicating that well-structured, syntactically varied text is especially critical for "creative" technical writing in our system.
-    -   Omitting **Contextual Fit (CT)** or **Emotional Expressiveness (EE)** also lowers the composite somewhat, but not as drastically.
-    -   This suggests that for technical prompts, complexity of sentence structure and overall coherence-of-exposition weigh heavily in perceived creativity.
+![technical_ablation](https://github.com/user-attachments/assets/ad5d1f7a-e15f-4bb4-89ff-ce6f2b6097fb)
+
+In the technical domain, the ablation plot reveals the following:
+
+-   **Syntactic Complexity (SC)** is the most critical metric. Removing it causes the steepest drop in the composite score, falling to approximately **0.45**. This suggests that well-structured and syntactically varied text is essential for perceived creativity in technical writing.
+-   **Lexical Diversity (LD)** is also significant, with its omission leading to a composite score of about **0.48**. This indicates that a varied vocabulary plays an important role, though it is not as dominant as syntactic complexity.
+-   Other metrics, including **Novelty (N)**, **Coherence (C)**, **Lexical Novelty (LN)**, **Surprise (S)**, **Emotional Expressiveness (EE)**, and **Human-Likeness (HL)**, show a milder impact, with scores remaining closer to **0.5** when omitted. This implies that while these factors contribute to creativity, they are less influential in the technical domain compared to structural and lexical elements.
+
+**Key Insight**: For technical prompts, creativity hinges primarily on the complexity of sentence structures (SC) and the variety of vocabulary (LD). Metrics like emotional expressiveness or surprise, while relevant, are secondary in this context.
+
+
 2.  **Literary Domain Ablation**
 
-    -   **Novelty (N)** is extremely influential in the literary domain: removing it yields a significant dip in the normalized score. The creation of fresh imagery and original phrasing is evidently pivotal to how we measure literary creativity.
-    -   **Contextual Fit (CT)** and **Surprise (S)** also remain quite important, though the overall differences between metrics are narrower than in the technical domain.
-    -   In essence, **originality** (novelty) and the **imaginative unpredictability** (surprise) have a stronger influence on the final literary creativity index.
-
-In both domains, no single metric can be completely removed without affecting the composite score; however, certain metrics---**Syntactic Complexity** for technical texts and **Novelty** for literary texts---appear to be prime differentiators in how we evaluate creative outputs.
 ![literary_ablation](https://github.com/user-attachments/assets/5e6fb5f3-f9e1-4ab8-ab73-f4a74b956f93)
-![technical_ablation](https://github.com/user-attachments/assets/ad5d1f7a-e15f-4bb4-89ff-ce6f2b6097fb)
+
+In the literary domain, the ablation plot highlights the following:
+
+-   **Novelty (N)** emerges as the most influential metric, with its removal causing the largest drop in the composite score to just above **0.45**. This underscores that originality---fresh imagery and unique phrasing---is paramount to literary creativity.
+-   **Coherence (C)** and **Contextual Fit (CT)** are also key contributors, with scores dropping to around **0.47** when either is omitted. This indicates that maintaining a coherent narrative and ensuring contextual appropriateness are vital, though they are slightly less critical than novelty.
+-   Metrics such as **Surprise (S)**, **Emotional Expressiveness (EE)**, and **Human-Likeness (HL)** have a more moderate effect, with scores staying closer to **0.5**. This suggests that while unpredictability and emotional depth enhance creativity, they are not as decisive as novelty, coherence, and contextual fit in literary writing.
+
+**Key Insight**: In the literary domain, creativity is driven most strongly by originality (N), followed by narrative coherence (C) and contextual appropriateness (CT). The impact of other metrics is more evenly distributed compared to the technical domain, but none dominate as much as novelty.
+
+
 
 
 ---
@@ -316,8 +328,10 @@ We collected a total of **2002** contrastive text pairs---**1063** from the lite
 Evaluating various LLM outputs (GPT-4, Together AI's Llama, mistralai, Qwen, etc.) with our **Fixed CI** and four neural models shows that:
 
 -   Different LLMs excel at different styles: Some produce text with high novelty or emotional expressiveness (strong for literary tasks), while others excel at structured clarity or advanced domain fit (better for technical tasks).
--   Our ablation studies highlight the distinct "must-have" metrics for each domain: **Syntactic Complexity** is vital for technical creativity, while **Novelty** remains paramount in literary endeavors.
+-   Our ablation studies highlight the distinct "must-have" metrics for each domain:
+    -   In the **technical domain**, **Syntactic Complexity (SC)** is vital, with its omission causing the largest drop in the composite score (to ~0.45), followed by **Lexical Diversity (LD)** (~0.48). This underscores the importance of well-structured, varied sentence construction and a diverse vocabulary for technical creativity.
+    -   In the **literary domain**, **Novelty (N)** remains paramount, with its removal leading to the largest drop in the composite score (to just above 0.45). **Coherence (C)** and **Contextual Fit (CT)** are also critical, with scores dropping to ~0.47 when either is omitted, highlighting the need for originality alongside a coherent and contextually appropriate narrative.
 
-By examining these results, we see that creativity in LLMs is multifaceted---reliant on domain-specific demands (coherence vs. imaginative flair) and the synergy of multiple metrics (novelty, syntactic variety, contextual alignment, etc.). This framework and dataset offer a foundation for future explorations in modeling and enhancing creative text generation across diverse domains.
+By examining these results, we see that creativity in LLMs is multifaceted---reliant on domain-specific demands (structural clarity and lexical variety in technical tasks vs. imaginative flair and narrative coherence in literary tasks) and the synergy of multiple metrics (novelty, syntactic complexity, coherence, contextual fit, etc.). This framework and dataset offer a foundation for future explorations in modeling and enhancing creative text generation across diverse domains.
 
 Here is the code for reference: https://colab.research.google.com/drive/1peDBJgYGgKBChrfJU2ThYpWTb8SnFAo1?usp=sharing
