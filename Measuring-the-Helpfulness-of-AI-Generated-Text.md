@@ -311,6 +311,7 @@ The results indicate that **coherence score (40.4%)** and **POS similarity (35.3
 The following histogram shows that most users value the most about coherence and POS similarity, followed by AI coverage, tone similarity, and syntactical similarity.
 
 ![metric_weights_histogram](https://github.com/user-attachments/assets/e46884f0-3b41-4132-834b-b211f38b5a03)
+
 *Figure 8: Histogram of Helpfulness Metrics*
 
 ##### Individual Writer Analysis
@@ -323,7 +324,9 @@ We further calculated weights individually for selected writers to observe varia
 
 These individual variations indicate significant differences in how users perceive the helpfulness of AI-generated suggestions, suggesting that personalized metrics could further improve the effectiveness of AI writing support systems.
 
-![heatmap](https://github.com/user-attachments/assets/c75dee05-d494-4763-9e35-2a2ca17a8d83)
+
+![heatmap](https://github.com/user-attachments/assets/f9a52c27-358d-4ba2-9439-84c6bfec47bd)
+
 *Figure 9: Heatmap of Helpfulness Metrics vs. Individual workers (deeper color represents more important)*
 
 ## Remaining tasks
