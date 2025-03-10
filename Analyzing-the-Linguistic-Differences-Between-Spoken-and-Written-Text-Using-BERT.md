@@ -1,5 +1,7 @@
 # Analyzing the Linguistic Differences Between Spoken and Written Text Using BERT
 
+#task, #analysis
+
 Authors: 
 Rhea Madhogarhia, Shivani Puli <br>
 Mentor: Karen Zhao
@@ -13,6 +15,8 @@ Mentor: Karen Zhao
 
 ---
 #analysis #task
+# Abstract: TODO
+
 # I. Introduction
 
 Understanding the differences between spoken and written language is a fundamental problem in NLP. Many NLP models are trained primarily on written text but are frequently deployed in spoken-language applications, leading to noticeable discrepancies in fluency and naturalness. This project aims to systematically analyze how the structural, lexical, and syntactic features of spoken language differ from written language. We hope to do this analysis and classification across formality levels and also investigate how formality of spoken and written speech affects our results.
@@ -65,7 +69,9 @@ Interestingly, there is some overlap in commonly used words across both spoken a
 
 ![piecharts](https://github.com/user-attachments/assets/a2cf9e72-45cc-4061-b9b7-db0e17326e2a)
 
-** WRITE ANALYSIS HERE ** 
+Furthermore, as illustrated in the pie charts shown above, we were able to chart the POS (parts of speech) breakdown of each formality and text type category within our datasets. Already, before looking at model outputs, we can see some obvious differences. Rows represent data with the same formality type and columns represent data with the same text type (written or spoken). We are most interested in the differences between columns. Consistently, we see that written text is made up of a higher percentage of nouns whereas spoken text is made up of a higher percentage of adverbs and verbs (except there is a higher percentage of verbs in formal written text). The greater density of nouns in written text may suggest that written text conveys more information than spoken text; spoken text may be more filled with filler, transitions, or modifying/qualifying verbs (like "very"). 
+
+Overall, the warmer toned colors in these pie charts (PRON - pronouns, CONJ - conjunctions, PART - particles), seem to be more present in the spoken column than the written column. The only chart within the written column that rivals the diversity of parts of speech in the spoken column is informal written text. This observations supports the common belief that spoken text is more informal, thus it would make sense that spoken text of almost any formality is more closely related to informal written text than any other degree of formality of written text. Still, we aim to find out whether or not the differences within spoken and written text extend beyond informality.
 
 # III. Model 1: Baseline Linear Regression Classifier
 
@@ -147,7 +153,10 @@ If we look at the top example (Written Text), we see that the red highlighted wo
 
 If we take a look at the bottom spoken example we see this trend again - pronouns (our, mr, we) and transitions (and) positively impacted the clasification as spoken whereas action verbs (work, worked) made the classification lean more towards written. Interestingly, in this example, "very closely" is highlighted blue which advances another question/hypothesis: does written language generally use more adjectives/ is written language more descriptive than spoken language?
 
-TODO: We will conduct this SHAP value analysis across the entire dataset to extract more widespread trends and difference between written and spoken text and confirm or deny some of our current hypotheses that were exposed in the above example.  
+### Misclassification Analysis
+<img width="1118" alt="image" src="https://github.com/user-attachments/assets/2b0d4469-0f98-413e-b17f-c525072410cf" />
+![download-8](https://github.com/user-attachments/assets/753655eb-b253-4d22-b046-292c412609ff)
+![download-9](https://github.com/user-attachments/assets/23bffc54-7d68-41c4-81e2-b68410d151a0)
 
 # VI. Conclusion - TODO REWRITE
 In this project, we explored linguistic differences between spoken and written text using BERT and a baseline linear regression classifier. Our goal was to accurately distinguish between spoken and written language and then analyze and identify the key features that contribute to this distinction. By leveraging datasets spanning various formality levels and doing extensive and tailored preprocessing to each dataset, we were able to create a diverse dataset of labeled written and spoken texts.
