@@ -131,9 +131,9 @@ These metrics were individually normalized to a [0, 1] scale, and the final synt
 
 The similarity in syntactic complexity between the user's writing and AI-generated suggestions was calculated using:
 
-$$
+```math
 \text{syntactic\_similarity} = 1 - |\text{user\_score} - \text{ai\_score}|
-$$
+```
 
 This produces a similarity metric ranging from 0 (highly dissimilar complexity) to 1 (highly similar complexity).
 
