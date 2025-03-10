@@ -265,13 +265,13 @@ The primary objective of this experiment is to assess whether AI-generated text 
 
 | Metric           | t-Statistic | p-Value | Interpretation |
 |-----------------|------------|---------|---------------|
-| **Tone Similarity** | 0.7651 | 0.4448 | No strong evidence that tone similarity influences acceptance. |
-| **POS Similarity** | 2.5967 | 0.0100 | POS similarity significantly influences acceptance. |
+| **Tone Similarity** | 2.1420 | 0.0324 | Tone similarity significantly influences acceptance. |
+| **POS Similarity** | 4.7531 | 0.0000 | POS similarity significantly influences acceptance. |
 
 *Table 6: The t-test statistics of the tone similarity and POS similarity scores.*
 
 ##### **Interpretation**  
-- Tone similarity does not significantly impact whether a suggestion is accepted or rejected. This suggests that users might not strongly consider emotional alignment when accepting AI-generated suggestions.  
+- Tone similarity significantly impacts whether a suggestion is accepted or rejected. This suggests that users might be considering emotional alignment when accepting AI-generated suggestions.  
 - POS similarity significantly affects acceptance, indicating that users prefer AI-generated suggestions that structurally align with their own writing style.  
 
 ### Experiment 4 – Weighted Sum of Helpfulness Metrics
