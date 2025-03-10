@@ -80,7 +80,10 @@ To address these limitations, we also incorporate LLM-based evaluation technique
 * Provide your response in the following format:{{one sentence short explanation for reason}}\n{{numerical score from 1 to 10}}
 
 
-### Results
+### Results of Numerical Metrics
+
+We firstly compared (1) **output length**, (2) **the number of unique tokens** and (3) **the average sentence length** of original posts, outputs of the out-of-box model and our fine-tuned model.
+
 
 ![image](https://github.com/user-attachments/assets/dd9a13b1-0456-42a6-9dbb-989101488560)
 
@@ -92,6 +95,8 @@ The comparison of unique tokens shows that the original model has low vocabulary
 
 **Comparison of Average Sentence Length:**
 The comparison of average sentence length shows that the out-of-box model produces the longest sentences, and the fine-tuned model’s sentence lengths closely match the original posts, indicating successful fine-tuning.
+
+Then we drew the boxplots of ROUGE L Scores and Cosine Similarities of them shown as following:
 
 ![image](https://github.com/user-attachments/assets/d43f0e5e-f239-45f8-94a2-d6b15cbe9eb9)
 
