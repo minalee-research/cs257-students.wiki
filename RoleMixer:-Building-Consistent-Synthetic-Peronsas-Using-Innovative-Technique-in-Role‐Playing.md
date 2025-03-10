@@ -5,6 +5,7 @@ Haoran Wu
 # Abstract
 
 Referenced Paper: chrome-extension://efaidnbmnnnibpcajpcglclefindmkaj/https://arxiv.org/pdf/2409.16727
+Link to my experiment playground: https://colab.research.google.com/drive/1Mq7A9ZQCwthwSE8lNz6_QPjo5z34sVxq?usp=sharing
 
 When we ask models to do role-playing, we suffer from hallucinations, which means that the persona we are trying to get is out of character. It has been proven that through proper prompting, we can decrease the chances of hallucinations and increase the quality of our personas. The existing literature wrote about how they found a way to improve the personas that are generated from Wikipedia, people like Beethoven, and famous people. However, I want to find a method that fits Synthetic Personas, which are common people who did not have a name in history but existed before. 
 
