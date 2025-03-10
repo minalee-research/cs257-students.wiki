@@ -194,7 +194,7 @@ When excluding suggestions with negligible coverage (scores below 0.01), the mea
 *Table 5: Coverage scores by acceptance status (filtered: coverage ≥ 0.01).*
 
 ![ai_coverage_filtered](https://github.com/user-attachments/assets/142939ce-6c2c-42cc-8a01-0e77692713d0)
-*Figure 4: The distribution of coverage scores when filtered out coverage that are larger than 0.9.*
+*Figure 4: The distribution of coverage scores when filtered out coverage that are less than 0.01.*
 
 After filtering, rejected suggestions showed slightly higher mean coverage (0.705) than accepted suggestions (0.686). This subtle difference suggests a minor tendency for users to prefer slightly more novel AI-generated suggestions.
 
