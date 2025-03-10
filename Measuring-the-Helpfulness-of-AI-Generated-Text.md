@@ -12,7 +12,7 @@ Our project aims to explore whether it is possible to develop automatic metrics 
 For creative writing, AI models can assist with generating characters, world-building, brainstorming, and providing stylistic suggestions. In this context, helpfulness may involve coherence, creativity (AI coverage and syntactic similarity), and stylistic fit (tone and part-of-speech analysis). We aim to use pre-existing models built around these characteristics to develop metrics that capture helpfulness in creative writing. Our goal is to create a standardized metric or score that can measure helpfulness without relying solely on human evaluations.
 
 
-In our project, helpfulness is defined by whether users accept or reject AI-generated suggestions. A suggestion is considered helpful if the user accepts it. The results indicate that syntactic complexity influences users' acceptance of AI-generated text, with simpler suggestions being preferred. While tone similarity does not significantly impact acceptance (p = 0.4448), part-of-speech similarity does (p = 0.0100), suggesting that users are more likely to accept AI-generated text when its lexical structure closely matches their own writing.
+In our project, helpfulness is defined by whether users accept or reject AI-generated suggestions, where a suggestion is considered helpful if the user accepts it. The results indicate that syntactic complexity influences users' acceptance of AI-generated text, with simpler suggestions being preferred. While tone similarity does not significantly impact acceptance (p = 0.4448), part-of-speech similarity does (p = 0.0100), suggesting that users are more likely to accept AI-generated text when its lexical structure closely matches their own writing.
 
 
 # What this project is about
