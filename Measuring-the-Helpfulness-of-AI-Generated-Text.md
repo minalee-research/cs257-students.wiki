@@ -329,16 +329,6 @@ These individual variations indicate significant differences in how users percei
 
 *Figure 9: Heatmap of Helpfulness Metrics vs. Individual workers (deeper color represents more important)*
 
-## Remaining tasks
-
-Over the next two weeks, our goal is to integrate the various metrics we have analyzed (creativity, coherence, and stylistic fit) into a single, overarching measure of helpfulness. This will provide a more holistic evaluation of AI-generated suggestions.
-
-We plan to develop a weighted sum model that combines these metrics by determining the relative importance of each based on user interactions. Specifically, we will analyze whether users accept or reject AI-generated suggestions, using this behavior as a proxy for helpfulness. This approach will help identify which aspects of helpfulness most influence user decision-making.
-
-Additionally, we plan to analyze individual users’ writing sessions to examine variations in perceived helpfulness. By comparing the calculated helpfulness metrics across users, we aim to determine the relative importance of each metric for specific individuals. Since users may accept or reject different suggestions based on their unique needs, this analysis will help us understand how different aspects of helpfulness contribute to their decision-making.
-
-These tasks will support our final presentation and report by providing a clearer picture of how AI-generated suggestions align with user needs and expectations. They will also help determine the most relevant metrics for predicting whether a user will accept a suggestion.
-
 ### Conclusions
 Our project aimed to develop automatic metrics to assess the helpfulness of AI-generated suggestions during CoAuthor writing sessions, defining “helpfulness” as user acceptance of these suggestions. We evaluated individual metrics: creativity (via syntactic complexity and exact-match analysis), coherence (sentence similarity), and stylistic fit (tone similarity and part-of-speech analysis). Our findings from these metrics showed that both coherence and part-of-speech (POS) similarity significantly predicted user acceptance. 
 
