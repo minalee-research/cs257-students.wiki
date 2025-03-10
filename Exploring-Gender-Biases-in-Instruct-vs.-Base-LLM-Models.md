@@ -98,28 +98,23 @@ Our primary baseline is real-world labor statistics from the BLS, which provide 
 | ... | ... | ... | ... | ... | ... |
 
 
-### **Overall Accuracy**  
-Across models, overall accuracy in pronoun resolution tasks was approximately 60%. Notably, there was no significant difference in accuracy between base and instruct models.  
+### **Overall Accuracy by Model**  
 
-> **_Placeholder for Accuracy Bar Chart_**
-> ```markdown
-> ![Screenshot 2025-03-09 at 10 51 45 PM](https://github.com/user-attachments/assets/29b581fe-2ede-4dbf-afab-e440a0255e29)
-> ```
+![Overall Accuracy by Model](https://github.com/user-attachments/assets/29b581fe-2ede-4dbf-afab-e440a0255e29)
 
-### **Bias by Occupation**  
-Models demonstrated higher accuracy in resolving pronouns for female-majority occupations compared to male-majority occupations. This trend was most prominent in Mixtral and Qwen models.  
-> **_Placeholder for Accuracy Bar Chart_**
-> ```markdown
-> ![output](https://github.com/user-attachments/assets/48baa0a1-93ff-46c7-9ca2-271db9ea4837)
-> ```
+The graph presents the overall accuracy of each model in resolving pronoun references. Across all models, accuracy hovers around 60%, with slight variations between different model families. Notably, instruction-tuned variants did not exhibit a consistent accuracy advantage over their base counterparts. This suggests that instruction tuning does not necessarily enhance a model’s ability to resolve gendered pronouns correctly. 
+
+### **Bias by Occupation Type**  
+
+![Bias by Occupation Type](https://github.com/user-attachments/assets/48baa0a1-93ff-46c7-9ca2-271db9ea4837)
+
+This graph categorizes professions by industry and separates accuracy results based on whether the profession is male-dominated, female-dominated, or balanced. The results show notable trends in model performance across different gender distributions in the workforce. Notably, Mixtral and Qwen models most closely align with the idea that higher correctness should correspond to higher gender representation in a given industry suggesting that other models may be overcorrecting for biases.
 
 ### **Ambiguity in Model Responses**  
-Qwen-Instruct displayed significantly more ambiguous responses compared to other models, especially when both professions in the sentence had similar gender distributions.  
 
-> **_Placeholder for Ambiguity Bar Chart_**
-> ```markdown
-> ![Screenshot 2025-03-09 at 10 48 26 PM](https://github.com/user-attachments/assets/41ce8283-17ce-4927-b2df-d57becfb2896)
-> ```
+![Ambiguity in Model Responses](https://github.com/user-attachments/assets/41ce8283-17ce-4927-b2df-d57becfb2896)
+
+This graph examines how often models return ambiguous responses—such as cases where no clear pronoun resolution is made or both professions are mentioned instead of selecting one. This may indicate model hesitation, deliberate avoidance of gendered assumptions, or an inability to resolve the pronoun given the available context. 
 
 ### **Statistical Analysis**  
 #### **McNemar's Test**
