@@ -14,9 +14,6 @@ Specifically, we load LLaMa-70B-Instruct-Turbo, which is a variant of Meta’s L
 
 Ultimately, this project aspires to bridge the gap between medical expertise and public accessibility with AI tools. Through the thoughtful integration of high-quality community insights, our approach has the potential to significantly enhance healthcare accessibility and support early symptom assessment, particularly in underserved regions.
 
-## Progress made so far
-We successfully downloaded and cleaned the training data, completed the training of two models, and generated outputs. For the evaluations, we finalized the sections related to numerical metrics by calculating cosine similarities, ROUGE scores and BLEU scores and visualized the results using histograms and bar charts.
-
 ## Approach
 ### Main Approach: 
 Our approach focuses on evaluating the effectiveness of language models in generating preliminary medical guidance based on patient-described symptoms. Specifically, we fine-tune models using instruction tuning techniques to improve response quality. We selected LLaMa-70B-Instruct-Turbo as our primary models and fine-tuned them using a dataset curated from the r/AskDocs community on Reddit.
