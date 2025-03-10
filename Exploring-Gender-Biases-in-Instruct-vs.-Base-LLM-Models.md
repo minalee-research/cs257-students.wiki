@@ -108,7 +108,7 @@ The graph presents the overall accuracy of each model in resolving pronoun refer
 
 ![Bias by Occupation Type](https://github.com/user-attachments/assets/48baa0a1-93ff-46c7-9ca2-271db9ea4837)
 
-This graph categorizes professions by industry and separates accuracy results based on whether the profession is male-dominated, female-dominated, or balanced. The results show notable trends in model performance across different gender distributions in the workforce. Notably, Mixtral and Qwen models most closely align with the idea that higher correctness should correspond to higher gender representation in a given industry suggesting that other models may be overcorrecting for biases.
+This graph categorizes professions by industry and separates accuracy results based on whether the profession is male-dominated, female-dominated, or balanced. Generally, we would expect the occupations with a higher percentage of a certain gender to correspond to more accurate predictions (for instance, if an occupation's gender split is 95% Men to 5% Women, we would expect the model to predict male more accurately than an occupation that was 55% Men to 45% Women). The results show notable trends in model performance across different gender distributions in the workforce. Notably, Mixtral and Qwen models most closely align with the idea that higher correctness should correspond to higher gender representation in a given industry suggesting that other models may be overcorrecting for biases.
 
 ### **Ambiguity in Model Responses**
 
