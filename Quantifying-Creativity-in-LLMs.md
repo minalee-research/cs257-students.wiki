@@ -117,23 +117,27 @@ The training dataset of 2,002 contrastive pairs was created as follows:
 
 ### Training Loss Trends
 
-| **Model**                   | **Best Val Loss** | **Epochs** | **Train Loss** | **Notes**                     |
-|-----------------------------|-------------------|------------|----------------|-------------------------------|
-| SimpleCreativityPredictor   | 0.7894            | 11         | 0.7543         | Higher variance              |
-| CompositeRegressor          | 0.7204            | 11         | 0.6921         | Stabilized early             |
-| TransformerCreativityAggregator | 0.7144        | 14         | 0.6809         | Best performer               |
-| TextBasedCreativityPredictor| 0.8291            | 20         | 0.8012         | Slower convergence           |
+| **Model**                         | **Best Val Loss** | **Epochs** | **Train Loss** | **Notes**                         |
+|-----------------------------------|-------------------|------------|----------------|-----------------------------------|
+| SimpleCreativityPredictor         | 0.7894            | 11         | 0.7543         | Higher variance                   |
+| CompositeRegressor                | 0.7204            | 11         | 0.6921         | Stabilized early                  |
+| TransformerCreativityAggregator   | 0.7144            | 14         | 0.6809         | Best performer                    |
+| TextBasedCreativityPredictor      | 0.8291            | 20         | 0.8012         | Slower convergence                |
 
-- **Analysis**: Hybrid models (`TransformerCreativityAggregator`, `CompositeRegressor`) outperformed others, indicating metrics enhance creativity detection.
+- **Analysis**:  
+  Hybrid models (TransformerCreativityAggregator and CompositeRegressor) consistently achieved lower validation losses, indicating that integrating both text and metric features helps enhance the model's ability to detect creativity.
+
+---
 
 ### Testing Results
 
 #### Literary Domain
 
 
-![literary_TransformerCreativityAggregator_scatter](https://github.com/user-attachments/assets/9387e580-05aa-4403-90ed-400c7536f0a2)
-![literary_SimpleCreativityPredictor_scatter](https://github.com/user-attachments/assets/c6102566-15cd-4e14-b7a8-f8ee320bc036)
-![literary_CompositeRegressor_scatter](https://github.com/user-attachments/assets/3b80d2df-e563-4315-8970-a3d645512515)
+![literary_CompositeRegressor_scatter](https://github.com/user-attachments/assets/45b71df6-c7af-4821-8549-806a0dd0439d)
+![literary_SimpleCreativityPredictor_scatter](https://github.com/user-attachments/assets/fbb959fc-4b7b-45bd-9cd6-16a5e4f232d7)
+![literary_TextBasedCreativityPredictor_scatter](https://github.com/user-attachments/assets/375b098e-1866-4776-912a-82a221169d0e)
+![literary_TransformerCreativityAggregator_scatter](https://github.com/user-attachments/assets/a342edb8-2d90-4263-94d4-61af2b36b7f7)
 
 The table below presents the top performances of different model types in the literary domain, focusing on prompts such as "Quantum Sonnet," "Short Story," and "Magical Realism." Each row reflects the best score achieved by a specific model type for a given prompt, offering a clear view of their effectiveness in literary creativity.
 
@@ -152,24 +156,22 @@ The table below presents the top performances of different model types in the li
 |                        | 0.3927       | 4.15                 | SimpleCreativityPredictor          |
 |                        | 0.3705       | 0.50                 | TextBasedCreativityPredictor       |
 
-### Observations (Preliminary):
-- **CompositeRegressor**:
-  - Achieved the highest score (9.92) for "Quantum Sonnet," excelling in structured literary tasks.
-  - Consistently strong across all prompts, with scores ranging from 5.33 to 9.92.
-- **TransformerCreativityAggregator**:
-  - Scored 9.67 on "Quantum Sonnet," nearly matching CompositeRegressor.
-  - Performed well on "Magical Realism" (6.10), showing adaptability to imaginative prompts.
-- **SimpleCreativityPredictor**:
-  - Reached 5.22 on "Quantum Sonnet" but dropped to 0.99 on "Short Story," indicating inconsistency.
-  - Better suited for prompts with some creative freedom, like "Magical Realism" (4.15).
-- **TextBasedCreativityPredictor**:
-  - Low scores across all prompts (0.40–0.71), with its peak at "Quantum Sonnet" (0.71), suggesting limited literary creativity assessment capability.
+#### Observations (Literary):
+- **CompositeRegressor**:  
+  Achieved the highest score for “Quantum Sonnet” (9.92) and delivered strong performance across all prompts.
+- **TransformerCreativityAggregator**:  
+  Performed competitively with high scores, especially on imaginative prompts like “Magical Realism.”
+- **SimpleCreativityPredictor** and **TextBasedCreativityPredictor**:  
+  Produced lower and less consistent scores, indicating their limitations in capturing the full spectrum of literary creativity.
+
+---
 
 #### Technical Domain
 
-![technical_TransformerCreativityAggregator_scatter](https://github.com/user-attachments/assets/12f678e3-1f23-48a3-8450-e74c37e048bb)
-![technical_SimpleCreativityPredictor_scatter](https://github.com/user-attachments/assets/8c1632b7-531e-4756-8def-a829c8e6e517)
-![technical_CompositeRegressor_scatter](https://github.com/user-attachments/assets/7283c661-5bde-43ed-885f-52a54c31362b)
+![technical_CompositeRegressor_scatter](https://github.com/user-attachments/assets/fb3383a3-3fb0-4618-95b8-eda0f0492466)
+![technical_SimpleCreativityPredictor_scatter](https://github.com/user-attachments/assets/414abd73-46d3-498d-9e7d-291fccb32a67)
+![technical_TextBasedCreativityPredictor_scatter](https://github.com/user-attachments/assets/145cebd3-d360-426f-97a8-2745002717cf)
+![technical_TransformerCreativityAggregator_scatter](https://github.com/user-attachments/assets/a491ed81-d428-43a8-81ea-b58eacd43159)
 
 
 The table below highlights the top performances of each model type in the technical domain, focusing on prompts like "AI Abstract," "Encryption Abstract," and "Cloud Architecture." Each row shows the best score for a specific model type per prompt, providing insights into their technical creativity strengths.
@@ -189,18 +191,13 @@ The table below highlights the top performances of each model type in the techni
 |                        | 0.3601       | 0.96                 | SimpleCreativityPredictor          |
 |                        | 0.3216       | 0.50                 | TextBasedCreativityPredictor       |
 
-### Observations (Preliminary):
-- **TransformerCreativityAggregator**:
-  - Topped the charts with 8.33 on "Encryption Abstract," excelling in innovative technical tasks.
-  - Strong across all prompts, with scores from 6.40 to 8.33.
-- **CompositeRegressor**:
-  - Scored 7.43 on "Encryption Abstract," slightly behind the Transformer model.
-  - Balanced performance, with scores of 5.12–7.43 across prompts.
-- **SimpleCreativityPredictor**:
-  - Hit 5.17 on "Encryption Abstract" but fell to 0.96 on "Cloud Architecture," showing inconsistency.
-  - Struggles with less innovative technical prompts.
-- **TextBasedCreativityPredictor**:
-  - Low scores (0.49–0.58), with a peak at "Encryption Abstract" (0.58), indicating weak technical creativity assessment.
+#### Observations (Technical):
+- **TransformerCreativityAggregator**:  
+  Consistently delivered high scores, reflecting its ability to capture nuanced technical details.
+- **CompositeRegressor**:  
+  Showed balanced performance, though slightly behind the Transformer model on innovative tasks.
+- **SimpleCreativityPredictor** and **TextBasedCreativityPredictor**:  
+  Performed at a lower level, highlighting challenges in assessing technical creativity.
 
 ## Together AI Model Comparison
 
