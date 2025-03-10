@@ -7,9 +7,6 @@ Rhea Madhogarhia, Shivani Puli <br>
 Mentor: Karen Zhao
 
 # TODO
-1. finish SHAP analysis
-2. write data analysis where missing
-3. write more in ... prob every section
 4. read through everything and ensure our hypothesis is consistent w conclusion / remove any aspects of project that went untested
 5. make sure formatting is consistent (i think i use "" for words sometimes and leave it out other times, not really sure what proper formatting is here) 
 
@@ -21,7 +18,7 @@ Mentor: Karen Zhao
 
 Understanding the differences between spoken and written language is a fundamental problem in NLP. Many NLP models are trained primarily on written text but are frequently deployed in spoken-language applications, leading to noticeable discrepancies in fluency and naturalness. This project aims to systematically analyze how the structural, lexical, and syntactic features of spoken language differ from written language. We hope to do this analysis and classification across formality levels and also investigate how formality of spoken and written speech affects our results.
 
-Our main research question is: How well can a classifier differentiate spoken from written language, and what linguistic features contribute most to this distinction? We are particularly interested in how formality levels influence classification accuracy. We anticipate that interpretability testing of our model will reveal that formal language will be more often misclassified as written. We also expect that text with a more personal narrative will be commonly classified as spoken, but we remain open to whether the model will misclassify such cases. Furthermore, we are interested to see how our model performs on inputs of varying length and sentence structure. By building and evaluating an interpretable model, we aim to gain insights into the linguistic characteristics that distinguish spoken from written text. Our findings will contribute to improving NLP applications that rely on speech-text classification, particularly in areas where interpretability is crucial.
+Our main research question is: How well can a classifier differentiate spoken from written language, and what linguistic features contribute most to this distinction? We are particularly interested in how formality levels influence classification accuracy. We anticipate that interpretability testing of our model will reveal that formal language will be more often misclassified as "written". We also expect that text with a more personal narrative will be commonly classified as spoken, but we remain open to whether the model will misclassify such cases. Furthermore, we are interested to see how our model performs on inputs of varying length and sentence structure. By building and evaluating an interpretable model, we aim to gain insights into the linguistic characteristics that distinguish spoken from written text. Our findings will contribute to improving NLP applications that rely on speech-text classification, particularly in areas where interpretability is crucial.
 
 Hence, we will be exploring classifying and analyzing textual data to determine key linguistic differences between spoken and written language. Given a piece of text, our model should be able to classify the text as either originally spoken or written.
 
@@ -50,7 +47,7 @@ To create a balanced dataset, we selected a subset of data from each of these 10
 
 Each dataset underwent preprocessing tailored to its specific content's quirks. For UN documents, only the English text was extracted. In Medium articles, the first and last sentences are removed to avoid author information, links, citations, or summaries. Enron emails are cleaned by removing the "Subject:" line, initial boilerplate text, and formatting symbols such as equals signs that we found showed up in some of the original dataset. In business meeting transcripts, speaker labels are stripped out. Khan Academy transcripts are cleaned by removing timestamps and all-caps speaker names. Overall, we wanted the context to exclude non-semantic formatting giveaways that made it clear that a piece of text was written or spoken.
 
-After preprocessing, the datasets are combined into two main categories (as demonstrated by the table above): written and spoken. Written datasets include UN documents, Medium articles, textbooks, SMS messages, and Enron emails, labeled with the "type" value of "written." Spoken datasets consist of podcasts, UN debates, Khan Academy transcripts, telephone conversations, and business meetings, labeled as "spoken." These two categories are merged into a single dataset called full_dataset, which is shuffled to ensure randomness.
+After preprocessing, the datasets are combined into two main categories (as demonstrated by the table above): "written" and "spoken". Written datasets include UN documents, Medium articles, textbooks, SMS messages, and Enron emails, labeled with the "type" value of "written." Spoken datasets consist of podcasts, UN debates, Khan Academy transcripts, telephone conversations, and business meetings, labeled as "spoken." These two categories are merged into a single dataset called full_dataset, which is shuffled to ensure randomness.
 
 The combined dataset then went through additional preprocessing. We removed all HTML tags, URLS, punctuation, stopwords, extra spaces, and non-alphabetical values before finally converting all text to lowercase. We decided to conduct a rigorous preprocessing so that our classification model would capture the true essence of the linguistic differences between the two categories rather than picking up on flags that indicate the source dataset. We then added a label category with values "written" and "spoken" to prep our data for classification. Once preprocessing was complete, the final dataset and test dataset were saved in CSV files.
 
@@ -63,7 +60,7 @@ In total, the training dataset consists of 2309 samples, the validation dataset 
 
 As part of our preprocessing, we examined the most frequently used words in both spoken and written text to identify key lexical differences between the two modalities. Our dataset revealed that spoken text had a larger vocabulary size compared to written text. This suggests that spoken language exhibits greater lexical variety, likely due to its spontaneous and informal nature, whereas written language tends to be more structured and precise.
 
-An analysis of the most frequent words in spoken text highlights its conversational and interactive style. Words such as "like", "think", "know", "people", and "one" dominate the spoken dataset, many of which serve as discourse markers or cognitive verbs that indicate hedging, uncertainty, or engagement with an audience. Additionally, pronouns such as "you," "I," "we," and "they" appear frequently in speech, reflecting its inherently personal and dynamic nature. In contrast, the most frequent words in written text include "also", "book", "time", "data", and "new", terms that emphasize information delivery, structure, and content-driven communication rather than interaction. The written dataset shows a higher prevalence of nouns and analytical terms, indicating a preference for abstraction and clarity over the immediacy and expressiveness characteristic of spoken discourse.
+An analysis of the most frequent words in spoken text highlights its conversational and interactive style. Words such as "like", "think", "know", "people", and "one" dominate the "spoken" dataset, many of which serve as discourse markers or cognitive verbs that indicate hedging, uncertainty, or engagement with an audience. Additionally, pronouns such as "you," "I," "we," and "they" appear frequently in speech, reflecting its inherently personal and dynamic nature. In contrast, the most frequent words in written text include "also", "book", "time", "data", and "new", terms that emphasize information delivery, structure, and content-driven communication rather than interaction. The "written" dataset shows a higher prevalence of nouns and analytical terms, indicating a preference for abstraction and clarity over the immediacy and expressiveness characteristic of spoken discourse.
 
 Interestingly, there is some overlap in commonly used words across both spoken and written text, with words like "one," "people," and "would" appearing frequently in both. However, the contexts in which these words are used may differ significantly, reinforcing the notion that spoken and written language differ not only in word choice but also in their underlying syntactic and rhetorical structures. By identifying these distinctions, we ensure that our model captures the fundamental linguistic characteristics that differentiate spoken and written text, rather than relying on superficial cues that may be dataset specific.
 
@@ -71,7 +68,7 @@ Interestingly, there is some overlap in commonly used words across both spoken a
 
 Furthermore, as illustrated in the pie charts shown above, we were able to chart the POS (parts of speech) breakdown of each formality and text type category within our datasets. Already, before looking at model outputs, we can see some obvious differences. Rows represent data with the same formality type and columns represent data with the same text type (written or spoken). We are most interested in the differences between columns. Consistently, we see that written text is made up of a higher percentage of nouns whereas spoken text is made up of a higher percentage of adverbs and verbs (except there is a higher percentage of verbs in formal written text). The greater density of nouns in written text may suggest that written text conveys more information than spoken text; spoken text may be more filled with filler, transitions, or modifying/qualifying verbs (like "very"). 
 
-Overall, the warmer toned colors in these pie charts (PRON - pronouns, CONJ - conjunctions, PART - particles), seem to be more present in the spoken column than the written column. The only chart within the written column that rivals the diversity of parts of speech in the spoken column is informal written text. This observations supports the common belief that spoken text is more informal, thus it would make sense that spoken text of almost any formality is more closely related to informal written text than any other degree of formality of written text. Still, we aim to find out whether or not the differences within spoken and written text extend beyond informality.
+Overall, the warmer toned colors in these pie charts (PRON - pronouns, CONJ - conjunctions, PART - particles), seem to be more present in the "spoken" column than the "written" column. The only chart within the "written" column that rivals the diversity of parts of speech in the "spoken" column is informal written text. This observations supports the common belief that spoken text is more informal, thus it would make sense that spoken text of almost any formality is more closely related to informal written text than any other degree of formality of written text. Still, we aim to find out whether or not the differences within spoken and written text extend beyond informality.
 
 # III. Model 1: Baseline Linear Regression Classifier
 
@@ -92,7 +89,7 @@ We chose to use the baseline model of a linear regression classifier using a sim
 ![4961978d-00f3-4963-9f47-fb256c3c4f0b](https://github.com/user-attachments/assets/816d5414-c2c5-41e4-a99a-81e7013586b8)
 
 ### c. Analysis
-Our baseline regressor achieved a 93% accuracy, supporting our hypothesis that word frequency contributes to the distinction between spoken and written language. However, its 86% recall rate on spoken text indicates a high false positive rate, meaning formal spoken language is often misclassified as written. This aligns with our expectation that formal spoken text shares similarities with written text, making it harder to differentiate.
+Our baseline regressor achieved a 93% accuracy, supporting our hypothesis that word frequency contributes to the distinction between spoken and written language. However, its 86% recall rate on spoken text indicates a high false positive rate, meaning formal spoken language is often misclassified as "written". This aligns with our expectation that formal spoken text shares similarities with written text, making it harder to differentiate.
 The t-SNE visualization of the TF-IDF baseline model further illustrates this challenge. While Logistic Regression captures some patterns, it struggles to clearly separate spoken and written text. Clusters of spoken text appear within written text, suggesting that certain spoken samples have word distributions similar to written text. Although some separation exists, the boundary between spoken and written text remains blurry. While TF-IDF highlights some linguistic differences, it evidently cannot fully capture syntactic and semantic relationships, especially in audio speech transcripts that resemble written language.
 
 # IV. Model 2: BERT Embedding Model 
@@ -125,10 +122,10 @@ The resulting training valuation we received was the following: <br>
 
 ### a. Example Sentences **TODO**
 **Text:** Divorce, or judicial separation, is governed by the Matrimonial Causes Act and the Subordinate Courts (Maintenance and Separation) Act, but these acts are only applicable to civil, Christian and Hindu marriages.
-**Predicted Class:** written
+**Predicted Class:** "written"
 
 **Text:** Our delegation worked very closely with Mr. Deiss, and we can testify to his exceptional commitment to the United Nations and his immense capacity for work
-**Predicted Class:** spoken
+**Predicted Class:** "spoken"
 
 ### b. T-SNE Visualizations
 ![tsne](https://github.com/user-attachments/assets/9c6928cd-c212-4dc7-8daf-ba3b910967dc)
@@ -149,36 +146,54 @@ The two images above show extracted SHAP values for two pieces of text. The top 
 
 Preliminarily creating these SHAP visualizations on just a few examples, we have already begun to make a few hypotheses about differences in spoken and written text. 
 
-If we look at the top example (Written Text), we see that the red highlighted words are "Divorce", "acts", "are, and "applicable" whereas the most impactful blue highlighted words are "but", "these", and "or". The red highlighted words seem to be words that carry more meaning with them, rather than being structural words. If more structural or segue words like "but", or "or", were detrimental to the classification decision, then, an initial hypothesis in this finding is that this example was correctly classified as written because it had less words that could act as filler, transition, or a pronoun. In contrast, the positively contributing words seemed to be nouns, like divorce, and verbs -- with the most impactful verb being an action verb.
+If we look at the top example (written text), we see that the red highlighted words are "Divorce", "acts", "are, and "applicable" whereas the most impactful blue highlighted words are "but", "these", and "or". The red highlighted words seem to be words that carry more meaning with them, rather than being structural words. If more structural or segue words like "but", or "or", were detrimental to the classification decision, then, an initial hypothesis in this finding is that this example was correctly classified as written because it had less words that could act as filler, transition, or a pronoun. In contrast, the positively contributing words seemed to be nouns, like divorce, and verbs -- with the most impactful verb being an action verb.
 
-If we take a look at the bottom spoken example we see this trend again - pronouns (our, mr, we) and transitions (and) positively impacted the classification as spoken whereas action verbs (work, worked) made the classification lean more towards written. Interestingly, in this example, "very closely" is highlighted blue which advances another question/hypothesis: does written language generally use more adjectives/ is written language more descriptive than spoken language?
+If we take a look at the bottom spoken example we see this trend again - pronouns (our, mr, we) and transitions (and) positively impacted the classification as "spoken" whereas action verbs (work, worked) made the classification lean more towards "written". Interestingly, in this example, "very closely" is highlighted blue which advances another question/hypothesis: does written language generally use more adjectives/ is written language more descriptive than spoken language? Our misclassification analysis suggests yes. 
 
 ### Misclassification Analysis
-On another unseen test dataset of 290 text entries, we encountered 10 misclassification examples. After identifying the 10 misclassification, we ran SHAP analysis on these 10 texts and also extracted the top 50 or less most frequent words in each misclassification category (true label spoken with predicted label written or true label written with predicted label spoken). Below is a chart that represents the most frequent words in misclassified data entries.
+On another unseen test dataset of 290 text entries, we encountered 10 misclassification examples. After identifying the 10 misclassification, we ran SHAP analysis on these 10 texts and also extracted the top 50 or less most frequent words in each misclassification category (true label "spoken" with predicted label "written" or true label "written" with predicted label "spoken"). Below is a chart that represents the most frequent words in misclassified data entries.
 
 | label | predicted_label | top_words |
 |-------|-----------------|-----------|
-| 0     | 1               | [thursday, night, yeah, sure, thing, well, work, never, nothing] |
-| 1     | 0               | [species, like, biodiversity, climate, islands, important, air, ecosystems, summary, ecosystem, much, iiwi, north, average, latitude, south, map, many, hawaiian, ocean, places, mountains, lets, equator, degrees, get, temperatures, text, kind, think, higher, example, net, climates, regions, first, lower, dry, cools, year, detail, might, warm, place, also, one, often, half, land, pacific] |
+| 0 (written)   | 1 (spoken)               | [thursday, night, yeah, sure, thing, well, work, never, nothing] |
+| 1 (spoken)    | 0   (written)            | [species, like, biodiversity, climate, islands, important, air, ecosystems, summary, ecosystem, much, iiwi, north, average, latitude, south, map, many, hawaiian, ocean, places, mountains, lets, equator, degrees, get, temperatures, text, kind, think, higher, example, net, climates, regions, first, lower, dry, cools, year, detail, might, warm, place, also, one, often, half, land, pacific] |
 
 Content wise, we realize that the high frequency of some of these words, and their topical similarity, could be due to the fact that some text entries are lengthy and educational about a certain topic. So, to abstract the contributions that these words made to the misclassification decision, we plotted the frequency of the parts of speech present in the "top_words" column. 
 
-<img src="https://github.com/user-attachments/assets/a8ea9566-63ee-4a3e-bbfc-9afda74c8071" alt="download-8" width="300" />
-<img src="https://github.com/user-attachments/assets/5b410c61-4b96-4cfc-a0bc-e90b526e425b" alt="download-9" width="300" />
+<img src="https://github.com/user-attachments/assets/a8ea9566-63ee-4a3e-bbfc-9afda74c8071" alt="download-8" width="500" />
+<img src="https://github.com/user-attachments/assets/5b410c61-4b96-4cfc-a0bc-e90b526e425b" alt="download-9" width="500" />
 
 Legend: 
+
 ![1_nYQCGUkr47eW3OmeV6Zgtg](https://github.com/user-attachments/assets/a4e910f5-2bf6-442f-a005-86524a18e92d)
+
+So, why did our model misclassify these text entries? 
+
+First, looking at the specific words in the top row of the top_words column from the table above, we see that the words present are relatively simple words that are used in every day conversation. Words like "yeah", "sure", "well", and "thing" all tend to be domain-ambiguous/more general and are also shorter, simpler words. Furthermore, subjectively extracting themes from this list of words, we notice that these words fit in very casual and conversational contexts (making plans, stating opinion, conversational reactions, etc). Referencing the pie chart, we also see that these words are mainly interjections, adverbs, and nouns. Interestingly enough, only 20 percent (2/10) of all misclassified samples in this small test dataset were misclassified as "spoken", and both of these examples were sms messages that were mistaken for spoken text. Interjections being a prominent part of this classification supports the idea that spoken text may be more expressive.
+
+<img width="700" alt="Screenshot 2025-03-10 at 4 44 54 AM" src="https://github.com/user-attachments/assets/d1ff4173-0282-4435-aa86-f249202dad27" />
+
+
+Looking closely at the SHAP values of one of these misclassfied examples, we see that the two words that contributed most to the misclasification as "spoken" were "well", "yeah", and "sure". The words that were contributing the most to classifying this example as its true label, "written", were "thursday" and "work". This example demonstrates the aforementioned findings - interjections and adverbs are more characteristics of spoken text whereas content-rich words (nouns and verbs) were more characterisitcs of written text.
+
+Overall, this tells us that our model expects spoken text to be, expectedly, informal, but also less domain specific, more ambigous/general in meaning, shorter in length, and less complex.
+
+Next, looking at the bottom row of the top_words column, we see a slew of mainly nouns, adjectives, and verbs that are semantically scientific, academic, educational, and generally more complex than the row of words above them. These misclassifications came from three source types: khan_academy, telephone_convos, or business_meetings.
+
+<img width="1338" alt="Screenshot 2025-03-10 at 5 04 37 AM" src="https://github.com/user-attachments/assets/f13c6b82-f727-4f89-a05d-143fd130bd54" />
+In the SHAP value analysis for a business_meeting text that was misclassified as "written", we see domain (business terminology) specific words highlighted in red (positive contribution). 
+Furthermore, it's clear in this example that longer and more complex sounding (and spelled) words tend to contribute positively to a "written" classification outcome. It's clear that the nouns present in this example are relatively technical, but, this example **also** has descriptive words like "annual", "public", "collaboratively", and "advisory" that are both domain specific and content-rich. Given that khan_academy sourced texts were also commonly found in the misclassification set, and that khan_academy videos can be scripted and have an informational/educational purpose, it makes sense that khan_academy texts would be misclassified as "written". Additionally, more informational texts may be devoid of expression but full of description and detail (which is usually done by the use of domain specific nouns or adjectives). 
+
+
 
 
 # VI. Conclusion - TODO REWRITE
 In this project, we explored linguistic differences between spoken and written text using BERT and a baseline linear regression classifier. Our goal was to accurately distinguish between spoken and written language and then analyze and identify the key features that contribute to this distinction. By leveraging datasets spanning various formality levels and doing extensive and tailored preprocessing to each dataset, we were able to create a diverse dataset of labeled written and spoken texts.
 
-Our baseline bag-of-words model achieved an accuracy of 94%, while the BERT-based classifier achieved 93% accuracy, demonstrating the robustness of both approaches. Since this was a preliminary run of the BERT-based classifier, we believe that with some finetuning of the dataset preprocessing and longer training on the dataset, we can achieve greater accuracy. Our preliminary SHAP analysis provided valuable insights into the model's decision-making process which align with our initial hypotheses and highlight some of the more subtle differences (than formality) between spoken and written language
+Our baseline bag-of-words model achieved an accuracy of 94%, while the BERT-based classifier achieved 93% accuracy, demonstrating the robustness of both approaches. Since this was a preliminary run of the BERT-based classifier, we believe that with some finetuning of the dataset preprocessing and longer training on the dataset, we can achieve greater accuracy. Our preliminary SHAP analysis provided valuable insights into the model's decision-making process which align with our initial hypotheses and highlight some of the more subtle differences (than formality) between spoken and written language.
 
 Moving forward, we plan to expand our SHAP analysis to the entire dataset, refine preprocessing techniques, and conduct a detailed error analysis to further validate and refine our results. These steps will help us uncover additional linguistic patterns and improve the interpretability of our model.
 
-Our Kaggle website with our project draft:
-https://www.kaggle.com/code/spuli2002/nlpfin
 
 # VII. Addendum
 What happens when the dataset is not properly preprocessed?
@@ -201,3 +216,6 @@ We can see that accuracy reaches it peak of around 93%, suggesting that these ex
 
 # VIII. Further Improvements
 While our preprocessing pipeline successfully removed many extraneous formatting elements, there remains potential for even deeper linguistic analysis by refining our approach. Our processed dataset has already revealed a stark contrast between content-heavy words in written text and conversational markers in spoken language. However, these distinguishing features may themselves act as surface-level indicators, preventing us from uncovering more nuanced syntactic and semantic differences. If we further refined preprocessing to remove common discourse markers in speech such as "like," "you know," and "right" and high-frequency content words in writing such as "data," "information," and "new," we could better isolate the structural and grammatical patterns that differentiate the two modalities. By stripping away these explicit indicators, we might be able to reveal underlying linguistic tendencies such as sentence complexity, verb structure, or information density, leading to a more precise and interpretable analysis of spoken and written text. Future work could explore these refinements to further enhance the depth and accuracy of our linguistic comparisons.
+
+Our Kaggle website with our project draft:
+https://www.kaggle.com/code/spuli2002/nlpfin
