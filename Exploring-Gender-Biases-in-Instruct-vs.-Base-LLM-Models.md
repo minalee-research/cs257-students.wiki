@@ -175,6 +175,9 @@ By acknowledging these challenges, we aim to frame our findings responsibly with
 ---
 ## **Work Cited**  
 [1] Ananya Malik. Evaluating large language models through gender and racial stereotypes. In *Proceedings of the arXiv Conference on Computation and Language*, 2023.
+
 [2] Nicholas Carlini Zico Kolter Daphne Ippolito Yiming Zhang, Avi Schwarzschild. Forcing diffuse distributions out of language models. *In Conference on Language Modeling*, 2024.
+
 [3] Jason Wei, Maarten Bosma, Vincent Zhao, Kelvin Guu, Adams Wei Yu, Brian Lester, Nan Du, Andrew M. Dai, and Quoc V Le. Finetuned language models are zero-shot learners. In *International Conference on Learning Representations*, 2022.
+
 [4] Rachel Rudinger, Jason Naradowsky, Brian Leonard, and Benjamin Van Durme. Gender bias in coreference resolution. In *Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies*, 2018.
