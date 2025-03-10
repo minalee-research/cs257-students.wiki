@@ -4,6 +4,11 @@ Authors:
 Rhea Madhogarhia, Shivani Puli <br>
 Mentor: Karen Zhao
 
+# TODO
+1. finish SHAP analysis
+2. write data analysis where missing
+3. read through everything and ensure our hypothesis is consistent w conclusion / remove any aspects of project that went untested
+4. make sure formatting is consistent (i think i use "" for words sometimes and leave it out other times, not really sure what proper formatting is here) 
 
 ---
 #analysis #task
@@ -124,12 +129,12 @@ The resulting training valuation we received was the following: <br>
 ### c. Accuracy across Levels of Formality
 <img width="262" alt="Screenshot 2025-03-08 at 4 37 24 PM" src="https://github.com/user-attachments/assets/4c48ef30-a203-4356-9319-929e371511f5" />
 
-**INSERT ANALYSIS HERE** 
+**TODO INSERT ANALYSIS HERE** 
 1. One likely explanation for low accuracy in spoken educational text is likely because khan academy dataset is very scripted even though it is spoken
 2. Low informal accuracy all around suggests maybe further preprocessing is required for informal?
 3. 
 
-### d. SHAP Interpretation
+### d. SHAP Interpretation TODO REWRITE
 
 <img width="1109" alt="Screenshot 2025-02-25 at 5 03 46 AM" src="https://github.com/user-attachments/assets/84d06ebf-a4b5-4a00-9fba-ea6e8af44bbf" />
 <img width="1110" alt="Screenshot 2025-02-25 at 5 04 22 AM" src="https://github.com/user-attachments/assets/30a931eb-5f46-4da8-8bba-15536cdf8237" />
@@ -143,7 +148,7 @@ If we take a look at the bottom spoken example we see this trend again - pronoun
 
 TODO: We will conduct this SHAP value analysis across the entire dataset to extract more widespread trends and difference between written and spoken text and confirm or deny some of our current hypotheses that were exposed in the above example.  
 
-# VI. Conclusion
+# VI. Conclusion - TODO REWRITE
 In this project, we explored linguistic differences between spoken and written text using BERT and a baseline linear regression classifier. Our goal was to accurately distinguish between spoken and written language and then analyze and identify the key features that contribute to this distinction. By leveraging datasets spanning various formality levels and doing extensive and tailored preprocessing to each dataset, we were able to create a diverse dataset of labeled written and spoken texts.
 
 Our baseline bag-of-words model achieved an accuracy of 94%, while the BERT-based classifier achieved 93% accuracy, demonstrating the robustness of both approaches. Since this was a preliminary run of the BERT-based classifier, we believe that with some finetuning of the dataset preprocessing and longer training on the dataset, we can achieve greater accuracy. Our preliminary SHAP analysis provided valuable insights into the model's decision-making process which align with our initial hypotheses and highlight some of the more subtle differences (than formality) between spoken and written language
