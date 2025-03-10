@@ -21,18 +21,11 @@ access to: Video metadata (title, uploader, category, engagement metrics) and Bu
 
 Ideally, the final model should not only generate readable short comments, but the generated texts should also meet the features of bullet comments and fits into the content of the video, as they are syncronous discussions of the video on which they are sent.
 
-# Progress made so far
+# Experiements
 
-Since there are no great dataset for bullet comments so far, I have programmed a danmaku capturer that does the following:
-1. capture the bullet comments of the target video via api (I also get the categories at the same time - the categories are determined officially by Bilibili and could potentially be used for improving model's generation based on context)
-2. extract the text portion from the raw xml files
-3. while saving the comments separately by videos, integrate all comments to form an aggregate dataset for training
+## Experiment 1: fine-tuning on gpt-2
 
-After building the dataset for bullet comments, I have trained a primary version of the bullet comment language model using Jieba (adpated to gpt2tokenizer) as tokenizer and gpt2 transformer.
-
-## Current status of the dataset
-
-### Data Selection Criteria
+### Data Selection
 
 For the sample, videos with massive number of bullet comments are preferred (usually >=5000), and videos come from a range of categories, including music, kichiku (funny re-cut and creation of video contents), technology, food, etc. (Currently, there's a small problem - I can only capture what are stored as 'recent bullet comments' - for performance efficiency, when number of bullet comments exceed certain amount, which depends on the played times of the video, older bullet comments are stacked into another file called 'history_danmaku'. While that file is difficult to access, I am trying to get them to get more data).
 
@@ -57,35 +50,4 @@ On the other hand, I haven't started work on training the model in the direction
 ## Appendix
 ### Source Code
 Source code for the bullet comment capturer and the primary bullet comment model trainer (under revision, so a bit messy): https://github.com/HankDUMPLINGZhong/danmaku_finder
-
-### Some sample bullet comments:
-
-发量令人羡慕……！
-
-2024年11月11日
-
-我只能说nb！！！
-
-up主一直在陪笑
-
-[ohh] [ohh] (probably an emoji symbol)
-
-这是他们生活了一辈子的家园啊。。。谁愿意自己的家园变成这样呢
-
-花西子币时代烤糊
-
-2023年底回来考古，真结局，动画基本按照漫画拍的
-
-说低，你跟刚才2.5甚至树林里5-10的比，0.26肯定算低，相对的
-
-23年新人准备了解一下这两个比我大的老古董
-
-不是，过分了哦，打人不打脸，骂人不揭短。。
-
-这比九出十三归还厉害
-
-"[0.1,0.01,""1-1"",9,"".     .::ivVOmU,           :c;:.   ,..c.,,::,.. :KqU5vzscz:.,::;::::.,zCGz,.i        ;sc1qqgL;s$Z             "",0,0,0.1,0.47,500,0,true,""黑体"",1]" (the square brackets indicates that it is a list object, which means it's a styled bullet comment with special font and size)
-
-【伪装学渣】一起去啊，去更远的地方！
-
 
