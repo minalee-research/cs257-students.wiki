@@ -274,6 +274,50 @@ The primary objective of this experiment is to assess whether AI-generated text 
 - Tone similarity does not significantly impact whether a suggestion is accepted or rejected. This suggests that users might not strongly consider emotional alignment when accepting AI-generated suggestions.  
 - POS similarity significantly affects acceptance, indicating that users prefer AI-generated suggestions that structurally align with their own writing style.  
 
+### Experiment 4 – Weighted Sum of Helpfulness Metrics
+
+We implemented a weighted sum approach to combine our helpfulness metrics (**coherence**, **creativity**, and **stylistic fit**) into a single composite measure. This approach allowed us to automatically determine the relative importance of each metric and provide individualized insights by calculating weights specific to each writer.
+
+#### Methodology
+
+We trained a logistic regression model using the following helpfulness metrics as input features:
+
+- **Tone similarity**
+- **Part-of-speech (POS) similarity**
+- **Coherence score**
+- **Syntactic complexity similarity**
+- **AI coverage**
+
+The logistic regression model was trained to predict whether an AI-generated suggestion would be accepted (**1**) or rejected (**0**) by the user. All features were standardized before training to ensure comparability of their coefficients.
+
+We developed a Python function, `calculate_metric_weights`, that normalizes logistic regression coefficients to output weights reflecting the relative importance of each metric. This enabled us to conduct analyses both globally (across all writers) and individually (for specific writers).
+
+#### Results
+
+**Overall Feature Importance**
+
+The overall weights derived from the logistic regression model are summarized below:
+
+| Metric                         | Weight |
+|--------------------------------|--------|
+| Tone similarity                | 0.0776 |
+| POS similarity                 | 0.3341 |
+| Coherence score                | 0.4510 |
+| Syntactic complexity similarity| 0.0370 |
+| AI coverage                    | 0.1002 |
+
+The results indicate that **coherence score (45.1%)** and **POS similarity (33.4%)** are the strongest predictors of whether a user accepts AI-generated suggestions.
+
+**Individual Writer Analysis**
+
+We further calculated weights individually for selected writers to observe variations in metric importance:
+
+- **Worker A2WGW5Y3ZFBDEC** placed the highest emphasis on **syntactic complexity similarity (37.5%)**, with moderate importance on AI coverage (19.2%).
+- **Worker AZCGF2D7QIO10** prioritized **POS similarity (26%)** and **coherence (24%)**.
+- **Worker A2QKAA5YS0P4CI** highly valued **coherence (34%)** but also significantly considered **tone similarity (20%)**.
+
+These individual variations indicate significant differences in how users perceive the helpfulness of AI-generated suggestions, suggesting that personalized metrics could further improve the effectiveness of AI writing support systems.
+
 
 ## Remaining tasks
 
