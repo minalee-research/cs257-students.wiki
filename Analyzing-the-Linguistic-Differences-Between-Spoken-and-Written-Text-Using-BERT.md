@@ -151,12 +151,24 @@ Preliminarily creating these SHAP visualizations on just a few examples, we have
 
 If we look at the top example (Written Text), we see that the red highlighted words are "Divorce", "acts", "are, and "applicable" whereas the most impactful blue highlighted words are "but", "these", and "or". The red highlighted words seem to be words that carry more meaning with them, rather than being structural words. If more structural or segue words like "but", or "or", were detrimental to the classification decision, then, an initial hypothesis in this finding is that this example was correctly classified as written because it had less words that could act as filler, transition, or a pronoun. In contrast, the positively contributing words seemed to be nouns, like divorce, and verbs -- with the most impactful verb being an action verb.
 
-If we take a look at the bottom spoken example we see this trend again - pronouns (our, mr, we) and transitions (and) positively impacted the clasification as spoken whereas action verbs (work, worked) made the classification lean more towards written. Interestingly, in this example, "very closely" is highlighted blue which advances another question/hypothesis: does written language generally use more adjectives/ is written language more descriptive than spoken language?
+If we take a look at the bottom spoken example we see this trend again - pronouns (our, mr, we) and transitions (and) positively impacted the classification as spoken whereas action verbs (work, worked) made the classification lean more towards written. Interestingly, in this example, "very closely" is highlighted blue which advances another question/hypothesis: does written language generally use more adjectives/ is written language more descriptive than spoken language?
 
 ### Misclassification Analysis
-<img width="1118" alt="image" src="https://github.com/user-attachments/assets/2b0d4469-0f98-413e-b17f-c525072410cf" />
-![download-8](https://github.com/user-attachments/assets/753655eb-b253-4d22-b046-292c412609ff)
-![download-9](https://github.com/user-attachments/assets/23bffc54-7d68-41c4-81e2-b68410d151a0)
+On another unseen test dataset of 290 text entries, we encountered 10 misclassification examples. After identifying the 10 misclassification, we ran SHAP analysis on these 10 texts and also extracted the top 50 or less most frequent words in each misclassification category (true label spoken with predicted label written or true label written with predicted label spoken). Below is a chart that represents the most frequent words in misclassified data entries.
+
+| label | predicted_label | top_words |
+|-------|-----------------|-----------|
+| 0     | 1               | [thursday, night, yeah, sure, thing, well, work, never, nothing] |
+| 1     | 0               | [species, like, biodiversity, climate, islands, important, air, ecosystems, summary, ecosystem, much, iiwi, north, average, latitude, south, map, many, hawaiian, ocean, places, mountains, lets, equator, degrees, get, temperatures, text, kind, think, higher, example, net, climates, regions, first, lower, dry, cools, year, detail, might, warm, place, also, one, often, half, land, pacific] |
+
+Content wise, we realize that the high frequency of some of these words, and their topical similarity, could be due to the fact that some text entries are lengthy and educational about a certain topic. So, to abstract the contributions that these words made to the misclassification decision, we plotted the frequency of the parts of speech present in the "top_words" column. 
+
+<img src="https://github.com/user-attachments/assets/a8ea9566-63ee-4a3e-bbfc-9afda74c8071" alt="download-8" width="300" />
+<img src="https://github.com/user-attachments/assets/5b410c61-4b96-4cfc-a0bc-e90b526e425b" alt="download-9" width="300" />
+
+Legend: 
+![1_nYQCGUkr47eW3OmeV6Zgtg](https://github.com/user-attachments/assets/a4e910f5-2bf6-442f-a005-86524a18e92d)
+
 
 # VI. Conclusion - TODO REWRITE
 In this project, we explored linguistic differences between spoken and written text using BERT and a baseline linear regression classifier. Our goal was to accurately distinguish between spoken and written language and then analyze and identify the key features that contribute to this distinction. By leveraging datasets spanning various formality levels and doing extensive and tailored preprocessing to each dataset, we were able to create a diverse dataset of labeled written and spoken texts.
