@@ -20,9 +20,9 @@ Since the original proposal, we have progressed in cleaning, training, and expan
 
 # Approach 
 
-Our project utilizes BERT in two stages. We first fine-tune a tweet-only model, training BERT using only tweet content as input. The dataset is preprocessed, tokenized using the BERT tokenizer, and split into 80% training and 20% validation sets. The model is trained using a cross-entropy loss to classify tweets as either male, female, or brand. Tweets lacking a gender designation are removed during preprocessing. After establishing this initial model, we incorporated user metadata, including profile descriptions, names, and locations and repeated the training process on this enhanced dataset in order to assess whether additional features improve classification tasks. To enhance the model’s performance further, we generated synthetic tweets and profile metadata using DeepSeek Distilled LLaMA (accessed through Together API), in order to create additional data points that align with the preexisting dataset and aid in addressing imbalances. In order to evaluate model performance, we compare results between two baselines. The first, the tweet-only BERT model serves as a benchmark to determine how well tweet text alone can classify demographics. The second, the tweet + metadata BERT model allows us to measure whether adding profile information improves classification accuracy. We then evaluate the model’s performance using accuracy, precision, recall, and F1-score.
+Our project utilizes BERT in two stages. We first fine-tune a tweet-only model, training BERT using only tweet content as input. The dataset is preprocessed, tokenized using the BERT tokenizer, and split into 80% training and 20% validation sets. The model is trained using a cross-entropy loss to classify tweets as either male, female, or brand. Tweets lacking a gender designation are removed during preprocessing. After establishing this initial model, we incorporated user metadata, including profile descriptions, names, and locations and repeated the training process on this enhanced dataset in order to assess whether additional features improve classification tasks. To enhance the model’s performance further, we generated synthetic tweets and profile metadata using OpenAI's gpt-4o-mini to create additional data points that align with the preexisting dataset and aid in addressing imbalances. In order to evaluate model performance, we compare results between two baselines. In the first experiment, the tweet-only BERT model serves as a benchmark to determine how well tweet text alone can classify demographics. In the second experiment, the tweet + metadata BERT model allows us to measure whether adding profile information improves classification accuracy. We are primarily evaluating the model’s performance using accuracy, but we also log the precision, recall, and F1-score.
 
-## Experiments 
+# Experiment
 
 ## Dataset
 
@@ -32,7 +32,9 @@ This project uses the Twitter User Gender Classification, available publicly on 
 
 We use standard metrics of classification in measuring model performance: accuracy (reflective of correct classifications across total predictions), precision (reflective of the proportion of correctly predicted positive cases out of all predicted positive cases), recall (reflective of the proportion of actual positive cases correctly identified by the model), and F1-score (reflective of the harmonic mean of precision and recall, balancing both measures).
 
-Experimental Details Our project utilizes BERT (Bidirectional Encoder Representations from Transformers) in two stages in order to classify user demographics based on Twitter data. We first fine-tune a tweet-only model, training BERT using only tweet content as input. The dataset is preprocessed, tokenized using the BERT tokenizer, and split into 80% training and 20% validation sets. The model is then tested on a separate set of tweets outside of training or validation data to obtain further OOS results. Following preprocessing, the model is then trained using a cross-entropy loss function to classify tweets into one of three categories: male, female, or brand (tweets without no gender designation specified are removed during preprocessing). We fine-tuned pretrained BERT using the following specifications:
+## Experimental Setup
+
+Our project utilizes BERT (Bidirectional Encoder Representations from Transformers) in two stages in order to classify user demographics based on Twitter data. We first fine-tune a tweet-only model, training BERT using only tweet content as input. The dataset is preprocessed, tokenized using the BERT tokenizer, and split into 80% training and 20% validation sets. The model is then tested on a separate set of tweets outside of training or validation data to obtain further OOS results. Following preprocessing, the model is then trained using a cross-entropy loss function to classify tweets into one of three categories: male, female, or brand (tweets without no gender designation specified are removed during preprocessing). We fine-tuned pretrained BERT using the following specifications:
 - Batch Size: 16
 - Epochs: 5
 - Learning Rate: 2e-5
@@ -41,7 +43,13 @@ Experimental Details Our project utilizes BERT (Bidirectional Encoder Representa
 - Training/Validation: 80% training/20% validation
 - Hardware: GPU-enabled environment
 
+## Metadata Analysis
+
+For our metadata analysis, 
+
 # Results
+
+## Metadata Analysis
 
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-2c06763c-7fff-6c1a-e6ee-89b3edbf3024"><p dir="ltr" style="line-height:1.38;background-color:#ffffff;margin-top:0pt;margin-bottom:0pt;padding:3pt 0pt 0pt 0pt;"></p><div dir="ltr" style="margin-left:0pt;" align="left">
 Metadata Included | In-Sample Accuracy | Out-of-Sample Accuracy
@@ -60,6 +68,21 @@ Location | 59.80% | 62.30%
 - The base model, which relies solely on tweet text, performs modestly—only slightly better than chance for a three-class problem.
 - When used individually, both username and bio improve accuracy noticeably compared to the base model. More importantly, when these two metadata fields are combined, they work synergistically, and improve the out-of-sample accuracy to over 80%. This suggests that the linguistic patterns or personal identifiers in usernames and bios are strong indicators of gender in the dataset.
 - In contrast, location metadata performs poorly, performing only slightly above the base model. This implies that location either has a weak or non-existent correlation with gender in the dataset or that its signal is too noisy. Moreover, when location is added to username and bio (resulting in "All Metadata"), the in-sample accuracy is decent (79.0%) but the out-of-sample accuracy drops dramatically to 60.7%. This deterioration strongly suggests that location introduces noise.
+
+## Synthetic Tweets Analysis
+
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-2c06763c-7fff-6c1a-e6ee-89b3edbf3024"><p dir="ltr" style="line-height:1.38;background-color:#ffffff;margin-top:0pt;margin-bottom:0pt;padding:3pt 0pt 0pt 0pt;"></p><div dir="ltr" style="margin-left:0pt;" align="left">
+Metadata Included | In-Sample Accuracy | Out-of-Sample Accuracy
+-- | -- | --
+Base Model (No metadata) | 65.00% | 61.00%
+All Metadata (username, bio, location) | 85.50% | 61.00%
+Name | 78.20% | 72.00%
+Bio | 78.70% | 74.30%
+Name and Bio | 76.90% | 69.60%
+Location | 64.60% | 63.30%
+
+![IMG_4570](https://github.com/user-attachments/assets/b753c131-138e-49a1-9842-db57f06397c2)
+
 
 # TO-DO Remaining tasks
 
