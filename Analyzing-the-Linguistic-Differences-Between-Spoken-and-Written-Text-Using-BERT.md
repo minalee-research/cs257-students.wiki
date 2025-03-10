@@ -122,9 +122,11 @@ The resulting training valuation we received was the following: <br>
 
 ### a. Example Sentences **TODO**
 **Text:** Divorce, or judicial separation, is governed by the Matrimonial Causes Act and the Subordinate Courts (Maintenance and Separation) Act, but these acts are only applicable to civil, Christian and Hindu marriages.
+
 **Predicted Class:** "written"
 
 **Text:** Our delegation worked very closely with Mr. Deiss, and we can testify to his exceptional commitment to the United Nations and his immense capacity for work
+
 **Predicted Class:** "spoken"
 
 ### b. T-SNE Visualizations
@@ -138,7 +140,7 @@ The resulting training valuation we received was the following: <br>
 2. Low informal accuracy all around suggests maybe further preprocessing is required for informal?
 3. 
 
-### d. SHAP Interpretation TODO REWRITE
+### d. SHAP Interpretation
 
 <img width="1109" alt="Screenshot 2025-02-25 at 5 03 46 AM" src="https://github.com/user-attachments/assets/84d06ebf-a4b5-4a00-9fba-ea6e8af44bbf" />
 <img width="1110" alt="Screenshot 2025-02-25 at 5 04 22 AM" src="https://github.com/user-attachments/assets/30a931eb-5f46-4da8-8bba-15536cdf8237" />
