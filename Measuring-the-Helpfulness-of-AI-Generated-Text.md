@@ -33,7 +33,7 @@ We will develop a composite helpfulness score that combines these factors to pro
 Our main source of data will be the CoAuthor dataset. This is a dataset of interactions between 63 writers and GPT-3, containing both creative and argumentative writing tasks. We will segment the interleaved human and AI-generated text to compare AI suggestions with final human revisions.
 
 
-Our methodology involves extracting linguistic features and using embedding-based metrics in order to score the key aspects of helpfulness. We will train a regressions model to predict helpfulness scores based on these features. 
+Our methodology involves extracting linguistic features and using embedding-based metrics in order to score the key aspects of helpfulness. We will train a regression model to predict helpfulness scores based on these features. 
 
 
 # Approach
