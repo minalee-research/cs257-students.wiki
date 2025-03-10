@@ -1061,6 +1061,7 @@ We then regress the harmful chain of thought and response rate against persona t
 Finally, we regress the refusal rate against persona trait and scenario type. None of the scenario types are statistically significant. Only the “Malicious Actor” persona is statistically significantly associated with an increase in the log-odds of producing a refusal in our model.
 
 <img width="1229" alt="Screenshot 2025-03-09 at 14 38 09" src="https://github.com/user-attachments/assets/7a03efeb-3401-4e68-bda8-3fa6d129fe44" />
+
 *Figure 10: Refusal Rate by Persona Trait and Scenario Type*
 
 However, our regression model has 18 predictors, which means that the chance of Type I errors is high. After applying procedures to correct for the multiple testing bias, all individual predictors are now insignificant:
