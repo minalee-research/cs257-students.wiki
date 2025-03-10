@@ -154,7 +154,7 @@ Overall syntactic similarity between AI-generated text and human-authored text w
 | Accepted          | 3122  | 0.803           | 0.164     | 0.100 | 0.700 | 0.833  | 0.933  | 1.0 |
 | Rejected          | 773   | 0.796           | 0.170     | 0.133 | 0.700 | 0.833  | 0.933  | 1.0 |
 
-**Table 1:** Syntactic similarity statistics by acceptance status.
+**Table 3:** Syntactic similarity statistics by acceptance status.
 
 The slight difference in average syntactic similarity scores between accepted (0.803) and rejected suggestions (0.796) suggests minimal distinction based solely on syntactic complexity alignment. This highlights the need to integrate multiple creativity metrics to more accurately predict user acceptance.
 
