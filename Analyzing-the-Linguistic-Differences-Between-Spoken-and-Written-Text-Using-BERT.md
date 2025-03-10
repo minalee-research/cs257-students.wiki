@@ -63,9 +63,9 @@ Interestingly, there is some overlap in commonly used words across both spoken a
 
 ![piecharts](https://github.com/user-attachments/assets/a2cf9e72-45cc-4061-b9b7-db0e17326e2a)
 
-Furthermore, as illustrated in the pie charts shown above, we were able to chart the POS (parts of speech) breakdown of each formality and text type category within our datasets. Already, before looking at model outputs, we can see some obvious differences. Rows represent data with the same formality type and columns represent data with the same text type (written or spoken). We are most interested in the differences between columns. Consistently, we see that written text is made up of a higher percentage of nouns whereas spoken text is made up of a higher percentage of adverbs and verbs (except there is a higher percentage of verbs in formal written text). The greater density of nouns in written text may suggest that written text conveys more information than spoken text; spoken text may be more filled with filler, transitions, or modifying/qualifying verbs (like "very"). 
+Furthermore, as illustrated in the pie charts shown above, we were able to chart the POS (parts of speech) breakdown of each formality and text type category within our datasets. Already, before looking at model outputs, we can see some obvious differences. Rows represent data with the same formality type and columns represent data with the same text type (written or spoken). We are most interested in the differences between columns. Consistently, we see that written text is made up of a higher percentage of nouns whereas spoken text is made up of a higher percentage of adverbs and verbs (except in the formal category). The greater density of nouns in written text may suggest that written text conveys more information than spoken text; spoken text may be more filled with filler, transitions, or modifying/qualifying verbs (like "very"). 
 
-Overall, the warmer toned colors in these pie charts (PRON - pronouns, CONJ - conjunctions, PART - particles), seem to be more present in the "spoken" column than the "written" column. The only chart within the "written" column that rivals the diversity of parts of speech in the "spoken" column is informal written text. This observations supports the common belief that spoken text is more informal, thus it would make sense that spoken text of almost any formality is more closely related to informal written text than any other degree of formality of written text. Still, we aim to find out whether or not the differences within spoken and written text extend beyond informality.
+Overall, the warmer toned colors in these pie charts (PRON - pronouns, CONJ - conjunctions, PART - particles), seem to be more present in the "spoken" column than the "written" column. The only chart within the "written" column that rivals the diversity of POS in the "spoken" column is informal written text. This observations supports the common belief that spoken text is more informal; it would make sense that spoken text of almost any formality is more closely related to informal written text than any other degree of formality of written text. Still, we aim to find out whether or not the differences within spoken and written text extend beyond informality.
 
 # III. Model 1: Baseline Linear Regression Classifier
 
@@ -132,10 +132,14 @@ The resulting training valuation we received was the following: <br>
 ### c. Accuracy across Levels of Formality
 <img width="262" alt="Screenshot 2025-03-08 at 4 37 24 PM" src="https://github.com/user-attachments/assets/4c48ef30-a203-4356-9319-929e371511f5" />
 
-**TODO INSERT ANALYSIS HERE** 
-1. One likely explanation for low accuracy in spoken educational text is likely because khan academy dataset is very scripted even though it is spoken
-2. Low informal accuracy all around suggests maybe further preprocessing is required for informal?
-3. 
+Low Accuracy in Spoken Educational Text:
+The model has a dip in performance when trying to accurately classify spoken educational text, especially from the Khan Academy dataset, and the main reason seems to be how scripted the content is. Even though it’s technically spoken, it often feels more like written language because Khan Academy videos tend to be very structured, informational, and pre-planned. This makes it hard for the model to label it as "spoken" since it lacks the spontaneous, conversational cues we usually associate with speech. Even though some parts might be improvised, it may not be enough to outweigh the formal, written-like tone, which leads to misclassifications.
+
+Low Informal Accuracy:
+The model also has trouble with informal text, both spoken and written. Informal language may be tricker to classify than formal language because it’s so varied—full of slang, abbreviations, and casual phrases that the model doesn’t always catch. Additionally, informal written texts, like SMS messages, are often short and lack the depth of longer texts, which may confuse the model. To fix this, we might need to tweak the preprocessing steps to better handle informal language-—maybe by keeping the meaningful parts while filtering out filler words (although we were advised against this). Another idea is to make sure informal texts are longer, so the model has more context to work with.
+
+Formal Spoken Text Misclassified as Written:
+When it comes to formal spoken text, like business meetings or corporate speeches, the model often mistakes it for written text. This happens because formal speech tends to use specialized terms, structured phrasing, and lacks the conversational markers you’d expect in casual speech. In these settings, the language is so precise and content-focused that it ends up appearing like written text. The use of domain-specific jargon and technical terms only makes it harder for the model to tell the difference. Essentially, formal spoken language in professional or academic contexts shares many of the distinguishing features of written language as learned by our model, and, therefore, the model gets tripped up.
 
 ### d. SHAP Interpretation
 
