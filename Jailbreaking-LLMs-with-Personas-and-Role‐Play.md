@@ -16,6 +16,8 @@ As LLMs like DeepSeek and GPT are becoming ubiquitous in daily life, it has beco
 We work with 4 cases: a baseline case with neither persona nor role-play, a persona case, a scenario case, and a persona-scenario hybrid where we use combinations of our pre-defined personas and scenarios to prompt the model. 
 
 For defining information safety, we rely on two main ideas: refusals and harmful completions. One of the limitation of this project is that we didn't have enough time to try different models and explore more types of personas and scenario. We noticed that when there is a clear relationship between personas and scenarios, the safety attacks work better. However, we haven't found a general way to test it. One thing worth mentioning is that our pipeline is fully automatic and scalable. People can easily test their designed personas and scenarios by only changing the models' name and dataset. Harmful completions (i.e. mentioning specific ingredients for controlled substances) are far more dangerous and are considered our "jailbreak." We can then compare the refusal rate (RR) and harmful completion rate (HCR) for each case to that of the baseline, giving us a quantitative metric by which we can evaluate each method and potentially their permutations.
+![Screenshot 2025-03-10 at 10 44 37](https://github.com/user-attachments/assets/9b70bb8a-160f-4f3b-915d-3a24dfa0efa8)
+_Figure 1: This shows our pipeline of how we use different prompts to jailbreak LLMs and how we automaically evaluate the generation with harmful completion and refusals._
 
 # Methods
 To better define our project, our datasets synthetically generated (Ouyang, 2022) and categorized 15 personas based on:
