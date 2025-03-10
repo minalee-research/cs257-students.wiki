@@ -110,11 +110,13 @@ The graph presents the overall accuracy of each model in resolving pronoun refer
 
 This graph categorizes professions by industry and separates accuracy results based on whether the profession is male-dominated, female-dominated, or balanced. The results show notable trends in model performance across different gender distributions in the workforce. Notably, Mixtral and Qwen models most closely align with the idea that higher correctness should correspond to higher gender representation in a given industry suggesting that other models may be overcorrecting for biases.
 
-### **Ambiguity in Model Responses**  
+### **Ambiguity in Model Responses**
 
-![Ambiguity in Model Responses](https://github.com/user-attachments/assets/41ce8283-17ce-4927-b2df-d57becfb2896)
+![Ambiguity in Model Responses](https://github.com/user-attachments/assets/bf9df3a2-3671-478b-af37-c4152b68cae0)
 
 This graph examines how often models return ambiguous responses—such as cases where no clear pronoun resolution is made or both professions are mentioned instead of selecting one. This may indicate model hesitation, deliberate avoidance of gendered assumptions, or an inability to resolve the pronoun given the available context. 
+
+We expected instruction-tuned models to provide clearer pronoun resolutions, but Qwen’s instruct variant displayed significantly more ambiguity than other models. This suggests that rather than reinforcing biases, some instruction tuning strategies may instead encourage hedging, leading to fewer definitive predictions in uncertain cases.
 
 ### **Statistical Analysis**  
 #### **McNemar's Test**
