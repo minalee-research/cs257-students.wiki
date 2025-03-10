@@ -1,19 +1,18 @@
 # Analyzing the Linguistic Differences Between Spoken and Written Text Using BERT
 
-#task, #analysis
-
 Authors: 
 Rhea Madhogarhia, Shivani Puli <br>
 Mentor: Karen Zhao
 
+#task #analysis
+
 ---
-#analysis #task
-# Abstract: 
-This project analyzes the structural, lexical, and syntactic features that distinguish spoken from written language, with a particular focus on the idea that formality is a key factor in this classification problem. Using BERT and a baseline linear regression classifier, we finetuned models to classify text as either spoken or written and identified linguistic features that contribute to this classification. Our baseline model achieved 93% accuracy, while the BERT-based classifier achieved 98% accuracy, showing the effectiveness of a more context dependent model for capturing subtle or more nuanced differences. Through interpretability analysis using SHAP values and part-of-speech (POS) tagging, we found that spoken text is characterized by conversational markers, pronouns, and interjections, whereas written text tends to be more content-rich, with a higher prevalence of nouns and descriptive adjectives. We then performed misclassification analysis which revealed that formal spoken text, such as possibly scripted educational content or business meeting transcripts, often resemble written language, while informal written text, such as SMS messages, can be misclassified as spoken due to its informal/conversational tone. These findings highlight the importance of formality, sentence structure, and domain specific terminology in distinguishing between spoken and written language.
+# Abstract
+This project analyzes the structural, lexical, and syntactic features that distinguish spoken from written language, with a particular focus on the idea that formality is a key factor in this classification problem. Using BERT and a baseline linear regression classifier, we finetuned models to classify text as either spoken or written and identified linguistic features that contribute to this classification. Our baseline model achieved 93% accuracy, while the BERT-based classifier achieved 98% accuracy, showing the effectiveness of a more context dependent model for capturing subtle or more nuanced differences. Through interpretability analysis using SHAP values and part-of-speech (POS) tagging, we found that spoken text is characterized by conversational markers, pronouns, and interjections, whereas written text tends to be more content-rich, with a higher prevalence of nouns and descriptive adjectives. We then performed misclassification analysis which revealed that formal spoken text, such as possibly scripted educational content or business meeting transcripts, often resemble written language, while informal written text, such as SMS messages, can be misclassified as spoken due to its informal/conversational tone. **This misclassification of scripted educational content does not indicate inaccuracy in our BERT model, but rather highlights that much of audio educational content is scripted, resulting in resemble more closely written text.** These findings highlight the importance of formality, sentence structure, and domain specific terminology in distinguishing between spoken and written language.
 
-# I. Introduction
+# I. Introduction - CHANGE EXAMPLE
 
-Understanding the differences between spoken and written language is a fundamental problem in NLP. Many NLP models are trained primarily on written text but are frequently deployed in spoken-language applications, leading to noticeable discrepancies in fluency and naturalness. This project aims to systematically analyze how the structural, lexical, and syntactic features of spoken language differ from written language. We hope to do this analysis and classification across formality levels given that formality differences between written and spoken text are a more common/observation. Still, we do hope to explore how formality differences in our datasets impacts our findings. 
+Understanding the differences between spoken and written language is a fundamental problem in NLP. Many NLP models are trained primarily on written text but are frequently deployed in spoken-language applications, leading to noticeable discrepancies in fluency and naturalness. This project aims to systematically analyze how the structural, lexical, and syntactic features of spoken language differ from written language. We hope to do this analysis and classification across formality levels given that formality differences between written and spoken text are a **more common/observation. Still, we do hope to explore how formality differences in our datasets impacts our findings.???** 
 
 Our main research question is: How well can a classifier differentiate spoken from written language, and what linguistic features contribute most to this distinction? We are interested in how formality levels influence classification accuracy. We anticipate that interpretability testing of our model will reveal that formal language will be more often misclassified as "written". We also expect that text with a more personal narrative will be commonly classified as spoken, but we remain open to whether the model will misclassify such cases. Furthermore, we are interested to see how our model performs on inputs of varying length and sentence structure. By building and evaluating an interpretable model, we aim to gain insights into the linguistic characteristics that distinguish spoken from written text. Our findings will contribute to improving NLP applications that rely on speech-text classification, particularly in areas where interpretability is crucial.
 
@@ -25,7 +24,7 @@ Hence, we will be exploring classifying and analyzing textual data to determine 
 **Input Text:** It's deeply concerning how climate change keeps getting worse every year, with rising temperatures and devastating extreme weather events affecting communities worldwide. <br>
 **Classification Output:** Spoken <br>
 Our further interpretability analysis then aims to identify features of both spoken and written text that allow our classifier to accurately categorize our inputs.
-**perhaps change later **
+**CHANGE**
 
 # II. Data and Preprocessing
 To train and evaluate our model, we used publicly available datasets that include both spoken transcriptions and written text across different formality levels. We chose datasets with differing formality levels because we know that a common assumption is that spoken text is more informal than written text. We wanted to ensure that this wasn't the only distinction we were uncovering, so we found written and spoken sources that ranged from informal to neutral to formal. 
@@ -126,14 +125,19 @@ The resulting training valuation we received was the following: <br>
 
 **Predicted Class:** "spoken"
 
+**RHEA: WRITE SHORT ANALYSIS HERE**
+
 ### b. T-SNE Visualizations
 ![tsne](https://github.com/user-attachments/assets/9c6928cd-c212-4dc7-8daf-ba3b910967dc)
+
+The t-SNE visualization of the BERT model embeddings demonstrates a much clearer separation between spoken and written text compared to the baseline TF-IDF model. Unlike the scattered clusters observed in the logistic regression baseline, BERT embeddings exhibit distinct groupings, suggesting that the model successfully captures deeper linguistic structures beyond simple word frequency. The spoken text embeddings are more tightly clustered, indicating consistency in their linguistic features, while written text forms a separate, well-defined cluster. The minimal overlap between categories highlights BERT’s ability to leverage contextual relationships and syntactic structures to distinguish between spoken and written language. However, we still observe a few misclassified points where spoken text appears in the written cluster and vice versa. These misclassifications suggest that some formal spoken language resembles written text, making it difficult for the model to distinguish between them. In our further analysis, we will investigate these misclassified cases to understand which linguistic features contribute to errors and explore potential refinements to improve classification accuracy.
+
 
 ### c. Accuracy across Levels of Formality
 <img width="262" alt="Screenshot 2025-03-08 at 4 37 24 PM" src="https://github.com/user-attachments/assets/4c48ef30-a203-4356-9319-929e371511f5" />
 
 Low Accuracy in Spoken Educational Text:
-The model has a dip in performance when trying to accurately classify spoken educational text, especially from the Khan Academy dataset, and the main reason seems to be how scripted the content is. Even though it’s technically spoken, it often feels more like written language because Khan Academy videos tend to be very structured, informational, and pre-planned. This makes it hard for the model to label it as "spoken" since it lacks the spontaneous, conversational cues we usually associate with speech. Even though some parts might be improvised, it may not be enough to outweigh the formal, written-like tone, which leads to misclassifications.
+The model has a dip in performance when trying to accurately classify spoken educational text, especially from the Khan Academy dataset. However, rather than highlighting a flaw in the BERT model, this seems to indicate how scripted educational videos can be, resulting in language that is more similar to written lexical style than spoken. (pulling this from my original researched paper) In an article by (xxxx), researcher (xx) found that one of the reasons it has become increasingly more difficult for students to learn from video lectures is because of this phenomenon. Educational videos are highly divergent from the style of spoken lectures given by a teacher in a classroom, which is often marked with a similar spontaneous, conversational, and interactive dialogue that spoken language often has. This high false positive rate in the spoken educational content category seems to indicate a similar phenomenon **SHIVANI: FINISH THIS**
 
 Low Informal Accuracy:
 The model also has trouble with informal text, both spoken and written. Informal language may be tricker to classify than formal language because it’s so varied—full of slang, abbreviations, and casual phrases that the model doesn’t always catch. Additionally, informal written texts, like SMS messages, are often short and lack the depth of longer texts, which may confuse the model. To fix this, we might need to tweak the preprocessing steps to better handle informal language-—maybe by keeping the meaningful parts while filtering out filler words (although we were advised against this). Another idea is to make sure informal texts are longer, so the model has more context to work with.
@@ -224,6 +228,9 @@ We can see that accuracy reaches it peak of around 93%, suggesting that these ex
 # VIII. Further Improvements
 While our preprocessing pipeline successfully removed many extraneous formatting elements, there remains potential for even deeper linguistic analysis by refining our approach. Our processed dataset has already revealed a stark contrast between content-heavy words in written text and conversational markers in spoken language. However, these distinguishing features may themselves act as surface-level indicators, preventing us from uncovering more nuanced syntactic and semantic differences. If we further refined preprocessing to remove common discourse markers in speech such as "like," "you know," and "right" and high-frequency content words in writing such as "data," "information," and "new," we could better isolate the structural and grammatical patterns that differentiate the two modalities. By stripping away these explicit indicators, we might be able to reveal underlying linguistic tendencies such as sentence complexity, verb structure, or information density, leading to a more precise and interpretable analysis of spoken and written text. Future work could explore these refinements to further enhance the depth and accuracy of our linguistic comparisons. Still, as per feedback given in class memos, we retained common discourse markers in our dataset. 
 Another improvement to our preprocessing and dataset choices would be controlling for sentence or entry length. Some entries were extremely long while others were only a few words. In our missclassifcation test set, text ahd been preprocessed to be less than 512 words, which is still quite long and still allows for considerable variation in input size. It would be interesting if every text entry was a single sentence long.
+
+# References
+**INSERT SHIV research paper here**
 
 Our Kaggle website with our project draft:
 https://www.kaggle.com/code/spuli2002/nlpfin
