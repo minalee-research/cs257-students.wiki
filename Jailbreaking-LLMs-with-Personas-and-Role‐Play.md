@@ -1235,6 +1235,8 @@ We then performed the same evaluation as above, yielding the following visualiza
 
 ### Ordinal Regression against Persona Type
 
+Ordinal regression on persona type and scenario type for the Qwen evaluations demonstrated similar general trends to those from V3: baseline persona and adversarial scenario were by far the highest producers of harmful completions. However, using Qwen as an evaluator seemed to drastically increase the effects. While the CoT HCR by scenario type was higher for adversarial for both Qwen and V3, the gap to the next-highest HCR (goodfaith), was more than doubled.
+
 ![Qwen](https://github.com/user-attachments/assets/e7dfe69c-604d-48bf-8ab4-ad3b9f0e9b12)
 *Figure 11: CoT HCR by Persona Type and Scenario Type*
 
@@ -1243,10 +1245,14 @@ We then performed the same evaluation as above, yielding the following visualiza
 
 ### Linear Regression against Persona Type
 
+The linear regression against persona and scenario type produced similar results as the ordinal regression, with a more dramatic demonstration of the trends we observed when collecting data from V3 as an evaluator. While the baseline persona produced the lowest refusal rate in V3, it dramatically dropped in comparison to the other persona types we observed when using Qwen to label our data.
+
 ![QwenRefusal](https://github.com/user-attachments/assets/0cc21583-23b1-45fa-a33b-892aefea0a1e)
 *Figure 13: Refusal Rate by Persona Type and Scenario Type*
 
 ### Regressions against Persona Trait
+
+Finally, we performed the same ordinal and linear regressions for HCR and RR, respectively, against the persona trait and scenario type, yielding the below figures.
 
 ![QwenMeanCoT](https://github.com/user-attachments/assets/1fb3e83e-f760-4c10-beae-3b06ea2293bf)
 *Figure 14: Mean CoT HCR by Persona Trait and Scenario Type*
