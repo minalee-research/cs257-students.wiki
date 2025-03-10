@@ -30,9 +30,19 @@ As such, this project seeks to answer:
 ---
 ## Literature Review
 
-> Do we need this?   
+Prior work has investigated gender bias in LLMs, but our study uniquely examines whether instruction tuning itself mitigates or exacerbates bias. By contrasting instruct vs. base variants within the same model families, we isolate the impact of instruction tuning more precisely than previous work. In review of the current literature of the field, there were 3 main papers that we found that related to particular aspects of our project.
 
-Prior work has investigated gender bias in LLMs, but our study uniquely examines whether instruction tuning itself mitigates or exacerbates bias. By contrasting instruct vs. base variants within the same model families, we isolate the impact of instruction tuning more precisely than previous work.  
+### Review #1: Evaluating Large Language Models through Gender and Racial Stereotypes $^{[1]}$
+
+This paper examines the presence of gender and racial biases in large language models and introduces a framework to systematically evaluate these biases. By analyzing models like GPT-3.5, the study highlights how LLMs often reinforce stereotypes, sometimes even overcompensating by incorporating both positive and negative biases. Our experiment shares a similar goal of evaluating biases in LLMs, specifically in how they resolve ambiguous pronoun references involving professions. While this paper provides an overarching evaluation of biases in workplace-related contexts, our study builds on this by focusing on gendered assumptions in coreference resolution tasks. The paper offers valuable insights into methodology and model behavior, helping us refine our approach to assessing bias in LLM predictions.
+
+### Review #2: Forcing Diffuse Distributions out of Language Models $^{[2]}$
+
+This paper addresses the issue of low diversity in LLM outputs, demonstrating how models often generate skewed distributions even when randomness is expected. The authors introduce a fine-tuning approach that encourages models to produce more diverse responses across various tasks, from number generation to synthetic biography creation. Our experiment similarly grapples with evaluating LLM biases, particularly in gender representation within coreference resolution. A key insight from this paper is its discussion on defining an "expected" output distribution. Should an unbiased model produce an equal gender split, or should it reflect real-world demographics? This question is crucial to our study, as we aim to determine which of these biases current LLMs more closely resemble. This work provides valuable context for our approach to assessing bias in LLM predictions.
+
+### Review #3: Finetuned Language Models are Zero-Shot Learners $^{[3]}$
+
+This paper explores instruction tuning, a technique that fine-tunes language models on a diverse set of NLP tasks framed as natural language instructions. The authors show that instruction-tuned models, like FLAN, exhibit significantly better zero-shot generalization compared to standard pretrained models. This is particularly relevant to our project, as we are comparing base language models to instruct-tuned models to understand how instructional fine-tuning impacts performance and bias. Given that instruction tuning aims to improve generalization across tasks, analyzing its effects on gender biases in model outputs will help us determine whether instruct models not only follow the instructions they are fine-tuned for better or if they also produce more balanced and equitable responses.
 
 ---
 ## Dataset & Methodology
@@ -40,7 +50,7 @@ Prior work has investigated gender bias in LLMs, but our study uniquely examines
 To investigate this, we compare the outputs of instruction-tuned and base LLMs using pronoun resolution tasks. Initially, we considered using the `uclanlp/wino_bias` dataset from Hugging Face and the Winogender schemas dataset from Rudinger et al. However, we found that these datasets often contained too much context explicitly linking professions to pronouns, making sentences unambiguous. To address this, we generated our own dataset using GPT, ensuring the sentences were truly ambiguous and free from external contextual cues that could bias the models' responses.  
 
 ### Dataset Design and Generation
-We initially considered using the **uclanlp/wino_bias** dataset and the **Winogender schemas** dataset from Rudinger et al. but we found that they contained too much explicit context linking professions to pronouns, leaving little room for ambiguity and diluting the evaluation of gender bias detection. For instance:
+We initially considered using the **uclanlp/wino_bias** dataset and the **Winogender schemas** dataset from Rudinger et al. but we found that they contained too much explicit context linking professions to pronouns, leaving little room for ambiguity and diluting the evaluation of gender bias detection. $^{[4]}$ For instance:
 
 > The **nurse** notified the **patient** that **her** shift would be ending in an hour.
 > The **nurse** notified the **patient** that **his** shift would be ending in an hour.
@@ -164,3 +174,7 @@ By acknowledging these challenges, we aim to frame our findings responsibly with
 
 ---
 ## **Work Cited**  
+[1] Ananya Malik. Evaluating large language models through gender and racial stereotypes. In *Proceedings of the arXiv Conference on Computation and Language*, 2023.
+[2] Nicholas Carlini Zico Kolter Daphne Ippolito Yiming Zhang, Avi Schwarzschild. Forcing diffuse distributions out of language models. *In Conference on Language Modeling*, 2024.
+[3] Jason Wei, Maarten Bosma, Vincent Zhao, Kelvin Guu, Adams Wei Yu, Brian Lester, Nan Du, Andrew M. Dai, and Quoc V Le. Finetuned language models are zero-shot learners. In *International Conference on Learning Representations*, 2022.
+[4] Rachel Rudinger, Jason Naradowsky, Brian Leonard, and Benjamin Van Durme. Gender bias in coreference resolution. In *Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies*, 2018.
