@@ -61,7 +61,6 @@ We fine-tuned the LLaMa-3.3-70B-Instruct-Turbo model from Meta using full model 
 ![image](https://github.com/user-attachments/assets/e05acc2f-ead2-48ae-b0f3-7e311b7c189b)
 
 
-
 ### Evaluation method:
 
 We would like to use a mix of quantitative and qualitative methods to evaluate the model outputs. Quantitative metrics included cosine similarity and ROUGE scores, which provide insights into the alignment of generated responses with both expert answers and the prompted input itself.
