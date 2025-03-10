@@ -27,6 +27,7 @@ The task involves measuring the helpfulness of AI-generated suggestions during w
 * Coherence: Measuring how well the suggestion fits within the broader context (Using a sentence embedding model and cosine similarity)
 * Creativity: Evaluating the originality of the suggestion (Using metrics such as Exact-Match Analysis and Syntactical Complexity)
 * Stylistic fit: Assessing whether the suggestion aligns with the tone and style of the existing text (Using Tone Analysis and POS Analysis)
+
 We will develop a composite helpfulness score that combines these factors to provide a standardized metric for evaluating AI-generated text.
 
 
@@ -39,9 +40,9 @@ Our methodology involves extracting linguistic features and using embedding-base
 # Approach
 
 Main approach: 
-- Our approach focuses on creating metrics for the four key aspects of helpfulness (coherence, creativity, and stylistic fit) and creating a weighted average that will be our overall helpfulness score. We use the CoAuthor dataset as it captures the interactions between human writers and GPT-3 AI-generated suggestions to see what kind of suggestions are deemed “more helpful”.
+- Our approach focuses on creating metrics for the three key aspects of helpfulness (coherence, creativity, and stylistic fit) and creating a weighted average that will be our overall helpfulness score. We use the CoAuthor dataset as it captures the interactions between human writers and GPT-3 AI-generated suggestions to see what kind of suggestions are deemed “more helpful”.
 
-Baselines: 
+Baseline: 
 - We will compare our scores of helpfulness to the human judgements in the CoAuthor dataset by assessing whether the helpfulness score aligns with suggestions that were accepted. 
 
 Novelty: 
