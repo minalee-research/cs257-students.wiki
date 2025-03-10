@@ -1,4 +1,4 @@
-`#creativity`, `#evalutaion`, `#metric`, `#LLMs`
+`#creativity`, `#evaluation`, `#metric`, `#LLMs`
 
 Abeen Bhattacharya
 
@@ -38,7 +38,7 @@ _Text is segmented using SpaCy, and our models are trained contrastively using m
   3. **TransformerCreativityAggregator:** Uses a transformer encoder to combine metric interactions with text embeddings.
   4. **TextBasedCreativityPredictor:** Uses DistilBERT to generate weights that re-calculate the CI formula.
 
-  Training used a contrastive learning approach with a Margin Ranking Loss. Early stopping was applied (e.g., in one run, training stopped at epoch 22 for TransformerCreativityAggregator and at epoch 19 for Qwen-based models).
+  Training used a contrastive learning approach with a Margin Ranking Loss. 
 
 - **Evaluation:**  
   Automated testing was conducted using fixed test prompts per domain. Generated texts were evaluated with our Fixed CI as well as the scores from each neural model. Additional graphical analyses (scatter plots, histograms, and heatmaps) were produced.
@@ -117,15 +117,33 @@ The training dataset of 2,002 contrastive pairs was created as follows:
 
 ### Training Loss Trends
 
-| **Model**                         | **Best Val Loss** | **Epochs** | **Train Loss** | **Notes**                         |
-|-----------------------------------|-------------------|------------|----------------|-----------------------------------|
-| SimpleCreativityPredictor         | 0.7894            | 11         | 0.7543         | Higher variance                   |
-| CompositeRegressor                | 0.7204            | 11         | 0.6921         | Stabilized early                  |
-| TransformerCreativityAggregator   | 0.7144            | 14         | 0.6809         | Best performer                    |
-| TextBasedCreativityPredictor      | 0.8291            | 20         | 0.8012         | Slower convergence                |
+When training with only 500 pairs the models achieved significantly lower (i.e. “better”) best validation losses in fewer epochs, but when we increased the dataset size the best validation losses became worse and the convergence was more challenging. This suggests that even LLM‐based evaluators may not be completely objective when judging creativity across larger, more diverse contrastive pair sets.
 
-- **Analysis**:  
-  Hybrid models (TransformerCreativityAggregator and CompositeRegressor) consistently achieved lower validation losses, indicating that integrating both text and metric features helps enhance the model's ability to detect creativity.
+**Training Loss Trends (2002 Pairs)**
+-------------------------------------
+
+| **Model** | **Best Val Loss** | **Epoch** | **Train Loss** |
+| --- | --- | --- | --- |
+| **SimpleCreativityPredictor** | 0.8390 | 19 | 0.7725 |
+| **CompositeRegressor** | 0.8332 | 19 | 0.7725 |
+| **TransformerCreativityAggregator** | 0.7906 | 28 | 0.6571 |
+| **TextBasedCreativityPredictor** | 0.8340 | 14 | 0.7362 |
+
+> **Note:**
+>
+> -   *SimpleCreativityPredictor* and *TextBasedCreativityPredictor* each eventually stopped early around those epochs, with the listed Val Loss being the best they achieved (even though some logs showed epochs continuing, the final "best" was reached by the epoch noted).
+> -   The *CompositeRegressor* and *SimpleCreativityPredictor* both happened to converge best at epoch 19 (though on different runs/logs), showing the same final training loss (0.7725) but slightly different best Val Losses (0.8332 vs. 0.8390).
+> -   *TransformerCreativityAggregator* improved more gradually up through epoch 28, achieving the lowest Val Loss of the four on this larger (2002) dataset.
+
+**Training Loss Trends (500 Pairs)**
+------------------------------------
+
+| **Model** | **Best Val Loss** | **Epoch** | **Train Loss** |
+| --- | --- | --- | --- |
+| **SimpleCreativityPredictor** | 0.7423 | 17 | 0.7222 |
+| **CompositeRegressor** | 0.6259 | 14 | 0.6174 |
+| **TransformerCreativityAggregator** | 0.5835 | 24 | 0.5956 |
+| **TextBasedCreativityPredictor** | 0.6183 | 39 | 0.6139 |
 
 ---
 
