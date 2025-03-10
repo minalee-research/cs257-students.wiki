@@ -18,14 +18,27 @@ Our main research question is: How well can a classifier differentiate spoken fr
 
 Hence, we will be exploring classifying and analyzing textual data to determine key linguistic differences between spoken and written language. Given a piece of text, our model should be able to classify the text as either originally spoken or written.
 
-**Examples:** <br>
-**Input text:** Climate change is a significant global issue that has progressively worsened over the years, as evidenced by rising temperatures and extreme weather events. <br>
-**Classification Output:** Written <br>
-**Input Text:** It's deeply concerning how climate change keeps getting worse every year, with rising temperatures and devastating extreme weather events affecting communities worldwide. <br>
-**Classification Output:** Spoken <br>
-Our further interpretability analysis then aims to identify features of both spoken and written text that allow our classifier to accurately categorize our inputs.
-**CHANGE**
+Here is an example of our classification task expectations:
 
+**Input text:**  "(g) If both husband and wife would otherwise qualify for the lump sum portion of the grant, such lump sum shall be paid only to the spouse whose lump sum portion yields the higher amount.​ <br>
+**Classification Output:** Written (source: UN Docs Dataset) <br>
+
+**Input Text:** " # <Throat_clearing> Did # you all do a lot of organized things like, {F uh, } Little League, {F uh, } # soccer? # "​​​ <br>
+**Classification Output:** Spoken (Telephone Conversation Dataset) <br>
+
+This is an example of a classification task that would be easy for our model. Written language tends to use more formal and specialized vocabulary as well as visual structural elements, like bullet points or lettered lists ("(g)"). Much spoken text in datasets are transcriptions with sound annotations. However, if we were to remove punctuation and formatting, is it as easy to distinguish the difference or are there more subtle differences that contribute to classification that we do not see in this example? For example, what happens when we strip these examples of punctuation?
+
+Here is a less obvious classification example:
+**Input text:**  it is both a great honour and a pleasure to take part in the work of the United Nations General Assembly for the first time and to address such a distinguished gathering at a time when the Organization has regained its vitality and its prestige​ <br>
+**Classification Output:** Spoken (source: UN Debates Dataset) <br>
+
+**Input Text:** the findings presented in the report underscore the critical importance of fostering interdisciplinary collaboration to address emerging challenges in technological innovation and policy development​ <br>
+**Classification Output:** Written (UN Docs Dataset) <br>
+Both of these examples are formal and contain specialized vocabulary. Running SHAP analysis, which we will discuss more later, on these two examples, we actually find that the model misclassifies the spoken example as written; the words that contributed the most to the "written" classification in both examples tend to be proper nouns (like "United Nations General Assembly") and nouns or adjectives commonly used in a UN context ("report", "interdisciplinary", "findings"). 
+
+This example highlights that written vs. spoken text classification is a non-obvious task. 
+Our further interpretability analysis aims to identify features of both spoken and written text that contribute to both the misclassification and accurate classification of text as either spoken or written. As we've just noticed, differentiating text as spoken or written when they belong to the same domain/category is difficult. We intentionally found pairs of datasets belonging to the same topical domain that differed in modality (spoken vs. written). In the next section, we will discuss how and why we chose the specific training datasets we did.  
+ 
 # II. Data and Preprocessing
 To train and evaluate our model, we used publicly available datasets that include both spoken transcriptions and written text across different formality levels. We chose datasets with differing formality levels because we know that a common assumption is that spoken text is more informal than written text. We wanted to ensure that this wasn't the only distinction we were uncovering, so we found written and spoken sources that ranged from informal to neutral to formal. 
 
@@ -183,7 +196,7 @@ First, looking at the specific words in the top row of the top_words column from
 
 Looking closely at the SHAP values of one of these misclassified examples, we see that the two words that contributed most to the misclassification as "spoken" were "well", "yeah", and "sure". The words that were contributing the most to classifying this example as its true label, "written", were "thursday" and "work". This example demonstrates the aforementioned findings - interjections and adverbs are more characteristics of spoken text whereas content-rich words (nouns and verbs) were more characteristics of written text.
 
-Still, sms messages tended to be the shortest in length, so its likely that longer sms messages were more likely to be misclassified due to the lack of context present compared to other sources during training.
+Still, SMS messages tended to be the shortest in length, so its likely that longer SMS messages were more likely to be misclassified due to the lack of context present compared to other sources during training.
 
 Overall, this tells us that our model expects spoken text to be, expectedly, informal, but also less domain specific, more ambiguous/general in meaning, shorter in length, and less complex.
 
