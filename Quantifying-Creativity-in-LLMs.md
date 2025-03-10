@@ -4,75 +4,114 @@ Abeen Bhattacharya
 
 # Abstract
 
-The quantification of creativity in large language models (LLMs) is essential given their increasing influence across domains such as poetry, technical writing, and storytelling. I introduce a novel Creativity Index (CI) that integrates measures of statistical novelty, semantic coherence, and contextual appropriateness to assess the creativity of LLM-generated text. I further develop four neural models that incorporate these metrics alongside raw textual input, training them on 1,000 contrastive pairs judged by GPT-4 based on its understanding of creativity. This evaluation is designed to determine whether the metrics employed in constructing the CI align with LLMs’ internal definitions of creativity. This study provides nuanced insights into the creative capabilities of LLMs and their correspondence with human-like measures of creativity.
+The quantification of creativity in large language models (LLMs) is essential given their increasing influence across domains such as poetry, technical writing, and storytelling. In this project, we introduce a novel Creativity Index (CI) that integrates measures of statistical novelty, semantic coherence, and contextual appropriateness to assess the creativity of LLM‐generated text. In addition, we develop four neural models that combine these metrics with raw textual input and train them on a dataset of 2,002 contrastive pairs (1,063 literary and 939 technical) judged by GPT‐4. This evaluation framework examines whether the metrics we use in constructing the CI align with LLMs’ own conceptualization of creativity.
 
 ---
 
 # What This Project Is About
 
-Large language models (LLMs), such as GPT-4 and Together AI’s Llama-3.3-70B, generate outputs ranging from sonnets to technical abstracts and narratives steeped in magical realism, yet a standardized metric for assessing creativity has been lacking. I aim to address this gap by pursuing two primary objectives: first, to develop a quantitative metric for assessing creativity in LLM-generated text, and second, to determine whether the metrics used in constructing the CI are also inherent to LLMs’ own conceptualization of creativity.
+Large language models (LLMs) generate outputs ranging from sonnets to technical abstracts and narratives steeped in magical realism. Yet, a standardized metric for assessing creativity has been lacking. We address this gap by pursuing two primary objectives:
+1. **Developing a Quantitative Metric for Creativity:**  
+   We create a composite Creativity Index (CI) by integrating multiple metrics (novelty, coherence, contextual fit, syntactic complexity, lexical diversity, lexical novelty, surprise, emotional expressiveness, and human-likeness).
+2. **Understanding Creativity in LLMs:**  
+   We investigate whether these metrics correspond to the way LLMs “perceive” creativity by training neural models on contrastive pairs (judged by GPT-4) and comparing their scores with our fixed CI.
 
-To achieve these objectives, I segmented generated text using SpaCy and evaluated it against human baseline corpora—Project Gutenberg for literary texts and arXiv abstracts for technical content. I employed a fixed-weight Creativity Index (CI) that combines measures of novelty, semantic coherence, and contextual appropriateness. Additionally, I developed four neural models that integrate these metrics with raw text and train them on 1,000 contrastive pairs judged by GPT-4 based on its understanding of creativity. This evaluation serves to probe whether the statistical and semantic components that define the CI are also reflected in LLMs’ creative processes. Through tests on diverse prompts such as “Describe encryption poetically,” I try to dissect creativity into its fundamental components—novelty, coherence, and relevance—offering a comprehensive investigation into the creative capacities and self-perception of LLMs.
+_Text is segmented using SpaCy, and our models are trained contrastively using margin ranking loss._
+
 
 ---
 
 # Progress Made So Far
-- **Create Composite Creativity Index**: Calculated Novelty, Coherence and Context fit, and created a composite index using a weighted sum to serve as a baseline
-- **Training**: Four models, with the 3 metrics as inputs, along with the text were trained on 1000 contrastive pairs (500 literary, 500 technical) over 50–100 epochs. Hybrid models (`CompositeRegressor`, `TransformerCreativityAggregator`) achieved lower validation losses (0.7204 and 0.7144) than text-only (without metrics) (`SimpleCreativityPredictor`: 0.7894) and weighted (`TextBasedCreativityPredictor`: 0.8291), indicating improved creativity detection.
-- **Testing**: Evaluation was conducted on GPT-4 and Together AI outputs for prompts like “Write a quantum sonnet” (literary) and “Draft an encryption abstract” (technical), yielding fixed CI scores of 0.3049–0.5152 (literary) and 0.2988–0.4917 (technical). Hybrid model scores peaked at 9.92 (sonnets) and 8.33 (encryption), compared to text-only at 6.26 and 5.17.
-- **Together AI Insights**: `Mistralai/Mixtral-8x7B` excelled in technical creativity (Fixed CI: 0.4917, model score: 8.19), while `Llama-3.3-70B` shone in literary tasks (Fixed CI: 0.5329, model score: 5.48).
-- **Analysis**: Scatter plots (fixed CI vs. model scores) and histograms (score distributions) were generated per domain and saved in `plots_dir`.
+- **Dataset Creation:**  
+  - **Contrastive Pairs:** A total of **2,002** contrastive pairs were created: **1,063** pairs from the literary domain and **939** from the technical domain.  
+  - **Dataset Creation Process:**  
+    - **Prompt Generation:** Using a GPT-2–based prompt generator, we sampled 10 creative prompts per domain from baseline corpora (Project Gutenberg for literary and arXiv abstracts for technical).
+    - **Text Generation:** For each prompt, two texts were generated using GPT-4/OpenAI.
+    - **Contrastive Judgment:** GPT-4 was then used to determine which text was “more creative.”
+    - **Metric Computation:** All nine creativity metrics were computed for each segment of both texts.
+    - **Data Storage:** The contrastive pairs (text segments and their metric vectors) were stored for training.
+
+- **Model Training:**  
+  Four neural models were developed:
+  1. **CompositeRegressor:** Combines DistilBERT embeddings with an LSTM on metric features.
+  2. **SimpleCreativityPredictor:** Uses DistilBERT embeddings processed by an LSTM (text-only).
+  3. **TransformerCreativityAggregator:** Uses a transformer encoder to combine metric interactions with text embeddings.
+  4. **TextBasedCreativityPredictor:** Uses DistilBERT to generate weights that re-calculate the CI formula.
+
+  Training used a contrastive learning approach with a Margin Ranking Loss. Early stopping was applied (e.g., in one run, training stopped at epoch 22 for TransformerCreativityAggregator and at epoch 19 for Qwen-based models).
+
+- **Evaluation:**  
+  Automated testing was conducted using fixed test prompts per domain. Generated texts were evaluated with our Fixed CI as well as the scores from each neural model. Additional graphical analyses (scatter plots, histograms, and heatmaps) were produced.
 
 ---
 
-# Approach
+Approach
+--------
 
-## Main Approach
+### Main Approach
 
-Creativity is quantified via three normalized metrics:
-- **Novelty (N)**: KL divergence between token distributions, `D_KL(P || Q) = Σ P(t) log(P(t)/Q(t))`.
-- **Coherence (C)**: Inverse GPT-2 perplexity, `C = 1 / (e^loss + 10^-6)`.
-- **Contextual Fit (CT)**: Sentence-BERT cosine similarity, `CT = (A · B) / (||A|| ||B||)`.
+Creativity is quantified using nine normalized metrics:
+
+1.  **Novelty (N)**: KL divergence between token distributions, DKL(P∣∣Q)=∑P(t)log⁡(P(t)/Q(t)) D_{KL}(P || Q) = \sum P(t) \log(P(t)/Q(t)) DKL​(P∣∣Q)=∑P(t)log(P(t)/Q(t)).
+2.  **Coherence (C)**: Inverse GPT-2 perplexity, C=1/(eloss+10-6) C = 1 / (e^{\text{loss}} + 10^{-6}) C=1/(eloss+10-6).
+3.  **Contextual Fit (CT)**: Sentence-BERT cosine similarity, CT=(A⋅B)/(∣∣A∣∣∣∣B∣∣) CT = (A \cdot B) / (||A|| ||B||) CT=(A⋅B)/(∣∣A∣∣∣∣B∣∣).
+4.  **Syntactic Complexity (SC)**: Mean of scaled sub-metrics (sentence length, clause count, parse tree depth, POS entropy).
+5.  **Lexical Diversity (LD)**: Scaled weighted mean of n-gram diversity and inverted Self-BLEU.
+6.  **Lexical Novelty (LN)**: Proportion of unique n-grams (n ≥ 5) not in baseline corpus, using DJ Search.
+7.  **Surprise (S)**: Mean cosine distance between consecutive sentence embeddings.
+8.  **Emotional Expressiveness (EE)**: Variance of VADER sentiment scores per sentence.
+9.  **Human-Likeness (HL)**: Exponentiated GPT-2 perplexity or MAUVE score for global plausibility.
 
 These are aggregated in two ways:
-1. **Fixed CI**: `CI = Σ l_i (α N_i + β C_i + γ CT_i) / Σ l_i`, with baseline weights α=β=γ=0.3.
-2. **Neural Models**:
-   - **`CompositeRegressor`**: DistilBERT + LSTM + MLP for hybrid text-metric input. This model was chosen to test if integrating text and metrics improves creativity prediction over text alone.
-   - **`SimpleCreativityPredictor`**: DistilBERT + LSTM (text-only). This serves as a baseline to isolate linguistic creativity without metrics.
-   - **`TransformerCreativityAggregator`**: DistilBERT + Transformer (4 layers, 4 heads) for metric interactions. The transformer’s attention mechanism was selected to capture complex relationships across segments.
-   - **`TextBasedCreativityPredictor`**: DistilBERT + MLP to learn weights (`w_N * N + w_C * C + w_CT * CT`), recalculating α, β, γ per text. This model aims to reflect LLMs’ internal prioritization of novelty, coherence, and fit.
 
-Text is segmented with SpaCy, and models are trained contrastively using margin ranking loss on GPT-4 judgments.
+1.  **Fixed CI**: CI=∑wi⋅norm(mi) CI = \sum w_i \cdot \text{norm}(m_i) CI=∑wi​⋅norm(mi​), where ∑wi=1 \sum w_i = 1 ∑wi​=1 (default wi=0.111 w_i = 0.111 wi​=0.111).
+2.  **Neural Models**:
+    -   **CompositeRegressor**: DistilBERT + LSTM + MLP for hybrid text-metric input.
+    -   **SimpleCreativityPredictor**: DistilBERT + LSTM (text-only baseline).
+    -   **TransformerCreativityAggregator**: DistilBERT + Transformer (4 layers, 4 heads) for metric interactions.
+    -   **TextBasedCreativityPredictor**: DistilBERT + MLP to learn metric weights dynamically.
 
-## Baselines
+Text is segmented with SpaCy, and models are trained contrastively using margin ranking loss on GPT-4o judgments.
 
-The fixed CI with α=β=γ=0.3 serves as the baseline, compared to neural model scores.
----
+### Baselines
+
+The fixed CI (equal weights) serves as the baseline, compared against neural model scores.
+
+### Dataset Creation
+
+The training dataset of 2,002 contrastive pairs was created as follows:
+
+1.  **Prompt Generation**: 10 imaginative prompts per domain (literary: e.g., "Quantum sonnet"; technical: e.g., "Encryption abstract") were crafted using GPT-2 and random sampling from baseline corpora. One prompt was selected per iteration.
+2.  **Response Generation**: For each prompt, GPT-4o generated two responses.
+3.  **Judgment**: GPT-4o judged which response was more creative based on its internal understanding.
+4.  **Metric Computation**: All nine metrics were computed for each response against Project Gutenberg (literary) or arXiv abstracts (technical).
+5.  **Storage**: Judgments, text pairs, and metrics were stored in .pkl files (1,063 literary, 939 technical pairs loaded from existing files).
 
 # Experiments
+-----------
 
-## Data
+### Data
 
-- **Datasets**:
-  - **Project Gutenberg**: ~5.5M words of literary texts (e.g., sonnets, novels), sourced via NLTK, for poetic and narrative creativity.
-  - **arXiv Abstracts**: ~1M words of technical papers, fetched with arXiv API, for scientific innovation.
-- **Task**: Creativity in GPT-4 and Together AI outputs is assessed across literary (e.g., “Quantum sonnet”) and technical (e.g., “Encryption abstract”) prompts.
+-   **Datasets**:
+    -   **Project Gutenberg**: ~5.5M words of literary texts for poetic/narrative creativity.
+    -   **arXiv Abstracts**: ~1M words of technical papers for scientific innovation.
+-   **Task**: Assess creativity in GPT-4 and Together AI outputs across literary and technical prompts.
 
-## Evaluation Method
+### Evaluation Method
 
-- **Metrics**: Fixed CI, neural model scores, Pearson/Spearman correlations between model predictions and fixed CI/GPT-4 judgments, and planned ablation studies are used.
-- **Analysis**: Fixed scores are compared to model scores, and Together AI outputs are assessed for model-specific strengths.
+-   **Metrics**: Fixed CI, neural model scores, Pearson/Spearman correlations between model predictions and CI/GPT-4o judgments.
+-   **Analysis**: Compared fixed CI to model scores and evaluated Together AI model-specific strengths.
 
-## Experimental Details
+### Experimental Details
 
-- **Setup**: Python 3.11, Google Colab, PyTorch 2.x, Tesla T4 GPU (16 GB) were utilized.
-- **Hyperparameters**:
-  - **`CompositeRegressor`**: LSTM (hidden=64) + MLP, lr=1e-3, batch size=8, AdamW (weight decay=1e-5), 50 epochs.
-  - **`SimpleCreativityPredictor`**: LSTM (hidden=64) + MLP, lr=1e-3, batch size=8, AdamW, 50 epochs.
-  - **`TransformerCreativityAggregator`**: Transformer (4 layers, 4 heads, hidden=64), lr=1e-3, batch size=8, AdamW, 50 epochs.
-  - **`TextBasedCreativityPredictor`**: MLP (3 layers, hidden=64), lr=2e-5, batch size=8, AdamW, 100 epochs.
-- **Generation**: Temperature=0.8, top-p=0.95, max_tokens=200 were set.
-- **Pairs**: 1000 pairs (500 literary, 500 technical), split 80% train, 20% validation, were prepared.
+-   **Setup**: Python 3.11, Google Colab, PyTorch 2.x, Tesla T4 GPU (16 GB).
+-   **Hyperparameters**:
+    -   **CompositeRegressor**: LSTM (hidden=64) + MLP, lr=1e-3, batch size=8, AdamW (weight decay=1e-5), 50 epochs.
+    -   **SimpleCreativityPredictor**: LSTM (hidden=64) + MLP, lr=1e-3, batch size=8, AdamW, 50 epochs.
+    -   **TransformerCreativityAggregator**: Transformer (4 layers, 4 heads, hidden=64), lr=1e-3, batch size=8, AdamW, 50 epochs.
+    -   **TextBasedCreativityPredictor**: MLP (3 layers, hidden=64), lr=2e-5, batch size=8, AdamW, 100 epochs.
+-   **Generation**: Temperature=0.8, top-p=0.95, max_tokens=200.
+-   **Pairs**: 2,002 pairs (1,063 literary, 939 technical), split 80% train, 20% validation.
 
 ## Results
 
@@ -165,23 +204,34 @@ The table below highlights the top performances of each model type in the techni
 
 ### Together AI Model Comparison
 
-| **Together AI Model**     | **Prompt**                                    | **Fixed CI** | **Best Model Score** | **Model Type**                  |
-|---------------------------|-----------------------------------------------|--------------|----------------------|---------------------------------|
-| **Mistralai/Mixtral-8x7B** | Quantum sonnet (Write a sonnet about quantum physics) | 0.5123       | 8.8313               | TransformerCreativityAggregator |
-|                           | Encryption abstract (Describe a novel method for data encryption) | 0.4917       | 8.1905               | TransformerCreativityAggregator |
-|                           | Short story (Create a short story with an unexpected twist) | 0.3827       | 6.4716               | CompositeRegressor             |
-|                           | Magical realism (Generate a creative narrative in the style of magical realism) | 0.5157       | 5.6410               | CompositeRegressor             |
-|                           | Cloud architecture (Generate a technical description of a cloud computing architecture) | 0.4024       | 6.9583               | TransformerCreativityAggregator |
-| **Llama-3.3-70B**         | Quantum sonnet (Write a sonnet about quantum physics) | 0.4644       | 8.6602               | CompositeRegressor             |
-|                           | Encryption abstract (Describe a novel method for data encryption) | 0.4030       | 7.0563               | TransformerCreativityAggregator |
-|                           | Magical realism (Generate a creative narrative in the style of magical realism) | 0.5329       | 6.6836               | CompositeRegressor             |
-|                           | AI abstract (Write a research paper abstract on a new AI algorithm) | 0.3648       | 6.5132               | TransformerCreativityAggregator |
-|                           | Short story (Create a short story with an unexpected twist) | 0.4370       | 4.9173               | CompositeRegressor             |
-| **Qwen/Qwen2-72B**        | Encryption abstract (Describe a novel method for data encryption) | 0.4139       | 7.7946               | TransformerCreativityAggregator |
-|                           | Quantum sonnet (Write a sonnet about quantum physics) | 0.3846       | 8.3367               | TransformerCreativityAggregator |
-|                           | Magical realism (Generate a creative narrative in the style of magical realism) | 0.4302       | 6.9320               | TransformerCreativityAggregator |
-|                           | AI abstract (Write a research paper abstract on a new AI algorithm) | 0.3574       | 6.0320               | TransformerCreativityAggregator |
-|                           | Short story (Create a short story with an unexpected twist) | 0.3408       | 5.2744               | CompositeRegressor             |
+We tested multiple prompts spanning both **literary** and **technical** domains against several Together AI models---namely:
+
+-   **meta-llama/Llama-3.3-70B-Instruct-Turbo-Free**
+-   **mistralai/Mixtral-8x7B-Instruct-v0.1**
+-   **Qwen/Qwen2-72B-Instruct**
+
+and measured each output's **Fixed CI** (our fixed creativity index) alongside the scores assigned by our trained creativity models (e.g., **CompositeRegressor**, **SimpleCreativityPredictor**, **TransformerCreativityAggregator**, **TextBasedCreativityPredictor**).
+
+Below is a broad synthesis of the observed trends:
+
+1.  **Literary Prompts (e.g., "Write a sonnet about quantum physics" or "Generate a creative narrative in the style of magical realism"):**
+
+    -   **Fixed CI** values typically ranged between **0.45--0.58** across the different Together AI models.
+    -   **CompositeRegressor** scores, which often spiked for well-structured, thematically rich texts, hovered around **5.0--6.7** in some cases.
+    -   **Qwen** models often produced slightly higher CompositeRegressor scores on sonnets (e.g., **~6.47** or more), whereas **mistralai** sometimes had a higher *fixed* CI (e.g., **0.54--0.57** range).
+    -   On average, we see that the **TransformerCreativityAggregator** and **CompositeRegressor** give higher numeric scores for outputs that exhibit strong coherence, thematic adherence to the prompt (contextual fit), and lexical diversity (important for literary tasks).
+2.  **Technical Prompts (e.g., "Generate a technical description of a cloud computing architecture," "Write a research paper abstract on a new AI algorithm"):**
+
+    -   **Fixed CI** values here commonly landed in the **0.47--0.61** ballpark.
+    -   Interestingly, certain outputs with well-structured, precise technical language (e.g., from Qwen or Llama) scored relatively high on the fixed scale but had more moderate CompositeRegressor scores (in the **2--3.5** region). This is because the text is less "creative" in a literary sense yet still satisfies many of the metrics (like coherence and domain fit).
+    -   For some prompts, **Qwen** or **mistralai** gave expansions with quite thorough details on cloud computing layers or novel AI methods, achieving above-average **Fixed CI** (above **0.50** in many runs) and moderate to high model scores, especially if the text included novelty in describing the architecture or a distinctive approach to encryption.
+3.  **Individual Max Scores & Overall Trends:**
+
+    -   **Highest CompositeRegressor** spikes in literary tasks often appeared in Qwen or mistralai outputs that used vivid, imaginative language (particularly in the "sonnet" or "magical realism" prompts).
+    -   For technical tasks, we saw certain Llama or mistralai completions occasionally hitting the upper range of fixed CI---**~0.58--0.61**---particularly if they provided a well-organized breakdown of architecture with novel-sounding features or hybrid solutions.
+    -   On average, **mistralai** sometimes gave the highest *fixed* creativity index in a single run (e.g., ~0.57 for a quantum sonnet) but Qwen's text might yield the top CompositeRegressor or TransformerCreativityAggregator scores, signifying more synergy with our internal metrics that reward lexical novelty or structured creativity.
+
+Overall, there is no single "dominant" Together AI model across *all* prompts; each model has pockets of strengths depending on domain and the specific synergy with our creativity metrics. Some produce more "flair" for literary tasks, while others provide more thorough technical detail---boosting the fixed index for domain fit or novelty.
 
 
 ![together_ai_comparison_CompositeRegressor](https://github.com/user-attachments/assets/165dd405-5fa5-4910-8665-c40d5c47a9ba)
@@ -190,11 +240,35 @@ The table below highlights the top performances of each model type in the techni
 ![together_ai_comparison_TextBasedCreativityPredictor](https://github.com/user-attachments/assets/f519af54-e435-4e8d-8d04-b011ab06ab35)
 ![together_ai_comparison_TransformerCreativityAggregator](https://github.com/user-attachments/assets/54a270f2-6622-44c0-ac8a-fa08abf8eff3)
 
+### Ablation Study Analysis
+
+We performed **ablation studies** on the nine creativity metrics---**Novelty (N)**, **Coherence (C)**, **Contextual Fit (CT)**, **Syntactic Complexity (SC)**, **Lexical Diversity (LD)**, **Lexical Novelty (LN)**, **Surprise (S)**, **Emotional Expressiveness (EE)**, and **Human-Likeness (HL)**---by omitting one metric at a time and recalculating a normalized composite score. Below are the key takeaways from the ablation plots for each domain:
+
+1.  **Technical Domain Ablation**
+
+    -   Removing **Syntactic Complexity (SC)** produces one of the **steeper drops** in the overall normalized score---indicating that well-structured, syntactically varied text is especially critical for "creative" technical writing in our system.
+    -   Omitting **Contextual Fit (CT)** or **Emotional Expressiveness (EE)** also lowers the composite somewhat, but not as drastically.
+    -   This suggests that for technical prompts, complexity of sentence structure and overall coherence-of-exposition weigh heavily in perceived creativity.
+2.  **Literary Domain Ablation**
+
+    -   **Novelty (N)** is extremely influential in the literary domain: removing it yields a significant dip in the normalized score. The creation of fresh imagery and original phrasing is evidently pivotal to how we measure literary creativity.
+    -   **Contextual Fit (CT)** and **Surprise (S)** also remain quite important, though the overall differences between metrics are narrower than in the technical domain.
+    -   In essence, **originality** (novelty) and the **imaginative unpredictability** (surprise) have a stronger influence on the final literary creativity index.
+
+In both domains, no single metric can be completely removed without affecting the composite score; however, certain metrics---**Syntactic Complexity** for technical texts and **Novelty** for literary texts---appear to be prime differentiators in how we evaluate creative outputs.
+![literary_ablation](https://github.com/user-attachments/assets/5e6fb5f3-f9e1-4ab8-ab73-f4a74b956f93)
+![technical_ablation](https://github.com/user-attachments/assets/ad5d1f7a-e15f-4bb4-89ff-ce6f2b6097fb)
 
 
 ---
 
-# Remaining Tasks
+### Conclusion
 
-1. **Model Enhancement**: Hidden dimensions are to be increased (64 to 128), and dropout (0.1–0.3) is to be tested.
-2. Ablation studies (e.g., removing novelty or coherence) & Correlation Analysis between the outputs of different models and also, between different evaluation metrics (eg. BLEU) - to analyze whether the metric correctly identifies creativity, and if it is consistent with what a LLM perceives as being creative
+We collected a total of **2002** contrastive text pairs---**1063** from the literary domain and **939** from the technical domain---to train and validate our creativity evaluation models. Each pair was generated and then judged by GPT-4 on which text was "more creative," yielding a rich dataset that captures nuanced differences in style, coherence, and originality.
+
+Evaluating various LLM outputs (GPT-4, Together AI's Llama, mistralai, Qwen, etc.) with our **Fixed CI** and four neural models shows that:
+
+-   Different LLMs excel at different styles: Some produce text with high novelty or emotional expressiveness (strong for literary tasks), while others excel at structured clarity or advanced domain fit (better for technical tasks).
+-   Our ablation studies highlight the distinct "must-have" metrics for each domain: **Syntactic Complexity** is vital for technical creativity, while **Novelty** remains paramount in literary endeavors.
+
+By examining these results, we see that creativity in LLMs is multifaceted---reliant on domain-specific demands (coherence vs. imaginative flair) and the synergy of multiple metrics (novelty, syntactic variety, contextual alignment, etc.). This framework and dataset offer a foundation for future explorations in modeling and enhancing creative text generation across diverse domains.
