@@ -331,10 +331,27 @@ These individual variations indicate significant differences in how users percei
 *Figure 9: Heatmap of Helpfulness Metrics vs. Individual workers (deeper color represents more important)*
 
 ### Conclusions
-Our project aimed to develop automatic metrics to assess the helpfulness of AI-generated suggestions during CoAuthor writing sessions, defining “helpfulness” as user acceptance of these suggestions. We evaluated individual metrics: creativity (via syntactic complexity and exact-match analysis), coherence (sentence similarity), and stylistic fit (tone similarity and part-of-speech analysis). Our findings from these metrics showed that both coherence and part-of-speech (POS) similarity significantly predicted user acceptance. 
 
-Next, we combined these metrics to calculate the relative importance of each metric to users. Our analysis revealed the users prioritize different factors when accepting AI-generated suggestions, with coherence having the highest average importance, followed by POS similarity. Some users favored specific metrics more than others when determining whether to accept or reject a suggestion, while others considered a mix of all metrics. These findings highlight the variability among users and underscore the need for personalized AI suggestions to enhance helpfulness.
+Our project set out to develop automatic metrics for assessing the “helpfulness” of AI-generated suggestions in collaborative writing, measured by whether users accept or reject these suggestions. Drawing on the CoAuthor dataset, we identified **coherence** and **part-of-speech (POS) similarity** as the most robust predictors of acceptance—underscoring the importance of context alignment and lexical structure in shaping users’ decisions.
 
+1. **Coherence:**
+   - Higher coherence scores strongly correlate with user acceptance, indicating that suggestions that integrate smoothly into existing text are perceived as more helpful.
+   - This highlights the need for AI-generated text to demonstrate contextual awareness and narrative continuity.
+2. **POS Similarity:**
+   - Users gravitate toward AI suggestions that align with their own writing style at the lexical and syntactic levels.
+   - The significant effect of POS similarity suggests that matching a writer’s structural tendencies (e.g., sentence patterns, part-of-speech distributions) can increase perceived helpfulness.
+
+While other factors such as **tone similarity** and **content novelty** (coverage analysis) also contribute insights, they are less critical for acceptance decisions compared to coherence and POS alignment.
+
+With all these factors considered, it seems that a universal benchmark for helpfulness in AI suggestion is not feasible. For future work, we need to adopt adaptive metrics to measure helpfulness for individual users because of the following factors.
+
+- Diverse User Priorities:
+  - Writers differ markedly in their priorities—some favor maintaining a specific rhythm or tone, while others need help filling narrative gaps.
+- Unique Voice and Style:
+  - Each writer’s characteristic flow, word choice, and sentence structure must be reflected in any “helpfulness” metric.
+  - A one-size-fits-all approach risks missing the personal nuances that drive user acceptance.
+
+Our experiments show that combining coherence, lexical structure, coverage, and tone can yield a comprehensive view of helpfulness. Future systems could employ individualized weightings that emphasize whichever features a particular writer values most—ensuring more precise, context-aware evaluations.
 
 ### Works Cited 
 
