@@ -308,7 +308,7 @@ In both domains, no single metric can be completely removed without affecting th
 
 ---
 
-### Conclusion
+# Conclusion
 
 We collected a total of **2002** contrastive text pairs---**1063** from the literary domain and **939** from the technical domain---to train and validate our creativity evaluation models. Each pair was generated and then judged by GPT-4 on which text was "more creative," yielding a rich dataset that captures nuanced differences in style, coherence, and originality.
 
@@ -318,3 +318,5 @@ Evaluating various LLM outputs (GPT-4, Together AI's Llama, mistralai, Qwen, etc
 -   Our ablation studies highlight the distinct "must-have" metrics for each domain: **Syntactic Complexity** is vital for technical creativity, while **Novelty** remains paramount in literary endeavors.
 
 By examining these results, we see that creativity in LLMs is multifaceted---reliant on domain-specific demands (coherence vs. imaginative flair) and the synergy of multiple metrics (novelty, syntactic variety, contextual alignment, etc.). This framework and dataset offer a foundation for future explorations in modeling and enhancing creative text generation across diverse domains.
+
+Here is the code for reference: https://colab.research.google.com/drive/1peDBJgYGgKBChrfJU2ThYpWTb8SnFAo1?usp=sharing
