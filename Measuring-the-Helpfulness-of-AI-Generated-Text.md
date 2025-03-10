@@ -39,14 +39,14 @@ Our methodology involves extracting linguistic features and using embedding-base
 # Approach
 
 Main approach: 
-- Our approach focuses on creating metrics for the four key aspects of helpfulness (coherence, creativity, and stylistic fit) and creating some sort of weighted average that will be our overall helpfulness score. We use the CoAuthor dataset as it captures the interactions between human writers and GPT-3 AI-generated suggestions to see what kind of suggestions are deemed “more helpful”.
+- Our approach focuses on creating metrics for the four key aspects of helpfulness (coherence, creativity, and stylistic fit) and creating a weighted average that will be our overall helpfulness score. We use the CoAuthor dataset as it captures the interactions between human writers and GPT-3 AI-generated suggestions to see what kind of suggestions are deemed “more helpful”.
 
 Baselines: 
 - We will compare our scores of helpfulness to the human judgements in the CoAuthor dataset by assessing whether the helpfulness score aligns with suggestions that were accepted. 
 
 Novelty: 
-- Unlike the metrics that focus on surface-level features (e.g., lexical overlap), our weighted helpfulness metric leverages semantic embeddings to capture deeper semantic relationships. This allows us to evaluate helpfulness in a more nuanced and context-sensitive manner.
-- While metrics like tone, coherence, etc. have been widely studied in NLP, their application to human-AI collaborative writing is less explored. Our work builds an overall metric that combines multiple different features to evaluate AI-generated suggestions in real-world writing scenarios. 
+- Unlike the metrics that focus on surface-level features, our weighted helpfulness metric leverages semantic embeddings to capture deeper semantic relationships. This allows us to evaluate helpfulness in a more nuanced and context-sensitive manner.
+- While metrics like tone and coherence have been studied in NLP, their application to human-AI collaborative writing is less explored. Our work builds an overall metric that combines multiple different features to evaluate AI-generated suggestions in real-world writing scenarios. 
 
 
 # Experiments
