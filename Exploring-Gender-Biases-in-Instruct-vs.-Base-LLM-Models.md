@@ -143,7 +143,17 @@ The test resulted in a p-value of 0.62, so we fail to reject the null hypothesis
 
 ## **Conclusion and Discussion**  
 
----
+Our study's goal was to evaluate whether instruction tuning mitigates gender bias in LLMs by comparing base and instruct variants across multiple model families. Our analysis reveals that while instruction tuning does impact model behavior, it does not consistently reduce bias in a straightforward way.  
+
+### **Key Findings**  
+1. **No Significant Accuracy Improvement:** Instruction-tuned models did not show a significant increase in accuracy for pronoun resolution tasks compared to base models. This suggests that instruction tuning does not necessarily enhance models’ ability to resolve gendered pronouns correctly.  
+2. **Bias Correction is Inconsistent:** In some cases, instruction tuning led to overcorrection—where models assigned pronouns in a way that deviated more from real-world labor statistics than base models. However, this was not uniform across all models.  
+3. **Ambiguity in Qwen:** Qwen’s instruct variant returned significantly more ambiguous responses than other models. This could be attributed to the training data and objectives used in its instruction tuning process, which may prioritize hedging or avoiding gendered assumptions rather than aligning with statistical distributions.  
+
+### **Instruction Tuning’s Limited Impact on Dataset Bias**  
+While instruction tuning refines model behavior, its influence may be overshadowed by the biases already present in the vast datasets used for pretraining. Since instruction tuning primarily adjusts how models respond to prompts rather than fundamentally reshaping their underlying representations, deeply ingrained biases may persist despite efforts to align model outputs. The results suggest that even with instruction tuning, model responses still reflect broader patterns in pretraining data rather than adopting a significantly fairer distribution.  
+
+Ultimately, our findings underscore that instruction tuning is not a universal fix for gender bias in LLMs. While it can influence model outputs in nuanced ways, its effectiveness depends on the training strategy, preexisting biases, and the specific task at hand. More comprehensive fairness interventions—beyond instruction tuning alone—are necessary to ensure equitable NLP systems.
 
 ## **Ethical considerations**  
 Several ethical concerns are relevant:  
