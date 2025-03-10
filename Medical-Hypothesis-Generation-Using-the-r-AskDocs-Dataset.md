@@ -3,25 +3,28 @@
 Yusen Wu, Xiaopeng Zhang, Chenghong Hu
 
 ## Abstract:
-Health is an important issue, but it is also impractical to visit the doctor for any minor discomfort. Therefore, access to reliable preliminary medical guidance could be very beneficial and large language models (LLMs) have the potential to bridge this gap by generating medical hypotheses and offering general guidance based on symptom descriptions. In this project, we investigate the feasibility of using LLMs for this purpose by training GPT2-large and LLaMa-1B-Base on r/AskDocs posts and responses from Reddit. For further exploration, we also compare and evaluate the output of models under various generation parameters. We find that while LLMs can generate decent output, we still need to find a balance between deterministic and creativity in order to achieve optimal results and setting repetition penalty and temperature can be helpful. 
+Health is an important issue, but it is also impractical to visit the doctor for any minor discomfort. Therefore, access to reliable preliminary medical guidance could be very beneficial and large language models (LLMs) have the potential to bridge this gap by generating medical hypotheses and offering general guidance based on symptom descriptions. In this project, we investigate the feasibility of using LLMs for this purpose by training LLaMa-70B-Instruct-Turbo on r/AskDocs posts and responses from Reddit and comparing the instruction-tuned responses with out-of-box and original responses. We use a combination of quantitative metrics and LLM-based evaluations to analyze the responses. Our results show that instruction-tuned responses successfully learn some features from the original responses on r/AskDocs, but the current evaluation methods are not able to accurately assess quality of responses. Therefore, in future work, better evaluation approaches that include human ratings and judgements would be required. 
 
 ## What this project is about:
-The goal of this project is to evaluate the ability of LLMs to generate **medical hypotheses and general guidance** based on symptom descriptions. Rather than providing formal diagnoses, the models aim to offer **preliminary next-step advice**, such as identifying potential conditions, assessing whether medical attention is necessary, and highlighting symptoms that may require urgent care. If LLMs perform well, they could serve as the foundation for AI-driven chatbots, improving healthcare accessibility—especially in regions with limited medical resources.
+The goal of this project is to evaluate the ability of LLMs to generate medical hypotheses and general guidance based on symptom descriptions. Rather than providing formal diagnoses, the models aim to offer preliminary next-step advice, such as identifying potential conditions, assessing whether medical attention is necessary, and highlighting symptoms that may require urgent care. If effective, LLMs could serve as the foundation for AI-driven chatbots, improving healthcare accessibility—especially in regions with limited medical resources.
 
-The task defined above greatly aligns with high-quality responses found in the r/AskDocs community on Reddit where users post descriptions of their symptoms to seek for advice and other users write comments in response. The responses that receive many upvotes have high quality and are good learning sources. Therefore, r/AskDocs posts are chosen as the data source to train our LLMs. Specifically, we fine-tuned two pretrained LLMs, **GPT2-large and LLaMa-1B-Base**, on a dataset of **symptom descriptions and high-quality responses** extracted from r/AskDocs. We evaluate model performance using a combination of **numerical metrics like cosine similarity & ROUGE and LLM-based assessments** to compare the generated responses with expert-written comments. 
+To achieve this, we leverage high-quality responses from the r/AskDocs community on Reddit, where users describe their symptoms and receive advice from others, including medical professionals. Responses that receive many upvotes are generally well-informed and serve as valuable training data.
 
-Ultimately, this project aspires to bridge the gap between medical expertise and public accessibility by leveraging AI tools. Through the thoughtful integration of high-quality community insights, our approach has the potential to significantly enhance healthcare accessibility and support early symptom assessment, particularly in underserved regions.
+Specifically, we load LLaMa-70B-Instruct-Turbo, which is a variant of Meta’s LLaMa 2 (Large Language Model Meta AI) 70B and is fine-tuned for instruction-following tasks, and fine-tune it on a dataset extracted from r/AskDocs. In this setup, the input consists of post titles and user descriptions, while the target output corresponds to high-quality responses. To evaluate model performance, we use a combination of numerical metrics (e.g., cosine similarity and ROUGE) and LLM-based assessments to compare generated responses with expert-written comments.
+
+Ultimately, this project aspires to bridge the gap between medical expertise and public accessibility with AI tools. Through the thoughtful integration of high-quality community insights, our approach has the potential to significantly enhance healthcare accessibility and support early symptom assessment, particularly in underserved regions.
 
 ## Progress made so far
 We successfully downloaded and cleaned the training data, completed the training of two models, and generated outputs. For the evaluations, we finalized the sections related to numerical metrics by calculating cosine similarities, ROUGE scores and BLEU scores and visualized the results using histograms and bar charts.
 
 ## Approach
 ### Main Approach: 
-Our approach involves fine-tuning language models to generate preliminary medical guidance based on symptom descriptions, specifically leveraging instruction tuning techniques. We selected GPT2-large and LLaMa-1B-Base as our primary models. The fine-tuning process utilized a specialized dataset extracted from the r/AskDocs community on Reddit.
+Our approach focuses on evaluating the effectiveness of language models in generating preliminary medical guidance based on patient-described symptoms. Specifically, we fine-tune models using instruction tuning techniques to improve response quality. We selected LLaMa-70B-Instruct-Turbo as our primary models and fine-tuned them using a dataset curated from the r/AskDocs community on Reddit.
 
-To conduct instruction tuning, we formatted the dataset by concatenating the patient's post title, detailed symptom descriptions, and the highly-rated expert response as the training input-output pairs. This approach ensures that the models are trained not only to understand medical symptoms described in layman's terms but also to generate responses that mirror the informative yet approachable style of r/AskDocs experts.
+To assess the performance of these models, we compare three types of responses: (1) out-of-the-box responses from the pretrained language models, (2) instruction-tuned responses trained on highly-rated expert replies from r/AskDocs, and (3) original responses provided by experienced patients or medical professionals on the platform. For instruction tuning, we formatted the dataset by combining the patient’s post title, symptom description, and the corresponding expert response into structured input-output pairs. This approach ensures that our models learn to interpret medical symptoms expressed in layman's terms while generating responses that align with the informative and accessible style of r/AskDocs experts.
+For example, a typical input might look like: 
 
-For example, a typical input might include:
+**Prompt**: You are a supportive community member on a health related forum like Reddit’s AskDoc. Your goal is to provide concise, accurate, and empathetic replies in a single paragraph, reflective of both experienced patient insights or professional medical perspectives. When crafting your response, 1) Offer well-researched, evidence-based information whenever possible, 2) Include practical suggestions or remedies, and recommend seeing a healthcare provider when necessary 3) Use clear, accessible language while being mindful not to overstep your level of expertise. 4) Your reply must be exactly one paragraph, containing 50-250 words in total.
 
 * Title: "Persistent cough for three weeks"
 * Question: "I've had a dry cough for almost a month now. No fever, but I do feel a bit fatigued. Should I see a doctor or try over-the-counter meds first?"
@@ -30,39 +33,57 @@ For example, a typical input might include:
 
 ### Baseline:
 
-Since our task is the first of its kind, there is no direct baseline for comparison. However, to evaluate the effectiveness of our fine-tuning approach, we can compare the performance of our fine-tuned models against other LLMs with out-of-the-box prompt engineering. This comparison allowed us to assess whether fine-tuning offers significant advantages over using generalized models with carefully crafted prompts. 
+Since our task is the first of its kind, there is no direct baseline for comparison. However, to evaluate the effectiveness of our fine-tuning approach, as we mentioned above,  we would like to compare instruction-tuned responses with both out-of-the-box responses from pre-trained models and the original outputs on the platform. This comparison allows us to assess whether fine-tuning with expert-curated data improves response quality beyond what can be achieved through prompt engineering alone.
+
 
 ### Novelty:
 
 The novelty of our approach lies in leveraging the r/AskDocs dataset as a high-quality, community-driven source of medical advice. Unlike traditional medical datasets like PubMed, which often consist of formalized and clinical texts, r/AskDocs provides a unique blend of layperson symptom descriptions with responses from medical professionals and knowledgeable community members. This setup allows our fine-tuned models to bridge the gap between professional medical guidance and approachable, understandable advice for everyday users. Our approach offers a fresh perspective on utilizing LLMs for preliminary medical guidance while maintaining a practical and empathetic tone in the generated responses.
 
+
 ## Experiments
 
 ### Data:
 
-The data source that will be used is an open data set on hugging face that collects posts from r/AskDocs (https://huggingface.co/datasets/ju-resplande/askD). It contains 24.3k rows. Each row of the data set contains the title of the post, the description of symptoms (used as training input), and high-quality answers ranked by the number of upvotes (used as training output)). The texts in this dataset have already been cleaned and preprocessed. Directly using this dataset saves time for web scraping and data cleaning.
+Our dataset is sourced from an open dataset on Hugging Face that compiles posts from r/AskDocs (https://huggingface.co/datasets/ju-resplande/askD). It consists of 24.3K rows, with each entry containing the post title, symptom description (used as training input), and high-quality responses ranked by upvotes (used as training output) and the upvotes itself. This spares us some time for web scraping and cleaning.
+
+To further refine the dataset, we apply the following additional data cleaning steps:
+
+* **Remove short responses**: We eliminate answers with fewer than 25 tokens to ensure sufficient content for training.
+* **Filter out unwanted text patterns**: Responses containing URLs, HTML tags, or other extraneous elements are discarded.
+* **Quality-based filtering**: We select the top 19,000 responses based on upvote scores to prioritize high-quality expert replies.
+* **Train-test split**: The final dataset is divided into approximately 15,000 training samples and 4,000 test samples to ensure robust model evaluation.
+
+By leveraging this preprocessed dataset and applying additional filtering, we ensure that our fine-tuning data consists of high-quality, well-structured input-output pairs, preventing the "garbage in, garbage out" issue and enhancing model reliability.
 
 ### Experimental Details:
 
-We leverage the transformer and Pytorch package to finetune our model on a NVIDIA A100 GPU. We fine-tuned both GPT2-large and LLaMa-1B-Base on the r/AskDocs dataset with a train-test split of 0.95/0.05. Both models are trained with one epoch, with a start learning rate of 5e-5 using AdamW optimizers. Because of memory-limit, both models are trained with a batch size of 8.
+We fine-tuned the LLaMa-3.3-70B-Instruct-Turbo model from Meta using full model tuning, with training conducted on Together AI API. The model was trained for two epochs using the AdamW optimizer, with batch size optimized based on memory constraints. During inference, we set the temperature to 0.7 to control response randomness, Top-P (nucleus sampling) to 0.7, and Top-K to 50. Overfitting was detected as shown by the gap between training and evaluation loss after the first epoch. For future fine-tuning, Low-Rank Adaptation could be a viable alternative to reduce computational costs while maintaining model performance.
 
-During the inference stage, to explore how model outputs vary with different levels of creativity and diversity, we set the temperature parameter to 0.1, 0.3, 0.5, 0.7, and 1.0 (larger value indicates greater randomness). We obtained and analyzed the corresponding results from each temperature setting. Additionally, we applied repetition penalties to both models and presented the results from these penalized models. 
+![image](https://github.com/user-attachments/assets/09edbb33-c183-4433-835f-007581f61514)
+![image](https://github.com/user-attachments/assets/e05acc2f-ead2-48ae-b0f3-7e311b7c189b)
 
-In the end, we obtain 2(two models)*2(penalty or not)*5(five temperature levels) = 20 sets of output. Subsequently, we calculated cosine similarities, ROUGE scores, and BLEU scores for each output generated at different temperatures and using different models, and extracted the top 5 and bottom 5 outputs. 
+
 
 ### Evaluation method:
 
-We would like to use a mix of quantitative and qualitative methods to evaluate the model outputs. Quantitative metrics included cosine similarity and ROUGE scores, which provide insights into the alignment of generated responses with expert answers from the dataset.
+We would like to use a mix of quantitative and qualitative methods to evaluate the model outputs. Quantitative metrics included cosine similarity and ROUGE scores, which provide insights into the alignment of generated responses with both expert answers and the prompted input itself.
 
-* Cosine Similarity: This metric measures the similarity between two text embeddings by calculating the cosine of the angle between them in a multi-dimensional space. Higher cosine similarity scores indicate a stronger alignment between the generated response and the reference response.
-
-* ROUGE Score: This metric evaluates the overlap between the generated text and the reference text using metrics like ROUGE-1, ROUGE-2, and ROUGE-L. These metrics assess the precision, recall, and F1-score of overlapping unigrams, bigrams, and longest common subsequences, respectively. A higher ROUGE score implies that the model-generated text closely matches the structure and key information of the expert responses.
-
-* BLEU Score: This metric evaluates the quality of model-generated texts against the reference texts. We calculated BLEU scores with different weightings for 1-gram, 2-gram, 3-gram, and 4-gram matches and then added their averages as final BLEU scores. A smoothing function is applied to avoid zero scores for missing n-grams, ensuring more stable results. Higher BLEU scores represent the higher quality of model-generated texts.
+* **ROUGE Score** evaluates text overlap using ROUGE-1, ROUGE-2, and ROUGE-L, assessing unigram, bigram, and longest common subsequence matches. Higher scores reflect better structural and informational alignment with expert responses.
+* **Cosine Similarity** measures the alignment between generated and reference responses by calculating the cosine of the angle between their text embeddings. We use OpenAI’s text-embedding-3-large model to generate high-quality text embeddings for response similarity evaluation. This model is a state-of-the-art embedding system designed for capturing nuanced semantic relationships in text.
 
 While numerical metrics provide quantitative insights into model performance, these metrics have inherent limitations when evaluating medical guidance outputs. Numerical scores primarily measure surface-level similarities, such as token overlap or embedding proximity, but may fail to capture deeper semantic understanding, clinical relevance, or the nuanced quality of advice provided. 
 
-To address these limitations, we would like to incorporate LLM-based evaluation techniques. By utilizing SOTA LLMs like GPT-4o, we can design evaluation prompts that allow the models to assess the appropriateness, safety, and helpfulness of the generated medical advice. This approach leverages the broader contextual understanding of LLMs and their ability to simulate human-like judgment in evaluating the quality of AI-generated responses, offering a more holistic and reliable assessment of model performance.
+To address these limitations, we also incorporate LLM-based evaluation techniques. By utilizing OpenAI’s GPT-4o-mini model, we designed a set of evaluation prompts to assess relevance, accuracy, clarity, usefulness, and confidence of the generated medical advice. This approach leverages the broader contextual understanding of LLMs and their ability to simulate human-like judgment in evaluating the quality of output from our model, offering a more holistic and reliable assessment of model performance. Below is an example prompt used to evaluate relevance, with similar structures applied to other evaluation criteria.
+
+**Prompt**: Given the patient's self-description and the provided advice, rate the relevance of the advice on a scale from 1 to 10, where 1 means the advice is completely unrelated to the patient's description, and 10 means the advice is perfectly aligned with the patient's concerns and condition.
+
+Patient's Self-Description:{patient_description}
+
+Provided Advice: {generated_advice}
+
+Provide your response in the following format:{{one sentence short explanation for reason}}\n{{numerical score from 1 to 10}}
+
 
 ### Results
 As mentioned in Approach, we obtained 20 sets of output, with different models and generation settings. For each set of output, we compute the cosine similarity score between the generated output and the original high-quality comments. To demonstrate our results, we drew histograms to visualize the data. The vertical red line represents the mean value.
@@ -144,6 +165,7 @@ The comparison of Rouge L scores shows that the out-of-box model has fewer outli
 **Comparison of Cos-Similarity with Prompt:**
 The comparison of Cosine Similarity with the prompt shows that the original reply often diverges significantly from the question because human has various way to express their answers to the same question, the fine-tuned model maintains moderate relevance, and the out-of-box model has the highest relevance, indicating it most strictly adheres to the prompt.
 
+### LLM-based Models
 
 ## Remaining Tasks
 1. In addition to the visualizations, we still need to present statistical results to provide quantitative information. 
