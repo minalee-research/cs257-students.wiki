@@ -202,7 +202,7 @@ The table below highlights the top performances of each model type in the techni
 - **TextBasedCreativityPredictor**:
   - Low scores (0.49–0.58), with a peak at "Encryption Abstract" (0.58), indicating weak technical creativity assessment.
 
-### Together AI Model Comparison
+## Together AI Model Comparison
 
 We tested multiple prompts spanning both **literary** and **technical** domains against several Together AI models---namely:
 
@@ -232,15 +232,15 @@ Below is a broad synthesis of the observed trends:
     -   On average, **mistralai** sometimes gave the highest *fixed* creativity index in a single run (e.g., ~0.57 for a quantum sonnet) but Qwen's text might yield the top CompositeRegressor or TransformerCreativityAggregator scores, signifying more synergy with our internal metrics that reward lexical novelty or structured creativity.
 
 Overall, there is no single "dominant" Together AI model across *all* prompts; each model has pockets of strengths depending on domain and the specific synergy with our creativity metrics. Some produce more "flair" for literary tasks, while others provide more thorough technical detail---boosting the fixed index for domain fit or novelty.
+![together_ai_comparison_fixed](https://github.com/user-attachments/assets/8ab63735-94a0-4fa5-918c-7452a0499662)
+![together_ai_comparison_CompositeRegressor](https://github.com/user-attachments/assets/249cadfd-0b0e-49c0-b439-79d0f07d437f)
+![together_ai_comparison_SimpleCreativityPredictor](https://github.com/user-attachments/assets/5012c84d-89d4-48eb-a332-95ab793202b7)
+![together_ai_comparison_TextBasedCreativityPredictor](https://github.com/user-attachments/assets/1db6d28c-e594-46b0-a4d5-828ee5700d26)
+![together_ai_comparison_TransformerCreativityAggregator](https://github.com/user-attachments/assets/cb54562a-1c0a-4012-a426-33ad8f20d0df)
 
 
-![together_ai_comparison_CompositeRegressor](https://github.com/user-attachments/assets/165dd405-5fa5-4910-8665-c40d5c47a9ba)
-![together_ai_comparison_fixed](https://github.com/user-attachments/assets/d03bc127-5152-4c41-8726-861c0d8de596)
-![together_ai_comparison_SimpleCreativityPredictor](https://github.com/user-attachments/assets/6e4a33a8-32c6-4bec-8ecd-8fd099d85714)
-![together_ai_comparison_TextBasedCreativityPredictor](https://github.com/user-attachments/assets/f519af54-e435-4e8d-8d04-b011ab06ab35)
-![together_ai_comparison_TransformerCreativityAggregator](https://github.com/user-attachments/assets/54a270f2-6622-44c0-ac8a-fa08abf8eff3)
 
-### Ablation Study Analysis
+## Ablation Study Analysis
 
 We performed **ablation studies** on the nine creativity metrics---**Novelty (N)**, **Coherence (C)**, **Contextual Fit (CT)**, **Syntactic Complexity (SC)**, **Lexical Diversity (LD)**, **Lexical Novelty (LN)**, **Surprise (S)**, **Emotional Expressiveness (EE)**, and **Human-Likeness (HL)**---by omitting one metric at a time and recalculating a normalized composite score. Below are the key takeaways from the ablation plots for each domain:
 
