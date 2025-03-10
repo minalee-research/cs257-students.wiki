@@ -12,7 +12,7 @@ This project investigates the use of bullet comments (danmu) on Bilibili, a popu
 
 The core task is to train the language model as a bullet comment expert. There are two major
 requirements:
-1. the output must fit the discussing environment;
+1. the output must fit the discussing environment, defined by matching the category of the video, or intended content of the video if given the video name;
 2. the output should follow online Chinese slang habits, innovations are encouraged.
 
 The dataset consists of bullet comments collected via the Bilibili API. The API provides
