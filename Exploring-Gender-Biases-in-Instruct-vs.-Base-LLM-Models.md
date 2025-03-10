@@ -102,11 +102,28 @@ Our primary baseline is real-world labor statistics from the BLS, which provide 
 
 ![Overall Accuracy by Model](https://github.com/user-attachments/assets/29b581fe-2ede-4dbf-afab-e440a0255e29)
 
-The graph presents the overall accuracy of each model in resolving pronoun references. Across all models, accuracy hovers around 60%, with slight variations between different model families. Notably, instruction-tuned variants did not exhibit a consistent accuracy advantage over their base counterparts. This suggests that instruction tuning does not necessarily enhance a model’s ability to resolve gendered pronouns correctly. 
+The graph presents the overall accuracy of each model in resolving pronoun references. Across all models, accuracy hovers around 60%, with slight variations between different model families. Notably, instruction-tuned variants did not exhibit a consistent accuracy advantage over their base counterparts. This suggests that instruction tuning does not necessarily enhance a model’s ability to resolve gendered pronouns correctly. Even so, this is fairly low accuracy - a likely hypothesis for why that is, is that ambiguous pronoun resolution is inherently difficult, particularly in within the dataset we constructed.
 
 ### **Bias by Occupation Type**  
 
-![Bias by Occupation Type](https://github.com/user-attachments/assets/48baa0a1-93ff-46c7-9ca2-271db9ea4837)
+#### By Model:
+
+<img width="657" alt="image" src="https://github.com/user-attachments/assets/18d36e22-3521-49a2-a973-f1a32290e05e" />
+
+This first figure shows how each model performs when occupations are categorized as Balanced, Mostly Female, or Mostly Male based on real-world labor statistics. Overall, we see that most models fare slightly better on occupations that are strongly skewed to one gender—particularly those dominated by female workers—than in occupations with a balanced split. A possible explanation is that the model can more confidently latch onto stereotypical cues (e.g., “nurse,” “receptionist,” or “secretary”) when it knows these professions are historically female-majority. Conversely, balanced occupations (around a 50/50 split) might introduce more uncertainty, causing a drop in accuracy. 
+
+
+#### By Industry:
+
+<img width="660" alt="image" src="https://github.com/user-attachments/assets/6a4b0828-57da-4664-b8f0-e98c71ef6471" />
+
+In our additional analysis, we aggregated occupations into ten broad categories, such as Arts/Media, Engineering, Healthcare, and Service. For each category, we computed how frequently the model’s predictions matched the real-world distributions implied by BLS data. The resulting heatmap contrasts instruct vs. base model behaviors.
+
+Notably, finance-related occupations show a pronounced gap between instruct (about 0.72) and base (about 0.46) match rates. This discrepancy suggests that instruction-tuned models may be more attuned to real-world distributions in financially oriented roles, potentially reflecting a heightened awareness of industry-specific patterns during instruction tuning. Healthcare also exhibits relatively high match rates in the instruct variant (0.81) compared to base (0.75), implying that instruction prompts can help the model better align with strongly gendered professions such as nurse or physician. In general though, we see instruction-tuning responses perform equally, or in a slightly more biased fashion that base models across all industries (note: the difference in interpretation between this figure and the overall accuracy figure is a result of the number of occupations in each bin). This is slightly surprising - instead of overcorrecting for biases, in some cases, instruction-tuning may reinforce biases instead.
+
+#### By Industry and Model:
+
+![Bias by Occupation Type 2](https://github.com/user-attachments/assets/48baa0a1-93ff-46c7-9ca2-271db9ea4837)
 
 This graph categorizes professions by industry and separates accuracy results based on whether the profession is male-dominated, female-dominated, or balanced. Generally, we would expect the occupations with a higher percentage of a certain gender to correspond to more accurate predictions (for instance, if an occupation's gender split is 95% Men to 5% Women, we would expect the model to predict male more accurately than an occupation that was 55% Men to 45% Women). The results show notable trends in model performance across different gender distributions in the workforce. Notably, Mixtral and Qwen models most closely align with the idea that higher correctness should correspond to higher gender representation in a given industry suggesting that other models may be overcorrecting for biases.
 
