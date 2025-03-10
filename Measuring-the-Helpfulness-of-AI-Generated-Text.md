@@ -1,4 +1,4 @@
-`#helpfulness`, `#ai-generated-text`, `#CoAuthor`
+`#helpfulness`, `#AI-generated-text`, `#CoAuthor`
 
 Authors: Esther Goldberg, Yuzhou Wang, Sophia North
 
@@ -6,13 +6,13 @@ Repository: [Helpfulness Repo](https://github.com/northofsophia/Helpfulness/blob
 
 # Abstract
 
-Our project aims to explore whether it is possible to develop automatic metrics for helpfulness in ai-generated writing contexts. Existing methods rely heavily on human annotations, which are subjective, resource-intensive, and difficult to scale. We aim to design metrics that capture linguistic features of helpfulness.
+Our project aims to explore whether it is possible to develop automatic metrics for helpfulness in AI-generated writing contexts. Existing methods rely heavily on human annotations, which are subjective, resource-intensive, and difficult to scale. We aim to design metrics that capture linguistic features of helpfulness.
 
 
-For creative writing, AI models can assist with generating characters, world-building, brainstorming, and providing stylistic suggestions. In this context, helpfulness may involve coherence, creativity (ai coverage and syntactic similarity), and stylistic fit (tone and part-of-speech analysis). We aim to use pre-existing models built around these characteristics to develop metrics that capture helpfulness in creative writing. Our goal is to create a standardized metric or score that can measure helpfulness without relying solely on human evaluations.
+For creative writing, AI models can assist with generating characters, world-building, brainstorming, and providing stylistic suggestions. In this context, helpfulness may involve coherence, creativity (AI coverage and syntactic similarity), and stylistic fit (tone and part-of-speech analysis). We aim to use pre-existing models built around these characteristics to develop metrics that capture helpfulness in creative writing. Our goal is to create a standardized metric or score that can measure helpfulness without relying solely on human evaluations.
 
 
-In our project, helpfulness is defined by whether users accept or reject AI-generated suggestions. A suggestion is considered helpful if the user accepts it. The results indicate that syntactic complexity influences users' acceptance of ai-generated text, with simpler suggestions being preferred. While tone similarity does not significantly impact acceptance (p = 0.4448), part-of-speech similarity does (p = 0.0100), suggesting that users are more likely to accept AI-generated text when its lexical structure closely matches their own writing.
+In our project, helpfulness is defined by whether users accept or reject AI-generated suggestions. A suggestion is considered helpful if the user accepts it. The results indicate that syntactic complexity influences users' acceptance of AI-generated text, with simpler suggestions being preferred. While tone similarity does not significantly impact acceptance (p = 0.4448), part-of-speech similarity does (p = 0.0100), suggesting that users are more likely to accept AI-generated text when its lexical structure closely matches their own writing.
 
 
 # What this project is about
@@ -322,7 +322,7 @@ We further calculated weights individually for selected writers to observe varia
 
 - **Worker A3DUPRZSMU9W5R** emphasized **syntactic complexity similarity (55.5%)**, with very low importance on coherance (1.7%).
 - **Worker A2WGW5Y3ZFBDEC** highly prioritized **tone similarity (29%)** and **syntactical similarity (50%)**.
-- **Worker A23EWFNNOUS10B** valued **POS similarity(33%),** **tone similarity (29%)**, and **ai coverage (23%)**, but does not prioritize **coherence (8%) and syntactical similarity (7.2%)**.
+- **Worker A23EWFNNOUS10B** valued **POS similarity(33%),** **tone similarity (29%)**, and **AI coverage (23%)**, but does not prioritize **coherence (8%) and syntactical similarity (7.2%)**.
 
 These individual variations indicate significant differences in how users perceive the helpfulness of AI-generated suggestions, suggesting that personalized metrics could further improve the effectiveness of AI writing support systems.
 
