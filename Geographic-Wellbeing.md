@@ -46,6 +46,12 @@ The previous study extracted 2000 topics from their data set, each of which was 
 
 where N is the total number of words in the document, freq(wordi) is the frequency of the word in the document, and weight(wordi) is the weight of the word relative to the topic. Note that this term would be zero if the word does not exist in either the dictionary or document. 
 
+|                 | P(Topic 1)  | P(Topic 2) | ... |
+|---------------|--------|----------------|-----------
+| County 1       | 0.4  | 0.3          |    |
+| County 2 | 0.2  | 0.1          |      |
+| ... |  |  |  |
+
 For our purposes, all the tweets in one county would be pooled together to count as a single document. Thus, we apply this formula for each county and generate a matrix relating each county to their topic probability distribution (i.e a matrix with 648 counties as rows and 2000 probabilities associated with each topic as columns).
 
 ### Training
