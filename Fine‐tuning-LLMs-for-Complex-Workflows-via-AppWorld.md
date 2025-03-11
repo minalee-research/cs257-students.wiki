@@ -103,7 +103,7 @@ The completion rates of the models roughly follow the success rates. The complet
 <img width="413" alt="image" src="https://github.com/user-attachments/assets/d5651ed2-f833-49dc-9ee5-697b92d2f7ae" />
 
 #### Average Iterations per Task
-The average number of iterations per task is roughly constant across all models. However, the fine-tuned model does have slightly lower average number of iterations than the other models. This makes sense as the fine-tuned model likely had less erroneous iterations that needed to be corrected when completing a task.
+The average number of iterations per task is roughly constant across all models. However, the fine-tuned model does have a slightly lower average number of iterations than the other models. This makes sense as the fine-tuned model likely had less erroneous iterations that needed to be corrected when completing a task.
 
 <img width="439" alt="image" src="https://github.com/user-attachments/assets/6f4a892a-85ef-4978-ad8c-5140512d3d1d" />
 
