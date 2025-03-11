@@ -34,11 +34,8 @@ Two experiments are done in this project. The first one is a fine-tuning task on
 
 Half of the videos are selected from the category 'Kichiku', because the category incoporates linguistic features that are most similar to what was defined as online slang in bullet comments. In categories such as 'technology', where people tend to discuss more seriously in the bullet comment, the texts show little difference from formal language, which might harm the model's learnability on bullet chat languages.
 
-### Data Size
-Current model is trained on around 70k unique bullet comments for the purpose of quality check, which is not sufficient for a well-trained model. There are more data in the complete dataset, and I am still collecting more representative samples from each category.
-
-## Primary Model Performance
-Currently, the primary model works well on produce very short bullet comments. For instance, given the prompt "哈哈" (laughter), it is able to produce something like "哈哈嗯啊嗯" (continous laughter with no solid semantic meaning). However, given punctuations, it started to produce some strange patterns. For instance, given "!" as a prompt, it will generate something like "！～￼ﾟ﹁ SimHeiﻏ��", which I assume to be some patterns or Japanese kanas that fail to be coded correctly (I'll try to fix this problem).
+### Model Performance
+The model works well on produce very short bullet comments. For instance, given the prompt "哈哈" (laughter), it is able to produce something like "哈哈嗯啊嗯" (continous laughter with no solid semantic meaning). However, given punctuations, it started to produce some strange patterns. For instance, given "!" as a prompt, it will generate something like "！～￼ﾟ﹁ SimHeiﻏ��", which I assume to be some patterns or Japanese kanas that fail to be coded correctly.
 
 The performance of the model on longer texts is expectedly bad. For instance, if the model is given prompt "我们"（we），it started to produce some fragemented sentences such as "我们这个视频，或者以为是自己" (our video, or think it is ourselves). While this is not good news for normal language models, I pretty much anticipated this, since most bullet comments rely on the video content as its context, thus it's hard to produce long chunks of texts without refering to the original video content. No great improvements are expected on this end.
 
@@ -46,13 +43,10 @@ A surprising fact is that the model seems to capture some simple features for bu
 
 For sentiment analysis, the model is able to produce the sentence with the expected sentiment via loops, but it seems that the model has not understand to fit into the context - it just received the negative feedback that prevent it from producing ones with the wrong mood.
 
-Parameters: the training batch size is 8, the number of training epochs is 3, and current loss of the model on the traning data is 0.855100.
 
-## Remaining tasks
-On the one hand, the current bullet comment model is still far from well-trained. I aim for around 50k bullet comments as the final size of my dataset. For model architecture, I will seek to improve my model via either a better training device or fine-tuning on existing pre-trained models.
-On the other hand, I haven't started work on training the model in the direction of meme detection and context recognition. I will probably analyze patterns of some common bullet comment features (e.g., typing with space between each character or special usage of punctuation marks) and see whether this language model could capture the features with suitable instructions.
+## Experiment 2: prompt engineering on gpt-4o-mini
 
-## Appendix
-### Source Code
+# Appendix
+## Source Code
 Source code for the bullet comment capturer and the primary bullet comment model trainer (under revision, so a bit messy): https://github.com/HankDUMPLINGZhong/danmaku_finder
 
