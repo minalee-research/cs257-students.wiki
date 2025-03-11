@@ -68,18 +68,22 @@ $$
 These formulas assign two sentiment scores per section (MD&A, Market Risk Disclosures, Risk Factors) per company per year. Companies missing any of these three sections were removed from the analysis, reducing the dataset to 33 bank-holding companies.
 
 ### Predictive Modeling: ARMA Model
-To analyze the relationship between sentiment scores and stock returns, I implemented an ARMA model (AutoRegressive Moving Average). The ARMA(2,0,1) model was chosen to account for lagged dependencies, capturing the effect of both previous sentiment scores and past stock returns. The mathematical representation of the ARMA(2,0,1) model used in this analysis is: 
+To analyze the relationship between sentiment scores and stock returns, I implemented an ARMA model (AutoRegressive Moving Average). The ARMA(2,0,1) model was chosen to account for lagged dependencies, capturing the effect of current sentiment scores and past stock returns. The mathematical representation of the ARMA(2,0,1) model used in this analysis is: 
 
 $$
-X_t = c + \phi_1 X_{t-1} + \phi_2 X_{t-2} + \theta_1 \epsilon_{t-1} + \epsilon_t
+R_t = c + \phi_1 R_{t-1} + \phi_2 R_{t-2} + \theta_1 \epsilon_{t-1} + \beta_1 X_{1,t} + \beta_2 X_{2,t} + \dots + \beta_k X_{6,t} + \epsilon_t
 $$
 
-where:
-- $X_t$ = Matrix of {MD&A Net Sentiment at time $t$, MD&A Negative Sentiment at time $t$, Risk Negative Sentiment Score at time $t$, Risk Net Sentiment Score at time $t$, Disclosures About Market Risk Negative Sentiment Score at time $t$, Disclosures About Market Risk Net Sentiment Score at time $t$}.
-- $R_{t-1}, R_{t-2}$ = Lagged returns
-- $\epsilon_t$ = Error term
-- $\phi_1, \phi_2$ = Autoregressive (AR) coefficients
-- $\theta_1$ = Moving Average (MA) coefficient
+### Where:
+- **$R_t$**: Stock return at time *t*.
+- **$R_{t-1}, R_{t-2}$**: Lagged returns from time *t-1* and *t-2*, representing the autoregressive (AR) terms.
+- **$\epsilon_{t-1}$**: The lagged error term from time *t-1*, representing the moving average (MA) component.
+- **$X_{1,t}, X_{2,t}, \dots, X_{6,t}$**: The 6 sentiment sentiment scores (i.e. 3 sections each with net and negative sentiment scores).
+- **$c$**: Intercept term.
+- **$\phi_1, \phi_2$**: Coefficients for the autoregressive terms.
+- **$\theta_1$**: Coefficient for the moving average term.
+- **$\beta_1, \beta_2, \dots, \beta_6$**: Coefficients for each exogenous variable.
+- **$\epsilon_t$**: Error term at time *t*.
 
 ### Predictive Modeling: Aggregated ARMA Model
 To enhance the robustness of the time series analysis, an aggregated ARMA modeling approach was implemented. This method involves training individual ARMA(2,0,1) models for each bank holding company in the dataset and then averaging their coefficients to construct a composite, sector-wide model. By aggregating across firms, this approach smooths out idiosyncratic effects and provides a more comprehensive view of how sentiment influences financial performance across the banking sector. Unlike the initial ARMA(2,0,1), this aggregated approach included a clear training/testing split within each ARMA(2,0,1) training, enabling more robust evaluation and comparison. The architecture for this model is illustrated below in Figure 1.
