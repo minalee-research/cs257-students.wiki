@@ -52,7 +52,7 @@ Novelty:
 
 # Experiments
 
-### Data  
+## Data  
 For this experiment, we use the **CoAuthor: Human-AI Collaborative Writing Dataset**, which consists of 1,447 writing sessions. The analysis focuses specifically on the `currentDoc` and `currentSuggestions` fields, which contain human-authored prompts and AI-generated responses.  
 
 This dataset is good for evaluating helpfulness metrics, including coherence, creativity and stylistic fit, as it provides data of AI-generated text aligned with human-authored prompts. The dataset enables a structured comparison between human and AI text.  
@@ -111,16 +111,16 @@ To measure creativity, our evaluation framework integrates two complementary com
 
 ### Evaluation Methods 
 
-####Exact-Match Analysis via DJ_search_exact
+#### Exact-Match Analysis via `DJ_search_exact`
 
-We used the **DJ_search_exact** algorithm (Lu et al. 2025) to identify spans in AI-generated text that exactly match segments in a large reference corpus. This approach yields a score between 0 and 1, where:
+We used the `DJ_search_exact` algorithm (Lu et al. 2025) to identify spans in AI-generated text that exactly match segments in a large reference corpus. This approach yields a score between 0 and 1, where:
 
 - **0** indicates high novelty (no matching spans found in the corpus).
 - **1** indicates low novelty (text completely matches corpus segments).
 
 The script was customized for our specific use-case scenario.
 
-#### Stylistic Creativity via Syntactic Similarity to Human Writing
+#### Stylistic Creativity via Syntactic Similarity
 
 Instead of measuring the raw syntactic complexity of AI-generated suggestions alone, we calculated how closely the syntactic complexity of AI-generated suggestions aligns with the user's own writing. The syntactic complexity was measured based on three linguistic features:
 
@@ -336,10 +336,12 @@ Our project developed automatic metrics for assessing the “helpfulness” of A
 
 While other factors such as tone similarity and coverage analysis also contribute to users' decisions, they are less important for acceptance decisions.
 
-With all these factors considered, it seems that a benchmark for helpfulness in AI suggestion is not feasible. For future work, we plan to adopt adaptive metrics to measure helpfulness for individual users.
+With all these factors considered, it seems that a benchmark for helpfulness in AI suggestions is not feasible. For future work, we plan to adopt adaptive metrics to dynamically measure helpfulness by continually analyzing a user’s style, voice, and creativity.
 
 Our experiments show that combining coherence, lexical structure, coverage, and tone can yield a comprehensive view of helpfulness. Future work could use individualized weightings that emphasize whichever features a particular writer values most, ensuring more precise, context-aware suggestions.
 
-### Works Cited 
+## Works Cited 
+
+Lee, Mina, Percy Liang, and Qian Yang. “CoAuthor: Designing a Human-AI Collaborative Writing Dataset for Exploring Language Model Capabilities.” CHI Conference on Human Factors in Computing Systems (CHI ’22), ACM, 2022, pp. 1–19, [doi:10.1145/3491102.3502030](http://dx.doi.org/10.1145/3491102.3502030).
 
 Lu, Ximing, et al. “AI as Humanity’s Salieri: Quantifying Linguistic Creativity of Language Models via Systematic Attribution of Machine Text against Web Text.” arXiv, 2025, https://arxiv.org/abs/2410.04265.
