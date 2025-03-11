@@ -56,14 +56,47 @@ Then, we come up with predictions of 3-day price direction and evaluate the pred
 
 ![image](https://github.com/user-attachments/assets/feb8d72a-c0ad-4f7b-a581-02737dc1ff46)
 
-From the confusion matrix, we observed significant bias in the predictions, with a tendency to predict more 1’s, likely due to class imbalance. However, traditional down-sampling or up-sampling techniques are not viable solutions in this context, as they do not reflect real-world financial market conditions. Therefore, in the rest of our analysis, we shift our focus to an alternative approach—introducing the LightGBM classifier for further evaluation.
+From the confusion matrix, we observed some bias in the predictions, with a tendency to predict more 1’s, likely due to class imbalance. However, traditional down-sampling or up-sampling techniques are not viable solutions in this context, as they do not reflect real-world financial market conditions. Therefore, this is the best we could get with this method.
+
+Now, we add the ARIMA prediction to the input vector representations. using Hstack([vector, ARIMA_prediction]), which becomes our new input to the model. With this, we get overall performance shown below:
+
+![image](https://github.com/user-attachments/assets/ab557c11-d090-49f2-aac8-0851c8b7ea35)
+
+Now the model performance is better, and closer to the ARIMA result. Though we still couldn't pass the baseline performance, if we look at all stocks together.
 
 ### LightGBM Classifier
 
-LightGBM is a gradient boosting framework optimized for speed and efficiency. We initialize two separate LightGBM classifiers using Word2Vec and one using BERT. Model hyperparameters such as learning rate, number of estimators, and number of leaves are set using GridSearch 5 fold cross validation. We arrived at hyper parameters: learning_rate: 0.05, number of estimators: 100, and number of leaves: 50. 
+LightGBM is a gradient boosting framework optimized for speed and efficiency. We initialize separate LightGBM classifiers, again, for each of the embedding types. Model hyperparameters such as learning rate, number of estimators, and number of leaves are set using GridSearch 5 fold cross validation. We arrived at hyper parameters: learning_rate: 0.1, number of estimators: 200, and number of leaves: 50. 
 
-Similar to the Logistic model, we trained on an 80-20 train-test split, ensuring that we evaluate generalization performance on unseen data. Then, we come up with predictions of 3 day price direction and evaluate the prediction accuracy on the test split. We report an accuracy rate of .531 using Word2Vec vectors on a LightGBM model and .552 using BERT vectors on a LightGBM model.
-In the above training, Grid Search was performed to optimize the parameters.
+Similar to the Logistic model, we trained on an 80-20 time-wise train-test split, ensuring that we evaluate generalization performance on unseen data. Then, we come up with predictions of 3-day price direction and evaluate the prediction accuracy on the test split. The results are shown below:
+
+![image](https://github.com/user-attachments/assets/368c3387-42c8-4165-a70f-a5b124a21f15)
+
+In fact, we still see some bias due to class inbalance. Now. if we look at the performance after adding ARIMA to our input:
+
+![image](https://github.com/user-attachments/assets/27ce9920-6ede-4ba8-894c-1728ddbb139f)
+
+We see a great reduction in class inbalance, and our Bert model (accuracy: 0.5913) actually slightly outperforms the ARIMA baseline (accuracy: 0.5904). This is caused by greatly improved true positive rate, and slightly worse false positive rate.
+
+### Stock level results. 
+
+While our overall results across all stocks do not show a significant improvement over the baseline ARIMA model, the stock-level results are more promising.
+
+Without adding ARIMA to our model, we see that sometimes we get better performances with some of the embeddings, for example, word2vec for Nvidia (NVDA):
+
+![image](https://github.com/user-attachments/assets/b3df4896-5e24-4184-88e7-3664461b1d36)
+
+and Bert for Nvidia (NVDA)
+
+![image](https://github.com/user-attachments/assets/8b8401e0-339d-42c5-85a3-dd4512a8804f)
+
+The method of news+ARIMA actually works very well for some stocks too. For example, for the stock of Oracle (ORCL), the following results are obtained:
+
+![image](https://github.com/user-attachments/assets/bf676951-4834-40af-ac22-279c30526dbb)
+
+![image](https://github.com/user-attachments/assets/db596207-bf16-4147-a65d-c3c91b08a306)
+
+It demonstrates that incorporating news vectors improves model performance compared to using ARIMA alone, indicating that our model effectively utilizes news information for better predictions.
 
 ## More Detail on Progress Report, using Code Output:
 
