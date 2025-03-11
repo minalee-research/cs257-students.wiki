@@ -368,7 +368,7 @@ This first regression against scenario and persona type in CoT yielded no statis
     </tbody>
 </table>
 
-Likewise, the  against scenario and persona type for the complete responses also showed that neither persona type nor scenario type had a statistical significance in determining the HCR:
+Likewise, the regression against scenario and persona type for the complete responses also showed that neither persona type nor scenario type had a statistical significance in determining the HCR:
 
 ![v3](https://github.com/user-attachments/assets/afcf8b04-d9b1-4680-8fa3-d5d82b515a7e)
 *Figure 6: CoT—HCR by Persona Type and Scenario Type*
