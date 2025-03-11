@@ -21,6 +21,7 @@ Following the observation that latent-to-logit relationships are less sparse, th
 
 The findings in this project should not be taken as general laws about SAE circuits as we tested only on limited data distributions and a single task, but we hope that the broad observations made in this project can better inform SAE circuit design. 
 
+No techniques used in this paper are novel. Attribution patching is credited to (Nanda 2023), while the idea of using attribution patching at scale on circuits of SAE latents was done in (Marks et al., 2024). 
 
 ## Approach
 All experiments in this project rely on measuring the causal effect of earlier nodes in the model on later nodes in the model. The main technique we use to accomplish this is attribution patching, which is an inexpensive method requiring only a single forward and single backward pass through the model to measure all possible relationships. Most importantly, attribution patching is the main technique used to actually filter models for SAE circuits, so it is an appropriate technique to use since our goal is to better understand the SAE circuit process.
@@ -66,28 +67,26 @@ $$m(x_{clean}) - m(x_{clean} | do(a = 0)) \approx (\nabla_{a = a_{clean}}m)(a_{c
 
 All attributions done in this project follow the above equation, where $x_{clean}$ is the input prompt, and $m$ and $a$ vary depending on what we are analyzing. Observe that all this requires is a single forward and backward pass on $x_{clean}$!
 
-## What We are Looking At
+## Experiments
 
-In the first part of this project, we look at the SAE circuits obtained from placing two SAEs on the layer 1 and layer 3 residual streams of GPT-2 small. These SAEs reconstruct residual stream activation vectors as 
+In the first part of this project, we look at relationships in an SAE circuit by using residual stream SAEs for GPT-2 small. These SAEs reconstruct residual stream activation vectors as 
 $$x = \sum_{i = 0}^{d_{sae}}f_id_i + x_0$$,
 where the $f_i$ are the latent activations, the $d_i$ are their corresponding directions in the residual stream, and $x_0$ is a bias. The dimension $d_{sae}$ is much larger than the dimension of the residual stream, so we can expect the reconstruction to be sparse in that the vast majority of the $f_i$ will be zero. 
 
-We perform very high-level circuit analysis by attribution patching, where the metric $m$ is the activation of a layer $3$ SAE latent (downstream latent) and the gradient is being taken with respect to a layer $1$ SAE latent (downstream latent). This gives all latent-to-latent attributions.
+### Latent-to-latent relationships
 
-The second attribution we perform is logit-to-latent where the metric $m$ is the activation of a logit, while the gradient is taken with respect to latents in a layer 9 residual stream SAE. 
+In measuring latent-to-latent relationships, we are trying to answer the following question: which upstream latents are causally important for a downstream latent? We use attribution patching where the metric $m$ is the activation of a layer $3$ SAE latent (downstream latent) and the gradient is being taken with respect to a layer $1$ SAE latent (downstream latent).
 
-The third and final attribution we perform is latent-to-token. The metric $m$ is the activation of the latent. Here, the question we are trying to answer is which tokens are most important for a latent to fire? Hence, it does not make sense to directly differentiate the latent activation with respect to the token embedding vector, since the components of the Jacobian vector will be meaningless. What does it mean that the latent activation has a large attribution with respect to the $i$-th component of a token's embedding vector. Hence, we instead multiply token embedding vectors by a scale vector $s$ of all ones, and then differentiate with respect to $s$.
+### Latent-to-logit relationships
 
-No techniques used in this paper are novel. Attribution patching is credited to (Nanda 2023), while the idea of using attribution patching at scale on circuits of SAE latents was done in (Mars et al., 2024). However, Marks et. al. look at circuits where SAEs are placed on every single layer of a model, which is a very expensive approach. One unique feature about our approach is that the circuits only involve two SAEs placed apart on residual stream layers of a model, and hence allows us to explore whether less expensive circuit analysis with only a few SAEs can be an effective tool to understand model behavior. The goal of the project is to better understand the basic science of SAE circuits, and this aspect is relevant: do we really need an SAE on every single layer of the model, or are less expensive set-ups such as just a few SAEs placed far apart a viable alternative?
+In measuring latent-to-logit relationships, we are trying to answer the following question: which latents are causally important for a particular logit? We use attribution patching where the metric $m$ is the activation of a logit, while the gradient is taken with respect to latents in a layer $9$ residual stream SAE.
 
-## Experiments
+### Latent-to-token relationships
 
-All experiments so far have been done with two pretrained SAEs for the first and third layer residual streams of GPT-2 small. 
-So far, the only data used is the single training example "The Eiffel Tower is in Paris".
+In measure latent-to-token relationships, we are trying to answer the following question: which tokens are causally important for a particular latent? We use attribution patching where the metric $m$ is the activation of the latent. However, it does not make sense to directly differentiate the latent activation with respect to the token embedding vector, since the components of the Jacobian vector will be meaningless. What does it mean that the latent activation has a large attribution with respect to the $i$-th component of a token's embedding vector? Hence, we instead multiply token embedding vectors by a scale vector $s$ of all ones, and then differentiate with respect to $s$.
 
-After computing attributions as describe in Approach, we create 3 plots for latent-to-latent, latent-to-token, and logit-to-latent. Visual inspection of these plots suggests methods for further evaluation. For example, we observe a "staircase" pattern in the latent-to-latent attributions plot where the vast majority of attributions are between latents with the same token position. Hence, we filter for latent-to-latent attributions above an attribution theshold between pairs of latents with different token positions. By appropriately choosing the attribution threshold, we are able to isolate just a few interesting examples of off-token latent pairs. We then compare these pairs with their autointerp explanations and top activating examples. 
+As a first step, we create 3 plots for latent-to-latent, latent-to-token, and logit-to-latent relationships on the example prompt 'The Eiffel Tower is in Paris'. These plots visually suggest that logit-to-latent relationships stand out as less sparse. To more rigorously measure sparsity rates for each of the three relationships, we average the number of non-zero attribution pairs over the total number of attribution pairs over 1000 examples. 
 
-For latent-to-token and logit-to-latent, we expect them both to have distinct evaluation methods as suggested by their plots (TO-DO).
 
 ## Experimental Details
 ### Exploratory Analysis
