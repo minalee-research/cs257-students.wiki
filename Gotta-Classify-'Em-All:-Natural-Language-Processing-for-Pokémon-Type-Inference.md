@@ -108,4 +108,15 @@ Our experiments show that more sophisticated models with contextual embeddings s
 
 Fine-tuned BERT consistently delivers the highest accuracy, showing that contextual embeddings and balanced data are critical for successful Pokémon type classification. Oversampling proves essential for improving dual-type classification, particularly for rare types.  
 
-# Conclusion
+# Conclusion  
+
+This project demonstrates that natural language processing (NLP) techniques can effectively classify Pokémon types based on Pokédex flavor text, achieving strong results with fine-tuned transformer models. While classical models like one-hot encoding and TF-IDF provided reasonable baselines, their limitations in capturing contextual meaning prevented them from reaching high accuracy. Pre-trained embeddings like GloVe also struggled due to the specialized nature of Pokémon-related language. Fine-tuning BERT yielded a substantial leap in performance, with accuracy reaching **95%** for single-type classification and dual-type classification with oversampling. The success of BERT highlights the importance of contextual embeddings and balanced data in text classification tasks.  
+
+Beyond the core classification task, we applied our trained models for fun to classify well-known fictional characters like **Godzilla** (Dragon-type), **Batman** (Dark/Fighting-type), **Harry Potter** (Psychic-type), and **Ariel** from *The Little Mermaid* (Water-type). 
+
+![batman](https://github.com/user-attachments/assets/6a3344ec-fc33-49a6-bfaf-eb98f28b34f9)
+![godzilla](https://github.com/user-attachments/assets/d0cef995-3801-49af-8d67-1b27ab58593d)
+![harry potter](https://github.com/user-attachments/assets/88cae68d-50c3-4df1-8e61-7e1238928b14)
+![mermaid](https://github.com/user-attachments/assets/8231758a-3725-42cc-b750-89ba5bf7e269)
+
+This project was awesome. It was both fun and we actually pulled it off! Thanks for reading!
