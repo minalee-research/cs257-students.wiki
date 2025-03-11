@@ -45,21 +45,24 @@ Next, we train BERT and Word2Vec embeddings on a corpus of article titles. This 
 
 ### Logistic Regression
 
-We fit separate logistic regression models using Word2Vec and BERT representations as features. The trained models make predictions on the test data, and evaluation metrics are computed. The training procedure finds the best estimates of w and B for the equation:
+We fit separate logistic regression models using Word2Vec, Bert, finBert, and sBert representations as features. The trained models make predictions on the test data, and evaluation metrics are computed. The training procedure finds the best estimates of w and B for the equation:
  
 <img width="400" alt="Screenshot 2025-02-23 at 8 28 19 PM" src="https://github.com/user-attachments/assets/370b3109-c4a4-4474-a131-baa454e3b72d" />
 
 If P(Y = 1) > 0.5, the model predicts an upward price movement.
 If P(Y = 1) < 0.5, the model predicts a downward price movement.
 
-Then, we come up with predictions of 3 day price direction and evaluate the prediction accuracy on the test split. We report an accuracy rate of .503 using Word2Vec vectors on a logistic model and .511 using BERT vectors on a logistic model.
+Then, we come up with predictions of 3-day price direction and evaluate the prediction accuracy on the test split. As the table below shows, we report accuracy rates across different models as follows: 0.517 using BERT vectors, 0.498 using FinBERT vectors, 0.534 using SBERT vectors, 0.547 using Word2Vec vectors, and 0.590 using ARIMA predictions.
+
+![image](https://github.com/user-attachments/assets/feb8d72a-c0ad-4f7b-a581-02737dc1ff46)
+
+From the confusion matrix, we observed significant bias in the predictions, with a tendency to predict more 1’s, likely due to class imbalance. However, traditional down-sampling or up-sampling techniques are not viable solutions in this context, as they do not reflect real-world financial market conditions. Therefore, in the rest of our analysis, we shift our focus to an alternative approach—introducing the LightGBM classifier for further evaluation.
 
 ### LightGBM Classifier
 
 LightGBM is a gradient boosting framework optimized for speed and efficiency. We initialize two separate LightGBM classifiers using Word2Vec and one using BERT. Model hyperparameters such as learning rate, number of estimators, and number of leaves are set using GridSearch 5 fold cross validation. We arrived at hyper parameters: learning_rate: 0.05, number of estimators: 100, and number of leaves: 50. 
 
 Similar to the Logistic model, we trained on an 80-20 train-test split, ensuring that we evaluate generalization performance on unseen data. Then, we come up with predictions of 3 day price direction and evaluate the prediction accuracy on the test split. We report an accuracy rate of .531 using Word2Vec vectors on a LightGBM model and .552 using BERT vectors on a LightGBM model.
-
 In the above training, Grid Search was performed to optimize the parameters.
 
 ## More Detail on Progress Report, using Code Output:
