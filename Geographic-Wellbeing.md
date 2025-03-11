@@ -40,7 +40,7 @@ We will be evaluating the models based on performance on test/ hold-out data. Si
 ### Features
 In order to make meaningful comparisons between the previous study’s method and the proposed BERT method, we must first replicate their method on our new data set. Note that the paper utilized several methods, many of which are closed dictionary based methods (i.e PERMA, LIWC) which consist of expert-annotated words rated according to psychological concepts. For the purposes of this project, we will focus on the Latent Dirichlet Allocation (LDA) method, which was used in their best performing model.
 
-The previous study extracted 2000 topics from their data set, each of which was associated with several words and the weights of each word in determining the topic. Since the group published their data set of this, we can follow their procedure and calculate the probability of a topic for a given document as
+The previous study extracted 2000 topics from their data set, each of which was associated with several words and the weights of each word in determining the topic. For each county, they calculated the probabilities of topic given the county corpus and concatenated them into a matrix associating county to topic probabilities as features. Specifically, since the group published their data set of this, we can follow their procedure and calculate the probability of a topic for a given document as
 
 ![Equation](https://github.com/tonyl-code/images/blob/main/image1.png)
 
