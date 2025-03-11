@@ -52,6 +52,12 @@ We tested this across different settings to test samples and splits for possible
 
 We are using F1 score and accuracy score with BCE (with logits) loss. We also incorporated ROC-AUC scores where relevant.
 
+Additionally, we were comparing our base model results against three different baseline tests. These baselines were 1. Pure MLP 2. Naive Bayes Classification, and 3. A Bag-of-Words Logistic Regression Model. Each of these baselines are to test the model's capabilities against pre-existing classification algorithms or as an ablation test. For example, our pure MLP model baseline was meant to test the effectiveness of a Transformer block in our architecture. We wanted to see how the addition or removal of the transformers, specifically our transformer-encoder block matched up against just a standard multi-layer perceptron. We came into this baseline with the hypothesis that the MLP would perform worse given its inability to grasp sequence or word positional relations without a self-attention system. 
+
+Second, we chose to implement a version of the Gaussian Naive Bayes classifier that could be found in this textbook: https://probml.github.io/pml-book/book1.html on Probabilistic Machine Learning. The Naive Bayes Classifier is a strong statistically grounded method that people have been using to classify between spam/ham since the 1990s. It leverage word frequencies and maps them on an assumed normal distribution against each class. This is a more specialized form of a Gaussian Bayes Classifier. We also hypothesized that this would perform worse than our standard model given its reliance soley on word frequency, without any positional or relational encodings between word tokens.
+
+Finally, we took a Bag-of-Words Logistic regression model as our final baseline. Logistic regression has been a very common form of classification that maps certain features against the probability of certain classes. We chose a Bag of words model as there was no way to encode positional information very readily in the encoding of bag of words. It did, however, allow us to find which words, based on pure frequency, contributed most to a tweet's "scamminess".
+
 ## Experimental Details:
 
 Experiments were run in Google colab on NVIDIA T4 GPUs. The following hyperparameters were used in all models:
