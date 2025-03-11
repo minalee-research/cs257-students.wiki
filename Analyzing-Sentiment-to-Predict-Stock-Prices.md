@@ -85,23 +85,23 @@ While our overall results across all stocks do not show a significant improvemen
 Without adding ARIMA to our model, we see that sometimes we get better performances with some of the embeddings, for example, word2vec for Netflix (NFLX):
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/b3df4896-5e24-4184-88e7-3664461b1d36" width="50%">
+  <img src="https://github.com/user-attachments/assets/b3df4896-5e24-4184-88e7-3664461b1d36" width="60%">
 </p>
 
 and Bert for Nvidia (NVDA)
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/8b8401e0-339d-42c5-85a3-dd4512a8804f" width="50%">
+  <img src="https://github.com/user-attachments/assets/8b8401e0-339d-42c5-85a3-dd4512a8804f" width="60%">
 </p>
 
 The method of news+ARIMA actually works very well for some stocks too. For example, for the stock of Oracle (ORCL), the following results are obtained:
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/bf676951-4834-40af-ac22-279c30526dbb" width="50%">
+  <img src="https://github.com/user-attachments/assets/bf676951-4834-40af-ac22-279c30526dbb" width="100%">
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/db596207-bf16-4147-a65d-c3c91b08a306" width="50%">
+  <img src="https://github.com/user-attachments/assets/db596207-bf16-4147-a65d-c3c91b08a306" width="60%">
 </p>
 
 
