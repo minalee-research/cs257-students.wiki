@@ -221,4 +221,5 @@ Go Emotions: Google Emotions Dataset. (n.d.). Retrieved  February 17, 2025, from
 
 # Repository
 
-Here is a link to our code and data:
+Here is a link to our code and data: https://github.com/kruthig03/emotionclassification
+
