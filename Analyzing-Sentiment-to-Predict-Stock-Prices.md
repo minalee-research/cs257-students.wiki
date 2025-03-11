@@ -11,7 +11,7 @@ The goal of this project is to create a stock trading algorithm capable of predi
    
 Specifically, we use word vector representations of articles in the above dataset as an input to predict the price movement of a stock 3 days after the article is released. We evaluate the predictions by measuring their accuracy in predicting future price movement compared to a classical ARIMA time series approach to price prediction. In addition, we test a variety of approaches to creating word vector representations of the articles, such as Word2Vec, Bert, finBert, and sBert. In each case, we use the word vector representations to estimate the parameters of a logistic model and LightGBM decision tree to predict stock price. By training various models on different word vector representations, we optimize prediction accuracy by identifying the most effective word vectors and model architecture for the task, while also comparing performance across different stocks.
 
-# Progress made so far
+# Description of Our Work
 
 ## Approach
 
