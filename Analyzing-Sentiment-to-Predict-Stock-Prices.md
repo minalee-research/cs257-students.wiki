@@ -37,7 +37,7 @@ To validate the predictive value of our word vector approach, we establish a ben
 
 Model Setup: We use a simple ARIMA(1,0,1) model with 20-day lookback window to predict the 3-day price movement for each day or row in the dataset. 
 
-Performance Metric: ARIMA’s predictive accuracy is measured by the number of times it correctly predicts the direction of price movement with -1 mapping to down and 1 mapping to up. 
+Performance Metric: ARIMA’s predictive accuracy is measured by the number of times it correctly predicts the direction of price movement with -1 mapping to down and 1 mapping to up. As previously mentioned, other binary classification metrics like F1 and AUC are evaluated as well.
 
 Comparison Results: We find that the ARIMA model correctly predicts the price movement on 60% of days when a news article is released. Here, the ARIMA doesn't take in any news data: we're just testing its performing on the subset of dates that follows news release.
 
