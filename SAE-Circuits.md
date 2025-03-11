@@ -106,6 +106,8 @@ We use two separate datasets. For computing average sparsity rates in the first 
 Attribution patching is done via the `torch.func.jacrev` wrapper, which allows us to take custom Jacobians with respect to activations (not parameters!) in the model and SAEs. We utilize the fact that if either the upstream or downstream node has a zero activation, the derivative between them will be zero. Since latent activations are almost always zero, this means the Jacobians will be highly sparse and computing the entire Jacobian would be wasteful. Hence, we implement this with a SparseTensor class, which stores a sparse tensor as a triple `(nonzero_activations, nonzero_indices, shape)`. 
 
 ## Results
+First we show the 3 plots of latent-to-latent, latent-to-token, and latent-to-laten attributions plots on the example prompt 'The Eiffel Tower is in Paris.' The sparsity rates averaged over 1000 examples shown subsequently is the stronger piece of evidence, but these are included so the reader can see qualitatively what these attribution may look like. 
+
 Here is the latent-to-latent attributions plot:
 ![image](https://github.com/user-attachments/assets/efac17bf-bd33-4ff9-b80e-ad81d382e09c)
 
@@ -125,7 +127,35 @@ Inspired by the initial visual findings, we quantitatively measure sparsity for 
 - Token-to-latent: 0.0054
 - Latent-to-logit: 0.0154
 
-Thus, latent to logit relationships are clearly the least sparse by attribution. This is likely due to the SAE's cost function. 
+Thus, latent to logit relationships are clearly the least sparse by attribution. This is likely due to the SAE's cost function, which penalizes latents responding to tokens with an L_1 or L_0 loss on the latent activations vector, but no such penalty for latent attributions. 
+
+For the 'starts-with-'E'' letter detection task, here are the results averaging attributions over 5000 different examples given in the few shot format, each with a distinct starts-with-‘e’ token (case-insensitive). There are two clear top latents by attribution (plot of top 25): 
+<img width="417" alt="image" src="https://github.com/user-attachments/assets/8b8322d9-e17a-40fb-9a94-171a612b0498" />
+
+It is reasonable to expect that an SFC-like approach that filters latents via an attribution threshold 
+will filter out all latents but latent 16070 and latent 13484. These are the two main ‘starts with E’ 
+latents by attribution. We then define a failure case to be when the top latent by attribution is 
+neither of the two. We find approximately 20% of the examples are classified as failure cases. 
+For example, the example with ‘Env’ is a failure case: 
+<img width="491" alt="image" src="https://github.com/user-attachments/assets/ad1ddb37-4315-4663-927e-1f1dd311cbe5" />
+
+Next, we check if the top latent by attribution has a cosine 
+similarity of at least 0.025 with either one of latent 16070 or latent 13484 (cosine sim computed 
+using the decoder vectors for the latents). The threshold of 0.025 follows Chanin et al.  As a baseline, nearly a quarter of latents have 
+cosine similarity of at least 0.025 with either one of latent 16070 or latent 13484: 
+<img width="523" alt="image" src="https://github.com/user-attachments/assets/a2c512c2-b55c-4ee5-bb25-c5fc87f1c232" />
+
+Yet, for the failure cases, we find that the cosine similarity exceeds the threshold of 0.025 in only 6% of cases: 
+<img width="488" alt="image" src="https://github.com/user-attachments/assets/122b7b5a-883b-43f8-bb97-9fa60a4f27d3" />
+Moreover, the cosine similarity is typically between -0.025 and 0.025. We conclude that when the main 
+latent(s) by attribution is replaced by a different latent that is the top latent by attribution 
+in its place, there is minimal interference between the replacing latent and the main 
+latent(s). We should not generalize this since the project was only done using high-level circuit analysis on the single ‘starts with E’ task, but the results indicate that SAE circuits may have 
+entirely different, orthogonal computational pathways.  
+
+## Further Directions
+To extend this experiment, it would be interesting to see if we can describe the absorbing latent
+by attribution by some characteristic. For example, in Chanin et al., they find that on the starts-with-E letter detection task, there is a general latent that activates on tokens that starts with E, but conditionally it will not activate because a token-aligned latent like 'elephants' fires instead. Is it also possible that the absorbing feature by attribution is similarly ‘token-aligned’? This is likely harder since we are trying to describe a latent not by its role as a representation of the input, but its dual role as an action on the logits, so standard tools like looking at max activating examples are insufficient to classify the latent.  
 
 ## References
 - Nanda, N. (2023). Attribution Patching. Retrieved from https://www.neelnanda.io/mechanistic-interpretability/attribution-patching
