@@ -62,7 +62,7 @@ Now, we add the ARIMA prediction to the input vector representations. using Hsta
 
 ![image](https://github.com/user-attachments/assets/ab557c11-d090-49f2-aac8-0851c8b7ea35)
 
-Now the model performance is better, and closer to the ARIMA result. Though we still couldn't pass the baseline performance, if we look at all stocks together.
+Now the model performance is better, and closer to the ARIMA result. Though we still couldn't pass the baseline performance, if we look at all stocks together. Therefore, we look into the next model, LightGBM, checking if it yields better outcome.
 
 ### LightGBM Classifier
 
