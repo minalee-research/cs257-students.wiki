@@ -72,7 +72,7 @@ Similar to the Logistic model, we trained on an 80-20 time-wise train-test split
 
 ![image](https://github.com/user-attachments/assets/368c3387-42c8-4165-a70f-a5b124a21f15)
 
-In fact, we still see some bias due to class inbalance. Now. if we look at the performance after adding ARIMA to our input:
+In fact, we still see some bias due to class inbalance. However, if we look at the performance after adding ARIMA to our input:
 
 ![image](https://github.com/user-attachments/assets/27ce9920-6ede-4ba8-894c-1728ddbb139f)
 
