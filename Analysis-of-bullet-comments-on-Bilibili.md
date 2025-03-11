@@ -61,7 +61,7 @@ Since the training result in Experiment 1 is not ideal, I was inspired to use pr
 ![PE](https://github.com/user-attachments/assets/39a98696-bb90-41e7-a093-03c55f6cfd0f)
 
 As shown in the figure above, the prompt engineering primarily consist of three steps:
-1. Prompt the model to collect features from the sample comments, including memes, usage of punctuation, and other linguistic features
+1. Prompt the model to collect features, in chunks due to size limit, from the sample comments, including memes, usage of punctuation, and other linguistic features
 
 ***PROMPT USED***
 
@@ -89,7 +89,7 @@ File to be analyzed: {content}`
 
 ***END OF PROMPT***
 
-2. Merge the JSON files, remove features considered repetitive. For instance, "hahaha" and "hahahaha", other pairs considered equivalent after going through a tokenizer.
+2. Merge the feature chunks into a whole JSON file, remove features considered repetitive. For instance, "hahaha" and "hahahaha", other pairs considered equivalent after going through a tokenizer.
 
 3. Prompt the model to generate comments using the feature lists for reference, with key words of intended video category and an optional video name (the content of the video is asked to be inferred given the name).
 
