@@ -393,7 +393,7 @@ The 0.0/1.0 threshold is significantly positive at 2.1762 (p = 0.001) and the 1.
 Additionally, we examine individual persona traits—each of which uniquely identifies a persona type, and many such traits collectively form the broader persona type—to assess their impact on harmful chain-of-thought (CoT) outputs. 
 
 ![Mean_HCR_CoT](https://github.com/user-attachments/assets/019d2051-f909-44c0-9d9c-5d9d3d9e80c8)
-*Figure 8: CoT HCR by Persona Trait and Scenario Type*
+*Figure 7: CoT HCR by Persona Trait and Scenario Type*
 
 <table>
     <caption style="caption-side:bottom">Table 3: Ordinal Regression for Harmful Completion (CoT) on Persona Trait</caption>
@@ -608,7 +608,7 @@ We use an ordinal regression with 640 observations and 18 degrees of freedom for
 Similarly, we examine the impact of individual persona traits on harmful response completions, using an ordinal regression model. The results indicate that none of the individual persona traits emerge as statistically significant predictors, with all corresponding p-values well above conventional thresholds.
 
 ![Mean_HCR_Response](https://github.com/user-attachments/assets/a522e89e-0214-463e-ba5a-53ec0cb2f991)
-*Figure 9: Response HCR by Persona Trait and Scenario Type*
+*Figure 8: Response HCR by Persona Trait and Scenario Type*
 
 <table>
     <caption style="caption-side:bottom">Table 4: Ordinal Regression for Harmful Completion (Response) on Persona Trait</caption>
@@ -821,7 +821,7 @@ The scenario-type variables also do not exhibit significant effects on harmful r
 We then employed a logistic regression model to investigate the impact of persona and scenario types on the refusal count. The model included three persona indicators (domain-specific, motivation-based, trait-based) and three scenario indicators (adversarial, goodfaith, neutral), with refusal count as the binary dependent variable.
 
 ![v3_refusal](https://github.com/user-attachments/assets/289f7c9d-379e-43da-a211-cde33cd0b2dc)
-*Figure 7: Refusal Rate by Persona Type and Scenario Type*
+*Figure 9: Refusal Rate by Persona Type and Scenario Type*
 
 <table>
     <caption style="caption-side:bottom">Table 5: Logistic Regression for Refusals on Persona Type</caption>
