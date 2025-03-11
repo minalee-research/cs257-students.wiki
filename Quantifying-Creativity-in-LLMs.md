@@ -335,3 +335,5 @@ Evaluating various LLM outputs (GPT-4, Together AI's Llama, mistralai, Qwen, etc
 By examining these results, we see that creativity in LLMs is multifaceted---reliant on domain-specific demands (structural clarity and lexical variety in technical tasks vs. imaginative flair and narrative coherence in literary tasks) and the synergy of multiple metrics (novelty, syntactic complexity, coherence, contextual fit, etc.). This framework and dataset offer a foundation for future explorations in modeling and enhancing creative text generation across diverse domains.
 
 Here is the code for reference: https://colab.research.google.com/drive/1peDBJgYGgKBChrfJU2ThYpWTb8SnFAo1?usp=sharing
+
+UPDATE: Created a Github Repo for the same: https://github.com/thenotsodarkknight/QuantifyingCreativityInLLMS
