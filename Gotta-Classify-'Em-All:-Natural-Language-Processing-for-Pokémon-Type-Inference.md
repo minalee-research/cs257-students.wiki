@@ -65,6 +65,11 @@ The dataset outlined above was used for all of our experiments.
 
 ![newplot (6)](https://github.com/user-attachments/assets/09ab5aae-de62-4151-9c0e-e066b98e91a4)
 
+5. BiLSTM for Dual-Type Classification
+**Setup:** To investigate the model's ability to classify Pokémon by primary and secondary types, we implemented a bidirectional LSTM (BiLSTM) model with BERT embeddings for dual-type classification. The labels were transformed into one-hot vectors representing the primary and/or secondary types of each Pokémon. A thresholding approach was applied to the logits representing the model output, allowing the model to predict multiple types if the corresponding logits were above a certain threshold.
+**Hyperparameters:** 
+**Results & Observations:**
+
 ## Remaining tasks
 
 The next phase of the project focuses on extending classification to predicting both primary and secondary types, requiring adaptation to multi-label classification methods. We will implement transformer-based models like BERT and sequence-aware architectures like BiLSTM with attention and compare their performance in multi-label settings. We will also fine-tune hyperparameters to optimize performance for our best-performing models. Our final goal is to analyze model behavior, assess accuracy vs. runtime trade-offs, and classify 'em all!
