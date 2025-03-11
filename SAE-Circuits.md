@@ -85,8 +85,10 @@ In measuring latent-to-logit relationships, we are trying to answer the followin
 
 In measure latent-to-token relationships, we are trying to answer the following question: which tokens are causally important for a particular latent? We use attribution patching where the metric $m$ is the activation of the latent. However, it does not make sense to directly differentiate the latent activation with respect to the token embedding vector, since the components of the Jacobian vector will be meaningless. What does it mean that the latent activation has a large attribution with respect to the $i$-th component of a token's embedding vector? Hence, we instead multiply token embedding vectors by a scale vector $s$ of all ones, and then differentiate with respect to $s$.
 
-As a first step, we create 3 plots for latent-to-latent, latent-to-token, and logit-to-latent relationships on the example prompt 'The Eiffel Tower is in Paris'. These plots visually suggest that logit-to-latent relationships stand out as less sparse. To more rigorously measure sparsity rates for each of the three relationships, we average the number of non-zero attribution pairs over the total number of attribution pairs over 1000 examples. 
+As a first step, we create 3 plots for latent-to-latent, latent-to-token, and logit-to-latent relationships on the example prompt 'The Eiffel Tower is in Paris'. These plots visually suggest that logit-to-latent relationships stand out as less sparse. To more rigorously measure sparsity rates for each of the three relationships, we average the number of non-zero attribution pairs over the total number of attribution pairs over 1000 prompts. These prompts are taken from the set of prompts on which the GPT-2 small residual stream SAEs were trained from. 
 
+### Starts with E Detection Circuit
+From the perspective of the above findings, the idea of sparse feature circuits working is rather surprising, since the dictionary learning is optimized for SAEs to be sparse as activations on the input (sparse activations), rather than actions on the output (sparse attributions). The second part of this project is to investigate how sparse feature circuits might fail...
 
 ## Experimental Details
 ### Exploratory Analysis
@@ -144,15 +146,6 @@ Inspired by the initial visual findings, we quantitatively measure sparsity for 
 - Latent-to-logit: 0.0154
 
 Thus, latent to logit relationships are clearly the least sparse by attribution. This is likely due to the SAE's cost function. 
-
-### Starts with E Detection Circuit
-From the perspective of the above findings, the idea of sparse feature circuits working is rather surprising, since the dictionary learning is optimized for SAEs to be sparse as activations on the input (sparse activations), rather than actions on the output (sparse attributions). The second part of this project is to investigate how sparse feature circuits might fail...
-
-## Remaining tasks
-
-So far, we have obtained high level findings on what one can expect when looking at various attributions in an SAE circuit. However, post-attribution investigation of autointerp explanations of latents has primarily focused on latent-to-latent relationships. We intend to repeat this analysis but on the latent-to-token and logit-to-latent attributions. Additionally, it may be useful to take the high-level findings from the Eiffel Tower prompt as a baseline, and see if the results replicate by aggregating statistics over say 10,000 prompts.
-
-The above paragraph can be thought of as answering the question of what does cheap, high-level circuit analysis look like? While this is one way of answering our original goal of the basic science of SAEs, the next step that would add value to this project is doing an in-depth case study on a particular latent to see if we can better understand it. This is more geared towards answering the question: does this even work at all? This likely will involve looking at more interesting metrics that target specific model behaviors. For example, in their March 2024 monthly update, Anthropic discussing the following example of detecting important features with attribution (https://transformer-circuits.pub/2024/march-update/index.html#feature-heads): they begin with the example text "Fact: Michael Jordan plays the sport of", and then compute attributions where the metric $m$ is the logit difference between basketball and golf, and gradients are taken with respect to latents. They find a clear top latent by attribution, which then opens up further insight on that latent.
 
 ## References
 - Nanda, N. (2023). Attribution Patching. Retrieved from https://www.neelnanda.io/mechanistic-interpretability/attribution-patching
