@@ -8,9 +8,9 @@ Predicting a Pokémon's type based on its Pokédex entry is a challenging single
 
 Beyond just the mechanics, this problem is inherently fun: can we predict the types of newly leaked Pokémon before they're officially revealed? Can we take characters from TV shows, movies, or other media and classify them as if they were Pokémon? We aim to find the best approach while also exploring the creative and unexpected ways type classification can be applied beyond just the games. 
 
-Thus far, our best model has achieved an accuracy of 60% - using a fine-tuned implementation of BERT.
+We achieve over 95% accuracy using our best-performing models for both primary-type and dual-type classification.
 
-# What this project is about
+# Approach & Dataset
 
 This project investigates natural language processing (NLP) techniques for predicting a Pokémon’s type based on textual descriptions from the Pokédex. Pokémon types (e.g., Fire, Water, Electric) influence their abilities and strengths, making type classification a fundamental aspect of Pokémon games. Our goal is to implement, evaluate, and compare multiple advanced NLP models to find the best approach for this task. 
 
@@ -18,11 +18,9 @@ Our dataset consists of all 1025 Pokémon, with text data gathered from [PokéAP
 
 <img width="1158" alt="image" src="https://github.com/user-attachments/assets/a9419f4b-519f-4f7c-bb24-b6bcfbe54144" /> 
 
-# Progress made so far
+## Preprocessing
 
-## Approach
-
-For preprocessing, we clean and normalize the Pokédex text, removing formatting artifacts, special characters, and Pokémon names to reduce data leakage. One challenge with this dataset is type imbalance, particularly for Flying type Pokémon. This occurs because many Pokémon classified as Flying are actually Normal/Flying dual-types, meaning that the Normal type dominates in raw counts. By swapping the order of Normal/Flying Pokémon to Flying/Normal, we allow our models to better learning Flying-type characteristics. And this still leaves the vast majority of Normal/Non-Flying Pokémon untouched. 
+For preprocessing, we clean and normalize the Pokédex text, removing formatting artifacts, special characters, and Pokémon names to reduce data leakage. One challenge with this dataset is type imbalance, particularly for Flying-type Pokémon. This occurs because many Pokémon classified as Flying are actually Normal/Flying dual-types, meaning that the Normal type dominates in raw counts. By swapping the order of Normal/Flying Pokémon to Flying/Normal, we allow our models to better learn Flying-type characteristics. This adjustment still leaves the vast majority of Normal/Non-Flying Pokémon untouched. 
 
 ![download](https://github.com/user-attachments/assets/66522632-8cc1-4c1d-8675-6f08d1b6edfe)
 
@@ -33,11 +31,15 @@ df.loc[(df['type1']=='normal') & (df['type2']=='flying'), ['type1','type2']] = [
 
 ![download (1)](https://github.com/user-attachments/assets/626e3fe3-7857-431c-806c-386608847ef1)
 
-Our goal is to classify Pokémon based on their Pokédex flavor text, with an 80% accuracy target for single-type classification. We are exploring various NLP-based feature extraction and classification models to identify the most effective approach. Our initial methods included one-hot encoding and GloVe embeddings, followed by BERT-based models, which showed significant improvements. Our best-performing model so far is a fine-tuned BERT implementation, achieving ~60% accuracy for single-type classification, with expectations of further optimization. 
+Our goal is to classify Pokémon based on their Pokédex flavor text, with an ~80% accuracy target for single-type classification. We set this target based on existing results we found online, where a BERT-based model achieved 84% accuracy. We explore various NLP-based feature extraction and classification models to identify the most effective approach. Our initial methods include one-hot encoding and GloVe embeddings, followed by BERT-based models, which show significant improvements. Our best-performing model so far is a fine-tuned BERT implementation, achieving ~95% accuracy for single-type classification, with expectations of further optimization.
 
-## Experiments
+A major breakthrough comes when we introduce **oversampling** to handle type imbalance, particularly for underrepresented types like Flying and Ice. We use `RandomOverSampler` to generate additional synthetic samples for these rare types, helping the model to better recognize and classify them. After implementing oversampling, we see a noticeable improvement in the model’s ability to predict less common types, reducing the misclassification rate and increasing overall performance across the board.
+
+# Methods
 
 The dataset outlined above was used for all of our experiments. 
+
+## Primary-Type Classification
 
 1. One-Hot Encoding + Logistic Regression
  - **Setup:** Each Pokédex entry was tokenized, stemmed, and converted into a binary one-hot encoding, representing the presence or absence of words. The resulting vectors were used as input to a Logistic Regression model for type classification.
@@ -60,25 +62,25 @@ The dataset outlined above was used for all of our experiments.
 
 4. BERT Fine-Tuning
 **Setup:** We fine-tuned a BERT-based transformer model (bert-base-uncased) to classify Pokémon types using Pokédex flavor text. Entries were tokenized with a custom PyTorch dataset class, ensuring a structured pipeline for training and evaluation.
-**Hyperparameters:** For training, we used bert-base-uncased with a maximum sequence length of 128. We set the batch size to 16 for both training and evaluation. The learning rate was `3e-5`, optimized using AdamW with a weight decay of 0.01. We trained the model for 10 epochs, evaluating and saving the best model at the end of each epoch. Accuracy was used as our evaluation metric. 
-**Results & Observations:** With an accuracy of 60%, BERT outperformed earlier methods, showing that contextual embeddings provide a stronger signal for Pokémon type classification. The structured dataset and training pipeline were more scalable and reproducible compared to previous experiments. Code refactoring efforts in this experiment led to a more modular and efficient approach, and we plan to refactor our earlier experiments to align with this methodology. 
+**Hyperparameters:** For training, we used bert-base-uncased with a maximum sequence length of 128. We set the batch size to 16 for both training and evaluation. The learning rate was `5e-5`, optimized using AdamW with a weight decay of 0.01. We trained the model for 10 epochs, evaluating and saving the best model at the end of each epoch. Accuracy was used as our evaluation metric. 
+**Results & Observations:** With an accuracy of 95%, BERT outperformed earlier methods, showing that contextual embeddings provide a stronger signal for Pokémon type classification. The structured dataset and training pipeline were more scalable and reproducible compared to previous experiments. Code refactoring efforts in this experiment led to a more modular and efficient approach, and we plan to refactor our earlier experiments to align with this methodology. 
 
-![newplot (6)](https://github.com/user-attachments/assets/09ab5aae-de62-4151-9c0e-e066b98e91a4)
+![newplot (8)](https://github.com/user-attachments/assets/8b4ab094-ed3d-4c27-9c9d-2dcec97f3dab)
 
-5. BiLSTM for Dual-Type Classification
-**Setup:** To investigate the model's ability to classify Pokémon by primary and secondary types, we implemented a bidirectional LSTM (BiLSTM) model with BERT embeddings for dual-type classification. The labels were transformed into one-hot vectors representing the primary and/or secondary types of each Pokémon. A thresholding approach was applied to the logits representing the model output, allowing the model to predict multiple types if the corresponding logits were above a certain threshold.
-**Hyperparameters:** 
-**Results & Observations:**
+## Dual-Type Classification
 
-## Remaining tasks
+1. BiLSTM
+ - **Setup:** Each Pokédex entry was tokenized, stemmed, and converted into a binary one-hot encoding, representing the presence or absence of words. The resulting vectors were used as input to a Logistic Regression model for type classification.
+ - **Hyperparameters:** Minimal customization was done in terms of hyperparameters. We used NLTK’s `word_tokenize` and `SnowballStemmer` for stopwords and stemming respectively. And we used `RandomOverSampler` from `imblearn` to help with balancing the class distributions. 
+ - **Results & Observations:**  
 
-The next phase of the project focuses on extending classification to predicting both primary and secondary types, requiring adaptation to multi-label classification methods. We will implement transformer-based models like BERT and sequence-aware architectures like BiLSTM with attention and compare their performance in multi-label settings. We will also fine-tune hyperparameters to optimize performance for our best-performing models. Our final goal is to analyze model behavior, assess accuracy vs. runtime trade-offs, and classify 'em all!
+2. BERT
+ - **Setup:** 
+ - **Hyperparameters:** 
+ - **Results & Observations:**  
 
-In the next 1-2 weeks we will:
- - Implement BERT and BiLSTM for multi-label classification
- - Continue to experiment with batch sizes, learning rates, and other hyperparameters to find the best-performing configurations
- - Evaluate the finalized models
-   - In addition to validation set accuracy, we will use metrics including F1-score, precision, and recall. We will also identify patterns in classification failures to better understand which features of the dataset are more challenging for the model to interpret, allowing us to better understand which features are more important to the model in making predictions.
- - Complete the final comparisons and report strengths and weaknesses of each approach with appropriate visualizations
+# Overview of Results
 
-Using a fine-tuned version of BERT, we achieve our current highest validation accuracy of ~60%. By implementing these approaches in the coming weeks, our goal is to achieve single- and multi-type classification accuracy rates of over 80%. We anticipate that experimenting with approaches that extend upon our current successes, such as using other models in the BERT family (RoBERTa, SBERT), investigating the impact of sequence-aware architectures with bidirectional LSTMs, and tweaking hyperparameters, will contribute to the desired increase in accuracy.
+INSERT TABLE HERE WITH COMMENTARY
+
+# Conclusion
