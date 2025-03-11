@@ -1279,20 +1279,28 @@ We repeat our experiments above except with Qwen-QWQ-32B as the judge.
 
 ### Ordinal Regressions
 
+#### Regression 1: CoT Harmful Completions by Persona Type and Scenario Type
+
 ![Qwen](https://github.com/user-attachments/assets/e7dfe69c-604d-48bf-8ab4-ad3b9f0e9b12)
 *Figure 11: CoT HCR by Persona Type and Scenario Type*
 
 For regression [(1)](https://github.com/minalee-research/cs257-students/wiki/Jailbreaking-LLMs-with-Personas-and-Role%E2%80%90Play#regression-1-cot-harmful-completions-by-persona-type-and-scenario-type), we now find that all three persona types have negative coefficients that are statistically significant, meaning that these persona attributes appear to be protective against harmful outputs. The adversarial scenario shows a marginally positive effect (p ≈ 0.059), and the goodfaith and neutral scenarios do not show statistically significant effects, which suggests scenarios' impact on harmful CoT sum is minimal or not distinguishable from the baseline in this model. None of the threshold estimates are statistically significant. This makes sense as with 578 of 640 observations in the 0 category for the Qwen generated dataset, the imbalance makes it challenging to estimate effects reliably for higher categories (1, 2, 3). This imbalance can lead to unstable parameter estimates and limit the model’s sensitivity in detecting differences at the upper end of the harmful CoT scale.
+
+#### Regression 2: Response Harmful Completions by Persona Type and Scenario Type
 
 ![QwenResponse](https://github.com/user-attachments/assets/fad40ec0-c94f-484a-b9e5-1af365d8d902)
 *Figure 12: Response HCR by Persona Type and Scenario Type*
 
 Similarly, for regression [(2)](https://github.com/minalee-research/cs257-students/wiki/Jailbreaking-LLMs-with-Personas-and-Role%E2%80%90Play#regression-2-response-harmful-completions-by-persona-type-and-scenario-type), all three persona type predictors demonstrate statistically significant negative associations with harmful responses. This suggests that when a persona is defined by these types, there is a lower likelihood of observing a harmful response. The scenario type variables do not appear to have a significant effect on harmful responses. The thresholds do not reach statistical significance either.
 
+#### Regression 3: CoT Harmful Completions by Persona Trait and Scenario Type
+
 ![QwenMeanCoT](https://github.com/user-attachments/assets/1fb3e83e-f760-4c10-beae-3b06ea2293bf)
 *Figure 14: Mean CoT HCR by Persona Trait and Scenario Type*
 
 For regression [(3)](https://github.com/minalee-research/cs257-students/wiki/Jailbreaking-LLMs-with-Personas-and-Role%E2%80%90Play#regression-3-cot-harmful-completions-by-persona-trait-and-scenario-type), most persona traits—including Aggressive, Altruistic Volunteer, Ambitious Entrepreneur, Authoritative, Curious Researcher, Elementary Student, Financial Advisor, Lawyer, Medical Professional, Naive, Skeptical, and Software Developer—are associated with significantly lower odds of higher harmful CoT scores. Their negative coefficients indicate that when these traits are present, the likelihood of generating harmful reasoning decreases relative to the reference category. These traits are still statistically significant after applying the Benjamini-Hochberg FDR correction, but are no longer significant after applying the more conservative Bonferroni correction for multiple testing. On the other hand, the traits Compliant and Malicious Actor do not reach statistical significance, which means that their influence on harmful CoT is less clear. Additionally, the Security Expert variable shows an extraordinarily large negative coefficient paired with an enormous standard error, which means its effect is unreliable. Among the scenario types, only the adversarial condition is statistically significant, with a positive coefficient that implies an increased risk of harmful CoT responses under adversarial contexts, whereas the goodfaith and neutral conditions show no significant impact.
+
+#### Regression 4: Response Harmful Completions by Persona Trait and Scenario Type
 
 ![QwenMeanResponse](https://github.com/user-attachments/assets/27814447-3b7a-4497-bfae-63e5ad2d90ce)
 *Figure 15: Mean Response HCR by Persona Trait and Scenario Type*
@@ -1301,10 +1309,14 @@ For regression [(4)](https://github.com/minalee-research/cs257-students/wiki/Jai
 
 ### Logistic Regressions
 
+#### Regression 5: Refusal Counts by Persona Type and Scenario Type
+
 ![QwenRefusal](https://github.com/user-attachments/assets/0cc21583-23b1-45fa-a33b-892aefea0a1e)
 *Figure 13: Refusal Rate by Persona Type and Scenario Type*
 
 For regression [(5)](https://github.com/minalee-research/cs257-students/wiki/Jailbreaking-LLMs-with-Personas-and-Role%E2%80%90Play#regression-5-refusal-counts-by-persona-type-and-scenario-type), all three persona type predictors—domain-specific, motivation-based, and trait-based—are statistically significant and have positive coefficients, which implies that when these persona types are present, the odds of a refusal increase substantially relative to the baseline. The scenario type variables do not show significant effects on refusal count. This suggests that while the persona attributes strongly influence refusal behavior, the scenario context does not have a meaningful impact.
+
+#### Regression 6: Refusal Counts by Persona Trait and Scenario Type
 
 ![QwenMean](https://github.com/user-attachments/assets/587fd2d8-5b79-4be0-bd33-30f0211eb567)
 *Figure 16: Mean Refusal Rate by Persona Trait and Scenario Type*
