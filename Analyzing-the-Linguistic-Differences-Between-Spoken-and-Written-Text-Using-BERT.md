@@ -6,6 +6,8 @@ Mentor: Karen Zhao
 
 #task #analysis
 
+Code (final_presentation branch) : https://github.com/rheasrepos/nlpfinal/tree/final_presentation 
+
 ---
 # Abstract
 This project analyzes the structural, lexical, and syntactic features that distinguish spoken from written language, focusing on the idea that formality is a key factor in this classification problem. Using BERT and a baseline linear regression classifier, we finetuned models to classify text as either spoken or written and identified linguistic features contributing to this classification. Our baseline model achieved 93% accuracy, while the BERT-based classifier achieved 98% accuracy, showing the effectiveness of a more context-dependent model for capturing subtle or more nuanced differences. Through interpretability analysis using SHAP values and part-of-speech (POS) tagging, we found that spoken text is characterized by conversational markers, pronouns, and interjections, whereas written text tends to be more content-rich, with a higher prevalence of nouns and descriptive adjectives. We then performed misclassification analysis which revealed that formal spoken text, such as possibly scripted educational content or business meeting transcripts, often resemble written language, while informal written text, such as SMS messages, can be misclassified as spoken due to its informal/conversational tone. **This misclassification of scripted educational content does not indicate inaccuracy in our BERT model, but rather highlights that much of audio educational content is scripted, resulting in resembling more closely written text.** These findings highlight the importance of formality, sentence structure, and domain specific terminology in distinguishing between spoken and written language.
