@@ -117,6 +117,33 @@ Here, we see that finBert (accuracy: 0.678) significantly outperformed ARIMA (0.
 
 It demonstrates that incorporating news vectors improves model performance compared to using ARIMA alone, indicating that our model effectively utilizes news information for better predictions.
 
+### Evaluation of LSTM (Preliminary)
+
+As a cherry on top, we include some results that are not the main focus of this study. Below, we show the results from training an LSTM model on news sentiment using the BERT sentiment model, a pretrained model that directly classifies sentiment into three categories: positive, negative, and neutral. The LSTM model is structured in a way that takes in each day's sentiment vector (NA becomes [0.33, 0.33, 0.33]) alongside price data, with a window size of 10 days.
+
+For evaluation, we used Mean Absolute Percentage Error (MAPE), the same metric employed in our reference paper, and compared our LSTM-based approach against ARIMA. The results are summarized in the table below:
+
+| Stock | News Count | MAPE (LSTM vs True) | MAPE (ARIMA vs True) |
+|-------|-----------|----------------------|----------------------|
+| INTC  | 1844      | 112.1116%            | 223.7873%            |
+| NFLX  | 2245      | 130.5877%            | 455.1711%            |
+| NVDA  | 2483      | 116.6089%            | 787.8857%            |
+| ORCL  | 2180      | 100.8102%            | 143.2080%            |
+
+Here's an example confusion matrix for NVDA. (Others show similar results.)
+
+![image](https://github.com/user-attachments/assets/87446b1c-669f-4014-87bb-97a3eb82cb90)
+
+Our model achieved significantly lower MAPE scores across all tested stocks compared to ARIMA, even though it showed no clear advantage in the binary classification task.
+
+Upon further investigation, we observed that the LSTM model tends to predict very small 3-d price changes, close to zero, effectively indicating no change from the current value. As a result, its MAPE remains around 100%, by the definition of MAPE being average percentage error.
+
+On the other hand, ARIMA—despite correctly predicting price direction—exhibits higher variance, leading to MAPE scores exceeding 100%, sometimes reaching several hundreds. This discrepancy does not necessarily imply that LSTM is a better model, but rather suggests that it is not learning properly.
+
+To improve performance, further fine-tuning and architectural adjustments are required to help the LSTM model truly learn from the data rather than defaulting to near-zero predictions. In addition, we think MAPE is not really a better standard of measurement, as opposed to more standard ones like R^2.
+
+### Conclusion
+
 Therefore, we've already completed all of the experiments, and more than 100% of what we set as our primary goal in the project proposal. Though we see more room for LSTM finetuning, and incorporating more models like DNN in stock price prediction. In the end, our model can easily adapted into trading in the real world, after more engineering and experiments are conducted with selecting a rolling training and testing window, for example.
 
 Here's a repo of our code:
