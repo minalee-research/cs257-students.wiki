@@ -73,7 +73,7 @@ The dataset outlined above was used for all of our experiments.
 
 1. BiLSTM
  - **Setup:** To investigate the model's ability to classify Pokémon by primary and secondary types, we implemented a bidirectional LSTM (BiLSTM) model with BERT embeddings for dual-type classification. The labels were transformed into one-hot vectors representing the primary and/or secondary types of each Pokémon. A thresholding approach was applied to the logits representing the model output, allowing the model to predict multiple types if the corresponding logits were above a certain threshold.
- - **Hyperparameters:**
+ - **Hyperparameters:** The BiLSTM classifier model was trained over 10 epochs with a batch size of 32, max sequence length of 128, and a learning rate of 0.001. Adam optimizer and a sigmoid activation function were used, and the loss was calculated using binary cross-entropy loss with logits. The thresholding value was fine-tuned to be 0.25 (only types with output probabilities over 0.25 were predicted).
  - **Results & Observations:** The model achieved 85% accuracy on the validation set, with a validation loss of 0.07 and a macro average F1-score of 0.90.
 
 2. BERT (No Oversampling)
