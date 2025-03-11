@@ -6,7 +6,7 @@ Hank Zhong
 
 This project studies bullet comment on Bilibili and aims to build a language model that generates bullet comments (also danmaku comments, may be used alternatively). Generated bullet comments are expected to match the environment sentiment, and it will also be trained to capture and create online Chinese slang/memes.
 
-# What this project is about
+# Project Introduction
 
 This project investigates the use of bullet comments (danmu) on Bilibili, a popular Chinese video-sharing platform. The primary objective is to analyze the lexical patterns, temporal dynamics, and metadata of bullet comments to develop a language model capable of generating contextually appropriate comments. It answers an interesting question: can language models talk with online slang?
 
@@ -21,13 +21,18 @@ access to: Video metadata (title, uploader, category, engagement metrics) and Bu
 
 Ideally, the final model should not only generate readable short comments, but the generated texts should also meet the features of bullet comments and fits into the content of the video, as they are syncronous discussions of the video on which they are sent.
 
-# Experiements
+# Experiments
+
+Two experiments are done in this project. The first one is a fine-tuning task on gpt-2 model. However, since the generation of the first task does not meet the expectation of this project. An alternative approach of prompt engineering is adpoted in the second experiment, where the gpt-4o-mini model is prompted to collect language features from the data and apply them while generating category-specific bullet comments.
 
 ## Experiment 1: fine-tuning on gpt-2
 
 ### Data Selection
 
-For the sample, videos with massive number of bullet comments are preferred (usually >=5000), and videos come from a range of categories, including music, kichiku (funny re-cut and creation of video contents), technology, food, etc. (Currently, there's a small problem - I can only capture what are stored as 'recent bullet comments' - for performance efficiency, when number of bullet comments exceed certain amount, which depends on the played times of the video, older bullet comments are stacked into another file called 'history_danmaku'. While that file is difficult to access, I am trying to get them to get more data).
+~10k bullet comments are selected from 126 videos across a range of categories. Number of videos by category are shown as follows:
+![Figure_1](https://github.com/user-attachments/assets/99ccfd70-d42a-4329-a791-0a5d2fb03d55)
+
+Half of the videos are selected from the category 'Kichiku', because the category incoporates linguistic features that are most similar to what was defined as online slang in bullet comments. In categories such as 'technology', where people tend to discuss more seriously in the bullet comment, the texts show little difference from formal language, which might harm the model's learnability on bullet chat languages.
 
 ### Data Size
 Current model is trained on around 70k unique bullet comments for the purpose of quality check, which is not sufficient for a well-trained model. There are more data in the complete dataset, and I am still collecting more representative samples from each category.
