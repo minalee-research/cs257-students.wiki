@@ -67,6 +67,6 @@ In conclusion we can see that cyclic translation actually increase detection sco
 
 <a name = "Github"></a>
 **Edmund Hogan**
-*Github Repository of the Data and Codebase* GITHUB LINK
+[*Github Repository of the Data and Codebase*](https://github.com/ehogan1/NLP_Final_Project/tree/main)
 
 (The content is based on Stanford CS224N’s Custom Final Project.)
