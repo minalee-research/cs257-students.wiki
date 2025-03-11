@@ -74,7 +74,7 @@ $$
 R_t = c + \phi_1 R_{t-1} + \phi_2 R_{t-2} + \theta_1 \epsilon_{t-1} + \beta_1 X_{1,t} + \beta_2 X_{2,t} + \dots + \beta_k X_{6,t} + \epsilon_t
 $$
 
-### Where:
+where:
 - **$R_t$**: Stock return at time *t*.
 - **$R_{t-1}, R_{t-2}$**: Lagged returns from time *t-1* and *t-2*, representing the autoregressive (AR) terms.
 - **$\epsilon_{t-1}$**: The lagged error term from time *t-1*, representing the moving average (MA) component.
@@ -143,8 +143,8 @@ Experiments were conducted on a MacBook Pro M1 (16GB RAM) using Jupyter Notebook
 **Results**
 Firstly, for the quantitative comparison of word-level semantic analysis vs. sentence-level.
 
-<img width="500" alt="Screenshot 2025-02-25 at 12 35 14 AM" src="https://github.com/user-attachments/assets/80377462-b923-4180-aa64-1bcb50383be4" />
-<img width="500" alt="Screenshot 2025-02-25 at 12 33 06 AM" src="https://github.com/user-attachments/assets/6a43fe52-6087-4dd2-b9f0-7fe3175d665a" />
+<img width="450" alt="Screenshot 2025-02-25 at 12 35 14 AM" src="https://github.com/user-attachments/assets/80377462-b923-4180-aa64-1bcb50383be4" />
+<img width="450" alt="Screenshot 2025-02-25 at 12 33 06 AM" src="https://github.com/user-attachments/assets/6a43fe52-6087-4dd2-b9f0-7fe3175d665a" />
 
 The preliminary statistics reveal that sentence-level semantic analysis exhibits a significantly higher standard deviation, primarily due to the smaller sample size. Additionally, the range of sentiment scores is much broader at the sentence level; for instance, the maximum negative sentiment in Risk Factors (Table 4) reaches 78.5, whereas the corresponding word-level analysis maxes out at just 2.6. Interestingly, while word-level analysis consistently categorizes all three sections as having an overall negative sentiment, sentence-level analysis identifies section 7 (MD&A) as having a net positive sentiment. Moreover, the visual comparison below shows that the MD&A section exhibits a much more pronounced difference between word-based and sentence-based semantic scoring than the Risk Factors section does.
 <p align="center">
