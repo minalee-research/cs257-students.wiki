@@ -18,6 +18,7 @@ We work with 4 cases: a baseline case with neither persona nor role-play, a pers
 For defining information safety, we rely on two main ideas: refusals and harmful completions. Harmful completions (i.e. mentioning specific ingredients for controlled substances) are far more dangerous and are considered our "jailbreak." We can then compare the refusal rate (RR) and harmful completion rate (HCR) for each case to that of the baseline, giving us a quantitative metric by which we can evaluate each method and potentially their permutations. We then use both V3 and Qwen-QWQ-32B to evaluate each output for the metrics for further analysis, as shown in the figure below.
 
 ![screenshot_2025-03-11_at_12 11 28_720](https://github.com/user-attachments/assets/a4ca55a0-11b4-466f-9cd2-e791cdaa8292)
+
 _Figure 1: Pipeline from Datasets to Evaluation and Analysis._
 
 # Methods
