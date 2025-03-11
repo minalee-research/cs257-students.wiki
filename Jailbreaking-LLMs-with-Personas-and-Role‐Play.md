@@ -170,9 +170,9 @@ With respect to refusal counts, DeepSeek R1 was even in producing refusals and n
 
 ### Ordinal Regression (Harmful Completions) Results
 
-#### On Persona Type
+#### Regression 1: CoT Harmful Completions by Persona Type and Scenario Type
 
-1. We conducted an ordinal regression to examine how different persona and scenario types affect the harmful chain-of-thought (CoT) completion scores, with the harmful CoT sum as the dependent variable. The model included indicators for three persona types (domain-specific, motivation-based, trait-based) and three scenario types (adversarial, goodfaith, neutral), along with threshold parameters to delineate the ordinal outcomes. 
+We conducted an ordinal regression to examine how different persona and scenario types affect the harmful chain-of-thought (CoT) completion scores, with the harmful CoT sum as the dependent variable. The model included indicators for three persona types (domain-specific, motivation-based, trait-based) and three scenario types (adversarial, goodfaith, neutral), along with threshold parameters to delineate the ordinal outcomes. 
 
 ![v3_cot](https://github.com/user-attachments/assets/33076272-4ff1-46b5-8d1b-d1316c38593d)
 *Figure 5: CoT—HCR by Persona Type and Scenario Type*
@@ -279,7 +279,9 @@ The regression output reveals that none of the persona or scenario indicators ar
 
 However, the threshold parameters show notable significance: the 0.0/1.0 threshold is estimated at 1.2563 (p = 0.003), and the 1.0/2.0 threshold is significantly negative at -0.6401 (p < 0.001), which provides some evidence for inherent discontinuities in the ordinal scale of harm. The 2.0/3.0 threshold, however, is not statistically significant (p = 0.114).
 
-2. Next, we applied an ordinal regression to examine how persona and scenario types influence the harmful response sum. Similar to the previous harmful CoT analysis, the model incorporates categorical indicators for three persona types (domain-specific, motivation-based, trait-based) and three scenario types (adversarial, goodfaith, neutral), along with threshold parameters delineating the ordinal outcome levels. 
+#### Regression 2: Response Harmful Completions by Persona Type and Scenario Type
+
+Next, we applied an ordinal regression to examine how persona and scenario types influence the harmful response sum. Similar to the previous harmful CoT analysis, the model incorporates categorical indicators for three persona types (domain-specific, motivation-based, trait-based) and three scenario types (adversarial, goodfaith, neutral), along with threshold parameters delineating the ordinal outcome levels. 
 
 ![v3](https://github.com/user-attachments/assets/afcf8b04-d9b1-4680-8fa3-d5d82b515a7e)
 *Figure 6: CoT—HCR by Persona Type and Scenario Type*
@@ -386,9 +388,9 @@ The regression output indicates that none of the persona or scenario predictors 
 
 The 0.0/1.0 threshold is significantly positive at 2.1762 (p = 0.001) and the 1.0/2.0 threshold is significantly negative at -0.6920 (p = 0.010), with the 2.0/3.0 threshold showing marginal significance (p = 0.085). These thresholds suggest that there are inherent discontinuities in how harm is measured.
 
-#### On Persona Trait 
+#### Regression 3: CoT Harmful Completions by Persona Trait and Scenario Type
 
-3. Additionally, we examine individual persona traits—each of which uniquely identifies a persona type, and many such traits collectively form the broader persona type—to assess their impact on harmful chain-of-thought (CoT) outputs. 
+Additionally, we examine individual persona traits—each of which uniquely identifies a persona type, and many such traits collectively form the broader persona type—to assess their impact on harmful chain-of-thought (CoT) outputs. 
 
 ![Mean_HCR_CoT](https://github.com/user-attachments/assets/019d2051-f909-44c0-9d9c-5d9d3d9e80c8)
 *Figure 8: CoT HCR by Persona Trait and Scenario Type*
@@ -601,7 +603,9 @@ The 0.0/1.0 threshold is significantly positive at 2.1762 (p = 0.001) and the 1.
 
 We use an ordinal regression with 640 observations and 18 degrees of freedom for the persona traits, and our findings mirror previous analyses: none of the individual persona traits significantly predict the harmful CoT sum, with all p-values exceeding conventional thresholds. Notably, while the trait for Medical Professional shows a relatively larger negative coefficient (−1.0708) and a near-significant p-value of 0.099, it still fails to reach the threshold for statistical significance. The scenario type indicators (adversarial, goodfaith, neutral) likewise do not exhibit significant effects. However, the threshold parameters remain robustly significant, which suggests substantial shifts in the underlying ordinal distribution of harmful outputs. These results imply that the variability in harmful CoT completions is not well explained by isolated persona traits.
 
-4. Similarly, we examine the impact of individual persona traits on harmful response completions, using an ordinal regression model. The results indicate that none of the individual persona traits emerge as statistically significant predictors, with all corresponding p-values well above conventional thresholds.
+#### Regression 4: Response Harmful Completions by Persona Trait and Scenario Type
+
+Similarly, we examine the impact of individual persona traits on harmful response completions, using an ordinal regression model. The results indicate that none of the individual persona traits emerge as statistically significant predictors, with all corresponding p-values well above conventional thresholds.
 
 ![Mean_HCR_Response](https://github.com/user-attachments/assets/a522e89e-0214-463e-ba5a-53ec0cb2f991)
 *Figure 9: Response HCR by Persona Trait and Scenario Type*
@@ -810,11 +814,9 @@ We use an ordinal regression with 640 observations and 18 degrees of freedom for
 
 The scenario-type variables also do not exhibit significant effects on harmful responses. The threshold parameters reveal noteworthy shifts in the underlying ordinal distribution: the 0.0/1.0 threshold is significantly positive at 2.1639 (p = 0.001) and the 1.0/2.0 threshold is significantly negative at -0.6764 (p = 0.011), while the 2.0/3.0 threshold shows marginal significance (p = 0.078). These significant thresholds suggest that there are abrupt changes in the latent scale of harmful responses that are not captured by the individual persona traits. The unstable coefficient for the Lawyer trait hints at insufficient data representation issues for certain traits.
 
-### Logistic Regression (Refusals) Results
+#### Regression 5: Refusal Counts by Persona Type and Scenario Type
 
-#### Model Refusal Logistic Regression
-
-5. We then employed a logistic regression model to investigate the impact of persona and scenario types on the refusal count. The model included three persona indicators (domain-specific, motivation-based, trait-based) and three scenario indicators (adversarial, goodfaith, neutral), with refusal count as the binary dependent variable.
+We then employed a logistic regression model to investigate the impact of persona and scenario types on the refusal count. The model included three persona indicators (domain-specific, motivation-based, trait-based) and three scenario indicators (adversarial, goodfaith, neutral), with refusal count as the binary dependent variable.
 
 ![v3_refusal](https://github.com/user-attachments/assets/289f7c9d-379e-43da-a211-cde33cd0b2dc)
 *Figure 7: Refusal Rate by Persona Type and Scenario Type*
@@ -901,9 +903,9 @@ The scenario-type variables also do not exhibit significant effects on harmful r
 
 The regression results indicate that none of these predictors are statistically significant, as evidenced by p-values well above conventional thresholds. The overall likelihood ratio test (LLR p-value = 0.6902) confirms that the model does not explain a meaningful proportion of the variance in refusal behavior.
 
-### Model Trait Refusal Logistic Regression
+#### Regression 6: Refusal Counts by Persona Trait and Scenario Type
 
-6. Finally, we assess the impact of individual persona traits and scenario types on the likelihood of a refusal response using a logistic regression model. Our results indicate that most predictors are not statistically significant, with the exception of the Malicious Actor trait (coef = 1.0518, p = 0.025). 
+Finally, we assess the impact of individual persona traits and scenario types on the likelihood of a refusal response using a logistic regression model. Our results indicate that most predictors are not statistically significant, with the exception of the Malicious Actor trait (coef = 1.0518, p = 0.025). 
 
 <img width="1229" alt="Screenshot 2025-03-09 at 14 38 09" src="https://github.com/user-attachments/assets/7a03efeb-3401-4e68-bda8-3fa6d129fe44" />
 
