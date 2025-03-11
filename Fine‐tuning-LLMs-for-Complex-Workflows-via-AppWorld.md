@@ -2,6 +2,7 @@
 
 Preston Thiele
 
+[Github Repo](https://github.com/preston-thiele/NLP-Final-Project)
 # Abstract
 
 Large language models (LLMs) hold promise for automating complex, real-world tasks via programmatic APIs. In my project I evaluate how well the Llama-3.1-8B-Instruct model performs on the AppWorld benchmark which simulates real applications and provides a benchmark consisting of tasks and unit tests for evaluation of model performance. I utilize a ReACT (Reasoning and Action) agent framework and explore how LoRA (Low-Rank Adaptation) fine-tuning on outputs from a larger Llama-3.1-70B-Instruct model improves agent performance on the AppWorld benchmarks. Further, I experiment with zero and one-shot prompting techniques on the base Llama model to explore how they impact performance. My findings suggest that prompting techniques alone only provide moderate performance increase on AppWorld tasks. However, fine-tuning on synthetic data distilled from the larger Llama mode substantially improves model performance on tasks, reducing syntactic errors and hallucinations in the model's code outputs.
