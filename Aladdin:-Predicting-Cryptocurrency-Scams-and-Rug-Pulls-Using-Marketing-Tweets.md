@@ -4,7 +4,7 @@ Alex Fan, Alex Williams, Charlie Carvajal
 
 # Abstract
 
-The cryptocurrency sphere is a rapidly developing sub-sector of finance. Because of its decentralized and anonymous nature, cryptocurrency investors are particularly susceptible to fraud - such as “pump and dump” scams - where scammers artificially inflate ("pump") the perceived worth of a currency, to later sell ("dump") their holdings for high profit. Scammers take advantage of the speed and anonymity provided by social media platforms like Twitter to spread misleading information and hype about cryptocurrencies, artificially inflating a coin’s perceived worth. We aim to develop a model capable of detecting scams - particularly those utilizing the “pump and dump” scheme - purely based on the tweets from a crypto coin’s official Twitter account page. We have built an NLP model that uses the pre-trained embeddings from BERTweet and a transformer-based architecture to classify different crypto-tweets as coming from a scam or a legitimate coin. At present, our model achieves a 99% test accuracy and up to 0.99 f1-score on zero-shot data. We’ve found that our model performs similarly with and without masking coin names (substituting coin names with a generic token), suggesting that there are significant differences in scam tweets besides the coin names themselves.
+The cryptocurrency sphere is a rapidly developing sub-sector of finance. Because of its decentralized and anonymous nature, cryptocurrency investors are particularly susceptible to fraud - such as “pump and dump” scams - where scammers artificially inflate ("pump") the perceived worth of a currency, to later sell ("dump") their holdings for high profit. Scammers take advantage of the speed and anonymity provided by social media platforms like Twitter to spread misleading information and hype about cryptocurrencies, artificially inflating a coin’s perceived worth. We aim to develop a model capable of detecting scams - particularly those utilizing the “pump and dump” scheme - purely based on the tweets from a crypto coin’s official Twitter account page. We have built an NLP model that uses the pre-trained embeddings from BERTweet and a transformer-based architecture to classify different crypto-tweets as coming from a scam or a legitimate coin. Our model achieves a 99% test accuracy and up to 0.99 f1-score on zero-shot data. We’ve found that our model performs similarly with and without masking coin names (substituting coin names with a generic token), suggesting that there are significant differences in scam tweets besides the coin names themselves.
 
 # What this project is about
 
@@ -96,8 +96,8 @@ Confusion Matrices for Max Pooling and Decoder Ablation Tests
 
 | Error Type      | Example                                                                                                                                      |
 |-----------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| False Negative  | Are we running out of time?                                                                                                                  |
-| False Positive  | Decentralized, as always. Although the simple one-click yield might remind you of the old CEX days, this new feature is just as decentralized as any on-chain transactions. |
+| False Positive  | Are we running out of time?                                                                                                                  |
+| False Negative  | Decentralized, as always. Although the simple one-click yield might remind you of the old CEX days, this new feature is just as decentralized as any on-chain transactions. |
 
 
 # Conclusions
