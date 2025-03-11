@@ -123,7 +123,17 @@ As a cherry on top, we include some results that are not the main focus of this 
 
 Snapshot of model architecture:
 
-![image](https://github.com/user-attachments/assets/a2ddede3-6ddc-4533-a6d6-d6e7e794fa6d)
+```python
+class LSTMModel(nn.Module):
+    def __init__(self, input_size, hidden_size=64, num_layers=2, output_size=1):
+        super(LSTMModel, self).__init__()
+        self.lstm = nn.LSTM(input_size, hidden_size, num_layers, batch_first=True)
+        self.fc = nn.Linear(hidden_size, output_size)
+
+    def forward(self, x):
+        lstm_out, _ = self.lstm(x)
+        return self.fc(lstm_out[:, -1, :])
+```
 
 
 For evaluation, we used Mean Absolute Percentage Error (MAPE), the same metric employed in our reference paper, and compared our LSTM-based approach against ARIMA. The results are summarized in the table below:
