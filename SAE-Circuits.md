@@ -162,7 +162,9 @@ by attribution by some characteristic. For example, in Chanin et al., they find 
 ## References
 - Nanda, N. (2023). Attribution Patching. Retrieved from https://www.neelnanda.io/mechanistic-interpretability/attribution-patching
 - Anthropic. (2024, March). March 2024 Monthly Update: Feature Heads. Retrieved from https://transformer-circuits.pub/2024/march-update/index.html#feature-heads
-- Marks, S. et al. (2023). Sparse Feature Circuits: How Local Feature Interactions Enable Creative Problem Solving. arXiv preprint.
-- Anthropic. (2023). Neuronpedia. [Dashboard for visualizing neural network features and their explanations].
+- Marks, S. et al. (2024). Sparse Feature Circuits: Discovering and Editing Interpretable Causal Graphs in Language Modles. arXiv preprint.
+- Neuronpedia. [Dashboard for visualizing neural network features and their explanations].
 - SAE Lens. (2023). HookedSAETransformer class for GPT-2 small. [Software library]. 
+- Chanin, D et al (2024). A is for Absorption: Studying Feature Splitting and Absorption in 
+Sparse Autoencoders
 - ARENA (2024). Retrieved from https://arena-chapter1-transformer-interp.streamlit.app/[1.3.2]_Interpretability_with_SAEs. [code]
