@@ -181,7 +181,13 @@ On the other hand, when individually compared, a lot of pairs do show high score
 Other minor problems are mostly involved with technology. There are no ideal training datasets online for bullet comments, and all data are extracted by myself via Bilibili api. However, Bilibili stack history bullet comments when the number of bullet comments grows too large for a video. For instance, if a video has 10k bullet comments, only 3k bullet comments are in the current 'pool' of bullet comments, which I was able to extract. Thus, currently collected comments might not be representative of the video's all bullet comments, and limited number of bullet comments from each video increased the pressure for collecting sufficient number of bullet comments for training.
 
 # Appendix
-## Source Code
-Source code for the bullet comment capturer and the primary bullet comment model trainer: 
+## Source Code 
 https://github.com/HankDUMPLINGZhong/NLP-Final-Project-bullet-comment-analysis
+The repository contains:
+1. the bullet comment crawler
+2. model training code for experiment 1
+3. prompt engineering code for experiment 2
+4. generated separate / merged JSON file for experiment 2
+5. generate bullet comments for sample videos
+Please refer to README for more detailed instructions on getting files and repeating the experiment.
 
