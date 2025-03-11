@@ -6,7 +6,7 @@ Emma Mignocchi
 
 # Abstract
 
-This project explores the predictive power of sentiment analysis in financial disclosures by analyzing bank holding companies’ Management’s Discussion and Analysis (MD&A), Risk Factors, and Quantitative and Qualitative Disclosures About Market Risk sections. Using sentiment scores and word-based semantic analysis, we aim to compare their effectiveness in forecasting bank stock returns. Comparing transformer-based sentence semantics with word-level semantics is crucial, as sentence embeddings can capture contextual nuance and phrase-level sentiment shifts that individual word-based methods may overlook, potentially leading to improving, or simplifying, current prediction models. To evaluate predictive performance, both traditional econometric models— ARMA and aggregated ARMA—and deep learning methods via Long Short-Term Memory (LSTM) networks are implemented. Results indicate that while sentence-level semantic analysis captures a wider range of sentiment variation, word-level models consistently deliver greater predictive stability and lower error rates across all modeling approaches with aggregated ARMA outperforming LSTM.
+This project explores the predictive power of sentiment analysis in financial disclosures by analyzing bank holding companies’ Management’s Discussion and Analysis (MD&A), Risk Factors, and Quantitative and Qualitative Disclosures About Market Risk sections. Using sentence-based and word-based semantic analysis, we aim to compare their effectiveness in forecasting bank stock returns within one day of the release of annual reports. Comparing transformer-based sentence semantics with word-level semantics is crucial, as sentence embeddings can capture contextual nuance and phrase-level sentiment shifts that individual word-based methods may overlook, potentially leading to improving or simplifying current prediction models. To evaluate predictive performance, both traditional econometric models— ARMA and aggregated ARMA—and deep learning methods via Long Short-Term Memory (LSTM) networks are implemented. Results indicate that while sentence-level semantic analysis captures a wider range of sentiment variation, word-level models consistently deliver greater predictive stability and lower error rates across all modeling approaches, with aggregated ARMA outperforming LSTM.
 
 # What this project is about
 
@@ -21,8 +21,7 @@ Additionally, we incorporate bank closing prices (1-day, 5-day, and 30-day retur
 
 The primary objectives are:
 1. Compare word-level vs. sentence-level sentiment analysis and evaluate their statistical properties.
-2. Examine whether sentiment scores offer predictive value in stock returns, particularly through an ARMA model.
-Preliminary results indicate that sentence-level sentiment analysis exhibits greater variability, whereas word-level analysis provides a smoother trend. The sentiment trends in Risk Factors and MD&A sections show divergence, particularly from 2008 to 2012, where word-based sentiment captures an upward trend that sentence-based methods do not. Additionally, while System GMM was initially considered, it proved unsuitable due to the small dataset (~400 observations). Instead, ARMA(2,0,1) models were used as baselines, revealing potential but weak predictive power in sentiment scores.
+2. Examine whether sentiment scores offer predictive value in stock returns, particularly through ARMA, aggregated ARMA, and LSTM models. Although System GMM was initially considered, it was deemed unsuitable due to the limited dataset (~400 observations), leading to the implementation of ARMA(2,0,1) models as baselines. 
 
 # Progress
 
@@ -33,14 +32,17 @@ Preliminary results indicate that sentence-level sentiment analysis exhibits gre
 
 **Modeling & Experiments**
 * Attempted System GMM, but the small dataset resulted in an unreliable Hansen J-statistic.
-* Developed ARMA(2,0,1) models for baseline analysis.
-* Evaluated autocorrelation (ACF) of model residuals, revealing some dependencies at lag 11.
+* Developed word-based and sentence-based ARMA(2,0,1) models for baseline analysis.
+* Developed word-based and sentence-based Aggregated ARMA model
+* Developed word-based and sentence-based LSTM model
+
 
 **Preliminary Findings**
-* Sentence-level sentiment scores show larger variance but stronger predictive signals.
-* Negative sentiment trends align with market downturns, such as 2010 (high negative sentiment, low returns) and 2014 (declining negative sentiment, increasing returns).
-* Neither word- nor sentence-based sentiment scores are statistically significant predictors under the current ARMA model.
-
+* Sentence-level sentiment scores exhibit greater variance, while word-level scores provide smoother and more stable trends.
+* In the ARMA(2,0,1) models, neither word- nor sentence-based sentiment scores show strong statistical significance as predictors of returns.
+* Aggregated ARMA models tend to produce more conservative predictions overall than LSTM, with sentence-based inputs being less responsive to extremes, whereas word-based inputs drive more pronounced predictions.
+* In contrast, LSTM models exhibit the opposite behavior—sentence-based inputs lead to more extreme predictions, while word-based models remain more conservative. Overall, LSTM predictions are more volatile compared to the aggregated ARMA approach.
+* Overall, the best-performing models across both approaches used word-based sentiment scores. Among all models tested, the aggregated ARMA model with word-based inputs performed best, followed by the LSTM with word-based inputs. Both of these models greatly outperformed the baseline ARMA(2,0,1) models in terms of predictive accuracy and error reduction.
 
 ## Approach
 
@@ -72,7 +74,6 @@ X_t = c + \phi_1 X_{t-1} + \phi_2 X_{t-2} + \theta_1 \epsilon_{t-1} + \epsilon_t
 $$
 
 where:
-- $y_t$ = Company return at time t
 - $X_t$ = Matrix of {MD&A Net Sentiment at time $t$, MD&A Negative Sentiment at time $t$, Risk Negative Sentiment Score at time $t$, Risk Net Sentiment Score at time $t$, Disclosures About Market Risk Negative Sentiment Score at time $t$, Disclosures About Market Risk Net Sentiment Score at time $t$}.
 - $R_{t-1}, R_{t-2}$ = Lagged returns
 - $\epsilon_t$ = Error term
@@ -83,14 +84,14 @@ where:
 The aggregated ARMA model, developed by averaging coefficients from individual ARMA(2,0,1) models for each bank, provided a generalized understanding of sentiment impact on financial returns. Unlike the initial ARMA(2,0,1), this aggregated approach included a clear training/testing split, enabling more robust evaluation and comparison.
 
 <p align="center">
-<img width="265" alt="Screenshot 2025-03-10 at 3 59 36 PM" src="https://github.com/user-attachments/assets/9527d599-d22e-494d-baf4-c1790c3f46d6" />
+<img width="480" alt="Screenshot 2025-03-10 at 7 03 11 PM" src="https://github.com/user-attachments/assets/26d415a8-56c5-46eb-a088-091baa5df93f" />
 </p>
 
 ### Predictive Modeling: LSTM Model
 To explore the potential of deep learning for predicting bank performance metrics, I implemented a Long Short-Term Memory (LSTM) network. The model was trained on sequential data where each input sample consisted of 3 consecutive time steps, with 6 features per time step (input shape: (3, 6)). The LSTM layer contained 32 hidden units, followed by a Dense output layer for the final prediction. The model was trained with 50 epochs, a batch size of 16, Adam optimizer, and mean squared error (MSE) as the loss function.
 
 <p align="center">
-<img width="265" alt="Screenshot 2025-03-10 at 3 37 46 PM" src="https://github.com/user-attachments/assets/ca0cbd76-accb-4b61-9127-eb6c6d2789e8" />
+<img width="277" alt="Screenshot 2025-03-10 at 7 03 53 PM" src="https://github.com/user-attachments/assets/d0ecebfe-c7fc-44cf-b133-f1438470bcc7" />
 </p>
 
 
@@ -99,7 +100,7 @@ To assess the effectiveness of sentiment scoring methods, I used Sum of Squared 
 Originally, I planned to replicate the analysis from Javid Iqbal & Khalid Riaz by using the same banks as in their study. However, their paper did not disclose the specific banks they used, which required me to compile my own dataset of bank holding companies.
 
 **Novelty:** 
-The novelty of this project is highlighted in two key ways. First, it compares Transformer-based sentence semantics with word-level sentiment analysis, addressing a gap in existing research that primarily focuses on embeddings and prompt-based approaches. By utilizing standardized sentiment scoring formulas, this study provides a structured evaluation of these methodologies in financial forecasting. Second, the project specifically examines bank holding companies, a subset of financial institutions that have received relatively little attention in sentiment analysis research. Unlike general financial sentiment studies, this research isolates the impact of sentiment within a well-defined sector, allowing for more targeted insights. By analyzing both sentence-based semantic modeling and word-based sentiment scoring, this study assesses their relative effectiveness in predicting market returns. Future work will focus on refining feature engineering techniques and model specifications to improve predictive accuracy.
+The novelty of this project is highlighted in two key ways. First, it provides a direct comparison between Transformer-based sentence-level sentiment analysis and traditional word-level sentiment scoring, addressing a gap in existing research that often emphasizes embeddings or prompt-based approaches without standardized, structured evaluations. By applying consistent sentiment scoring methodologies across both levels of analysis, this study offers a rigorous comparison of their effectiveness in predictive financial modeling. Second, the project focuses specifically on bank holding companies—a subset of financial institutions that has received limited attention in sentiment-driven forecasting research. By isolating sentiment impacts within this sector and examining key regulatory filings, such as MD&A and Risk Factor sections, the study yields more targeted insights. Additionally, by implementing and comparing multiple modeling approaches—including baseline ARMA, aggregated ARMA, and LSTM models—this research demonstrates the relative strengths of each method, highlighting the superior performance of aggregated ARMA and word-based sentiment scores.
 
 ## Experiments
 
@@ -142,36 +143,35 @@ Firstly, for the quantitative comparison of word-level semantic analysis vs. sen
 <img width="584" alt="Screenshot 2025-02-25 at 12 35 14 AM" src="https://github.com/user-attachments/assets/80377462-b923-4180-aa64-1bcb50383be4" />
 <img width="594" alt="Screenshot 2025-02-25 at 12 33 06 AM" src="https://github.com/user-attachments/assets/6a43fe52-6087-4dd2-b9f0-7fe3175d665a" />
 
-The preliminary statistics reveal that sentence-level semantic analysis exhibits a significantly higher standard deviation, primarily due to the smaller sample size. Additionally, the range of sentiment scores is much broader at the sentence level; for instance, the maximum negative sentiment in Risk Factors (Table 4) reaches 78.5, whereas the corresponding word-level analysis maxes out at just 2.6. Interestingly, while word-level analysis consistently categorizes all three sections as having an overall negative sentiment, sentence-level analysis identifies section 7 (MD&A) as having a net positive sentiment.
-Interestingly, while word-level semantic indexing exhibits similar behavior within Risk Factor Reports, it demonstrates a distinct pattern within the MD&A sections, as observed below.
+The preliminary statistics reveal that sentence-level semantic analysis exhibits a significantly higher standard deviation, primarily due to the smaller sample size. Additionally, the range of sentiment scores is much broader at the sentence level; for instance, the maximum negative sentiment in Risk Factors (Table 4) reaches 78.5, whereas the corresponding word-level analysis maxes out at just 2.6. Interestingly, while word-level analysis consistently categorizes all three sections as having an overall negative sentiment, sentence-level analysis identifies section 7 (MD&A) as having a net positive sentiment. Moreover, we can observe below that word-level semantic scoring exhibits distinct behavior across the Risk Factor Report and MD&A sections.
 <p align="center">
-<img width="920" alt="Screenshot 2025-02-25 at 1 10 58 AM" src="https://github.com/user-attachments/assets/38f5df61-8bfc-435f-a105-1ce3426aa1ee" />
+<img width="714" alt="Screenshot 2025-03-10 at 7 06 11 PM" src="https://github.com/user-attachments/assets/f0f26a80-371f-41e7-b59f-1b205206d004" />
 </p>
 
-_Figure 1 presents a comparison between word-based and sentence-based semantic methods for sentiment analysis. Panels A and C display results using the word-based approach, while Panels B and D use the sentence-based approach. Additionally, Panels A and B focus on the negative sentiment scores from the MD&A sections, whereas Panels C and D represent the negative sentiment scores from the Risk Factor Reports._
+_Figure 3 presents a comparison between word-based and sentence-based semantic methods for sentiment analysis. Panels A and C display results using the word-based approach, while Panels B and D use the sentence-based approach. Additionally, Panels A and B focus on the negative sentiment scores from the MD&A sections, whereas Panels C and D represent the negative sentiment scores from the Risk Factor Reports._
 
 As seen above, while the two techniques produce similar results in the Risk Factors section, they diverge significantly in the MD&A sections as well as the Disclosure sections. Although both methods capture a similar trend from 2015 to 2017, the upward trend observed between 2008 and 2012 appears exclusively in the word-based semantic analysis.
 
 Additionally, the plots below display the Negative Sentiment Score and returns over time for the 33 companies with complete data. Notably, in 2010, when returns experienced a significant decline, the negative sentiment score was elevated, suggesting that risk factor sentiments were more negative on average across these companies. Similarly, in 2014, an increase in company returns coincided with a decline in negative sentiment within risk reports. However, the negative sentiment score exhibits a much smoother trend compared to the more volatile fluctuations in returns.
 <p align="center">
-<img width="1000" alt="Screenshot 2025-02-25 at 12 37 31 AM" src="https://github.com/user-attachments/assets/6785772d-6cbf-4f45-ad26-b0c9960cc0ef" />
+<img width="801" alt="Screenshot 2025-03-10 at 7 10 05 PM" src="https://github.com/user-attachments/assets/0481e9e8-a452-48c8-a2eb-062057abae35" />
 </p>
 
-Next, shifting focus to the performance metrics comparing both techniques. Initially, I considered using the System GMM; however, given the limited dataset—33 companies from 2007 to 2019, totaling approximately 400 observations—the Hansen J statistic was unusually low, suggesting potential misinterpretation of the data. As a result, I opted for individual ARMA models to establish a baseline performance for both metrics.
+Next, shifting the focus to the performance metrics comparing both techniques. Initially, I considered using the System GMM; however, given the limited dataset—33 companies from 2007 to 2019, totaling approximately 400 observations—the Hansen J statistic was unusually low, suggesting potential misinterpretation of the data. As a result, I opted for individual ARMA models to establish a baseline performance for both metrics.
 
 ### ARMA(2,0,1) Results
 
 First, I implemented an ARMA(2,0,1) model with the following ACFs:
 <p align="center">
-<img width="800" alt="Screenshot 2025-02-25 at 1 16 46 AM" src="https://github.com/user-attachments/assets/1783e175-d05c-4f31-a209-5bebac07f4a9" />
+<img width="706" alt="Screenshot 2025-03-10 at 7 14 02 PM" src="https://github.com/user-attachments/assets/c887f9b1-7618-4fef-a31a-b2248a4df1cf" />
 </p>
 
 Both ACFs resemble random noise, with a slight autocorrelation observed at lag 11. The resulting coefficients are shown below:
 <p align="center">
-<img width="1185" alt="Screenshot 2025-03-05 at 10 10 47 PM" src="https://github.com/user-attachments/assets/10cdfd98-b36d-4d73-b0f6-7f0dcd18b462" />
+<img width="1100" alt="Screenshot 2025-03-10 at 7 17 47 PM" src="https://github.com/user-attachments/assets/2d8fe99c-ed15-4da8-9ad4-ed219ed354fa" />
 </p>
 
-These preliminary results indicate that word-based semantic scoring performed slightly better based on log-likelihood and sum of squared residuals (SSR). However, depending on the variations in AR and MA parameter choices, sentence-based scoring outperformed word-based scoring in some cases. This suggests both scoring methods are comparable in their predictive capabilities for this model. Notably, neither scoring approach demonstrated statistically significant sentiment values, despite indications of meaningful predictive potential discussed below. A critical limitation of prior studies was the absence of a proper training/testing split, focusing instead on coefficient significance alone. To address this, analyses of the model below will incorporate comprehensive training/testing splits. This current model serves as an initial exploration into the effectiveness of these sentiment scoring methods in predictive modeling.
+These preliminary results indicate that word-based semantic scoring performed slightly better based on log-likelihood and sum of squared residuals (SSR). However, depending on the variations in AR and MA parameter choices, sentence-based scoring outperformed word-based scoring in some cases. This suggests that both scoring methods are comparable in their predictive capabilities for this model. Notably, neither scoring approach demonstrated statistically significant sentiment values, despite indications of meaningful predictive potential discussed below. A critical limitation of prior studies was the absence of a proper training/testing split, focusing instead on coefficient significance alone. To address this, analyses of the model below will incorporate comprehensive training/testing splits. This current model serves as an initial exploration into the effectiveness of these sentiment scoring methods in predictive modeling.
 
 ### Aggregated ARMA Model Results
 
@@ -181,20 +181,20 @@ Preliminary results seen in Tables 1 and 2 demonstrate that the word-based seman
 <img width="900" alt="Screenshot 2025-03-10 at 2 31 30 PM" src="https://github.com/user-attachments/assets/f02df05a-9c13-497e-90fd-f63001c068a6" />
 </p>
 
-These findings highlight the effectiveness of word-level semantic scoring in predictive financial modeling, suggesting potential directions for further enhancement of the model's predictive capabilities. Additionally, the word-based sentiment has a high coefficient value for negative and net disclosures that is not seen in the sentence-based model coefficients. This indicates that the sentence-based model fails to extract meaningful sentiment information from company disclosure sections. Finally, the prediction outputs are shown below using the word-based and sentence-based models:
+These findings highlight the effectiveness of word-level semantic scoring in predictive financial modeling, suggesting potential directions for further enhancement of the model's predictive capabilities. Additionally, the word-based sentiment has a high coefficient value for negative and net disclosures sentiment that is not seen in the sentence-based model coefficients. This indicates that the sentence-based model fails to extract meaningful sentiment information from company disclosure sections compared to word-based. Finally, the prediction outputs are shown below using the word-based and sentence-based models:
 
 <p align="center">
-<img width="900" alt="Screenshot 2025-03-10 at 3 37 19 PM" src="https://github.com/user-attachments/assets/a807899c-8f87-4993-8dfd-413f285932bc" />
+<img width="823" alt="Screenshot 2025-03-10 at 7 20 07 PM" src="https://github.com/user-attachments/assets/3db02c21-3936-4dcd-8fd5-88fae7fd8bf0" />
 </p>
 
-These predictions indicate sentence-based aggregated ARMA predicts more consistent values, as is reflected in the small coefficients associated with net and negative sentiment scoring in table 2 above. In contrast, word-based aggregated ARMA has much more variability.
+These predictions indicate that sentence-based aggregated ARMA predicts more consistent values, as is reflected in the small coefficients associated with net and negative sentiment scoring in Table 2 above. In contrast, word-based aggregated ARMA has much more variability.
 
 ### LSTM Model Results
 
-Recall, the models were trained over 50 epochs with a batch size of 16, using the Adam optimizer and Mean Squared Error (MSE) as the loss function. The training process demonstrated stable convergence with no strong evidence of overfitting as seen in Figures 10 and 11.
+Recall, the models were trained over 50 epochs with a batch size of 16, using the Adam optimizer and Mean Squared Error (MSE) as the loss function. The training process demonstrated stable convergence with no strong evidence of overfitting, as seen in Figures 10 and 11.
 
 <p align="center">
-<img width="800" alt="Screenshot 2025-03-10 at 3 38 07 PM" src="https://github.com/user-attachments/assets/d9d38979-1f74-4c67-8eeb-7a83139c5436" />
+<img width="733" alt="Screenshot 2025-03-10 at 7 20 29 PM" src="https://github.com/user-attachments/assets/4e7d1ec4-dd92-409c-9c51-0d8890d22b75" />
 </p>
 
 The Sum of Squared Residuals (SSR) was computed for the training sets to quantify the model's predictive performance:
@@ -204,10 +204,18 @@ The Sum of Squared Residuals (SSR) was computed for the training sets to quantif
 The Word-Based LSTM Model demonstrated stronger overall predictive performance compared to the Sentence-Based LSTM Model, achieving a testing SSR approximately half that of the sentence-based model. However, closer examination of the prediction outputs reveals important trade-offs between the two approaches. Figures 12 and 13 below illustrate the predicted versus actual values for both models over the test indices. The Word-Based LSTM closely follows the general trend but lacks polarity and the ability to under-predict. In contrast, the Sentence-Based LSTM captures a wider variety of predictions, although with higher variance and less consistent accuracy.
 
 <p align="center">
-<img width="785" alt="Screenshot 2025-03-10 at 3 38 38 PM" src="https://github.com/user-attachments/assets/0b11eef6-f338-42a8-9819-075cbee04f1e" />
+<img width="786" alt="Screenshot 2025-03-10 at 7 21 41 PM" src="https://github.com/user-attachments/assets/4e3ec580-102d-4d85-8618-3f4c9ceb212a" />
 </p>
 
 The Word-Based LSTM produces generally accurate and stable predictions but tends to generate less variation in its outputs. As a result, it captures the central trend of the target variable effectively but may fail to fully reflect extreme fluctuations in bank performance. The Sentence-Based LSTM, on the other hand, produces predictions with a wider range and greater variability. While this allows the model to reflect stronger positive and negative shifts, it also results in higher overall prediction errors, contributing to its larger SSR.
+
+### Cross-model Comprison Results
+
+Below, we can observe the MSE for each model showing the word-based Aggregated ARMA model had the lowest MSE.
+
+<p align="center">
+<img width="393" alt="Screenshot 2025-03-10 at 7 25 33 PM" src="https://github.com/user-attachments/assets/c41680da-e563-44ca-ba6b-a8463c2c1c87" />
+</p>
 
 
 ## Summary of Results
