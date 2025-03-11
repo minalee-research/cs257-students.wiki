@@ -196,6 +196,8 @@ These models have similar low results as the other across-dataset analyses, thou
 
 Analyzing the accuracy by emotion, it becomes clear that the Vanilla RNN is in fact classifying everything as joy. In addition, the Bi-Directional LSTM which could not classify “surprise” in the within-dataset analysis can still not classify surprise. Moreover, “love” and “surprise” are the two categories that are very poorly classified, which supports the argument that these two categories are defined differently within the Reddit dataset than in the Twitter dataset. Though some emotions stand out as shockingly low, none of the accuracy types for the normal “well-classified emotions” are that high either: sadness and joy tend to be around the 50% accuracy mark. 
 
+We additionally performed a pairwise t-test to verify that the accuracy results between the across-dataset and within-dataset results were significantly different. Within-Twitter was different from Twitter-to-Reddit with t = 4.20, p = 0.013. Within-Reddit was different from Reddit-to-Twitter with t = 2.92, p = 0.043. We believe that the lower difference for Reddit is not because the Reddit models are more generalizable, rather, because the Reddit models perform worse on within-dataset analyses than the Twitter models.
+
 
 
 # Discussion and Conclusion
