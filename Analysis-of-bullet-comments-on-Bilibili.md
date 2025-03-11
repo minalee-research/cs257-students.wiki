@@ -34,13 +34,15 @@ Two experiments are done in this project. The first one is a fine-tuning task on
 
 Half of the videos are selected from the category 'Kichiku', because the category incoporates linguistic features that are most similar to what was defined as online slang in bullet comments. In categories such as 'technology', where people tend to discuss more seriously in the bullet comment, the texts show little difference from formal language, which might harm the model's learnability on bullet chat languages.
 
-### Model Parameters
+### Model Parameters and training data
 | Parameter | Value |
 |----------|----------|
 | Model | GPT2 |
 | Tokenizer | Jieba |
 | Traning Epoch | 3 |
 | Batch Size | 8 |
+| Training Step | 23616 |
+| Training Loss | 0.997 |
 
 ### Model Performance
 The model works well on produce very short bullet comments. For instance, given the prompt "哈哈" (laughter), it is able to produce something like "哈哈嗯啊嗯" (continous laughter with no solid semantic meaning). However, given punctuations, it started to produce some strange patterns. For instance, given "!" as a prompt, it will generate something like "！～￼ﾟ﹁ SimHeiﻏ��", which I assume to be some patterns or Japanese kanas that fail to be coded correctly.
