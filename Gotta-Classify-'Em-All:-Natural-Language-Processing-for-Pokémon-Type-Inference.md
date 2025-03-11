@@ -84,8 +84,28 @@ The dataset outlined above was used for all of our experiments.
  - **Hyperparameters:** The model was trained using the same hyperparameters as the BERT single-type model with a maximum sequence length of 128 and a batch size of 16, using AdamW with a 5e-5 learning rate and 0.01 weight decay over 10 epochs, with the best model saved at each evaluation epoch. 
  - **Results & Observations:** Oversampling led to a substantial performance boost (macro-average F1-score of 0.97), with near-perfect precision and recall across all types—including previously underrepresented classes like "fairy"—demonstrating that balancing the dataset significantly improves multi-label prediction.
 
-# Overview of Results
+# Overview of Results  
 
-INSERT TABLE HERE WITH COMMENTARY
+Our experiments show that more sophisticated models with contextual embeddings significantly outperform traditional methods in Pokémon type classification. One-hot encoding and TF-IDF provide reasonable baselines, but pre-trained embeddings like GloVe underperform due to limited domain specificity. Fine-tuned BERT models demonstrate the strongest performance for both single-type and dual-type classification, with oversampling dramatically improving multi-label performance. Below is a summary of key results:  
+
+## **Single-Type Classification Results**  
+
+| Model | Accuracy | F1-Score | Notes |  
+|-------|----------|----------|-------|  
+| **One-Hot + Logistic Regression** | 48% | 0.42 | Stronger than random guessing; weak on context-dependent types |  
+| **TF-IDF (Filtered)** | 34% | 0.29 | Filtering top 5 words weakens signal |  
+| **TF-IDF (Unfiltered)** | 46% | 0.37 | Retaining all words improves accuracy |  
+| **GloVe + Naive Bayes** | 32% | 0.27 | Pre-trained embeddings struggle with domain-specific terms |  
+| **BERT Fine-Tuning** | **95%** | **0.95** | Best-performing model; strong context understanding |  
+
+## **Dual-Type Classification Results**  
+
+| Model | Accuracy | F1-Score | Notes |  
+|-------|----------|----------|-------|  
+| **BiLSTM** | 85% | 0.90 | Strong sequence modeling, but weaker on rare types |  
+| **BERT (No Oversampling)** | 50% | 0.51 | Struggles with underrepresented types (e.g., Fairy) |  
+| **BERT (With Oversampling)** | **96%** | **0.97** | Oversampling leads to near-perfect prediction across all types |  
+
+Fine-tuned BERT consistently delivers the highest accuracy, showing that contextual embeddings and balanced data are critical for successful Pokémon type classification. Oversampling proves essential for improving dual-type classification, particularly for rare types.  
 
 # Conclusion
