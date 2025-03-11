@@ -96,6 +96,8 @@ The method of news+ARIMA actually works very well for some stocks too. For examp
 
 ![image](https://github.com/user-attachments/assets/db596207-bf16-4147-a65d-c3c91b08a306)
 
+Here, we see that finBert (accuracy: 0.678) significantly outperformed ARIMA (0.607), along with other embeddings like word2vec and sBert.
+
 It demonstrates that incorporating news vectors improves model performance compared to using ARIMA alone, indicating that our model effectively utilizes news information for better predictions.
 
 ## More Detail on Progress Report, using Code Output:
