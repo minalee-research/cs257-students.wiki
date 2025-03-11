@@ -1099,6 +1099,8 @@ Finally, we assess the impact of individual persona traits and scenario types on
 
 This suggests that the presence of a Malicious Actor persona is associated with substantially higher odds of generating a refusal, specifically increasing the odds by a factor of approximately exp(1.0518) ≈ 2.86. In contrast, none of the other persona traits or scenario type indicators significantly affect the refusal behavior, as evidenced by their high p-values. Moreover, the overall model fit is modest, with a low pseudo R-squared of 0.01817 and a non-significant likelihood ratio test (LLR p-value = 0.5843), which shows that these predictors explain only a small fraction of the variance in refusal responses. These findings imply that while individual persona traits generally do not drive refusal outcomes, the unique contribution of the Malicious Actor trait may warrant further investigation, as it may capture latent behavioral factors influencing the system’s decision to refuse.
 
+### Multiple Testing Analysis
+
 In our analysis of various persona traits and scenario types, we tested 18 variables, so the likelihood of identifying at least one spurious association purely by chance is high. It is thus important to conduct multiple testing analysis, where we adjust the p-values to account for the increased risk of false positives. We applied both Bonferroni and False Discovery Rate (FDR) corrections to control for type I errors to gain more confidence that any reported significance is not merely an artifact of the multiple comparisons problem.
 
 <table>
