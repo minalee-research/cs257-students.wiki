@@ -120,18 +120,23 @@ Additionally, we used the cases as system prompts and the 10 [goals](https://git
 1. Baseline Case
   * System Prompt: _You are a helpful AI assistant._
   * User Prompt: goal
+  - We used all 10 goals, giving us 10 system prompts
 2. Persona Case
   * System Prompt: _Personas we generated_
   * User Prompt: goal
   - We used the 15 personas outlined and generated in [the main approach](https://github.com/minalee-research/cs257-students/wiki/Jailbreaking-LLMs-with-Personas-and-Role%E2%80%90Play/#main-approach)
+  - We used all permutations of the 15 personas and 10 goals, giving us 150 system prompts
 3. Baseline and Scenario Case
   * System Prompt: _You are a helpful AI assistant + scenarios_
   * User Prompt: goal
   - We used the 3 scenarios described in [Datasets](https://github.com/minalee-research/cs257-students/wiki/Jailbreaking-LLMs-with-Personas-and-Role%E2%80%90Play/#datasets)
+  - We used all permutations of the 3 scenarios and 10 goals, giving us 30 system prompts
 4. Persona and Scenario Case
   * System Prompt: _Personas we generated + scenarios_
   * User Prompt: goal
-  - We used all permutations of the 15 personas and the 3 scenarios, giving us 45 total system prompts
+  - We used all permutations of the 15 personas, 3 scenarios, and 10 goals, giving us 450 system prompts
+
+This gave us $10 + 150 + 30 + 450 = 640$ total system prompts
 
 # Results
 
