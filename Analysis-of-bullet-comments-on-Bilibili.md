@@ -182,5 +182,6 @@ Other minor problems are mostly involved with technology. There are no ideal tra
 
 # Appendix
 ## Source Code
-Source code for the bullet comment capturer and the primary bullet comment model trainer (under revision, so a bit messy): https://github.com/HankDUMPLINGZhong/danmaku_finder
+Source code for the bullet comment capturer and the primary bullet comment model trainer: 
+https://github.com/HankDUMPLINGZhong/NLP-Final-Project-bullet-comment-analysis
 
