@@ -165,19 +165,9 @@ The scores are the mixed-effects coefficients for each demographic variable, whe
 | **Unconditional CRM** | 0.009      | **0.002**    | 0.018        | 0.009        | **0.070**      | 0.213        | **0.036**    | **0.107**    | **0.058**    |
 
 
-## Remaining tasks
+## Conclusion
 
-Over the next one to two weeks, our focus will be on finalizing the presentation and analysis of our experimental results as described in the paper. We will refine our evaluation of the CRM framework by consolidating the findings from our experiments on both synthetic and real-world datasets. In particular, we plan to:
-
-* Finalize the analysis of sycophantic bias using our semi-synthetic prompts to clearly demonstrate how CRM reduces the tendency toward overly agreeable responses.
-
-* Conduct a more detailed ablation study of the length bias experiments on the AlpacaEval dataset, ensuring that the impact of the MMD-based regularization on mitigating verbosity is clearly quantified.
-
-* Refine the presentation of our results on concept bias and discrimination bias obtained from reformatted sentiment and demographic-specific evaluation sets, highlighting the improved alignment with human preferences.
-
-* Polish the key visualizations and tables (e.g., performance curves and bias metrics) to clearly illustrate how the integration of causal inference via counterfactual invariance enhances the overall reliability and fairness of the reward model.
-
-These tasks will help ensure that our final report and presentation effectively capture the progress made and the impact of our causal reward modeling approach in mitigating reward hacking in RLHF.
+In this project, we investigated a novel method to use causal reward modeling (CRM) for mitigating spurious correlations that misalign LLMs with human preferences. By incorporating counterfactual invariance into reward learning, CRM reduces biases such as sycophancy, length bias, concept bias, and discrimination. Extensive experiments on synthetic and real-world datasets demonstrate its effectiveness in improving fairness, reliability, and trustworthiness across tasks. Seamlessly integrating into existing RLHF workflows, CRM enhances LLM alignment without added complexity. As LLMs expand into sensitive applications, ensuring ethical and unbiased behavior is crucial. Our work bridges causality and reward modeling, paving the way for future research on broader domains, deeper causal structures, and refined regularization techniques.
 
 
 
