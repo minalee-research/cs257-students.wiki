@@ -2,6 +2,8 @@
 
 Alexander Bacro, Samuel Levine, Grant Harris
 
+GitHub Repo for [code](https://github.com/samlevine03/pokemon-nlp/blob/main/NLP%20Final%20Project.ipynb).
+
 # Abstract
 
 Predicting a Pokémon's type based on its Pokédex entry is a challenging single-label and multi-label text classification problem. This project explores various methods, including classical machine learning approaches, neural networks, and fine-tuned transformer models, to classify Pokémon into their respective types using descriptive flavor text from the games. 
