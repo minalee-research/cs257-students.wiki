@@ -4,7 +4,7 @@ Abeen Bhattacharya
 
 # Abstract
 
-The quantification of creativity in large language models (LLMs) is essential given their increasing influence across domains such as poetry, technical writing, and storytelling. In this project, we introduce a novel Creativity Index (CI) that integrates measures of statistical novelty, semantic coherence, and contextual appropriateness to assess the creativity of LLM‐generated text. In addition, we develop four neural models that combine these metrics with raw textual input and train them on a dataset of 2,002 contrastive pairs (1,063 literary and 939 technical) judged by GPT‐4. This evaluation framework examines whether the metrics we use in constructing the CI align with LLMs’ own conceptualization of creativity.
+The quantification of creativity in large language models (LLMs) is essential given their increasing influence across domains such as poetry, technical writing, and storytelling. In this project, we introduce a novel Creativity Index (CI) that integrates measures of statistical novelty, semantic coherence, and contextual appropriateness to assess the creativity of LLM‐generated text. In addition, we develop four neural models that combine these metrics with raw textual input and train them on a dataset of 2,002 contrastive pairs (1,063 literary and 939 technical) judged by GPT‐4o. This evaluation framework examines whether the metrics we use in constructing the CI align with LLMs’ own conceptualization of creativity.
 
 ---
 
@@ -14,7 +14,7 @@ Large language models (LLMs) generate outputs ranging from sonnets to technical 
 1. **Developing a Quantitative Metric for Creativity:**  
    We create a composite Creativity Index (CI) by integrating multiple metrics (novelty, coherence, contextual fit, syntactic complexity, lexical diversity, lexical novelty, surprise, emotional expressiveness, and human-likeness).
 2. **Understanding Creativity in LLMs:**  
-   We investigate whether these metrics correspond to the way LLMs “perceive” creativity by training neural models on contrastive pairs (judged by GPT-4) and comparing their scores with our fixed CI.
+   We investigate whether these metrics correspond to the way LLMs “perceive” creativity by training neural models on contrastive pairs (judged by GPT-4o) and comparing their scores with our fixed CI.
 
 _Text is segmented using SpaCy, and our models are trained contrastively using margin ranking loss._
 
@@ -26,8 +26,8 @@ _Text is segmented using SpaCy, and our models are trained contrastively using m
   - **Contrastive Pairs:** A total of **2,002** contrastive pairs were created: **1,063** pairs from the literary domain and **939** from the technical domain.  
   - **Dataset Creation Process:**  
     - **Prompt Generation:** Using a GPT-2–based prompt generator, we sampled 10 creative prompts per domain from baseline corpora (Project Gutenberg for literary and arXiv abstracts for technical).
-    - **Text Generation:** For each prompt, two texts were generated using GPT-4/OpenAI.
-    - **Contrastive Judgment:** GPT-4 was then used to determine which text was “more creative.”
+    - **Text Generation:** For each prompt, two texts were generated using GPT-4o/OpenAI.
+    - **Contrastive Judgment:** GPT-4o was then used to determine which text was “more creative.”
     - **Metric Computation:** All nine creativity metrics were computed for each segment of both texts.
     - **Data Storage:** The contrastive pairs (text segments and their metric vectors) were stored for training.
 
@@ -126,7 +126,7 @@ The training dataset of 2,002 contrastive pairs was created as follows:
 -   **Datasets**:
     -   **Project Gutenberg**: ~5.5M words of literary texts for poetic/narrative creativity.
     -   **arXiv Abstracts**: ~1M words of technical papers for scientific innovation.
--   **Task**: Assess creativity in GPT-4 and Together AI outputs across literary and technical prompts.
+-   **Task**: Assess creativity in GPT-4o and Together AI outputs across literary and technical prompts.
 
 ### Evaluation Method
 
@@ -323,9 +323,9 @@ In the literary domain, the ablation plot highlights the following:
 
 # Conclusion
 
-We collected a total of **2002** contrastive text pairs---**1063** from the literary domain and **939** from the technical domain---to train and validate our creativity evaluation models. Each pair was generated and then judged by GPT-4 on which text was "more creative," yielding a rich dataset that captures nuanced differences in style, coherence, and originality.
+We collected a total of **2002** contrastive text pairs---**1063** from the literary domain and **939** from the technical domain---to train and validate our creativity evaluation models. Each pair was generated and then judged by GPT-4o on which text was "more creative," yielding a rich dataset that captures nuanced differences in style, coherence, and originality.
 
-Evaluating various LLM outputs (GPT-4, Together AI's Llama, mistralai, Qwen, etc.) with our **Fixed CI** and four neural models shows that:
+Evaluating various LLM outputs (GPT-4o, Together AI's Llama, mistralai, Qwen, etc.) with our **Fixed CI** and four neural models shows that:
 
 -   Different LLMs excel at different styles: Some produce text with high novelty or emotional expressiveness (strong for literary tasks), while others excel at structured clarity or advanced domain fit (better for technical tasks).
 -   Our ablation studies highlight the distinct "must-have" metrics for each domain:
