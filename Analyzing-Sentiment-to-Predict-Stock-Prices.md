@@ -46,15 +46,13 @@ Next, we train BERT and Word2Vec embeddings on a corpus of article titles. This 
 ### Logistic Regression
 
 We fit separate logistic regression models using Word2Vec, Bert, finBert, and sBert representations as features. The trained models make predictions on the test data, and evaluation metrics are computed. The training procedure finds the best estimates of w and B for the equation:
- 
-<img width="400" alt="Screenshot 2025-02-23 at 8 28 19 PM" src="https://github.com/user-attachments/assets/370b3109-c4a4-4474-a131-baa454e3b72d" />
+
+$$P(y = 1 \mid X) = \frac{1}{1 + e^{-(wX + b)}}$$
 
 If P(Y = 1) > 0.5, the model predicts an upward price movement.
 If P(Y = 1) < 0.5, the model predicts a downward price movement.
 
 Then, we come up with predictions of 3-day price direction and evaluate the prediction accuracy on the test split. As the table below shows, we report accuracy rates across different models as follows: 0.517 using BERT vectors, 0.498 using FinBERT vectors, 0.534 using SBERT vectors, 0.547 using Word2Vec vectors, and 0.590 using ARIMA predictions.
-
-$$y = x$$
 
 ![image](https://github.com/user-attachments/assets/feb8d72a-c0ad-4f7b-a581-02737dc1ff46)
 
