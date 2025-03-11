@@ -29,7 +29,7 @@ Now, we have trained a logistic model, a LightGBM decision tree model, and an AR
 
 As an additional step, since our non-baseline models (logistic, LightGBM) rely solely on news data, we enhance it by incorporating historical stock price data. This approach is inspired by our reference paper, which employs an LSTM to process both news sentiment and past stock prices. We experiment with this method and introduce an alternative approach where we directly integrate ARIMA predictions into our model. Specifically, we augment the 768-dimensional BERT vector by adding a one-dimensional ARIMA prediction, resulting in a 769-dimensional input vector. This approach indirectly incorporates price information into our model while also enabling a direct comparison between models using news + price data versus those using only price data.
 
-## Experiments
+## Experiments and Results
 
 To begin, we plotted some data distributions.
 
