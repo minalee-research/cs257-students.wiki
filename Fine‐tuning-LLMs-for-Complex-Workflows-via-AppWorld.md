@@ -22,7 +22,7 @@ Experiments:
 4. One-Shot THUDM/agentlm-7b
 5. Llama-3.1-8B-Instruct (LoRA) Fine-Tuned on Llama-3.3-70B-Instruct Task Outputs (Distilled Outputs)
 
-I evaluate the performance of these selected models via the AppWorld environment to see how well they handle multi-step reasoning and API usage. Outside of task success/failure, I record statistics such as the number of iterations to complete a task, average number of tokens to complete a tasks, and the agent's perceived completeness of the task. 
+I evaluate the performance of these selected models via the AppWorld environment to see how well they handle multi-step reasoning and API usage. Outside of task success/failure, I record statistics such as the number of iterations to complete a task, average number of tokens to complete a task, and the agent's perceived completeness of the task. 
 
 # Progress
 
@@ -114,9 +114,9 @@ The average number of tokens per task is highest for the zero-shot Llama-3.1-8B-
 
 ### Qualitative Observations
 From a qualitative standpoint, there were a few clear errors made by all of the models. These errors occurred in each of the models but were less frequent in the fine-tuned model. They are as follows:
-- **Real-World API Usage** The model would often call the real-world API for the simulated application. For example, the model would call the actual Spotify API when it should have used the AppWorld Spotify API documentation. This error is hard to mitigate as they have all been trained on the real-world API documentation. This is an error that the models will likely not exhibit in real-world applications as they will be interacting with the real-world APIs it has been trained on.
-- **Syntax Errors** These models in general had a difficult time generating syntactically correct Python code. Viewing the synthetic dataset, the Llama-3.3-70B-Instruct model had this problem much less frequently. Thus, I suspect this error is generally attributed to the smaller size of the Llama-3.1-8B-Instruct and the agentlm-7b models.
-- **Hallucinations** The model would often hallucinate the output of its generated code. For example, if the model's output had code to call the `get_playlist_tracks` function, it would often hallucinate and output its own list of tracks.
+- **Real-World API Usage:** The model would often call the real-world API for the simulated application. For example, the model would call the actual Spotify API when it should have used the AppWorld Spotify API documentation. This error is hard to mitigate as the models have all been trained on the real-world API documentation. This is an error that the models will likely not exhibit in real-world applications as they will be interacting with the real-world APIs it has been trained on.
+- **Syntax Errors:** These models in general had a difficult time generating syntactically correct Python code. Viewing the synthetic dataset, the Llama-3.3-70B-Instruct model had this problem much less frequently. Thus, I suspect this error is generally attributed to the smaller size of the Llama-3.1-8B-Instruct and the agentlm-7b models.
+- **Hallucinations:** The model would often hallucinate the output of its generated code. For example, if the model's output had code to call the `get_playlist_tracks` function, it would often hallucinate and output its own list of tracks.
 
 ## Future Work
 
