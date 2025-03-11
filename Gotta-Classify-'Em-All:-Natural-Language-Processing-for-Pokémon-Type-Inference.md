@@ -74,10 +74,15 @@ The dataset outlined above was used for all of our experiments.
  - **Hyperparameters:**
  - **Results & Observations:**  
 
-2. BERT
- - **Setup:** 
- - **Hyperparameters:** 
- - **Results & Observations:**  
+2. BERT (No Oversampling)
+ - **Setup:** We fine-tuned a BERT-based transformer to perform multi-label classification of Pokémon types, using a custom PyTorch dataset that tokenized entries and generated multi-hot label vectors combining both primary and secondary types.
+ - **Hyperparameters:** The model used a maximum sequence length of 128 with a batch size of 16, a learning rate of 5e-5 optimized via AdamW with 0.01 weight decay, and was trained for 10 epochs while saving the best model at each evaluation epoch.
+ - **Results & Observations:** The model achieved a micro-average F1-score of 0.56, with strong performance on types like electric and fire; however, it struggled on underrepresented classes—most notably, the “fairy” type recorded 0 precision and recall. Fairy-type was granted retroactively to some Pokémon in a later generation, giving the model trouble in predicting using these Pokémon’s old Pokédex entries and motivating the need for oversampling techniques to better balance multi-type predictions.
+
+3. BERT (Oversampling)
+ - **Setup:** We fine-tuned a BERT-based transformer for multi-label Pokémon type classification from Pokédex text, applying oversampling on the training set to balance underrepresented types.
+ - **Hyperparameters:** The model was trained using the same hyperparameters as the BERT single-type model with a maximum sequence length of 128 and a batch size of 16, using AdamW with a 5e-5 learning rate and 0.01 weight decay over 10 epochs, with the best model saved at each evaluation epoch. 
+ - **Results & Observations:** Oversampling led to a substantial performance boost (micro-average F1-score of 0.97), with near-perfect precision and recall across all types—including previously underrepresented classes like "fairy"—demonstrating that balancing the dataset significantly improves multi-label prediction.
 
 # Overview of Results
 
