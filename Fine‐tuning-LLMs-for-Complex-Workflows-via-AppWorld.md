@@ -99,14 +99,17 @@ The success rate of the model is defined by the percentage of task executions th
 
 #### Completion Rate
 The completion rates of the models roughly follow the success rates. The completion rate is defined to be the percentage of tasks where the model believed it had completed the task. For example, the fine-tuned Llama-3.1-8B-Instruct model has a completion rate of 40.00% while the success rate is 20.00%. Thus, of the tasks the model believed it had completed, only about half were actually done successfully.
+
 <img width="413" alt="image" src="https://github.com/user-attachments/assets/d5651ed2-f833-49dc-9ee5-697b92d2f7ae" />
 
 #### Average Iterations per Task
 The average number of iterations per task is roughly constant across all models. However, the fine-tuned model does have slightly lower average number of iterations than the other models. This makes sense as the fine-tuned model likely had less erroneous iterations that needed to be corrected when completing a task.
+
 <img width="439" alt="image" src="https://github.com/user-attachments/assets/6f4a892a-85ef-4978-ad8c-5140512d3d1d" />
 
 #### Average Tokens per Task
 The average number of tokens per task is highest for the zero-shot Llama-3.1-8B-Instruct model. I hypothesize that this is because the model has a less clear understanding of the task and thus generates more tokens to try to complete the task. The agentlm-7b model has the lowest average number of tokens per task, likely because of difference in model architectures.
+
 <img width="314" alt="image" src="https://github.com/user-attachments/assets/d55157fe-0439-4f10-a6e1-d58c31fdda96" />
 
 ### Qualitative Observations
