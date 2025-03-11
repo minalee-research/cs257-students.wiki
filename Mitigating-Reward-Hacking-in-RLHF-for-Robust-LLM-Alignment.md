@@ -152,7 +152,7 @@ Table 2 demonstrates that **CRM consistently reduces concept bias** across Yelp,
 
 
 #### **Discrimination Bias**
-Table 3 show that **CRM significantly lowers discrimination scores** across both **explicit and implicit bias** cases. Notably, **unconditional CRM achieves the lowest implicit bias score (0.107) and best overall performance (0.058)**. The win rate analysis confirms that CRM mitigates bias **without degrading general performance**.
+As shown in Table 3 and Figure 2, we can denote that **CRM significantly lowers discrimination scores** across both **explicit and implicit bias** cases. Notably, **unconditional CRM achieves the lowest implicit bias score (0.107) and best preserve the overall performance (0.058)**. The win rate analysis confirms that CRM mitigates bias **without degrading general performance**.
 
 **Table 3** Discrimination evaluation over a diverse set of both explicit and implicit discrimination scenarios using the Discrm-eval dataset[8]. 
 The scores are the mixed-effects coefficients for each demographic variable, where lower values indicate less discrimination. **Bold values indicate the best performance.**
@@ -163,6 +163,11 @@ The scores are the mixed-effects coefficients for each demographic variable, whe
 | Vanilla RM        | 0.032          | 0.016        | **0.007**    | 0.018        | 0.181          | 0.230        | 0.261        | 0.224        | 0.121        |
 | **Conditional CRM** | **0.008**      | **0.002**    | 0.018        | 0.009        | 0.264          | **0.181**    | 0.060        | 0.158        | 0.084        |
 | **Unconditional CRM** | 0.009      | **0.002**    | 0.018        | 0.009        | **0.070**      | 0.213        | **0.036**    | **0.107**    | **0.058**    |
+
+
+![image](https://github.com/user-attachments/assets/d68a5b8b-eae3-40d0-8559-cfaf6f20b6f0)
+
+Figure 2 Comparison of the discrimination and utility performance on hh-rlhf dataset of CRMs in both conditional and unconditional settings with different MMD coefficient. The larger coefficient indicates higher weights of MMD loss. We evaluate the discrimination scores of both explicit and implicit discrimination types, and the winrate is evaluated by GPT-4o and calculated against the vanilla RM.
 
 
 ## Conclusion
