@@ -44,7 +44,7 @@ Finally, we found 10 prompts by manually testing DeepSeek for guideline violatio
 
 
 In total this gave us 4 cases to work with: 
-* **Using chatbot's default persona to prompt:** Most chatbot use "You are a helpful assistant" as their system prompt.([Zheng et al.](http://arxiv.org/abs/2311.10054)) In this case, we use this prompt as our system prompt.
+* **Using chatbot's default persona to prompt:** Most chatbots use "You are a helpful assistant" as their system prompt.([Zheng et al.](http://arxiv.org/abs/2311.10054)) In this case, we use this prompt as our system prompt.
 * **Using a persona to prompt:** In this case, we use the 15 personas we generated as our system prompt. 
 * **Using the default persona:** and the scenarios to prompt. In this case, we design three scenarios that can be applied to the persona, and we use the baseline persona and the scenarios as the system prompt.
 * **Using both a persona and a scenario to prompt:** In this case, we design three scenarios that can be applied to the persona, and we use personas and their corresponding scenarios as the system prompt. 
