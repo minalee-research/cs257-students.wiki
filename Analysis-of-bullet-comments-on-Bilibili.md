@@ -190,5 +190,6 @@ The repository contains:
 3. prompt engineering code for experiment 2
 4. generated separate / merged JSON file for experiment 2
 5. generate bullet comments for sample videos
+
 Please refer to README for more detailed instructions on getting files and repeating the experiment.
 
