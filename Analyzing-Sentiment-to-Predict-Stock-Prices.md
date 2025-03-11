@@ -82,7 +82,7 @@ We see a great reduction in class bias, and our Bert model (accuracy: 0.5913) ac
 
 While our overall results across all stocks do not show a significant improvement over the baseline ARIMA model, the stock-level results are more promising.
 
-Without adding ARIMA to our model, we see that sometimes we get better performances with some of the embeddings, for example, word2vec for Nvidia (NVDA):
+Without adding ARIMA to our model, we see that sometimes we get better performances with some of the embeddings, for example, word2vec for Netflix (NFLX):
 
 ![image](https://github.com/user-attachments/assets/b3df4896-5e24-4184-88e7-3664461b1d36)
 
