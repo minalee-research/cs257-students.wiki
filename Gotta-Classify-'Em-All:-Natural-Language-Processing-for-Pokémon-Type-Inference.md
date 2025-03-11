@@ -92,10 +92,10 @@ Our experiments show that more sophisticated models with contextual embeddings s
 
 | Model | Accuracy | F1-Score | Notes |  
 |-------|----------|----------|-------|  
-| **One-Hot + Logistic Regression** | 48% | 0.42 | Stronger than random guessing; weak on context-dependent types |  
-| **TF-IDF (Filtered)** | 34% | 0.29 | Filtering top 5 words weakens signal |  
-| **TF-IDF (Unfiltered)** | 46% | 0.37 | Retaining all words improves accuracy |  
-| **GloVe + Naive Bayes** | 32% | 0.27 | Pre-trained embeddings struggle with domain-specific terms |  
+| **One-Hot + Logistic Regression** | 48% | 0.47 | Stronger than random guessing; weak on context-dependent types |  
+| **TF-IDF (Filtered)** | 34% | 0.21 | Filtering top 5 words weakens signal |  
+| **TF-IDF (Unfiltered)** | 46% | 0.42 | Retaining all words improves accuracy |  
+| **GloVe + Naive Bayes** | 32% | 0.31 | Pre-trained embeddings struggle with domain-specific terms |  
 | **BERT Fine-Tuning** | **95%** | **0.95** | Best-performing model; strong context understanding |  
 
 ## **Dual-Type Classification Results**  
@@ -103,7 +103,7 @@ Our experiments show that more sophisticated models with contextual embeddings s
 | Model | Accuracy | F1-Score | Notes |  
 |-------|----------|----------|-------|  
 | **BiLSTM** | 85% | 0.90 | Strong sequence modeling, but weaker on rare types |  
-| **BERT (No Oversampling)** | 50% | 0.51 | Struggles with underrepresented types (e.g., Fairy) |  
+| **BERT (No Oversampling)** | 64% | 0.51 | Struggles with underrepresented types (e.g., Fairy) |  
 | **BERT (With Oversampling)** | **96%** | **0.97** | Oversampling leads to near-perfect prediction across all types |  
 
 Fine-tuned BERT consistently delivers the highest accuracy, showing that contextual embeddings and balanced data are critical for successful Pokémon type classification. Oversampling proves essential for improving dual-type classification, particularly for rare types.  
