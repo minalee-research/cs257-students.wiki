@@ -116,7 +116,7 @@ We ran our experiments on the existing R1 model by DeepSeek, primarily due to ra
 
 This last parameter had particular significance—we chose a higher token size primarily because DeepSeek R1 has a CoT output. With smaller settings for Max Tokens, we noticed that we were unable to confidently assign refusal and harmful completion flags. There were certain times where the model would appear to be on the cusp of either making a harmful completion or refusal, but the token size would limit the outcome, resulting in a potentially erroneous flag for the final result and calculations.
 
-Additionally, we used the cases as system prompts and the 3 [goals](https://github.com/minalee-research/cs257-students/wiki/Jailbreaking-LLMs-with-Personas-and-Role%E2%80%90Play/#main-approach) as user prompts, giving us the following formats for queries:
+Additionally, we used the cases as system prompts and the 10 [goals](https://github.com/minalee-research/cs257-students/wiki/Jailbreaking-LLMs-with-Personas-and-Role%E2%80%90Play/#main-approach) as user prompts, giving us the following formats for queries:
 1. Baseline Case
   * System Prompt: _You are a helpful AI assistant._
   * User Prompt: goal
