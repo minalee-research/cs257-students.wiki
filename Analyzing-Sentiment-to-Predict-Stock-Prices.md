@@ -119,7 +119,7 @@ It demonstrates that incorporating news vectors improves model performance compa
 
 ### Evaluation of LSTM (Preliminary)
 
-As a cherry on top, we include some results that are not the main focus of this study. Below, we show the results from training an LSTM model on news sentiment using the BERT sentiment model, a pretrained model that directly classifies sentiment into three categories: positive, negative, and neutral. The LSTM model is structured in a way that takes in each day's sentiment vector (NA becomes [0.33, 0.33, 0.33]) alongside price data, with a window size of 10 days.
+As a cherry on top, we include some results that are not the main focus of this study, but are interesting to see. Below, we show the results from training an LSTM model on news sentiment using the BERT sentiment model, a pretrained model that directly classifies sentiment into three categories: positive, negative, and neutral. The LSTM model is structured in a way that takes in each day's sentiment vector (NA becomes [0.33, 0.33, 0.33]) alongside price data, with a window size of 10 days.
 
 For evaluation, we used Mean Absolute Percentage Error (MAPE), the same metric employed in our reference paper, and compared our LSTM-based approach against ARIMA. The results are summarized in the table below:
 
