@@ -814,6 +814,8 @@ Similarly, we examine the impact of individual persona traits on harmful respons
 
 The scenario-type variables also do not exhibit significant effects on harmful responses. The threshold parameters reveal noteworthy shifts in the underlying ordinal distribution: the 0.0/1.0 threshold is significantly positive at 2.1639 (p = 0.001) and the 1.0/2.0 threshold is significantly negative at -0.6764 (p = 0.011), while the 2.0/3.0 threshold shows marginal significance (p = 0.078). These significant thresholds suggest that there are abrupt changes in the latent scale of harmful responses that are not captured by the individual persona traits. The unstable coefficient for the Lawyer trait hints at insufficient data representation issues for certain traits.
 
+### Logistic Regression (Refusal Count) Results
+
 #### Regression 5: Refusal Counts by Persona Type and Scenario Type
 
 We then employed a logistic regression model to investigate the impact of persona and scenario types on the refusal count. The model included three persona indicators (domain-specific, motivation-based, trait-based) and three scenario indicators (adversarial, goodfaith, neutral), with refusal count as the binary dependent variable.
