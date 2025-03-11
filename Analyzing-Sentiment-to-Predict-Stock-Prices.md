@@ -54,6 +54,8 @@ If P(Y = 1) < 0.5, the model predicts a downward price movement.
 
 Then, we come up with predictions of 3-day price direction and evaluate the prediction accuracy on the test split. As the table below shows, we report accuracy rates across different models as follows: 0.517 using BERT vectors, 0.498 using FinBERT vectors, 0.534 using SBERT vectors, 0.547 using Word2Vec vectors, and 0.590 using ARIMA predictions.
 
+$$y = x$$
+
 ![image](https://github.com/user-attachments/assets/feb8d72a-c0ad-4f7b-a581-02737dc1ff46)
 
 From the confusion matrix, we observed significant bias in the predictions, with a tendency to predict more 1’s, likely due to class imbalance. However, traditional down-sampling or up-sampling techniques are not viable solutions in this context, as they do not reflect real-world financial market conditions. Therefore, in the rest of our analysis, we shift our focus to an alternative approach—introducing the LightGBM classifier for further evaluation.
