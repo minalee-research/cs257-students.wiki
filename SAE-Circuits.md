@@ -95,54 +95,27 @@ Inputs to the model are few-shot prompts on which the model should output the �
 mirth has the first letter: M 
 egg has the first letter:’
 
-Our metric is the logit of the correct letter ‘_E’ minus the mean of the 25 incorrect letter logits, and we then compute attributions of the metric with respect to latent activations encoding the layer 5 (pre-) residual stream of the token that starts with ‘e’ (egg in the above example). We switch from the GPT-2 residual stream SAEs to Gemma 2B and the canonical 16k width GemmaScope SAE for the layer 5 residual stream, since this SAE is more performant. We compute attributions over 5000 different examples given in the few-shot format, each with a distinct starts-with-‘e’ token (case-insensitive). We then average attributions to find the main top latent(s) by attribution. In turn, we define a failure case to be when the top latent by attribution for a given prompt is not one of the main top latent(s) by attribution (we call this the absorbing latent). After collecting failure cases, we compute the cosine similarity of the absorbing latent and the main top latent(s), and compare the failure case cosine similarity distribution to the baseline cosine similarity distribution of all latents and the main top latent(s). 
+Our metric is the logit of the correct letter ‘_E’ minus the mean of the 25 incorrect letter logits. This allows us to search for latents that prompt the '_E' logit in particular, as opposed to just letters generally. We then compute attributions of the metric with respect to latent activations encoding the layer 5 (pre-) residual stream of the token that starts with ‘e’ (egg in the above example). We switch from the GPT-2 residual stream SAEs to Gemma 2B and the canonical 16k width GemmaScope SAE for the layer 5 residual stream, since this SAE is more performant. We compute attributions over 5000 different examples given in the few-shot format, each with a distinct starts-with-e token (case-insensitive). We then average attributions to find the main top latent(s) by attribution. In turn, we define a failure case to be when the top latent by attribution for a given prompt is not one of the main top latent(s) by attribution (we call this the absorbing latent). After collecting failure cases, we compute the cosine similarity of the absorbing latent and the main top latent(s), and compare the failure case cosine similarity distribution to the baseline cosine similarity distribution of all latents and the main top latent(s). 
 
 ## Experimental Details
-### Exploratory Analysis
-We use the sae_lens library with its HookedSAETransformer class for GPT-2 small to run experiments. The SAEs are pre-trained residual stream SAEs for GPT-2 small, available within sae_lens. The architecture of the SAEs is the standard SAE architecture, while the width is $d_{sae} = 24567 = 32\cdot 768 = 32\cdot d_{model}$. We also use Neuronpedia dashboards to visualize features, which provide important information such as autointerp explanations, top activating examples, top/bottom logits (given by unembedding matrix applied to latent's decoder direction), and activation density for all latents in our pre-trained residual stream SAEs. 
+### SAEs
+We use the `sae_lens` library to access two sets of pretrained SAEs used in this project. First, we use GPT-2 small residual stream SAEs. The architecture of these SAEs is the standard SAE architecture, while the width is $d_{sae} = 24567 = 32\cdot 768 = 32\cdot d_{model}$. Second, we use the canonical Gemmascope 16k layer 5 residual stream SAE. Canonical refers to the sparsity level of the SAE. The architecture of this SAE is the state-of-the-art JumpReLU SAE architecture.
 
-Attribution patching is done via the `torch.func.jacrev` wrapper, which allows us to take custom Jacobians with respect to activations (not parameters!) in the model and SAEs. While the direct approach for computing latent to latent activations would be a $d_{sae}xd_{sae}$ Jacobian, we utilize the fact that if either the upstream or downstream latent has a zero activation, the derivative between them will be zero. Since activations are almost always zero, this means the Jacobian will be highly sparse and computing the entire Jacobian would be wasteful. Hence, we implement this with a SparseTensor class, which stores a sparse tensor as a triple `(nonzero_activations, nonzero_indices, shape)`. 
+We use two separate datasets. For computing average sparsity rates in the first part of the project with the GPT-2 small SAEs, our 1000 prompts come from the training data for the GPT-2 small SAEs themselves. This data is provided within the `sae_lens` library via the `ActivationStore` object. For the 'starts-with-'E'' letter detection task, our few-shot prompting format follows (Chanin et al., 2024), but we manually create the prompts by searching over Gemma 2B's vocabulary for distinct starts-with-e tokens. There are 8832 such tokens in its vocabulary, and we randomly select 5000 of these to obtain the 5000 few-shot prompts used in the 'starts-with-'E'' letter detection experiment.
+
+Attribution patching is done via the `torch.func.jacrev` wrapper, which allows us to take custom Jacobians with respect to activations (not parameters!) in the model and SAEs. We utilize the fact that if either the upstream or downstream node has a zero activation, the derivative between them will be zero. Since latent activations are almost always zero, this means the Jacobians will be highly sparse and computing the entire Jacobian would be wasteful. Hence, we implement this with a SparseTensor class, which stores a sparse tensor as a triple `(nonzero_activations, nonzero_indices, shape)`. 
 
 ## Results
 Here is the latent-to-latent attributions plot:
 ![image](https://github.com/user-attachments/assets/efac17bf-bd33-4ff9-b80e-ad81d382e09c)
 
-The dominant observation is that almost all large attribution pairs are between latents in the residual stream of the same token. What is more interesting to look at is large attribution pairs between latents in residual streams of different tokens. By using an attribution threshold of 2, we filter down to exactly 6 such pairs:
-``- ([2, 16911], [3, 15266])``
-``- ([3, 2124], [4, 2562])``
-``- ([3, 15033], [4, 8922])``
-``- ([2, 16911], [4, 15266])``
-``- ([3, 2124], [4, 18588])``
-``- ([7, 11786], [8, 20822])``
-The first index is the token position (the `<bos>` token is prepended, so the prompt is tokenized as `['<|endoftext|>', 'The', ' E', 'iff', 'el', ' tower', ' is', ' in', ' Paris']`), while the second index is the id of the SAE latent. Our first observation is that all of these token positions are offset by one, with the exception of the fourth example, and so they seem to be forming bigram circuits for ` E` and `iff`, `iff` and `el`, as well as ` in` and ` Paris`. In fact, the fourth example is redundant, in that the two latents form a bigram circuit for `The` and ` E` in the first example. 
-
-In some cases, the autointerp explanations concur with the attributions. For example, for the pair `([2, 16911], [3, 15266])` implementing an ` E` and `iff` bigram circuit according to the attributions, we have the following Neuronpedia dashboards:
-
-Latent 16911:
-<img width="593" alt="image" src="https://github.com/user-attachments/assets/5c53abe9-1a44-4a05-a7ab-6387a29cfb44" />
-
-Latent 15266:
-<img width="593" alt="image" src="https://github.com/user-attachments/assets/cbdeffaf-2ea3-4d6f-92bd-9ff90e3f0e68" />
-
-From the autointerp explanations (top left of dashboard), we see one activates on starting tokens ` E`, while the other activates on the token following a starting ` E` token (according to GPT 3.5, of course this may not tell the whole story). Makes sense! On the other hand, sometimes the autointerp explanations do not seem to concur. For example, for the pair `([3, 15033], [4, 8922])` that seems to be implementing a bigram circuit for `iff` and `el` according to the attributions, we have the following Neuronpedia dashboards:
-
-Latent 15033:
-<img width="594" alt="image" src="https://github.com/user-attachments/assets/bb5c0bd2-c055-40db-83be-5de746c48b28" />
-
-Latent 8922:
-<img width="596" alt="image" src="https://github.com/user-attachments/assets/eaac3e5f-9a57-4427-8af0-12a48800da63" />
-
-From the top activating examples of latent 8922, we see it activates a lot on the token `el` (hence the autointerp description mentions of the artist "Mandela" -- this is a good example of autointerp not really capturing the whole story). For latent 15033, its autointerp explanation is "technical terms and computer programming syntax." Hence, it seems to be mistakenly firing on `iff` because it may interpret that in the mathematical (if and only if) sense, despite that not at all being the correct interpretation. An important consideration in the analysis of latent 15033 is that it is extremely high density (activation density 5%). Hence, we form the hypothesis that high-density latents which fire on a variety of prompts form parts of miscellaneous bigram circuits due to quirks of tokenization, and this may be a potential explanation for why their activation density is so high compared to other tokens. We hope to investigate this motif further.
-
 Here is the latent-to-token gradients plot:
 ![image](https://github.com/user-attachments/assets/7ac16ec6-3f5a-40e8-90bd-b13b20e62777)
-
-Further analysis is needed on this plot. However, preliminarily we see that it is extremely sparse, just like the latent-to-latent plot.
 
 Here is the logit-to-latent attributions plot:
 ![image](https://github.com/user-attachments/assets/f575cf19-704c-4707-8a24-979296302317)
 
-Further analysis is needed on this plot. However preliminarily we see that the attributions are less sparse than in the first two cases. This point is driven home if we (somewhat unprincipled) look just at the gradients rather than the latents: 
+Preliminarily, we see that the attributions are less sparse than in the first two cases. This point is driven home if we (somewhat unprincipled) look just at the gradients rather than the latents: 
 
 Here is the logit-to-latent gradients plot:
 ![image](https://github.com/user-attachments/assets/ecc86220-aed0-4680-957a-b623ef63eb77)
