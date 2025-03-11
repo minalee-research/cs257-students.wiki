@@ -76,7 +76,7 @@ In fact, we still see some bias due to class inbalance. However, if we look at t
 
 ![image](https://github.com/user-attachments/assets/27ce9920-6ede-4ba8-894c-1728ddbb139f)
 
-We see a great reduction in class inbalance, and our Bert model (accuracy: 0.5913) actually slightly outperforms the ARIMA baseline (accuracy: 0.5904). This is caused by greatly improved true positive rate, and slightly worse false positive rate.
+We see a great reduction in class bias, and our Bert model (accuracy: 0.5913) actually slightly outperforms the ARIMA baseline (accuracy: 0.5904). This is caused by greatly improved true positive rate, and slightly worse false positive rate.
 
 ### Stock level results. 
 
