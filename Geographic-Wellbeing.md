@@ -1,3 +1,8 @@
+Author: Tony Liao
+Mentor: Mina Lee
+
+#task #application
+
 Github Repo: https://github.com/tonyl-code/nlp_project/tree/main
 
 # Abstract
