@@ -14,7 +14,7 @@ This project analyzes the structural, lexical, and syntactic features that disti
 
 # I. Introduction 
 
-Understanding the differences between spoken and written language is a fundamental problem in NLP. Many NLP models are trained primarily on written text but are frequently deployed in spoken-language applications, leading to noticeable discrepancies in fluency and naturalness. This project aims to systematically analyze how the structural, lexical, and syntactic features of spoken language differ from written language. We hope to do this analysis and classification across formality levels given that formality differences between written and spoken text are a **more common/observation. Still, we do hope to explore how formality differences in our datasets impact our findings.???** 
+Understanding the differences between spoken and written language is a fundamental problem in NLP. Many NLP models are trained primarily on written text but are frequently deployed in spoken-language applications, leading to noticeable discrepancies in fluency and naturalness. This project aims to systematically analyze how the structural, lexical, and syntactic features of spoken language differ from written language. While differences in formality between written and spoken text are pretty commonly observed, we’re also curious about how varying the formality of our source datasets may have affected our results.
 
 Our main research question is: How well can a classifier differentiate spoken from written language, and what linguistic features contribute most to this distinction? We are interested in how formality levels influence classification accuracy. We anticipate that interpretability testing of our model will reveal that formal language will be more often misclassified as "written". We also expect that text with a more personal narrative will be commonly classified as spoken, but we remain open to whether the model will misclassify such cases. Furthermore, we are interested to see how our model performs on inputs of varying length and sentence structure. By building and evaluating an interpretable model, we aim to gain insights into the linguistic characteristics that distinguish spoken from written text. Our findings will contribute to improving NLP applications that rely on speech-text classification, particularly in areas where interpretability is crucial.
 
@@ -24,9 +24,12 @@ Here is an example of our classification task expectations:
 ### Example 1
 
 **Input text:**  "(g) If both husband and wife would otherwise qualify for the lump sum portion of the grant, such lump sum shall be paid only to the spouse whose lump sum portion yields the higher amount.​ <br>
+
 **Classification Output:** Written (source: UN Docs Dataset) <br>
 
+
 **Input Text:** " # <Throat_clearing> Did # you all do a lot of organized things like, {F uh, } Little League, {F uh, } # soccer? # "​​​ <br>
+
 **Classification Output:** Spoken (Telephone Conversation Dataset) <br>
 
 This is an example of a classification task that would be easy for our model. Written language tends to use more formal and specialized vocabulary as well as visual structural elements, like bullet points or lettered lists ("(g)"). Much spoken text in the datasets are transcriptions with sound annotations. However, if we were to remove punctuation and formatting, is it as easy to distinguish the difference or are there more subtle differences that contribute to classification that we do not see in this example? For example, what happens when we strip these examples of punctuation?
@@ -36,9 +39,12 @@ Here is a less obvious classification example:
 ### Example 2
 
 **Input text:**  it is both a great honour and a pleasure to take part in the work of the United Nations General Assembly for the first time and to address such a distinguished gathering at a time when the Organization has regained its vitality and its prestige​ <br>
+
 **Classification Output:** Spoken (source: UN Debates Dataset) <br>
 
+
 **Input Text:** the findings presented in the report underscore the critical importance of fostering interdisciplinary collaboration to address emerging challenges in technological innovation and policy development​ <br>
+
 **Classification Output:** Written (UN Docs Dataset) <br>
 
 Both of these examples are formal and contain specialized vocabulary. Running SHAP analysis, which we will discuss more later, on these two examples, we find that the model misclassifies the spoken example as written; the words that contributed the most to the "written" classification in both examples tend to be proper nouns (like "United Nations General Assembly") and nouns or adjectives commonly used in a UN context ("report", "interdisciplinary", "findings"). 
@@ -142,6 +148,7 @@ The following model analyses are conducted using the test_dataset to ensure in o
 
 **Predicted Class:** "written"
 
+
 **Text:** Our delegation worked very closely with Mr. Deiss, and we can testify to his exceptional commitment to the United Nations and his immense capacity for work
 
 **Predicted Class:** "spoken"
@@ -190,7 +197,7 @@ We encountered 10 misclassification examples on our test dataset which we ran SH
 | 0 (written)   | 1 (spoken)               | [thursday, night, yeah, sure, thing, well, work, never, nothing] |
 | 1 (spoken)    | 0   (written)            | [species, like, biodiversity, climate, islands, important, air, ecosystems, summary, ecosystem, much, iiwi, north, average, latitude, south, map, many, hawaiian, ocean, places, mountains, lets, equator, degrees, get, temperatures, text, kind, think, higher, example, net, climates, regions, first, lower, dry, cools, year, detail, might, warm, place, also, one, often, half, land, pacific] |
 
-**Add this into further improvements and provide different possible explanation before stating this is something we'll talk about in further improvements** Content-wise, we realize that the high frequency of some of these words, and their topical similarity, could be because some text entries are lengthy and educational about a certain topic. So, to abstract the contributions that these words made to the misclassification decision, we plotted the frequency of the parts of speech present in the "top_words" column. 
+Content-wise, we realize that the high frequency of some of these words, and their topical similarity, could be because some text entries are lengthy and educational about a certain topic. So, to abstract the contributions that these words made to the misclassification decision, we plotted the frequency of the parts of speech present in the "top_words" column. 
 
 <img src="https://github.com/user-attachments/assets/a8ea9566-63ee-4a3e-bbfc-9afda74c8071" alt="download-8" width="500" />
 <img src="https://github.com/user-attachments/assets/5b410c61-4b96-4cfc-a0bc-e90b526e425b" alt="download-9" width="500" />
@@ -221,10 +228,10 @@ Our baseline bag-of-words model achieved an accuracy of 93%, while the BERT-base
 
 The misclassification analysis highlighted that formal and informal spoken text, such as scripted educational content or telephone conversations, often resemble written language due to domain specificity among other aforementioned factors, leading to classification errors. Conversely, informal written text, such as SMS messages, was sometimes misclassified as spoken due to its conversational tone. These findings suggest that while formality plays a significant role in distinguishing spoken and written language, other factors such as sentence structure, lexical variety, and domain-specific terminology also contribute to the classification.
 
-**(INSERT BLURB ON WHY THIS IS RELEVANT)**
+This findings are important and particularly relevant in the context of ethical considerations in natural language processing. As we initially mentioned in our project proposal, many publicly available NLP datasets, including those used in this project, are often skewed toward speakers who are white, American, and highly educated. This lack of representation of diverse speech patterns can perpetuate biases in AI-driven communication systems, such as chatbots, customer support bots, and voice assistants. By analyzing the linguistic differences between spoken and written language and making sure to account for varying levels of formality in our training data, our project underscores the importance of developing more inclusive and robust datasets that encompass a broader range of racial, regional, and dialectical variations. Addressing these biases is critical to ensuring that AI models do not reinforce linguistic disparities and are better equipped to serve diverse populations. Our findings contribute to this ongoing conversation by providing insights into the features that distinguish spoken and written language that go beyond formality (a culturally subjective measure), which can inform future efforts to create more representative and equitable NLP systems.
 
 
-While we could aim to continue to improve on our findings through altering our preprocessing more, interpreting SHAP values differently, or finetuning our model more, we were able to train an accurate classification model and analyze its decision process through its misclassifications and SHAP values. Overall it seems as though written text is more meaningful, content-rich, descriptive, and formal, whereas spoken text is more casual, general, expressive, and informal. 
+Finally, while we could aim to continue to improve on our findings through altering our preprocessing more, interpreting SHAP values differently, or finetuning our model more, we were able to train an accurate classification model and analyze its decision process through its misclassifications and SHAP values. Overall it seems as though written text is more meaningful, content-rich, descriptive, and formal, whereas spoken text is more casual, general, expressive, and informal. 
 
 # VII. Addendum
 What happens when the dataset is not properly preprocessed?
@@ -249,7 +256,7 @@ We can see that accuracy reaches its peak of around 93%, suggesting that these e
 While our preprocessing pipeline successfully removed many extraneous formatting elements, there remains potential for even deeper linguistic analysis by refining our approach. Our processed dataset has already revealed a stark contrast between content-heavy words in written text and conversational markers in spoken language. However, these distinguishing features may themselves act as surface-level indicators, preventing us from uncovering more nuanced syntactic and semantic differences. If we further refined preprocessing to remove common discourse markers in speech such as "like," "you know," and "right" and high-frequency content words in writing such as "data," "information," and "new," we could better isolate the structural and grammatical patterns that differentiate the two modalities. By stripping away these explicit indicators, we might be able to reveal underlying linguistic tendencies such as sentence complexity, verb structure, or information density, leading to a more precise and interpretable analysis of spoken and written text. Future work could explore these refinements to further enhance the depth and accuracy of our linguistic comparisons. Still, as per feedback given in class memos, we retained common discourse markers in our dataset. 
 Another improvement to our preprocessing and dataset choices would be controlling for sentence or entry length. Some entries were extremely long while others were only a few words. In our missclassification test set, text had been preprocessed to be less than 512 words, which is still quite long and still allows for considerable variation in input size. It would be interesting if every text entry was a single sentence long.
 
-**ADD 1. Further improvements on sms dataset processing (potentially only keep long texts?)
+**ADD 1. Further improvements on sms dataset processing (potentially only keep long texts so that the amoutn of context for each training sample is more equalized?)
 2. The SHAP analysis on business texts may indicate the model might be hard-coding text source using domain specific language. Time permissive, training on an even more diverse and large dataset to ensure the model isn't overfitting would be something that can be done in the future**
 
 # References
