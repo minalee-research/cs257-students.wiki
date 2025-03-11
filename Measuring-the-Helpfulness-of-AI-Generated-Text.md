@@ -55,7 +55,7 @@ Novelty:
 ### Data  
 For this experiment, we use the **CoAuthor: Human-AI Collaborative Writing Dataset**, which consists of 1,447 writing sessions. The analysis focuses specifically on the `currentDoc` and `currentSuggestions` fields, which contain human-authored prompts and AI-generated responses.  
 
-This dataset is well-suited for evaluating helpfulness metrics, including coherence, creativity and stylistic fit, as it provides data where AI-generated text is intended to align with human-authored prompts. The dataset enables a structured comparison between human and AI text.  
+This dataset is good for evaluating helpfulness metrics, including coherence, creativity and stylistic fit, as it provides data of AI-generated text aligned with human-authored prompts. The dataset enables a structured comparison between human and AI text.  
 
 - **Reference:** [CoAuthor Dataset](https://coauthor.stanford.edu/)  
 
@@ -124,9 +124,9 @@ The script was customized for our specific use-case scenario.
 
 Instead of measuring the raw syntactic complexity of AI-generated suggestions alone, we calculated how closely the syntactic complexity of AI-generated suggestions aligns with the user's own writing. The syntactic complexity was measured based on three linguistic features:
 
-- **Average parse tree depth** (normalized by a maximum depth, `d_max=10`),
-- **Average number of subordinate clauses per sentence** (normalized by a maximum of 2),
-- **Proportion of sentences using passive voice**.
+- **Average parse tree depth**: normalized by a maximum depth, `d_max=10`
+- **Average number of subordinate clauses per sentence**: normalized by a maximum of 2
+- **Proportion of sentences using passive voice**
 
 These metrics were individually normalized to a [0, 1] scale, and the final syntactic complexity score for each piece of text was computed as the average of these normalized values.
 
@@ -140,7 +140,6 @@ This produces a similarity metric ranging from 0 (highly dissimilar complexity) 
 
 ### Experimental Details
 
-- **Data:** The CoAuthor v1.0 dataset, featuring interactions between human authors and GPT-3-generated suggestions.
 - **Approach:** For each AI-generated suggestion, we computed its exact-match score and syntactic similarity relative to human-written text, analyzing the relationship between these scores and whether suggestions were accepted or rejected by users.
 - **Setup:** All parsing and linguistic feature extraction were conducted using Python and the spaCy library.
 
@@ -157,7 +156,7 @@ Overall syntactic similarity between AI-generated text and human-authored text w
 
 *Table 3: Syntactic similarity statistics by acceptance status.*
 
-The slight difference in average syntactic similarity scores between accepted (0.803) and rejected suggestions (0.796) suggests minimal distinction based solely on syntactic complexity alignment. This highlights the need to integrate multiple creativity metrics to more accurately predict user acceptance.
+The difference in average syntactic similarity scores between accepted (0.803) and rejected suggestions (0.796) suggests minimal distinction based solely on syntactic complexity alignment. This highlights the need to integrate multiple creativity metrics to more accurately predict user acceptance.
 
 ![syn_similarity](https://github.com/user-attachments/assets/7a96923f-c966-429a-afe7-931d682d42d3)
 
@@ -169,7 +168,7 @@ We analyzed coverage using a 6-gram approach, examining the degree to which AI-g
 
 ##### Unfiltered Coverage Results
 
-Across all AI-generated suggestions (n=3895), the average coverage was approximately **0.573**, with a broad distribution suggesting variability in novelty across suggestions:
+Across all AI-generated suggestions (n=3895), the average coverage was 0.573, with a broad distribution suggesting variability in novelty across suggestions:
 
 | Acceptance Status | Count | Mean    | Std. Dev. | Min | 25%     | Median  | 75%     | Max |
 |-------------------|-------|---------|-----------|-----|---------|---------|---------|-----|
@@ -185,7 +184,7 @@ Interestingly, rejected suggestions had slightly higher coverage scores (mean=0.
 
 ##### Filtered Coverage Analysis (Coverage ≥ 0.01)
 
-When excluding suggestions with negligible coverage (scores below 0.01), the mean coverage increased to approximately **0.690**, indicating these remaining suggestions had greater overlap with the corpus:
+When excluding suggestions with negligible coverage (scores below 0.01), the mean coverage increased to approximately 0.690, indicating these remaining suggestions had greater overlap with the corpus:
 
 | Acceptance Status | Count | Mean    | Std. Dev. | Min   | 25%     | Median  | 75%     | Max |
 |-------------------|-------|---------|-----------|-------|---------|---------|---------|-----|
@@ -199,7 +198,7 @@ When excluding suggestions with negligible coverage (scores below 0.01), the mea
 
 After filtering, rejected suggestions showed slightly higher mean coverage (0.705) than accepted suggestions (0.686). This subtle difference suggests a minor tendency for users to prefer slightly more novel AI-generated suggestions.
 
-Overall, these findings suggest that while coverage alone does not strongly predict acceptance, there may be a subtle preference for suggestions with lower coverage—indicating higher novelty—in collaborative writing contexts.
+Overall, these findings suggest that while coverage alone does not strongly predict acceptance, there may be a slight preference for suggestions with lower coverage—indicating higher novelty—in collaborative writing contexts.
 
 ## Experiment 3 - Stylistic Fit  
 
@@ -207,7 +206,7 @@ Overall, these findings suggest that while coverage alone does not strongly pred
 
 #### **RoBERTa GoEmotions (Tone Analysis)**  
 - RoBERTa GoEmotions is used to analyze the emotional tone of human-authored prompts and AI-generated responses.  
-- This model detects 27 distinct emotions and was selected due to its high granularity in tone detection and its status as the best-performing open-source deep learning model for emotion classification.  
+- This model detects 27 distinct emotions and was selected due to its status as the best-performing open-source deep learning model for emotion classification.  
 - **Reference:** [Go Emotions Dataset](https://huggingface.co/datasets/google-research-datasets/go_emotions)  
 
 #### **Jensen-Shannon Divergence (JSD) (Tone Similarity Measurement)**  
@@ -240,7 +239,7 @@ The primary objective of this experiment is to assess whether AI-generated text 
 ### Results  
 
 #### **Tone Similarity (Distribution Analysis)**  
-- The distribution of JSD scores between human and AI-generated text is plotted separately for accepted and rejected AI suggestions.  
+- The distribution of Tone scores between human and AI-generated text is plotted separately for accepted and rejected AI suggestions.  
 - Both distributions appear uniform, indicating a lack of normality in the data.
 ![tone](https://github.com/user-attachments/assets/fbd0e568-a82f-4938-9d59-3f8657560c7d)
 *Figure 5: The distribution of tone similarity scores for both accepted AI suggestions (green) and rejected AI suggestions (red).*
@@ -277,27 +276,27 @@ The primary objective of this experiment is to assess whether AI-generated text 
 
 ## Experiment 4 – Weighted Sum of Helpfulness Metrics
 
-We implemented a weighted sum approach to combine our helpfulness metrics (**coherence**, **creativity**, and **stylistic fit**) into a single composite measure. This approach allowed us to automatically determine the relative importance of each metric and provide individualized insights by calculating weights specific to each writer.
+We implemented a weighted sum approach to combine our helpfulness metrics (coherence, creativity, and stylistic fit) into a single composite measure. This approach allowed us to determine the importance of each metric and provide insights by calculating weights specific to each writer.
 
 ### Methodology
 
 We trained a logistic regression model using the following helpfulness metrics as input features:
 
-- **Tone similarity**
-- **Part-of-speech (POS) similarity**
-- **Coherence score**
-- **Syntactic complexity similarity**
-- **AI coverage**
+- Tone similarity
+- Part-of-speech (POS) similarity
+- Coherence score
+- Syntactic complexity similarity
+- AI coverage
 
-The logistic regression model was trained to predict whether an AI-generated suggestion would be accepted (**1**) or rejected (**0**) by the user. All features were standardized before training to ensure comparability of their coefficients.
+The logistic regression model was trained to predict whether an AI-generated suggestion would be accepted or rejected by the user. All features were standardized before training to ensure comparability of their coefficients.
 
-We developed a Python function, `calculate_metric_weights`, that normalizes logistic regression coefficients to output weights reflecting the relative importance of each metric. This enabled us to conduct analyses both globally (across all writers) and individually (for specific writers).
+We developed a Python function, `calculate_metric_weights`, that normalizes logistic regression coefficients to output weights reflecting the relative importance of each metric, enabling us to conduct analyses both globally and individually.
 
 ### Results
 
 #### Overall Feature Importance
 
-The overall weights derived from the logistic regression model are summarized below:
+The weights derived from the logistic regression model for all AI-suggestions are summarized below:
 
 | Metric                         | Weight |
 |--------------------------------|--------|
@@ -309,9 +308,9 @@ The overall weights derived from the logistic regression model are summarized be
 
 *Table 7: The weights associated for each helpfulness metric derived from the logistic regression model.*
 
-The results indicate that **POS similarity (39.68%)** and **coherence score (28.1%)** are the strongest predictors of whether a user accepts AI-generated suggestions.
+The results indicate that POS similarity and coherence score are the strongest predictors of whether a user accepts AI-generated suggestions.
 
-The following histogram shows that most users value the most about POS similarity and coherence, followed by AI coverage, tone similarity, and syntactical similarity.
+The following histogram shows the distribution of weights for the five helpfulness metrics we have defined. These histograms suggest that users value POS similarity and coherence the most, followed by AI coverage, tone similarity, and syntactical similarity when determining whether to accept a suggestion or not.
 
 ![HISTOGRAM](https://github.com/user-attachments/assets/b4c96507-d51c-4d83-93c4-5b1d9318046e)
 
@@ -321,9 +320,9 @@ The following histogram shows that most users value the most about POS similarit
 
 We further calculated weights individually for selected writers to observe variations in metric importance:
 
-- **Worker A3DUPRZSMU9W5R** emphasized **syntactic complexity similarity (55.5%)**, with very low importance on coherance (1.7%).
-- **Worker A2WGW5Y3ZFBDEC** highly prioritized **tone similarity (29%)** and **syntactical similarity (50%)**.
-- **Worker A23EWFNNOUS10B** valued **POS similarity(33%),** **tone similarity (29%)**, and **AI coverage (23%)**, but does not prioritize **coherence (8%) and syntactical similarity (7.2%)**.
+- Worker A3DUPRZSMU9W5R: prioritized syntactic complexity similarity (55.5%), with very low importance on coherence (1.7%).
+- Worker A2WGW5Y3ZFBDEC: prioritized tone similarity (29%) and syntactical similarity (50%).
+- Worker A23EWFNNOUS10B: prioritized POS similarity(33%), tone similarity (29%), and AI coverage (23%), but does not prioritize coherence (8%) and syntactical similarity (7.2%).
 
 These individual variations indicate significant differences in how users perceive the helpfulness of AI-generated suggestions, suggesting that personalized metrics could further improve the effectiveness of AI writing support systems.
 
@@ -333,26 +332,13 @@ These individual variations indicate significant differences in how users percei
 
 # Conclusions
 
-Our project set out to develop automatic metrics for assessing the “helpfulness” of AI-generated suggestions in collaborative writing, measured by whether users accept or reject these suggestions. Drawing on the CoAuthor dataset, we identified **coherence** and **part-of-speech (POS) similarity** as the most robust predictors of acceptance—underscoring the importance of context alignment and lexical structure in shaping users’ decisions.
+Our project developed automatic metrics for assessing the “helpfulness” of AI-generated suggestions in collaborative writing settings, measured by whether users accept or reject these suggestions. By assessing the CoAuthor dataset, we identified coherence and POS similarity as the most informative predictors of acceptance of AI-generated suggestions.
 
-1. **Coherence:**
-   - Higher coherence scores strongly correlate with user acceptance, indicating that suggestions that integrate smoothly into existing text are perceived as more helpful.
-   - This highlights the need for AI-generated text to demonstrate contextual awareness and narrative continuity.
-2. **POS Similarity:**
-   - Users gravitate toward AI suggestions that align with their own writing style at the lexical and syntactic levels.
-   - The significant effect of POS similarity suggests that matching a writer’s structural tendencies (e.g., sentence patterns, part-of-speech distributions) can increase perceived helpfulness.
+While other factors such as tone similarity and coverage analysis also contribute to users' decisions, they are less important for acceptance decisions.
 
-While other factors such as **tone similarity** and **content novelty** (coverage analysis) also contribute insights, they are less critical for acceptance decisions compared to coherence and POS alignment.
+With all these factors considered, it seems that a benchmark for helpfulness in AI suggestion is not feasible. For future work, we plan to adopt adaptive metrics to measure helpfulness for individual users.
 
-With all these factors considered, it seems that a universal benchmark for helpfulness in AI suggestion is not feasible. For future work, we need to adopt adaptive metrics to measure helpfulness for individual users because of the following factors.
-
-- Diverse User Priorities:
-  - Writers differ markedly in their priorities—some favor maintaining a specific rhythm or tone, while others need help filling narrative gaps.
-- Unique Voice and Style:
-  - Each writer’s characteristic flow, word choice, and sentence structure must be reflected in any “helpfulness” metric.
-  - A one-size-fits-all approach risks missing the personal nuances that drive user acceptance.
-
-Our experiments show that combining coherence, lexical structure, coverage, and tone can yield a comprehensive view of helpfulness. Future systems could employ individualized weightings that emphasize whichever features a particular writer values most—ensuring more precise, context-aware evaluations.
+Our experiments show that combining coherence, lexical structure, coverage, and tone can yield a comprehensive view of helpfulness. Future work could use individualized weightings that emphasize whichever features a particular writer values most, ensuring more precise, context-aware suggestions.
 
 ### Works Cited 
 
