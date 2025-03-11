@@ -70,8 +70,8 @@ The dataset outlined above was used for all of our experiments.
 ## Dual-Type Classification
 
 1. BiLSTM
- - **Setup:** Each Pokédex entry was tokenized, stemmed, and converted into a binary one-hot encoding, representing the presence or absence of words. The resulting vectors were used as input to a Logistic Regression model for type classification.
- - **Hyperparameters:** Minimal customization was done in terms of hyperparameters. We used NLTK’s `word_tokenize` and `SnowballStemmer` for stopwords and stemming respectively. And we used `RandomOverSampler` from `imblearn` to help with balancing the class distributions. 
+ - **Setup:** To investigate the model's ability to classify Pokémon by primary and secondary types, we implemented a bidirectional LSTM (BiLSTM) model with BERT embeddings for dual-type classification. The labels were transformed into one-hot vectors representing the primary and/or secondary types of each Pokémon. A thresholding approach was applied to the logits representing the model output, allowing the model to predict multiple types if the corresponding logits were above a certain threshold.
+ - **Hyperparameters:**
  - **Results & Observations:**  
 
 2. BERT
